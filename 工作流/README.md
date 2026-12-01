@@ -1,4 +1,4 @@
-# BitsScore 评估工作流（前期准备、代码安全、链上）
+# BitsScore 评估工作流（前期准备、代码安全、链上、业务攻防、盘外情报）
 
 这份工作流是给**执行评估的 agent** 用的。它把「给项目打分」拆成一张张步骤卡，每张卡都写清五件事：
 
@@ -51,6 +51,8 @@ python3 工作流/scripts/bitsscore.py history 评估记录/<项目>
 | O6 | [资金与依赖](./步骤卡/O6-资金与依赖.md) | 逐行过专项第 4 节和预言机检查 | `O6-funds.json` | `validate <目录> --step O6` |
 | O7 | [致命项](./步骤卡/O7-致命项.md) | 登记致命项候选（由人确认） | `O7-fatal.json` | `validate <目录> --step O7` |
 | O8 | [TVL 与计分](./步骤卡/O8-TVL与计分.md) | 填 TVL，运行脚本，交付结果 | `O8-tvl.json`、`O8-score.json`、`O8-score.md` | `onchain-score <目录>` |
+| B1 | [渗透映射](./步骤卡/B1-渗透映射.md) | 把终审渗透报告映射到九类资产 × 六项服务，登记关键验证项和保留风险 | `B1-operation.json` | `validate <目录> --step B1` |
+| I1 | [盘外小项](./步骤卡/I1-盘外小项.md) | 逐项判定 14 个盘外小项的符合度 | `I1-intelligence.json` | `validate <目录> --step I1` |
 
 表中的命令都要加上前缀 `python3 工作流/scripts/bitsscore.py`。
 
@@ -58,9 +60,13 @@ python3 工作流/scripts/bitsscore.py history 评估记录/<项目>
 
 **源码检出。** P2 的 `local_path` 写 `cache`（或 `cache:<仓库内子目录>`）时，运行 `fetch-sources <目录>`，脚本按 `repo_url` 和 `commit` 把源码检出到 `工作流/.src-cache/`（不进 git）。换机器后重新运行这条命令即可，评估记录不用改。
 
+**审计报告。** C2 有两个辅助工具：`swift 工作流/scripts/pdf_text.swift <报告.pdf>` 把报告转成文本（只用 macOS 自带的 PDFKit）；`audit_source.py` 在报告的受审 commit 不在公开仓库时，按报告列出的文件哈希（`by-hash`）或链上包版本（`by-package`）找出公开仓库里对应的 commit。用法见 [C2 卡](./步骤卡/C2-登记审计报告.md#受审-commit-不在公开仓库时)。
+
 - 只做代码安全：T0–P6，然后 C1–C6。
 - 只做链上：T0–P6，然后 O1–O8。
 - 两个都做：T0–P6 之后，C 和 O 两条线互不依赖，可以分开做。
+- 业务攻防（B1）和盘外情报（I1）只依赖 T0，不需要前期准备，可以和其他维度并行。
+- 四个维度都评完，`export` 才会给出总分和评级；缺任何一个，总分待定。
 
 每个交付物有哪些字段、取值和约束，见[交付物字段表](./交付物字段表.md)（由脚本从字段定义生成）。
 
@@ -109,6 +115,6 @@ python3 工作流/scripts/bitsscore.py review-status 评估记录/<项目>/<评�
 
 工作流只规定**读什么**（O2 读取清单）和**读到的值长什么样**（O3 读数），不规定用什么工具去读。手工调用节点、用采集工具或脚本、看区块浏览器都可以，只要读数满足 O3 的格式，并且能用 `evidence` 复现。采集工具是独立的东西，工作流不依赖它的内部格式。
 
-**原始证据放在评估目录的 `证据/` 下。** 链上查询的原始响应放 `证据/raw/`，证据引用写 `file:证据/raw/<名字>.json`。Sui 用 [scripts/sui_read.py](./scripts/sui_read.py) 读取（Sui 公共 JSON-RPC 已停用，工具基于 GraphQL），它会自动按这个约定保存。除了读对象、读表、按类型找凭证，它还有三个定向命令：`msig`（从一笔交易解出 Sui 多签成员，O4 用）、`usertx`（找一笔直接调用当前包的真实交易，P1 用）、`clmm-due`（读整张 tick 表重建 CLMM 全部头寸的本金应得，DEX 的 DX-F1.1 用）。
+**原始证据放在评估目录的 `证据/` 下。** 链上查询的原始响应放 `证据/raw/`，证据引用写 `file:证据/raw/<名字>.json`。Sui 用 [scripts/sui_read.py](./scripts/sui_read.py) 读取（Sui 公共 JSON-RPC 已停用，工具基于 GraphQL），它会自动按这个约定保存。除了读对象、读表、按类型找凭证，它还有四个定向命令：`msig`（从一笔交易解出 Sui 多签成员，O4 用）、`usertx`（找一笔直接调用当前包的真实交易，P1 用）、`bytecode-compare`（编译本地源码，和链上指定版本逐模块比对字节码，P2 用）、`clmm-due`（读整张 tick 表重建 CLMM 全部头寸的本金应得，DEX 的 DX-F1.1 用）。`package` 加 `--at` 时会标出快照时的当前版本和快照后才发布的版本。
 
 链上计分只用**单次快照**能直接读到的数据。需要扫描历史交易、枚举全部用户才能得到的数，只披露，不计分。参数没有查询函数时怎么读、什么时候允许定向读一笔交易，见 [O3 卡](./步骤卡/O3-读数回填.md#拿不到数据时按这个顺序试)。

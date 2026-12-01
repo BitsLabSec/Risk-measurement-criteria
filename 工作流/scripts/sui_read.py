@@ -10,7 +10,11 @@
   python3 sui_read.py <目录> object <对象ID> --at <检查点> [--name 名字]   读对象：持有人、类型、全部字段
   python3 sui_read.py <目录> table <表或对象ID> --at <检查点> [--name 名字] 读表或动态字段的全部条目（表不是对象，不能用 object 读）
   python3 sui_read.py <目录> by-type <完整类型> --at <检查点> [--name 名字] 按类型找对象（用于找权限凭证），类型写定义它的包 ID
-  python3 sui_read.py <目录> package <原始包ID> [--name 名字]             包的全部版本
+  python3 sui_read.py <目录> package <原始包ID> [--at <检查点>] [--name 名字]
+                                          包的全部版本和发布检查点；写 --at 时标出快照时的当前版本和快照后发布的版本
+  python3 sui_read.py <目录> bytecode-compare <源码包目录> --package <包ID> --version <版本> [--at <检查点>] [--name 名字]
+                                          P2 用：编译本地源码，和链上指定版本逐模块比对字节码，差异模块再比反汇编；
+                                          同时列出同一包家族里比它新的版本（快照后升级会提示）
   python3 sui_read.py <目录> msig <地址> [--name 名字]                    定向读该地址发出的最近一笔交易，解出多签成员和门限
   python3 sui_read.py <目录> usertx <对象ID> --at <检查点> --pkg <包ID> [--name 名字]
                                           P1 用：在快照前碰过这个对象的最近 25 笔交易里，找一笔直接调用了 <包ID> 的真实交易
@@ -24,7 +28,9 @@ import base64
 import hashlib
 import json
 import os
+import subprocess
 import sys
+import tempfile
 import urllib.request
 
 ENDPOINT = os.environ.get("SUI_GRAPHQL", "https://graphql.mainnet.sui.io/graphql")
@@ -37,7 +43,13 @@ Q_TABLE = """query($a:SuiAddress!,$c:UInt53,$after:String){ address(address:$a, 
   nodes{ name{ json type{ repr } } value{ __typename ... on MoveValue{ json type{ repr } } ... on MoveObject{ address contents{ json type{ repr } } } } } } } }"""
 Q_BYTYPE = """query($t:String!,$c:UInt53!){ checkpoint(sequenceNumber:$c){ query{ objects(filter:{type:$t}, first:50){
   nodes{ address version owner{ __typename ... on AddressOwner{ address{ address } } ... on ObjectOwner{ address{ address } } } } } } } }"""
-Q_PACKAGE = """query($a:SuiAddress!){ packageVersions(address:$a, first:50){ nodes{ address version previousTransaction{ digest } } } }"""
+Q_PACKAGE = """query($a:SuiAddress!){ packageVersions(address:$a, first:50){ nodes{ address version previousTransaction{ digest effects{ timestamp checkpoint{ sequenceNumber } } } } } }"""
+# 必须同时写 address 和 version：只写 address 时，GraphQL 会解析到同一包家族的最新版本，比对对象就错了
+Q_PKG_MODULES = """query($a:SuiAddress!,$v:UInt53!,$after:String){ package(address:$a, version:$v){ address version
+  previousTransaction{ digest effects{ timestamp checkpoint{ sequenceNumber } } }
+  modules(first:50, after:$after){ pageInfo{ hasNextPage endCursor } nodes{ name bytes } } } }"""
+Q_PKG_FAMILY = """query($a:SuiAddress!){ packageVersions(address:$a, first:50){ nodes{ address version
+  previousTransaction{ digest effects{ timestamp checkpoint{ sequenceNumber } } } } } }"""
 Q_USERTX = """query($o:SuiAddress!,$c:UInt53!){ transactions(filter:{affectedObject:$o, beforeCheckpoint:$c}, last:25){ nodes{ digest
   sender{ address } effects{ checkpoint{ sequenceNumber } timestamp }
   kind{ __typename ... on ProgrammableTransaction{ commands(first:50){ nodes{ __typename ... on MoveCallCommand{ function{ module{ package{ address } name } name } } } } } } } } }"""
@@ -60,6 +72,101 @@ def save(d, name, query, variables, data):
     with open(os.path.join(raw, name + ".json"), "w", encoding="utf-8") as f:
         json.dump({"endpoint": ENDPOINT, "query": query, "variables": variables, "response": {"data": data}},
                   f, ensure_ascii=False, indent=1)
+    return "file:证据/raw/%s.json" % name
+
+
+def _disasm(mv_path, workdir):
+    """在包目录之外运行反汇编，否则 sui 会尝试编译所在的包。"""
+    r = subprocess.run(["sui", "move", "disassemble", mv_path], cwd=workdir, capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def bytecode_compare(d, src, pkg, version, at, name, env="mainnet"):
+    """P2 rebuild_and_compare：本地编译结果 vs 链上指定版本，逐模块分三类：逐字节一致／只差导入顺序／不一致。"""
+    mods, after, info = {}, None, None
+    while True:
+        data = gql(Q_PKG_MODULES, {"a": pkg, "v": version, "after": after})
+        info = data["package"]
+        if info is None:
+            raise SystemExit("读不到 %s 的第 %d 版" % (pkg, version))
+        for n in info["modules"]["nodes"]:
+            mods[n["name"]] = n["bytes"]
+        if not info["modules"]["pageInfo"]["hasNextPage"]:
+            break
+        after = info["modules"]["pageInfo"]["endCursor"]
+    if info["address"].lower() != pkg.lower():
+        raise SystemExit("GraphQL 返回的是 %s，不是 %s：版本号和包 ID 对不上，先用 package 命令核对" % (info["address"], pkg))
+    family = gql(Q_PKG_FAMILY, {"a": pkg})["packageVersions"]["nodes"]
+    ver = subprocess.run(["sui", "--version"], capture_output=True, text=True).stdout.strip()
+    work = tempfile.mkdtemp(prefix="bytecode-compare-")
+    # 要在包目录里编译，并指定 --build-env mainnet：不指定时 sui 按本机当前环境解析系统依赖，框架版本会不对
+    build = subprocess.run(["sui", "move", "build", "--silence-warnings", "--build-env", env, "--install-dir", work],
+                           cwd=os.path.abspath(src), capture_output=True, text=True)
+    pkg_name = None
+    bdir = os.path.join(work, "build")
+    if os.path.isdir(bdir):
+        for x in os.listdir(bdir):
+            if os.path.isdir(os.path.join(bdir, x, "bytecode_modules")) and os.path.exists(os.path.join(bdir, x, "BuildInfo.yaml")):
+                pkg_name = x
+    if build.returncode != 0 or not pkg_name:
+        raise SystemExit("本地编译失败：\n%s" % (build.stderr or build.stdout)[-2000:])
+    local_dir = os.path.join(bdir, pkg_name, "bytecode_modules")
+    rows, diffs = [], []
+    for m in sorted(set(mods) | {f[:-3] for f in os.listdir(local_dir) if f.endswith(".mv")}):
+        lp = os.path.join(local_dir, m + ".mv")
+        if m not in mods or not os.path.exists(lp):
+            rows.append((m, "missing", "链上有、本地没有" if m in mods else "本地有、链上没有"))
+            continue
+        on, loc = base64.b64decode(mods[m]), open(lp, "rb").read()
+        if on == loc:
+            rows.append((m, "identical", ""))
+            continue
+        op = os.path.join(work, "onchain-%s.mv" % m)
+        open(op, "wb").write(on)
+        a_txt, b_txt = _disasm(op, work), _disasm(lp, work)
+        if a_txt is None or b_txt is None:
+            rows.append((m, "different", "反汇编失败"))
+            continue
+        a_lines, b_lines = a_txt.splitlines(), b_txt.splitlines()
+        uses = lambda ls: sorted(l for l in ls if l.startswith("use "))  # noqa: E731
+        body = lambda ls: [l for l in ls if not l.startswith("use ")]  # noqa: E731
+        if uses(a_lines) == uses(b_lines) and body(a_lines) == body(b_lines):
+            rows.append((m, "import_order_only", "反汇编只有 use 声明（模块句柄表）顺序不同"))
+        else:
+            rows.append((m, "different", "反汇编有实质差异"))
+            import difflib
+            diffs.append("## %s\n" % m + "\n".join(difflib.unified_diff(a_lines, b_lines, "链上", "本地", lineterm="", n=1)))
+    newer = [x for x in family if int(x["version"]) > version]
+    out = {"command": "cmd:python3 工作流/scripts/sui_read.py <目录> bytecode-compare %s --package %s --version %d" % (src, pkg, version),
+           "compiler": ver, "package": info["address"], "version": info["version"],
+           "published": info["previousTransaction"], "modules": [{"module": r[0], "result": r[1], "note": r[2]} for r in rows],
+           "newer_versions": newer, "onchain_bytes": mods}
+    raw = os.path.join(d, "证据", "raw")
+    os.makedirs(raw, exist_ok=True)
+    with open(os.path.join(raw, name + ".json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    if diffs:
+        with open(os.path.join(raw, name + "-diff.txt"), "w", encoding="utf-8") as f:
+            f.write("\n\n".join(diffs))
+    count = {}
+    for r in rows:
+        count[r[1]] = count.get(r[1], 0) + 1
+    print("编译器：%s；链上 %s 第 %s 版，共 %d 个模块" % (ver, info["address"], info["version"], len(mods)))
+    for r in rows:
+        if r[1] != "identical":
+            print("  %-24s %s %s" % (r[0], r[1], r[2]))
+    print("统计：%s" % json.dumps(count, ensure_ascii=False))
+    bad = count.get("different", 0) + count.get("missing", 0)
+    print("结论：verify_result 填 %s" % ("mismatch（差异见 %s-diff.txt）" % name if bad else "match"))
+    for x in newer:
+        eff = (x.get("previousTransaction") or {}).get("effects") or {}
+        cp = int((eff.get("checkpoint") or {}).get("sequenceNumber", 0))
+        when = "快照之后" if at is not None and cp > at else ("快照之前" if at is not None else "")
+        print("注意：同一包家族有更新的第 %s 版 %s，发布于 %s（检查点 %s）%s" % (x["version"], x["address"], eff.get("timestamp"), cp, when))
+        if at is not None and cp <= at:
+            print("  快照时生产已是更新的版本：回 P1 核对 actual_code")
+        elif at is not None:
+            print("  结果只代表快照时点；在 gaps.json 登记「快照后已升级」（step P1，不阻断）")
     return "file:证据/raw/%s.json" % name
 
 
@@ -209,8 +316,18 @@ def main():
         v = {"a": a[2]}
         data = gql(Q_PACKAGE, v)
         ref = save(d, name or "package-" + a[2][:10], Q_PACKAGE, v, data)
+        current = None
         for x in data["packageVersions"]["nodes"]:
-            print(x["version"], x["address"])
+            eff = (x.get("previousTransaction") or {}).get("effects") or {}
+            cp = int((eff.get("checkpoint") or {}).get("sequenceNumber", 0))
+            after = at is not None and cp > at
+            if not after:
+                current = x
+            print(x["version"], x["address"], eff.get("timestamp", ""), "检查点 %d" % cp, "← 快照之后发布" if after else "")
+        if at is not None and current:
+            print("快照时的当前版本：%s %s（列表是查询当时的全部版本，不是快照时的）" % (current["version"], current["address"]))
+            if current is not data["packageVersions"]["nodes"][-1]:
+                print("注意：快照后又发布了新版本。P1 按快照时的版本填；在 gaps.json 登记「快照后已升级」（step P1，不阻断）")
     elif cmd == "msig":
         v = {"a": a[2]}
         data = gql(Q_LASTTX, v)
@@ -269,6 +386,11 @@ def main():
             print("警告：%s。不要采用这组结果，读数记 unreadable 并登记缺口" % res["problem"])
         else:
             print("O3 里 due_a、due_b 两条读数：method 写 derived，method_detail 写上面的命令，evidence 写下面的引用")
+    elif cmd == "bytecode-compare":
+        pkg, ver = opt("--package"), opt("--version")
+        if not pkg or not ver:
+            raise SystemExit("bytecode-compare 要写 --package <包ID> 和 --version <版本>")
+        ref = bytecode_compare(d, a[2], pkg.lower(), int(ver), at, name or "bytecode-" + pkg[:10] + "-v" + ver)
     else:
         raise SystemExit(__doc__)
     print("证据引用：" + ref)
