@@ -1,0 +1,122 @@
+{
+  "items": [
+    {
+      "item_id": "I1",
+      "status": "conform",
+      "reason": "https://aave.com resolves cleanly and cross-links official app, security page, docs, and GitHub.",
+      "evidence": [
+        "file:RISK_Report_Frontend/public/reports/aave-v3/sources/other#AAVE-INTEL-I1"
+      ]
+    },
+    {
+      "item_id": "I2",
+      "status": "conform",
+      "reason": "Official homepage, DefiLlama, and CoinGecko corroborate @aave.",
+      "evidence": [
+        "file:RISK_Report_Frontend/public/reports/aave-v3/sources/other#AAVE-INTEL-I2"
+      ]
+    },
+    {
+      "item_id": "I3",
+      "status": "conform",
+      "reason": "Official channels confirmed: Telegram (https://t.me/Aavesome) and Discord (https://aave.com/discord).",
+      "evidence": [
+        "file:RISK_Report_Frontend/public/reports/aave-v3/sources/other#AAVE-INTEL-I3"
+      ]
+    },
+    {
+      "item_id": "S1",
+      "status": "conform",
+      "reason": "aave-dao/aave-v3-origin/tree/main/audits publishes 49 audit reports through 2026-03-31 (Aave v3.7 audits by MixBytes, Sherlock, Pashov, Certora, Savant, Enigma — within 540 days of 2026-11-24); https://aave.com/security active.",
+      "evidence": [
+        "file:RISK_Report_Frontend/public/reports/aave-v3/sources/other#AAVE-INTEL-S1"
+      ]
+    },
+    {
+      "item_id": "S2",
+      "status": "conform",
+      "reason": "Active bug bounty programs live-verified via https://aave.com/security: Immunefi (https://immunefi.com/bug-bounty/aave/, max reward $1,000,000+) and Sherlock (https://audits.sherlock.xyz/bug-bounties/300).",
+      "evidence": [
+        "file:RISK_Report_Frontend/public/reports/aave-v3/sources/other#AAVE-INTEL-S2"
+      ]
+    },
+    {
+      "item_id": "S3",
+      "status": "conform",
+      "reason": "DefiLlama Hacks lookup completed on 2026-11-24: recorded 2026-03-12 Aave V3 Oracle Misconfiguration ($862k) and 2024-08-28 Aave Arbitrary External Call ($56k). Disclosed via ATTACK_HISTORY flag.",
+      "evidence": [
+        "file:RISK_Report_Frontend/public/reports/aave-v3/sources/other#AAVE-INTEL-S3"
+      ]
+    },
+    {
+      "item_id": "S4",
+      "status": "conform",
+      "reason": "Stani Kulechov (Founder & CEO of Aave Labs / original creator of ETHLend & Aave) publicly corroborated via https://aave.com, Wikipedia, CoinMarketCap, and Decrypt.",
+      "evidence": [
+        "file:RISK_Report_Frontend/public/reports/aave-v3/sources/other#AAVE-INTEL-S4"
+      ]
+    },
+    {
+      "item_id": "S5",
+      "status": "conform",
+      "reason": "Institutional backers Framework Ventures & ParaFi Capital (co-led 2020 Series A) plus Blockchain Capital & Standard Crypto (2020 Series B) publicly corroborated across CryptoRank, Tracxn, and Decrypt.",
+      "evidence": [
+        "file:RISK_Report_Frontend/public/reports/aave-v3/sources/other#AAVE-INTEL-S5"
+      ]
+    },
+    {
+      "item_id": "M1",
+      "status": "conform",
+      "reason": "DefiLlama aave-v3 TVL = $15,194,571,671 (2026-11-24T04:32:23Z); umbrella Aave protocol total TVL = $39,377,096,695.",
+      "evidence": [
+        "file:RISK_Report_Frontend/public/reports/aave-v3/sources/other#AAVE-INTEL-M1"
+      ]
+    },
+    {
+      "item_id": "M2",
+      "status": "conform",
+      "reason": "CoinGecko AAVE price $97.51 and market cap $1,505,677,372 as of 2026-11-24T05:17:14Z.",
+      "evidence": [
+        "file:RISK_Report_Frontend/public/reports/aave-v3/sources/other#AAVE-INTEL-M2"
+      ]
+    },
+    {
+      "item_id": "M3",
+      "status": "conform",
+      "reason": "DexScreener Ethereum mainnet Uniswap V3 AAVE/WETH (0x5aB53EE1d50eeF2C1DD3d5402789cd27bB52c1bB) liquidity $5,208,960.17, 24h volume $1,624,613.15.",
+      "evidence": [
+        "file:RISK_Report_Frontend/public/reports/aave-v3/sources/other#AAVE-INTEL-M3"
+      ]
+    },
+    {
+      "item_id": "G1",
+      "status": "conform",
+      "reason": "Verified Snapshot space aavedao.eth (Aave DAO, 998 proposals; latest '[ARFC] Expand Coinbase Tokenized Equities on Base').",
+      "evidence": [
+        "file:RISK_Report_Frontend/public/reports/aave-v3/sources/other#AAVE-INTEL-G1"
+      ]
+    },
+    {
+      "item_id": "A1",
+      "status": "conform",
+      "reason": "300 public hosts under aave.com corroborated via Certificate Transparency / passive DNS on 2026-11-24.",
+      "evidence": [
+        "file:RISK_Report_Frontend/public/reports/aave-v3/sources/other#AAVE-INTEL-A1"
+      ]
+    },
+    {
+      "item_id": "A2",
+      "status": "conform",
+      "reason": "Official repositories verified: github.com/aave-dao/aave-v3-origin, github.com/aave/aave-v3-core (1,121 stars), and github.com/aave-dao/aave-address-book.",
+      "evidence": [
+        "file:RISK_Report_Frontend/public/reports/aave-v3/sources/other#AAVE-INTEL-A2"
+      ]
+    }
+  ],
+  "operator_flags": [
+    {
+      "code": "ATTACK_HISTORY",
+      "detail": "DefiLlama Hacks records 2026-03-12 Aave V3 Oracle Misconfiguration ($862k) and 2024-08-28 Aave Arbitrary External Call ($56k)."
+    }
+  ]
+}

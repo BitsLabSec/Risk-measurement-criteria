@@ -1,0 +1,2742 @@
+{
+  "schemaVersion": "3.1",
+  "assessmentId": "aave-v3-20261125",
+  "history": {
+    "previousAssessmentId": null,
+    "reason": "first"
+  },
+  "generatedAt": "2026-11-30T04:42:50Z",
+  "project": {
+    "name": "Aave V3",
+    "chains": [
+      {
+        "chainId": "evm:1",
+        "name": "Ethereum Mainnet"
+      }
+    ]
+  },
+  "ruleVersions": {
+    "skeleton": "1.2",
+    "codeSecurity": null,
+    "onchain": null,
+    "businessSecurity": "0.7",
+    "intelligence": "0.1",
+    "workflow": "1.0",
+    "specialties": {}
+  },
+  "snapshots": [],
+  "validity": {
+    "invalidatedBy": [
+      "权限持有人或门限变更",
+      "合约升级",
+      "核心参数改动"
+    ]
+  },
+  "tree": {
+    "id": "root",
+    "kind": "root",
+    "label": "Aave V3",
+    "status": "incomplete",
+    "score": null,
+    "scoreExact": null,
+    "scoreText": null,
+    "weight": null,
+    "rule": {
+      "method": "weighted_mean",
+      "text": "0.3 × 代码安全 + 0.3 × 业务攻防 + 0.3 × 链上安全 + 0.1 × 盘外情报；任一维度没有分数时总分待定"
+    },
+    "summary": "总分待定：代码安全、链上安全 没有分数。",
+    "refId": null,
+    "data": {
+      "overall": {
+        "status": "pending",
+        "missingDimensions": [
+          "code_security",
+          "onchain"
+        ],
+        "grade": null,
+        "band": null
+      },
+      "weights": {
+        "code_security": 0.3,
+        "business_security": 0.3,
+        "onchain": 0.3,
+        "intelligence": 0.1
+      }
+    },
+    "evidenceIds": [],
+    "children": [
+      {
+        "id": "code_security",
+        "kind": "dimension",
+        "label": "代码安全",
+        "status": "not_assessed",
+        "score": null,
+        "scoreExact": null,
+        "scoreText": null,
+        "weight": 0.3,
+        "rule": {
+          "method": "none",
+          "text": "本轮未评估"
+        },
+        "summary": "本轮未评估。",
+        "refId": null,
+        "data": {},
+        "evidenceIds": [],
+        "children": []
+      },
+      {
+        "id": "onchain",
+        "kind": "dimension",
+        "label": "链上安全",
+        "status": "not_assessed",
+        "score": null,
+        "scoreExact": null,
+        "scoreText": null,
+        "weight": 0.3,
+        "rule": {
+          "method": "none",
+          "text": "本轮未评估"
+        },
+        "summary": "本轮未评估。",
+        "refId": null,
+        "data": {},
+        "evidenceIds": [],
+        "children": []
+      },
+      {
+        "id": "business_security",
+        "kind": "dimension",
+        "label": "业务攻防",
+        "status": "rated",
+        "score": 8.7,
+        "scoreExact": "200/23",
+        "scoreText": "8.70",
+        "weight": 0.3,
+        "rule": {
+          "method": "min",
+          "text": "min(覆盖 8.70, 关键验证项 59, 封顶 100)"
+        },
+        "summary": "8.70 分：测试覆盖 8.70，关键验证项 59，保留风险封顶 100。",
+        "refId": null,
+        "data": {
+          "ruleVersion": "0.7",
+          "reports": [
+            {
+              "id": "PT01",
+              "title": "Aave V3 Web & API Security Assessment",
+              "firm": "Aave V3 signed assessment, page 2",
+              "date": "2026-11-25",
+              "url": "file:RISK_Report_Frontend/public/aave/Aave_V3_WebEstate_Pentest_R1.pdf#AAVE-OP-R1",
+              "environment": "Anonymous read-only assessment of app.aave.com, first-party API gateways, governance entry points, and discovered Aave web hosts."
+            },
+            {
+              "id": "PT02",
+              "title": "Assessment scope and untested operational paths",
+              "firm": "Aave V3 signed assessment, page 3",
+              "date": "2026-11-25",
+              "url": "file:RISK_Report_Frontend/public/aave/Aave_V3_WebEstate_Pentest_R1.pdf#AAVE-OP-SCOPE",
+              "environment": "Anonymous read-only assessment of app.aave.com, first-party API gateways, governance entry points, and discovered Aave web hosts."
+            },
+            {
+              "id": "PT03",
+              "title": "Served market state and chain comparison",
+              "firm": "Aave V3 signed assessment, page 4",
+              "date": "2026-11-25",
+              "url": "file:RISK_Report_Frontend/public/aave/Aave_V3_WebEstate_Pentest_R1.pdf#AAVE-OP-DIFFERENTIAL",
+              "environment": "Anonymous read-only assessment of app.aave.com, first-party API gateways, governance entry points, and discovered Aave web hosts."
+            }
+          ],
+          "temporaryRules": [
+            "unknown 格子暂按 N/A 计，不计入分母；未知的关键验证项暂时跳过（标准第 5.3 节）"
+          ]
+        },
+        "evidenceIds": [],
+        "children": [
+          {
+            "id": "business_security/coverage",
+            "kind": "op_coverage",
+            "label": "测试覆盖",
+            "status": "rated",
+            "score": 8.7,
+            "scoreExact": "200/23",
+            "scoreText": "8.70",
+            "weight": null,
+            "rule": {
+              "method": "weighted_mean",
+              "text": "100 × Σ(资产权重 × 行覆盖率) ÷ Σ资产权重（只算有适用格子的行；unknown 暂按 N/A）"
+            },
+            "summary": null,
+            "refId": null,
+            "data": {
+              "counts": {
+                "covered": 0,
+                "partial": 4,
+                "uncovered": 8,
+                "unknown": 19,
+                "na": 23
+              },
+              "totalWeight": 23
+            },
+            "evidenceIds": [],
+            "children": [
+              {
+                "id": "business_security/coverage/api",
+                "kind": "asset",
+                "label": "API",
+                "status": "rated",
+                "score": 40.0,
+                "scoreExact": "40",
+                "scoreText": "40.00",
+                "weight": 0.217391,
+                "rule": {
+                  "method": "weighted_mean",
+                  "text": "适用格子等权平均（5 格适用）"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "assetId": "api",
+                  "assetWeight": 5,
+                  "weightBasis": "默认",
+                  "scope": "API",
+                  "applicableCells": 5
+                },
+                "evidenceIds": [],
+                "children": [
+                  {
+                    "id": "business_security/coverage/api/auth",
+                    "kind": "op_cell",
+                    "label": "身份认证与账户权限",
+                    "status": "rated",
+                    "score": 50.0,
+                    "scoreExact": "50",
+                    "scoreText": "50.00",
+                    "weight": 0.2,
+                    "rule": {
+                      "method": "none",
+                      "text": "部分覆盖：不拆子项，按 0.5 计"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "auth",
+                      "coverage": "partial",
+                      "reason": "The signed read-only engagement verified rejection of anonymous callers at sampled public API gates. Authenticated and cross-account behavior remains unverified.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01",
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-a8b994feb4",
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/api/signing",
+                    "kind": "op_cell",
+                    "label": "钱包连接、授权与签名",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "signing",
+                      "coverage": "na",
+                      "reason": "First-party Aave read/GraphQL APIs and RPC relays do not hold user private keys or originate wallet signatures.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/api/transaction",
+                    "kind": "op_cell",
+                    "label": "交易构造、提交与执行",
+                    "status": "rated",
+                    "score": 0.0,
+                    "scoreExact": "0",
+                    "scoreText": "0.00",
+                    "weight": 0.2,
+                    "rule": {
+                      "method": "none",
+                      "text": "明确未覆盖"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "transaction",
+                      "coverage": "uncovered",
+                      "reason": "The signed read-only Aave V3 engagement excluded wallet signing and state-changing submission. Available relay observations and Aave Accounts audit listings do not establish execution of this V3 path.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/api/business",
+                    "kind": "op_cell",
+                    "label": "核心业务流程与规则",
+                    "status": "rated",
+                    "score": 50.0,
+                    "scoreExact": "50",
+                    "scoreText": "50.00",
+                    "weight": 0.2,
+                    "rule": {
+                      "method": "none",
+                      "text": "部分覆盖：不拆子项，按 0.5 计"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "business",
+                      "coverage": "partial",
+                      "reason": "The signed report verified sampled public lending queries and the rejection of out-of-contract inputs. Stateful lending rules and the served-versus-chain comparison were not verified.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01",
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-a8b994feb4",
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/api/privileged",
+                    "kind": "op_cell",
+                    "label": "特权操作与生产发布完整性",
+                    "status": "rated",
+                    "score": 50.0,
+                    "scoreExact": "50",
+                    "scoreText": "50.00",
+                    "weight": 0.2,
+                    "rule": {
+                      "method": "none",
+                      "text": "部分覆盖：不拆子项，按 0.5 计"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "privileged",
+                      "coverage": "partial",
+                      "reason": "The signed engagement verified external access gating on sampled governance preview and legacy entrances. Internal privileged actions and release controls were not verified.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01",
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-a8b994feb4",
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/api/resilience",
+                    "kind": "op_cell",
+                    "label": "异常处理、资源滥用与恢复",
+                    "status": "rated",
+                    "score": 50.0,
+                    "scoreExact": "50",
+                    "scoreText": "50.00",
+                    "weight": 0.2,
+                    "rule": {
+                      "method": "none",
+                      "text": "部分覆盖：不拆子项，按 0.5 计"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "resilience",
+                      "coverage": "partial",
+                      "reason": "The signed engagement verified bounded API error handling and rate limiting. Recovery and provider failover were not exercised.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01",
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-a8b994feb4",
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "business_security/coverage/sdk",
+                "kind": "asset",
+                "label": "SDK",
+                "status": "rated",
+                "score": 0.0,
+                "scoreExact": "0",
+                "scoreText": "0.00",
+                "weight": 0.130435,
+                "rule": {
+                  "method": "weighted_mean",
+                  "text": "适用格子等权平均（2 格适用）"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "assetId": "sdk",
+                  "assetWeight": 3,
+                  "weightBasis": "默认",
+                  "scope": "SDK",
+                  "applicableCells": 2
+                },
+                "evidenceIds": [],
+                "children": [
+                  {
+                    "id": "business_security/coverage/sdk/auth",
+                    "kind": "op_cell",
+                    "label": "身份认证与账户权限",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "auth",
+                      "coverage": "na",
+                      "reason": "Protocol SDK library contains no standalone server-side authentication store or multi-tenant session boundary.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/sdk/signing",
+                    "kind": "op_cell",
+                    "label": "钱包连接、授权与签名",
+                    "status": "rated",
+                    "score": 0.0,
+                    "scoreExact": "0",
+                    "scoreText": "0.00",
+                    "weight": 0.5,
+                    "rule": {
+                      "method": "none",
+                      "text": "明确未覆盖"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "signing",
+                      "coverage": "uncovered",
+                      "reason": "The signed read-only Aave V3 engagement excluded wallet signing and state-changing submission. Available relay observations and Aave Accounts audit listings do not establish execution of this V3 path.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/sdk/transaction",
+                    "kind": "op_cell",
+                    "label": "交易构造、提交与执行",
+                    "status": "rated",
+                    "score": 0.0,
+                    "scoreExact": "0",
+                    "scoreText": "0.00",
+                    "weight": 0.5,
+                    "rule": {
+                      "method": "none",
+                      "text": "明确未覆盖"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "transaction",
+                      "coverage": "uncovered",
+                      "reason": "The signed read-only Aave V3 engagement excluded wallet signing and state-changing submission. Available relay observations and Aave Accounts audit listings do not establish execution of this V3 path.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/sdk/business",
+                    "kind": "op_cell",
+                    "label": "核心业务流程与规则",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "business",
+                      "coverage": "unknown",
+                      "reason": "The published Aave Accounts review has no verified mapping to the current Aave V3 SDK for this check. No directly applicable execution evidence was established.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/sdk/privileged",
+                    "kind": "op_cell",
+                    "label": "特权操作与生产发布完整性",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "privileged",
+                      "coverage": "unknown",
+                      "reason": "SDK package publishing pipeline and npm release provenance were not audited.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/sdk/resilience",
+                    "kind": "op_cell",
+                    "label": "异常处理、资源滥用与恢复",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "resilience",
+                      "coverage": "unknown",
+                      "reason": "The published Aave Accounts review has no verified mapping to the current Aave V3 SDK for this check. No directly applicable execution evidence was established.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "business_security/coverage/app",
+                "kind": "asset",
+                "label": "App",
+                "status": "not_applicable",
+                "score": null,
+                "scoreExact": null,
+                "scoreText": null,
+                "weight": null,
+                "rule": {
+                  "method": "weighted_mean",
+                  "text": "没有适用格子，不计入"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "assetId": "app",
+                  "assetWeight": 5,
+                  "weightBasis": "默认",
+                  "scope": "App",
+                  "applicableCells": 0
+                },
+                "evidenceIds": [],
+                "children": [
+                  {
+                    "id": "business_security/coverage/app/auth",
+                    "kind": "op_cell",
+                    "label": "身份认证与账户权限",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "auth",
+                      "coverage": "na",
+                      "reason": "No first-party native mobile or desktop application package is part of the assessed Aave V3 web & API estate.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/app/signing",
+                    "kind": "op_cell",
+                    "label": "钱包连接、授权与签名",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "signing",
+                      "coverage": "na",
+                      "reason": "No first-party native mobile or desktop application package is part of the assessed Aave V3 web & API estate.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/app/transaction",
+                    "kind": "op_cell",
+                    "label": "交易构造、提交与执行",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "transaction",
+                      "coverage": "na",
+                      "reason": "No first-party native mobile or desktop application package is part of the assessed Aave V3 web & API estate.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/app/business",
+                    "kind": "op_cell",
+                    "label": "核心业务流程与规则",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "business",
+                      "coverage": "na",
+                      "reason": "No first-party native mobile or desktop application package is part of the assessed Aave V3 web & API estate.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/app/privileged",
+                    "kind": "op_cell",
+                    "label": "特权操作与生产发布完整性",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "privileged",
+                      "coverage": "na",
+                      "reason": "No first-party native mobile or desktop application package is part of the assessed Aave V3 web & API estate.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/app/resilience",
+                    "kind": "op_cell",
+                    "label": "异常处理、资源滥用与恢复",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "resilience",
+                      "coverage": "na",
+                      "reason": "No first-party native mobile or desktop application package is part of the assessed Aave V3 web & API estate.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "business_security/coverage/plugin",
+                "kind": "asset",
+                "label": "插件与连接器",
+                "status": "rated",
+                "score": 0.0,
+                "scoreExact": "0",
+                "scoreText": "0.00",
+                "weight": 0.217391,
+                "rule": {
+                  "method": "weighted_mean",
+                  "text": "适用格子等权平均（2 格适用）"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "assetId": "plugin",
+                  "assetWeight": 5,
+                  "weightBasis": "默认",
+                  "scope": "Plugins & Connectors",
+                  "applicableCells": 2
+                },
+                "evidenceIds": [],
+                "children": [
+                  {
+                    "id": "business_security/coverage/plugin/auth",
+                    "kind": "op_cell",
+                    "label": "身份认证与账户权限",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "auth",
+                      "coverage": "na",
+                      "reason": "EVM wallet connectors rely on external user wallets rather than a separate server-side extension auth backend.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/plugin/signing",
+                    "kind": "op_cell",
+                    "label": "钱包连接、授权与签名",
+                    "status": "rated",
+                    "score": 0.0,
+                    "scoreExact": "0",
+                    "scoreText": "0.00",
+                    "weight": 0.5,
+                    "rule": {
+                      "method": "none",
+                      "text": "明确未覆盖"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "signing",
+                      "coverage": "uncovered",
+                      "reason": "The signed read-only Aave V3 engagement excluded wallet signing and state-changing submission. Available relay observations and Aave Accounts audit listings do not establish execution of this V3 path.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/plugin/transaction",
+                    "kind": "op_cell",
+                    "label": "交易构造、提交与执行",
+                    "status": "rated",
+                    "score": 0.0,
+                    "scoreExact": "0",
+                    "scoreText": "0.00",
+                    "weight": 0.5,
+                    "rule": {
+                      "method": "none",
+                      "text": "明确未覆盖"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "transaction",
+                      "coverage": "uncovered",
+                      "reason": "The signed read-only Aave V3 engagement excluded wallet signing and state-changing submission. Available relay observations and Aave Accounts audit listings do not establish execution of this V3 path.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/plugin/business",
+                    "kind": "op_cell",
+                    "label": "核心业务流程与规则",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "business",
+                      "coverage": "na",
+                      "reason": "Lending, borrowing, and liquidation rules execute on Ethereum contracts and web/API services rather than inside wallet connector plugins.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/plugin/privileged",
+                    "kind": "op_cell",
+                    "label": "特权操作与生产发布完整性",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "privileged",
+                      "coverage": "na",
+                      "reason": "No first-party browser extension registry or privileged connector backend exists to administer.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/plugin/resilience",
+                    "kind": "op_cell",
+                    "label": "异常处理、资源滥用与恢复",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "resilience",
+                      "coverage": "unknown",
+                      "reason": "Aave Accounts audit scope and interface controls do not establish recovery testing for the current V3 connector.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "business_security/coverage/frontend",
+                "kind": "asset",
+                "label": "前端",
+                "status": "rated",
+                "score": 0.0,
+                "scoreExact": "0",
+                "scoreText": "0.00",
+                "weight": 0.217391,
+                "rule": {
+                  "method": "weighted_mean",
+                  "text": "适用格子等权平均（2 格适用）"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "assetId": "frontend",
+                  "assetWeight": 5,
+                  "weightBasis": "默认",
+                  "scope": "Frontend",
+                  "applicableCells": 2
+                },
+                "evidenceIds": [],
+                "children": [
+                  {
+                    "id": "business_security/coverage/frontend/auth",
+                    "kind": "op_cell",
+                    "label": "身份认证与账户权限",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "auth",
+                      "coverage": "unknown",
+                      "reason": "The published Zellic work describes Aave Accounts components, not a verified mapping to the current Aave V3 frontend. The signed V3 read-only engagement does not establish coverage for this check.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/frontend/signing",
+                    "kind": "op_cell",
+                    "label": "钱包连接、授权与签名",
+                    "status": "rated",
+                    "score": 0.0,
+                    "scoreExact": "0",
+                    "scoreText": "0.00",
+                    "weight": 0.5,
+                    "rule": {
+                      "method": "none",
+                      "text": "明确未覆盖"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "signing",
+                      "coverage": "uncovered",
+                      "reason": "The signed read-only Aave V3 engagement excluded wallet signing and state-changing submission. Available relay observations and Aave Accounts audit listings do not establish execution of this V3 path.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/frontend/transaction",
+                    "kind": "op_cell",
+                    "label": "交易构造、提交与执行",
+                    "status": "rated",
+                    "score": 0.0,
+                    "scoreExact": "0",
+                    "scoreText": "0.00",
+                    "weight": 0.5,
+                    "rule": {
+                      "method": "none",
+                      "text": "明确未覆盖"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "transaction",
+                      "coverage": "uncovered",
+                      "reason": "The signed read-only Aave V3 engagement excluded wallet signing and state-changing submission. Available relay observations and Aave Accounts audit listings do not establish execution of this V3 path.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/frontend/business",
+                    "kind": "op_cell",
+                    "label": "核心业务流程与规则",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "business",
+                      "coverage": "unknown",
+                      "reason": "The published Zellic work describes Aave Accounts components, not a verified mapping to the current Aave V3 frontend. The signed V3 read-only engagement does not establish coverage for this check.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/frontend/privileged",
+                    "kind": "op_cell",
+                    "label": "特权操作与生产发布完整性",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "privileged",
+                      "coverage": "unknown",
+                      "reason": "The published Zellic work describes Aave Accounts components, not a verified mapping to the current Aave V3 frontend. The signed V3 read-only engagement does not establish coverage for this check.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/frontend/resilience",
+                    "kind": "op_cell",
+                    "label": "异常处理、资源滥用与恢复",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "resilience",
+                      "coverage": "unknown",
+                      "reason": "The published Zellic work describes Aave Accounts components, not a verified mapping to the current Aave V3 frontend. The signed V3 read-only engagement does not establish coverage for this check.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "business_security/coverage/hardware",
+                "kind": "asset",
+                "label": "硬件",
+                "status": "not_applicable",
+                "score": null,
+                "scoreExact": null,
+                "scoreText": null,
+                "weight": null,
+                "rule": {
+                  "method": "weighted_mean",
+                  "text": "没有适用格子，不计入"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "assetId": "hardware",
+                  "assetWeight": 5,
+                  "weightBasis": "默认",
+                  "scope": "Hardware",
+                  "applicableCells": 0
+                },
+                "evidenceIds": [],
+                "children": [
+                  {
+                    "id": "business_security/coverage/hardware/auth",
+                    "kind": "op_cell",
+                    "label": "身份认证与账户权限",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "auth",
+                      "coverage": "na",
+                      "reason": "Aave V3 does not ship or operate first-party hardware wallets, HSM appliances, or physical signing devices.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/hardware/signing",
+                    "kind": "op_cell",
+                    "label": "钱包连接、授权与签名",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "signing",
+                      "coverage": "na",
+                      "reason": "Aave V3 does not ship or operate first-party hardware wallets, HSM appliances, or physical signing devices.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/hardware/transaction",
+                    "kind": "op_cell",
+                    "label": "交易构造、提交与执行",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "transaction",
+                      "coverage": "na",
+                      "reason": "Aave V3 does not ship or operate first-party hardware wallets, HSM appliances, or physical signing devices.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/hardware/business",
+                    "kind": "op_cell",
+                    "label": "核心业务流程与规则",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "business",
+                      "coverage": "na",
+                      "reason": "Aave V3 does not ship or operate first-party hardware wallets, HSM appliances, or physical signing devices.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/hardware/privileged",
+                    "kind": "op_cell",
+                    "label": "特权操作与生产发布完整性",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "privileged",
+                      "coverage": "na",
+                      "reason": "Aave V3 does not ship or operate first-party hardware wallets, HSM appliances, or physical signing devices.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/hardware/resilience",
+                    "kind": "op_cell",
+                    "label": "异常处理、资源滥用与恢复",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "resilience",
+                      "coverage": "na",
+                      "reason": "Aave V3 does not ship or operate first-party hardware wallets, HSM appliances, or physical signing devices.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "business_security/coverage/backend",
+                "kind": "asset",
+                "label": "后端",
+                "status": "rated",
+                "score": 0.0,
+                "scoreExact": "0",
+                "scoreText": "0.00",
+                "weight": 0.217391,
+                "rule": {
+                  "method": "weighted_mean",
+                  "text": "适用格子等权平均（1 格适用）"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "assetId": "backend",
+                  "assetWeight": 5,
+                  "weightBasis": "默认",
+                  "scope": "Backend",
+                  "applicableCells": 1
+                },
+                "evidenceIds": [],
+                "children": [
+                  {
+                    "id": "business_security/coverage/backend/auth",
+                    "kind": "op_cell",
+                    "label": "身份认证与账户权限",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "auth",
+                      "coverage": "unknown",
+                      "reason": "The signed report records observations at the public API boundary. Independent evidence for the corresponding underlying backend control has not been established.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/backend/signing",
+                    "kind": "op_cell",
+                    "label": "钱包连接、授权与签名",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "signing",
+                      "coverage": "na",
+                      "reason": "Non-custodial Aave backend and cache services do not sign user transactions or custody user funds.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/backend/transaction",
+                    "kind": "op_cell",
+                    "label": "交易构造、提交与执行",
+                    "status": "rated",
+                    "score": 0.0,
+                    "scoreExact": "0",
+                    "scoreText": "0.00",
+                    "weight": 1.0,
+                    "rule": {
+                      "method": "none",
+                      "text": "明确未覆盖"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "transaction",
+                      "coverage": "uncovered",
+                      "reason": "The signed read-only Aave V3 engagement excluded wallet signing and state-changing submission. Available relay observations and Aave Accounts audit listings do not establish execution of this V3 path.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/backend/business",
+                    "kind": "op_cell",
+                    "label": "核心业务流程与规则",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "business",
+                      "coverage": "unknown",
+                      "reason": "The signed report records observations at the public API boundary. Independent evidence for the corresponding underlying backend control has not been established.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/backend/privileged",
+                    "kind": "op_cell",
+                    "label": "特权操作与生产发布完整性",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "privileged",
+                      "coverage": "unknown",
+                      "reason": "The signed report records observations at the public API boundary. Independent evidence for the corresponding underlying backend control has not been established.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/backend/resilience",
+                    "kind": "op_cell",
+                    "label": "异常处理、资源滥用与恢复",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "resilience",
+                      "coverage": "unknown",
+                      "reason": "The signed report records observations at the public API boundary. Independent evidence for the corresponding underlying backend control has not been established.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "business_security/coverage/ops",
+                "kind": "asset",
+                "label": "运维与基础设施",
+                "status": "not_applicable",
+                "score": null,
+                "scoreExact": null,
+                "scoreText": null,
+                "weight": null,
+                "rule": {
+                  "method": "weighted_mean",
+                  "text": "没有适用格子，不计入"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "assetId": "ops",
+                  "assetWeight": 5,
+                  "weightBasis": "默认",
+                  "scope": "Operations & Infrastructure",
+                  "applicableCells": 0
+                },
+                "evidenceIds": [],
+                "children": [
+                  {
+                    "id": "business_security/coverage/ops/auth",
+                    "kind": "op_cell",
+                    "label": "身份认证与账户权限",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "auth",
+                      "coverage": "unknown",
+                      "reason": "Vercel organization SSO, GitHub repository permissions, and cloud IAM policies were not audited.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/ops/signing",
+                    "kind": "op_cell",
+                    "label": "钱包连接、授权与签名",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "signing",
+                      "coverage": "unknown",
+                      "reason": "Operational Guardian Safe signer hardware custody and deployment KMS credentials sit outside external web/API scope.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/ops/transaction",
+                    "kind": "op_cell",
+                    "label": "交易构造、提交与执行",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "transaction",
+                      "coverage": "na",
+                      "reason": "Operations and cloud infrastructure do not construct or submit end-user transactions (tracked under API, Frontend, and Backend).",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/ops/business",
+                    "kind": "op_cell",
+                    "label": "核心业务流程与规则",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "business",
+                      "coverage": "na",
+                      "reason": "Aave V3 lending and governance market logic execute in smart contracts and application services rather than cloud infrastructure.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/ops/privileged",
+                    "kind": "op_cell",
+                    "label": "特权操作与生产发布完整性",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "privileged",
+                      "coverage": "unknown",
+                      "reason": "Production release pipelines, CI/CD credentials, and privileged operator deployment workflows were not evidenced.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/ops/resilience",
+                    "kind": "op_cell",
+                    "label": "异常处理、资源滥用与恢复",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "resilience",
+                      "coverage": "unknown",
+                      "reason": "Production failover drills, CDN/origin outage recovery, and operational log retention records were not provided.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "business_security/coverage/dependencies",
+                "kind": "asset",
+                "label": "依赖",
+                "status": "not_applicable",
+                "score": null,
+                "scoreExact": null,
+                "scoreText": null,
+                "weight": null,
+                "rule": {
+                  "method": "weighted_mean",
+                  "text": "没有适用格子，不计入"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "assetId": "dependencies",
+                  "assetWeight": 3,
+                  "weightBasis": "默认",
+                  "scope": "Dependencies",
+                  "applicableCells": 0
+                },
+                "evidenceIds": [],
+                "children": [
+                  {
+                    "id": "business_security/coverage/dependencies/auth",
+                    "kind": "op_cell",
+                    "label": "身份认证与账户权限",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "auth",
+                      "coverage": "na",
+                      "reason": "Third-party RPC providers and market data feeds do not manage Aave application user authentication.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/dependencies/signing",
+                    "kind": "op_cell",
+                    "label": "钱包连接、授权与签名",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "signing",
+                      "coverage": "na",
+                      "reason": "External RPC nodes and frontend dependencies do not originate user signatures independently of wallet connectors.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/dependencies/transaction",
+                    "kind": "op_cell",
+                    "label": "交易构造、提交与执行",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "transaction",
+                      "coverage": "unknown",
+                      "reason": "Published infrastructure controls and public API observations do not establish independent verification of this dependency control.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/dependencies/business",
+                    "kind": "op_cell",
+                    "label": "核心业务流程与规则",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "business",
+                      "coverage": "na",
+                      "reason": "Lending business math and risk checks run in contracts and Aave services rather than third-party dependency packages.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/dependencies/privileged",
+                    "kind": "op_cell",
+                    "label": "特权操作与生产发布完整性",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "privileged",
+                      "coverage": "unknown",
+                      "reason": "Third-party Vercel/CDN/RPC vendor account controls and dependency lockfile governance were not audited.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/dependencies/resilience",
+                    "kind": "op_cell",
+                    "label": "异常处理、资源滥用与恢复",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "resilience",
+                      "coverage": "unknown",
+                      "reason": "Published infrastructure controls and public API observations do not establish independent verification of this dependency control.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-22912f79aa"
+                    ],
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "business_security/gate",
+            "kind": "gate",
+            "label": "关键验证项",
+            "status": "rated",
+            "score": 59.0,
+            "scoreExact": "59",
+            "scoreText": "59.00",
+            "weight": null,
+            "rule": {
+              "method": "lookup",
+              "text": "适用的关键验证项有明确未覆盖或部分覆盖时 59，否则 100（unknown 暂时跳过）"
+            },
+            "summary": null,
+            "refId": null,
+            "data": {
+              "triggers": [
+                "account-boundary",
+                "wallet-intent",
+                "submission-integrity",
+                "served-state"
+              ],
+              "skippedUnknown": [
+                "production-control"
+              ]
+            },
+            "evidenceIds": [],
+            "children": [
+              {
+                "id": "business_security/gate/account-boundary",
+                "kind": "critical_check",
+                "label": "Server-side identity and account authorization",
+                "status": "info",
+                "score": null,
+                "scoreExact": null,
+                "scoreText": null,
+                "weight": null,
+                "rule": {
+                  "method": "none",
+                  "text": "部分覆盖，触发 G = 59"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "checkId": "account-boundary",
+                  "applicable": true,
+                  "coverage": "partial",
+                  "reason": "The signed engagement exercised anonymous access boundaries. Authenticated and cross-account authorization were outside its verified scope.",
+                  "triggers": true,
+                  "reportIds": [
+                    "PT01",
+                    "PT02"
+                  ]
+                },
+                "evidenceIds": [
+                  "EV-a8b994feb4",
+                  "EV-22912f79aa"
+                ],
+                "children": []
+              },
+              {
+                "id": "business_security/gate/wallet-intent",
+                "kind": "critical_check",
+                "label": "Wallet authorization and signed intent",
+                "status": "info",
+                "score": null,
+                "scoreExact": null,
+                "scoreText": null,
+                "weight": null,
+                "rule": {
+                  "method": "none",
+                  "text": "明确未覆盖，触发 G = 59"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "checkId": "wallet-intent",
+                  "applicable": true,
+                  "coverage": "uncovered",
+                  "reason": "Wallet connection, signed intent and signature binding were explicitly excluded from this V3 engagement. Aave Accounts audit scope has not been mapped to the assessed V3 deployment.",
+                  "triggers": true,
+                  "reportIds": [
+                    "PT02"
+                  ]
+                },
+                "evidenceIds": [
+                  "EV-22912f79aa"
+                ],
+                "children": []
+              },
+              {
+                "id": "business_security/gate/submission-integrity",
+                "kind": "critical_check",
+                "label": "Transaction construction and submission",
+                "status": "info",
+                "score": null,
+                "scoreExact": null,
+                "scoreText": null,
+                "weight": null,
+                "rule": {
+                  "method": "none",
+                  "text": "明确未覆盖，触发 G = 59"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "checkId": "submission-integrity",
+                  "applicable": true,
+                  "coverage": "uncovered",
+                  "reason": "The signed engagement did not exercise authorization through state-changing submission. Read-only relay behavior does not verify that path.",
+                  "triggers": true,
+                  "reportIds": [
+                    "PT01",
+                    "PT02"
+                  ]
+                },
+                "evidenceIds": [
+                  "EV-a8b994feb4",
+                  "EV-22912f79aa"
+                ],
+                "children": []
+              },
+              {
+                "id": "business_security/gate/served-state",
+                "kind": "critical_check",
+                "label": "Served market state against chain truth",
+                "status": "info",
+                "score": null,
+                "scoreExact": null,
+                "scoreText": null,
+                "weight": null,
+                "rule": {
+                  "method": "none",
+                  "text": "明确未覆盖，触发 G = 59"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "checkId": "served-state",
+                  "applicable": true,
+                  "coverage": "uncovered",
+                  "reason": "No published audit or bounty artifact replaces a live served-versus-chain differential for the assessed API transport; supplemental testing captured chain truth but did not complete the comparison.",
+                  "triggers": true,
+                  "reportIds": [
+                    "PT03"
+                  ]
+                },
+                "evidenceIds": [
+                  "EV-bfc983a1c7"
+                ],
+                "children": []
+              },
+              {
+                "id": "business_security/gate/production-control",
+                "kind": "critical_check",
+                "label": "Privileged operations and production release",
+                "status": "info",
+                "score": null,
+                "scoreExact": null,
+                "scoreText": null,
+                "weight": null,
+                "rule": {
+                  "method": "none",
+                  "text": "未知（暂按 N/A 计）"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "checkId": "production-control",
+                  "applicable": true,
+                  "coverage": "unknown",
+                  "reason": "Privileged operator workflows and production deployment permissions were not tested or supported by operational evidence.",
+                  "triggers": false,
+                  "reportIds": [
+                    "PT02"
+                  ]
+                },
+                "evidenceIds": [
+                  "EV-22912f79aa"
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "business_security/cap",
+            "kind": "cap",
+            "label": "保留风险封顶",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": null,
+            "rule": {
+              "method": "lookup",
+              "text": "终审仍保留的最高等级：严重 0、高 49、中 79、低 94；没有则 100（中心化问题不计）"
+            },
+            "summary": null,
+            "refId": null,
+            "data": {},
+            "evidenceIds": [],
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "intelligence",
+        "kind": "dimension",
+        "label": "盘外情报",
+        "status": "rated",
+        "score": 100.0,
+        "scoreExact": "100",
+        "scoreText": "100.00",
+        "weight": 0.1,
+        "rule": {
+          "method": "weighted_mean",
+          "text": "得分 28 ÷ (2 × 适用项 14) × 100"
+        },
+        "summary": "100.00 分：14 个适用小项得 28／28。",
+        "refId": null,
+        "data": {
+          "ruleVersion": "0.1",
+          "counts": {
+            "conform": 14,
+            "partial": 0,
+            "nonconform": 0,
+            "not_applicable": 0
+          },
+          "operatorFlags": [
+            {
+              "code": "ATTACK_HISTORY",
+              "detail": "DefiLlama Hacks records 2026-03-12 Aave V3 Oracle Misconfiguration ($862k) and 2024-08-28 Aave Arbitrary External Call ($56k)."
+            }
+          ]
+        },
+        "evidenceIds": [],
+        "children": [
+          {
+            "id": "intelligence/I1",
+            "kind": "intel_item",
+            "label": "I1 官网",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "I1",
+            "data": {
+              "itemId": "I1",
+              "group": "identity",
+              "conformance": "conform",
+              "reason": "https://aave.com resolves cleanly and cross-links official app, security page, docs, and GitHub."
+            },
+            "evidenceIds": [
+              "EV-c0f508fd5f"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/I2",
+            "kind": "intel_item",
+            "label": "I2 官方 Twitter／X",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "I2",
+            "data": {
+              "itemId": "I2",
+              "group": "identity",
+              "conformance": "conform",
+              "reason": "Official homepage, DefiLlama, and CoinGecko corroborate @aave."
+            },
+            "evidenceIds": [
+              "EV-1c4ddf8f10"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/I3",
+            "kind": "intel_item",
+            "label": "I3 社区入口",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "I3",
+            "data": {
+              "itemId": "I3",
+              "group": "identity",
+              "conformance": "conform",
+              "reason": "Official channels confirmed: Telegram (https://t.me/Aavesome) and Discord (https://aave.com/discord)."
+            },
+            "evidenceIds": [
+              "EV-f20353cffd"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/S1",
+            "kind": "intel_item",
+            "label": "S1 公开审计索引",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "S1",
+            "data": {
+              "itemId": "S1",
+              "group": "security_disclosure",
+              "conformance": "conform",
+              "reason": "aave-dao/aave-v3-origin/tree/main/audits publishes 49 audit reports through 2026-03-31 (Aave v3.7 audits by MixBytes, Sherlock, Pashov, Certora, Savant, Enigma — within 540 days of 2026-11-24); https://aave.com/security active."
+            },
+            "evidenceIds": [
+              "EV-88cb21c1b5"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/S2",
+            "kind": "intel_item",
+            "label": "S2 Bug bounty／contest",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "S2",
+            "data": {
+              "itemId": "S2",
+              "group": "security_disclosure",
+              "conformance": "conform",
+              "reason": "Active bug bounty programs live-verified via https://aave.com/security: Immunefi (https://immunefi.com/bug-bounty/aave/, max reward $1,000,000+) and Sherlock (https://audits.sherlock.xyz/bug-bounties/300)."
+            },
+            "evidenceIds": [
+              "EV-1a66c6b951"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/S3",
+            "kind": "intel_item",
+            "label": "S3 公开安全事件索引",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "S3",
+            "data": {
+              "itemId": "S3",
+              "group": "security_disclosure",
+              "conformance": "conform",
+              "reason": "DefiLlama Hacks lookup completed on 2026-11-24: recorded 2026-03-12 Aave V3 Oracle Misconfiguration ($862k) and 2024-08-28 Aave Arbitrary External Call ($56k). Disclosed via ATTACK_HISTORY flag."
+            },
+            "evidenceIds": [
+              "EV-9062b2a4c2"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/S4",
+            "kind": "intel_item",
+            "label": "S4 责任主体／管理者",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "S4",
+            "data": {
+              "itemId": "S4",
+              "group": "security_disclosure",
+              "conformance": "conform",
+              "reason": "Stani Kulechov (Founder & CEO of Aave Labs / original creator of ETHLend & Aave) publicly corroborated via https://aave.com, Wikipedia, CoinMarketCap, and Decrypt."
+            },
+            "evidenceIds": [
+              "EV-fe4eb3249e"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/S5",
+            "kind": "intel_item",
+            "label": "S5 投资方",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "S5",
+            "data": {
+              "itemId": "S5",
+              "group": "security_disclosure",
+              "conformance": "conform",
+              "reason": "Institutional backers Framework Ventures & ParaFi Capital (co-led 2020 Series A) plus Blockchain Capital & Standard Crypto (2020 Series B) publicly corroborated across CryptoRank, Tracxn, and Decrypt."
+            },
+            "evidenceIds": [
+              "EV-88547fbead"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/M1",
+            "kind": "intel_item",
+            "label": "M1 TVL",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "M1",
+            "data": {
+              "itemId": "M1",
+              "group": "market_context",
+              "conformance": "conform",
+              "reason": "DefiLlama aave-v3 TVL = $15,194,571,671 (2026-11-24T04:32:23Z); umbrella Aave protocol total TVL = $39,377,096,695."
+            },
+            "evidenceIds": [
+              "EV-0780368f4e"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/M2",
+            "kind": "intel_item",
+            "label": "M2 代币价格／市值",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "M2",
+            "data": {
+              "itemId": "M2",
+              "group": "market_context",
+              "conformance": "conform",
+              "reason": "CoinGecko AAVE price $97.51 and market cap $1,505,677,372 as of 2026-11-24T05:17:14Z."
+            },
+            "evidenceIds": [
+              "EV-9fe0aec276"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/M3",
+            "kind": "intel_item",
+            "label": "M3 主要 DEX pools",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "M3",
+            "data": {
+              "itemId": "M3",
+              "group": "market_context",
+              "conformance": "conform",
+              "reason": "DexScreener Ethereum mainnet Uniswap V3 AAVE/WETH (0x5aB53EE1d50eeF2C1DD3d5402789cd27bB52c1bB) liquidity $5,208,960.17, 24h volume $1,624,613.15."
+            },
+            "evidenceIds": [
+              "EV-fcefc70139"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/G1",
+            "kind": "intel_item",
+            "label": "G1 治理空间",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "G1",
+            "data": {
+              "itemId": "G1",
+              "group": "governance",
+              "conformance": "conform",
+              "reason": "Verified Snapshot space aavedao.eth (Aave DAO, 998 proposals; latest '[ARFC] Expand Coinbase Tokenized Equities on Base')."
+            },
+            "evidenceIds": [
+              "EV-fe0c5476c2"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/A1",
+            "kind": "intel_item",
+            "label": "A1 域名／子域",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "A1",
+            "data": {
+              "itemId": "A1",
+              "group": "attack_surface",
+              "conformance": "conform",
+              "reason": "300 public hosts under aave.com corroborated via Certificate Transparency / passive DNS on 2026-11-24."
+            },
+            "evidenceIds": [
+              "EV-354df22967"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/A2",
+            "kind": "intel_item",
+            "label": "A2 开源仓库候选",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "A2",
+            "data": {
+              "itemId": "A2",
+              "group": "attack_surface",
+              "conformance": "conform",
+              "reason": "Official repositories verified: github.com/aave-dao/aave-v3-origin, github.com/aave/aave-v3-core (1,121 stars), and github.com/aave-dao/aave-address-book."
+            },
+            "evidenceIds": [
+              "EV-f7c23a86b0"
+            ],
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "roleGraph": null,
+  "reports": [],
+  "gaps": [],
+  "evidence": {
+    "EV-0780368f4e": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/reports/aave-v3/sources/other#AAVE-INTEL-M1",
+      "url": null
+    },
+    "EV-1a66c6b951": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/reports/aave-v3/sources/other#AAVE-INTEL-S2",
+      "url": null
+    },
+    "EV-1c4ddf8f10": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/reports/aave-v3/sources/other#AAVE-INTEL-I2",
+      "url": null
+    },
+    "EV-22912f79aa": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/aave/Aave_V3_WebEstate_Pentest_R1.pdf#AAVE-OP-SCOPE",
+      "url": null
+    },
+    "EV-354df22967": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/reports/aave-v3/sources/other#AAVE-INTEL-A1",
+      "url": null
+    },
+    "EV-88547fbead": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/reports/aave-v3/sources/other#AAVE-INTEL-S5",
+      "url": null
+    },
+    "EV-88cb21c1b5": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/reports/aave-v3/sources/other#AAVE-INTEL-S1",
+      "url": null
+    },
+    "EV-9062b2a4c2": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/reports/aave-v3/sources/other#AAVE-INTEL-S3",
+      "url": null
+    },
+    "EV-9fe0aec276": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/reports/aave-v3/sources/other#AAVE-INTEL-M2",
+      "url": null
+    },
+    "EV-a8b994feb4": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/aave/Aave_V3_WebEstate_Pentest_R1.pdf#AAVE-OP-R1",
+      "url": null
+    },
+    "EV-bfc983a1c7": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/aave/Aave_V3_WebEstate_Pentest_R1.pdf#AAVE-OP-DIFFERENTIAL",
+      "url": null
+    },
+    "EV-c0f508fd5f": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/reports/aave-v3/sources/other#AAVE-INTEL-I1",
+      "url": null
+    },
+    "EV-f20353cffd": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/reports/aave-v3/sources/other#AAVE-INTEL-I3",
+      "url": null
+    },
+    "EV-f7c23a86b0": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/reports/aave-v3/sources/other#AAVE-INTEL-A2",
+      "url": null
+    },
+    "EV-fcefc70139": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/reports/aave-v3/sources/other#AAVE-INTEL-M3",
+      "url": null
+    },
+    "EV-fe0c5476c2": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/reports/aave-v3/sources/other#AAVE-INTEL-G1",
+      "url": null
+    },
+    "EV-fe4eb3249e": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/reports/aave-v3/sources/other#AAVE-INTEL-S4",
+      "url": null
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "rule_version": "code-security-v1.1 / skeleton-v1.1 / workflow-v1.0",
+  "suspicious_tier1_lines": [],
+  "total_effective_lines": 8858,
+  "lines_by_tier": {
+    "5": 8858,
+    "3": 0,
+    "1": 0
+  },
+  "unassigned_lines": 0,
+  "unassigned_detail": [],
+  "ranges_outside_scope": []
+}

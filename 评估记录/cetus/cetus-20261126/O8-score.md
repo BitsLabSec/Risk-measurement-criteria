@@ -13,7 +13,7 @@
 - 状态：**已评分**
 - 项目链上分：**92.00**
 - 业务权重：max(TVL 占比, 5%) 后归一
-- 规则版本：onchain-v1.1 / skeleton-v1.1 / workflow-v1.0
+- 规则版本：onchain-v1.1 / skeleton-v1.2 / workflow-v1.0
 
 | 大项（按业务权重加权，仅展示） | 分数 |
 | --- | ---: |

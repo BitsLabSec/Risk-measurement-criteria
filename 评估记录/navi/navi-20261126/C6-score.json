@@ -1,0 +1,309 @@
+{
+  "rule_version": "code-security-v1.1 / skeleton-v1.2 / workflow-v1.0",
+  "assessment_id": "navi-20261126",
+  "project": "NAVI Protocol",
+  "baseline_id": "B01",
+  "status": "已评分",
+  "blockers": [],
+  "tiers": [
+    {
+      "tier": 5,
+      "name": "核心",
+      "status": "适用",
+      "lines": 8858,
+      "covered": 5816,
+      "covered_direct": 401,
+      "covered_carried": 5415,
+      "uncovered_by_reason": {
+        "dependency-changed": 526,
+        "changed": 1762,
+        "no-report": 486,
+        "no-diff": 268
+      },
+      "rate": 0.6565816211334387,
+      "full": 90.0,
+      "score": 59.092345902009484,
+      "score_exact": "261720/4429"
+    },
+    {
+      "tier": 3,
+      "name": "重要",
+      "status": "不适用"
+    },
+    {
+      "tier": 1,
+      "name": "辅助",
+      "status": "不适用"
+    }
+  ],
+  "coverage_score": 59.092345902009484,
+  "coverage_score_exact": "261720/4429",
+  "overall_score": 8,
+  "overall_items": [
+    {
+      "code": "A1",
+      "points": 1,
+      "fact": "核心文件 lending.move、logic.move、storage.move、pool.move 由 OtterSec（AR01，全量）和 MoveBit（AR03，E-Mode 增量）分别审计；oracle_pro.move 由 OtterSec（AR01）和 MoveBit（AR03、AR04）审计"
+    },
+    {
+      "code": "A2",
+      "points": 1,
+      "fact": "升级都有增量审计：v24 的 E-Mode 升级（MoveBit AR03）；v26 的 Pyth Pro 预言机迁移（MoveBit AR04）"
+    },
+    {
+      "code": "A3",
+      "points": 1,
+      "fact": "Asymptotic 用 Sui Prover 验证 v26 的借贷核心、算术内核、预言机和 E-Mode，500+ 条规格（AR05）；函数级覆盖区间未映射，不计入覆盖分"
+    }
+  ],
+  "a4_failed_because": [
+    "核心档有未覆盖行的原因不是改动：['no-diff', 'no-report']",
+    "CH-cc78397534 lending_core/sources/account.move 第 17-25 行：新增了受审版本中没有的函数或结构体",
+    "CH-988099aff5 lending_core/sources/account.move 第 54-56 行：新增了受审版本中没有的函数或结构体",
+    "CH-ba15a5a973 lending_core/sources/account.move 第 59-100 行：单处改动超过 20 行",
+    "CH-ba15a5a973 lending_core/sources/account.move 第 59-100 行：新增了受审版本中没有的函数或结构体",
+    "CH-a5e82d661c lending_core/sources/error.move 第 13-13 行：新增了受审版本中没有的函数或结构体",
+    "CH-57a063e833 lending_core/sources/error.move 第 22-22 行：新增了受审版本中没有的函数或结构体",
+    "CH-d860876377 lending_core/sources/error.move 第 42-47 行：新增了受审版本中没有的函数或结构体",
+    "CH-5c3a037b8d lending_core/sources/flash_loan.move 第 56-56 行：新增了受审版本中没有的函数或结构体",
+    "CH-4ec7581dc0 lending_core/sources/flash_loan.move 第 97-108 行：新增了受审版本中没有的函数或结构体",
+    "CH-adf0675519 lending_core/sources/flash_loan.move 第 192-215 行：新增了受审版本中没有的函数或结构体",
+    "CH-968f818b80 lending_core/sources/flash_loan.move 第 345-346 行：新增了受审版本中没有的函数或结构体",
+    "CH-fe0a89364d lending_core/sources/flash_loan.move 第 349-353 行：新增了受审版本中没有的函数或结构体",
+    "CH-6b732c7797 lending_core/sources/incentive.move 第 342-353 行：新增了受审版本中没有的函数或结构体",
+    "CH-269254c28c lending_core/sources/incentive_v3.move 第 167-189 行：新增了受审版本中没有的函数或结构体",
+    "CH-4dab08081c lending_core/sources/incentive_v3.move 第 204-210 行：新增了受审版本中没有的函数或结构体",
+    "CH-d884f1cc1f lending_core/sources/incentive_v3.move 第 257-262 行：新增了受审版本中没有的函数或结构体",
+    "CH-5bfb04bd24 lending_core/sources/incentive_v3.move 第 278-286 行：新增了受审版本中没有的函数或结构体",
+    "CH-1801403064 lending_core/sources/incentive_v3.move 第 366-434 行：单处改动超过 20 行",
+    "CH-1801403064 lending_core/sources/incentive_v3.move 第 366-434 行：新增了受审版本中没有的函数或结构体",
+    "CH-62f1b3c432 lending_core/sources/incentive_v3.move 第 960-980 行：新增了受审版本中没有的函数或结构体",
+    "CH-a8c3919199 lending_core/sources/incentive_v3.move 第 1001-1020 行：新增了受审版本中没有的函数或结构体",
+    "CH-dbebb39181 lending_core/sources/incentive_v3.move 第 1039-1058 行：新增了受审版本中没有的函数或结构体",
+    "CH-1814a3fc73 lending_core/sources/incentive_v3.move 第 1066-1087 行：新增了受审版本中没有的函数或结构体",
+    "CH-e43dc3dc73 lending_core/sources/incentive_v3.move 第 1112-1138 行：单处改动超过 20 行",
+    "CH-e43dc3dc73 lending_core/sources/incentive_v3.move 第 1112-1138 行：新增了受审版本中没有的函数或结构体",
+    "CH-bf7c1aa52d lending_core/sources/incentive_v3.move 第 1163-1189 行：单处改动超过 20 行",
+    "CH-bf7c1aa52d lending_core/sources/incentive_v3.move 第 1163-1189 行：新增了受审版本中没有的函数或结构体",
+    "CH-5efe8ed148 lending_core/sources/incentive_v3.move 第 1213-1238 行：新增了受审版本中没有的函数或结构体",
+    "CH-2f89728dc9 lending_core/sources/incentive_v3.move 第 1360-1413 行：单处改动超过 20 行",
+    "CH-2f89728dc9 lending_core/sources/incentive_v3.move 第 1360-1413 行：新增了受审版本中没有的函数或结构体",
+    "CH-122233327c lending_core/sources/incentive_v3.move 第 1464-1497 行：单处改动超过 20 行",
+    "CH-122233327c lending_core/sources/incentive_v3.move 第 1464-1497 行：新增了受审版本中没有的函数或结构体",
+    "CH-577d4a1dcc lending_core/sources/incentive_v3.move 第 1500-1515 行：新增了受审版本中没有的函数或结构体",
+    "CH-feebe565b5 lending_core/sources/incentive_v3.move 第 1575-1579 行：新增了受审版本中没有的函数或结构体",
+    "CH-ffb3660eff lending_core/sources/lending.move 第 216-229 行：新增了受审版本中没有的函数或结构体",
+    "CH-49b0e1b6b2 lending_core/sources/lending.move 第 257-292 行：单处改动超过 20 行",
+    "CH-49b0e1b6b2 lending_core/sources/lending.move 第 257-292 行：新增了受审版本中没有的函数或结构体",
+    "CH-da0065f09d lending_core/sources/lending.move 第 312-325 行：新增了受审版本中没有的函数或结构体",
+    "CH-bf8609c283 lending_core/sources/lending.move 第 346-373 行：单处改动超过 20 行",
+    "CH-bf8609c283 lending_core/sources/lending.move 第 346-373 行：新增了受审版本中没有的函数或结构体",
+    "CH-ac10c4c855 lending_core/sources/lending.move 第 462-495 行：单处改动超过 20 行",
+    "CH-ac10c4c855 lending_core/sources/lending.move 第 462-495 行：新增了受审版本中没有的函数或结构体",
+    "CH-fd66e09ae7 lending_core/sources/lending.move 第 527-558 行：单处改动超过 20 行",
+    "CH-fd66e09ae7 lending_core/sources/lending.move 第 527-558 行：新增了受审版本中没有的函数或结构体",
+    "CH-29646164bd lending_core/sources/lending.move 第 615-700 行：单处改动超过 20 行",
+    "CH-29646164bd lending_core/sources/lending.move 第 615-700 行：新增了受审版本中没有的函数或结构体",
+    "CH-279e87a1c6 lending_core/sources/lending.move 第 737-749 行：新增了受审版本中没有的函数或结构体",
+    "CH-153c7bdcbc lending_core/sources/lending.move 第 761-774 行：新增了受审版本中没有的函数或结构体",
+    "CH-2bf8746ec7 lending_core/sources/lending.move 第 795-798 行：新增了受审版本中没有的函数或结构体",
+    "CH-9260c5d5d0 lending_core/sources/lending.move 第 810-812 行：新增了受审版本中没有的函数或结构体",
+    "CH-bf593d7f10 lending_core/sources/lending.move 第 816-820 行：新增了受审版本中没有的函数或结构体",
+    "CH-b602a65142 lending_core/sources/lending.move 第 850-851 行：新增了受审版本中没有的函数或结构体",
+    "CH-b6c30e378b lending_core/sources/lending.move 第 854-888 行：单处改动超过 20 行",
+    "CH-b6c30e378b lending_core/sources/lending.move 第 854-888 行：新增了受审版本中没有的函数或结构体",
+    "CH-77296bf32d lending_core/sources/logic.move 第 257-277 行：新增了受审版本中没有的函数或结构体",
+    "CH-d5b7618ab4 lending_core/sources/logic.move 第 489-508 行：新增了受审版本中没有的函数或结构体",
+    "CH-170f0e2055 lending_core/sources/logic.move 第 736-751 行：新增了受审版本中没有的函数或结构体",
+    "CH-2c7450d5e7 lending_core/sources/manage.move 第 16-22 行：新增了受审版本中没有的函数或结构体",
+    "CH-3ca50bc840 lending_core/sources/manage.move 第 24-28 行：新增了受审版本中没有的函数或结构体",
+    "CH-b8c752334a lending_core/sources/manage.move 第 112-116 行：新增了受审版本中没有的函数或结构体",
+    "CH-fe02a5347f lending_core/sources/manage.move 第 136-140 行：新增了受审版本中没有的函数或结构体",
+    "CH-505d2f9982 lending_core/sources/manage.move 第 172-174 行：新增了受审版本中没有的函数或结构体",
+    "CH-13fdcaaf45 lending_core/sources/manage.move 第 177-245 行：单处改动超过 20 行",
+    "CH-13fdcaaf45 lending_core/sources/manage.move 第 177-245 行：新增了受审版本中没有的函数或结构体",
+    "CH-d5f0bbd7a5 lending_core/sources/pool.move 第 77-78 行：新增了受审版本中没有的函数或结构体",
+    "CH-6faed338e3 lending_core/sources/pool.move 第 91-103 行：新增了受审版本中没有的函数或结构体",
+    "CH-8f6e37e767 lending_core/sources/pool.move 第 177-241 行：单处改动超过 20 行",
+    "CH-8f6e37e767 lending_core/sources/pool.move 第 177-241 行：新增了受审版本中没有的函数或结构体",
+    "CH-6073ad9aa2 lending_core/sources/pool.move 第 275-291 行：新增了受审版本中没有的函数或结构体",
+    "CH-fb10d9e7ed lending_core/sources/pool.move 第 353-408 行：单处改动超过 20 行",
+    "CH-fb10d9e7ed lending_core/sources/pool.move 第 353-408 行：新增了受审版本中没有的函数或结构体",
+    "CH-7527c838ab lending_core/sources/pool.move 第 417-422 行：新增了受审版本中没有的函数或结构体",
+    "CH-318ab7d6ee lending_core/sources/pool.move 第 459-461 行：新增了受审版本中没有的函数或结构体",
+    "CH-78a5a15a7f lending_core/sources/pool.move 第 464-468 行：新增了受审版本中没有的函数或结构体",
+    "CH-ecd0ff3807 lending_core/sources/storage.move 第 107-132 行：单处改动超过 20 行",
+    "CH-ecd0ff3807 lending_core/sources/storage.move 第 107-132 行：新增了受审版本中没有的函数或结构体",
+    "CH-f5c3082149 lending_core/sources/storage.move 第 156-195 行：单处改动超过 20 行",
+    "CH-f5c3082149 lending_core/sources/storage.move 第 156-195 行：新增了受审版本中没有的函数或结构体",
+    "CH-b549c9651b lending_core/sources/storage.move 第 744-759 行：新增了受审版本中没有的函数或结构体",
+    "CH-d9c3998e72 lending_core/sources/storage.move 第 820-1202 行：单处改动超过 20 行",
+    "CH-d9c3998e72 lending_core/sources/storage.move 第 820-1202 行：新增了受审版本中没有的函数或结构体",
+    "CH-5f50eaec7c lending_core/sources/storage.move 第 1260-1344 行：单处改动超过 20 行",
+    "CH-5f50eaec7c lending_core/sources/storage.move 第 1260-1344 行：新增了受审版本中没有的函数或结构体",
+    "CH-9779bdfbac lending_core/sources/storage.move 第 1446-1448 行：新增了受审版本中没有的函数或结构体",
+    "CH-46d4b88b1b lending_core/sources/ray_math.move 第 3-3 行：新增了受审版本中没有的函数或结构体",
+    "CH-e214078f22 lending_core/sources/safe_math.move 第 2-2 行：新增了受审版本中没有的函数或结构体",
+    "CH-2837c6a1cd oracle/sources/oracle_manage.move 第 127-145 行：新增了受审版本中没有的函数或结构体",
+    "CH-deb2f7adfa oracle/sources/oracle_pro.move 第 57-62 行：新增了受审版本中没有的函数或结构体",
+    "CH-3e9a4ace56 oracle/sources/oracle_pro.move 第 183-192 行：新增了受审版本中没有的函数或结构体",
+    "CH-cd3ae48105 oracle/sources/oracle_provider.move 第 56-60 行：新增了受审版本中没有的函数或结构体",
+    "CH-5c798c4f2d lending_core/sources/utils.move 第 1-1 行：新增了受审版本中没有的函数或结构体",
+    "CH-9bcf3eba5c lending_core/sources/incentive_v3.move 第 167-189 行：新增了受审版本中没有的函数或结构体",
+    "CH-bd717856c1 lending_core/sources/incentive_v3.move 第 204-210 行：新增了受审版本中没有的函数或结构体",
+    "CH-2ce7618916 lending_core/sources/incentive_v3.move 第 257-262 行：新增了受审版本中没有的函数或结构体",
+    "CH-7fc2b826f0 lending_core/sources/incentive_v3.move 第 278-286 行：新增了受审版本中没有的函数或结构体",
+    "CH-9f4aab9858 lending_core/sources/incentive_v3.move 第 366-434 行：单处改动超过 20 行",
+    "CH-9f4aab9858 lending_core/sources/incentive_v3.move 第 366-434 行：新增了受审版本中没有的函数或结构体",
+    "CH-ddab136147 lending_core/sources/incentive_v3.move 第 960-980 行：新增了受审版本中没有的函数或结构体",
+    "CH-df10208e16 lending_core/sources/incentive_v3.move 第 1001-1020 行：新增了受审版本中没有的函数或结构体",
+    "CH-7da893bf1f lending_core/sources/incentive_v3.move 第 1039-1058 行：新增了受审版本中没有的函数或结构体",
+    "CH-4777f7de0f lending_core/sources/incentive_v3.move 第 1066-1087 行：新增了受审版本中没有的函数或结构体",
+    "CH-e2af1985cb lending_core/sources/incentive_v3.move 第 1112-1138 行：单处改动超过 20 行",
+    "CH-e2af1985cb lending_core/sources/incentive_v3.move 第 1112-1138 行：新增了受审版本中没有的函数或结构体",
+    "CH-89a0f774c0 lending_core/sources/incentive_v3.move 第 1163-1189 行：单处改动超过 20 行",
+    "CH-89a0f774c0 lending_core/sources/incentive_v3.move 第 1163-1189 行：新增了受审版本中没有的函数或结构体",
+    "CH-cd22d44729 lending_core/sources/incentive_v3.move 第 1213-1238 行：新增了受审版本中没有的函数或结构体",
+    "CH-af8f8fe332 lending_core/sources/incentive_v3.move 第 1360-1413 行：单处改动超过 20 行",
+    "CH-af8f8fe332 lending_core/sources/incentive_v3.move 第 1360-1413 行：新增了受审版本中没有的函数或结构体",
+    "CH-3641ad5486 lending_core/sources/incentive_v3.move 第 1464-1497 行：单处改动超过 20 行",
+    "CH-3641ad5486 lending_core/sources/incentive_v3.move 第 1464-1497 行：新增了受审版本中没有的函数或结构体",
+    "CH-d395489edb lending_core/sources/incentive_v3.move 第 1500-1515 行：新增了受审版本中没有的函数或结构体",
+    "CH-f8ab74211f lending_core/sources/incentive_v3.move 第 1575-1579 行：新增了受审版本中没有的函数或结构体",
+    "CH-3553706bb8 lending_core/sources/error.move 第 13-13 行：新增了受审版本中没有的函数或结构体",
+    "CH-1910e65afb lending_core/sources/error.move 第 22-22 行：新增了受审版本中没有的函数或结构体",
+    "CH-ee34f7ee0f lending_core/sources/error.move 第 42-47 行：新增了受审版本中没有的函数或结构体",
+    "CH-bee6bdcc1f lending_core/sources/manage.move 第 16-22 行：新增了受审版本中没有的函数或结构体",
+    "CH-a4015ce9c3 lending_core/sources/manage.move 第 24-28 行：新增了受审版本中没有的函数或结构体",
+    "CH-ba983d7ff5 lending_core/sources/manage.move 第 112-116 行：新增了受审版本中没有的函数或结构体",
+    "CH-54ebdf794b lending_core/sources/manage.move 第 136-140 行：新增了受审版本中没有的函数或结构体",
+    "CH-7c1dfd0ac8 lending_core/sources/manage.move 第 172-174 行：新增了受审版本中没有的函数或结构体",
+    "CH-f6cabe5ccc lending_core/sources/manage.move 第 177-245 行：单处改动超过 20 行",
+    "CH-f6cabe5ccc lending_core/sources/manage.move 第 177-245 行：新增了受审版本中没有的函数或结构体"
+  ],
+  "b1_observations": [],
+  "cap": 94,
+  "capping_findings": [
+    {
+      "report_id": "AR04",
+      "finding_id": "OPR-3",
+      "title": "Missing Confidence Interval Validation in Pyth Price Handling",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR05",
+      "finding_id": "MI-01/MI-24",
+      "title": "Borrow guard does not re-establish reserve solvency after rounding",
+      "severity": "low",
+      "fix_status": "not_fixed"
+    },
+    {
+      "report_id": "AR05",
+      "finding_id": "MI-09/MI-02",
+      "title": "Withdrawal dust sweep credits treasury without a matching debit",
+      "severity": "low",
+      "fix_status": "not_fixed"
+    }
+  ],
+  "applicability_unknown_findings": [
+    {
+      "report_id": "AR01",
+      "finding_id": "OS-NVP-ADV-00",
+      "title": "Inaccurate Withdrawal Due to Truncated Normalization",
+      "severity": "high"
+    },
+    {
+      "report_id": "AR01",
+      "finding_id": "OS-NVP-ADV-01",
+      "title": "Inconsistent Handling of Residual Balance",
+      "severity": "high"
+    },
+    {
+      "report_id": "AR01",
+      "finding_id": "OS-NVP-ADV-02",
+      "title": "Rounding Discrepancy During Withdrawal",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR01",
+      "finding_id": "OS-NVP-ADV-03",
+      "title": "Improper Validation Logic During Oracle Configuration",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR01",
+      "finding_id": "OS-NVP-SUG-00",
+      "title": "Code Maturity",
+      "severity": "informational"
+    },
+    {
+      "report_id": "AR01",
+      "finding_id": "OS-NVP-SUG-01",
+      "title": "Missing Validation Logic",
+      "severity": "informational"
+    },
+    {
+      "report_id": "AR01",
+      "finding_id": "OS-NVP-SUG-02",
+      "title": "Additional Safety Checks",
+      "severity": "informational"
+    },
+    {
+      "report_id": "AR02",
+      "finding_id": "IV3-2",
+      "title": "Unnecessary mut Parameter",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR02",
+      "finding_id": "IV3-3",
+      "title": "Missing Entry Keyword for claim_reward_entry",
+      "severity": "informational"
+    },
+    {
+      "report_id": "AR03",
+      "finding_id": "ASW-5",
+      "title": "Redundant Code in get_price_native()",
+      "severity": "informational"
+    },
+    {
+      "report_id": "AR03",
+      "finding_id": "LOG-3",
+      "title": "Missing E-Mode Compatibility in calculate_avg_threshold()",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR03",
+      "finding_id": "STO-1",
+      "title": "Lack of Event Emit",
+      "severity": "informational"
+    },
+    {
+      "report_id": "AR03",
+      "finding_id": "STO-4",
+      "title": "Missing State Check in set_emode_config_active()",
+      "severity": "informational"
+    },
+    {
+      "report_id": "AR03",
+      "finding_id": "STO-6",
+      "title": "Missing Validation in withdraw_treasury_v2()",
+      "severity": "medium"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "DCA-1",
+      "title": "Division by Zero in dynamic_health_factor May Cause Denial of Service for Empty-Account Previews",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "DCA-2",
+      "title": "Inconsistent Borrow Rate Preview Formula Above optimal_utilization",
+      "severity": "low"
+    }
+  ],
+  "final_score": 67.09234590200948,
+  "final_score_exact": "297152/4429"
+}

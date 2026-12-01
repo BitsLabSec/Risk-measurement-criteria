@@ -1,0 +1,4491 @@
+{
+  "changes": [
+    {
+      "change_id": "CH-d5de67ef90",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/account.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "5-7",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "+ use std::ascii::{Self, String}; / + use sui::table::{Self, Table}; / + use sui::dynamic_field::{Self};",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-cc78397534",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/account.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "17-25",
+      "enclosing_symbol": "struct AccountField",
+      "diff_preview": "+ struct AccountField has store { / + account_name: String, / + account_description: String, / + last_update_time: String,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "AccountField",
+        "AccountFieldKey"
+      ],
+      "reason": "新增代码（struct AccountField），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-988099aff5",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/account.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "54-56",
+      "enclosing_symbol": "fun set_account_name",
+      "diff_preview": "+ public fun set_account_name(cap: &mut AccountCap, name: String) { / + let account_field = get_or_create_account_field(cap); / + account_field.account_name = name;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "set_account_name"
+      ],
+      "reason": "新增代码（fun set_account_name），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-ba15a5a973",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/account.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "59-100",
+      "enclosing_symbol": "fun set_account_description",
+      "diff_preview": "+ public fun set_account_description(cap: &mut AccountCap, description: String) { / + let account_field = get_or_create_account_field(cap); / + account_field.account_description = description; / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "set_account_description",
+        "set_last_update_time",
+        "set_market_balance",
+        "get_or_create_account_field",
+        "get_account_info",
+        "create_account_cap_for_testing",
+        "delete_account_cap_for_testing"
+      ],
+      "reason": "新增代码（fun set_account_description），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-ee4343b419",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/calculator.move",
+      "audited_lines": "4-4",
+      "production_lines": "4-4",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "- use math::ray_math; / + use lending_core::ray_math;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-29b3dfd9e0",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/constants.move",
+      "audited_lines": "14-14",
+      "production_lines": "14-14",
+      "enclosing_symbol": "fun version",
+      "diff_preview": "- public fun version(): u64 {13} / + public fun version(): u64 {16}",
+      "semantic_change": "yes",
+      "identifiers": [
+        "version"
+      ],
+      "reason": "改动了代码（fun version），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-b3594eae73",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/dynamic_calculator.move",
+      "audited_lines": "6-6",
+      "production_lines": "6-6",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "- use math::ray_math; / + use lending_core::ray_math;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-5de5a37932",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/dynamic_calculator.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "12-12",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "+ use lending_core::constants::{Self};",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-e4d4ea75ca",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/dynamic_calculator.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "25-25",
+      "enclosing_symbol": "fun dynamic_health_factor",
+      "diff_preview": "+ storage::verify_market_storage_pool(storage, pool);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "dynamic_health_factor"
+      ],
+      "reason": "新增代码（fun dynamic_health_factor），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-ed98e13c9a",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/dynamic_calculator.move",
+      "audited_lines": "146-146",
+      "production_lines": "150-153",
+      "enclosing_symbol": "fun dynamic_user_health_loan_value",
+      "diff_preview": "- value = value + loan_value; / + let borrow_weight = storage::get_borrow_weight(storage, *asset_t); / + let scaled_loan_value = loan_value * (borrow_weight as u256) / (constants::percentage_benchmark() as u256); / + value = value + scaled_loan_value;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "dynamic_user_health_loan_value"
+      ],
+      "reason": "改动了代码（fun dynamic_user_health_loan_value），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-3bd8822730",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/dynamic_calculator.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "242-242",
+      "enclosing_symbol": "fun dynamic_liquidation_threshold",
+      "diff_preview": "+ let in_emode = storage::is_in_emode(storage, user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "dynamic_liquidation_threshold"
+      ],
+      "reason": "新增代码（fun dynamic_liquidation_threshold），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-d5415d82c2",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/dynamic_calculator.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "258-261",
+      "enclosing_symbol": "fun dynamic_liquidation_threshold",
+      "diff_preview": "+ if (in_emode) { / + let emode_id = storage::get_user_emode_id(storage, user); / + (_, threshold, _) = storage::get_emode_asset_info(storage, emode_id, *asset_t); / + };",
+      "semantic_change": "yes",
+      "identifiers": [
+        "dynamic_liquidation_threshold"
+      ],
+      "reason": "新增代码（fun dynamic_liquidation_threshold），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-17103fffe2",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/dynamic_calculator.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "313-313",
+      "enclosing_symbol": "fun dynamic_calculate_apy",
+      "diff_preview": "+ storage::verify_market_storage_pool(storage, pool);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "dynamic_calculate_apy"
+      ],
+      "reason": "新增代码（fun dynamic_calculate_apy），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-a5e82d661c",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/error.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "13-13",
+      "enclosing_symbol": "fun invalid_function_call",
+      "diff_preview": "+ public fun invalid_function_call(): u64 {1508}",
+      "semantic_change": "yes",
+      "identifiers": [
+        "invalid_function_call"
+      ],
+      "reason": "新增代码（fun invalid_function_call），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-57a063e833",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/error.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "22-22",
+      "enclosing_symbol": "fun not_liquidatable",
+      "diff_preview": "+ public fun not_liquidatable(): u64 {1607}",
+      "semantic_change": "yes",
+      "identifiers": [
+        "not_liquidatable"
+      ],
+      "reason": "新增代码（fun not_liquidatable），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-d860876377",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/error.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "42-47",
+      "enclosing_symbol": "fun duplicate_emode",
+      "diff_preview": "+ public fun duplicate_emode(): u64 {3000} / + public fun ineligible_for_emode(): u64 {3001} / + public fun not_in_emode(): u64 {3002} / + public fun emode_is_not_active(): u64 {3003}",
+      "semantic_change": "yes",
+      "identifiers": [
+        "duplicate_emode",
+        "ineligible_for_emode",
+        "not_in_emode",
+        "emode_is_not_active",
+        "unmatched_market_id"
+      ],
+      "reason": "新增代码（fun duplicate_emode），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-f576f62191",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/flash_loan.move",
+      "audited_lines": "13-13",
+      "production_lines": "13-13",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "- use math::ray_math; / + use lending_core::ray_math;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-f5394a2129",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/flash_loan.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "20-23",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "+ use sui::dynamic_field::{Self}; / + use lending_core::event::{Self}; / + use sui_system::sui_system::{SuiSystemState};",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-5c3a037b8d",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/flash_loan.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "56-56",
+      "enclosing_symbol": "struct MARKET_ID_KEY",
+      "diff_preview": "+ struct MARKET_ID_KEY has copy, drop, store {}",
+      "semantic_change": "yes",
+      "identifiers": [
+        "MARKET_ID_KEY"
+      ],
+      "reason": "新增代码（struct MARKET_ID_KEY），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-af7969811c",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/flash_loan.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "95-95",
+      "enclosing_symbol": "struct FlashRepay",
+      "diff_preview": "+ #[allow(unused)]",
+      "semantic_change": "yes",
+      "identifiers": [
+        "FlashRepay"
+      ],
+      "reason": "新增代码（struct FlashRepay），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-4ec7581dc0",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/flash_loan.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "97-108",
+      "enclosing_symbol": "fun create_config",
+      "diff_preview": "+ abort 0 / + } / + public fun init_config_for_main_market(_: &StorageAdminCap, config: &mut Config) { / + dynamic_field::add(&mut config.id, MARKET_ID_KEY {}, (0 as u64));",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_config",
+        "init_config_for_main_market",
+        "create_config_with_market_id"
+      ],
+      "reason": "新增代码（fun create_config），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-bd039c4146",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/flash_loan.move",
+      "audited_lines": "97-97",
+      "production_lines": "120-122",
+      "enclosing_symbol": "fun create_config_with_market_id",
+      "diff_preview": "- emit(ConfigCreated {sender: tx_context::sender(ctx), id: new_object_address}); / + dynamic_field::add(&mut cfg.id, MARKET_ID_KEY {}, market_id); / + event::emit_config_created(tx_context::sender(ctx), new_object_address, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_config_with_market_id"
+      ],
+      "reason": "改动了代码（fun create_config_with_market_id），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-a7c802ae85",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/flash_loan.move",
+      "audited_lines": "133-137",
+      "production_lines": "157-163",
+      "enclosing_symbol": "fun create_asset",
+      "diff_preview": "- emit(AssetConfigCreated { / - sender: tx_context::sender(ctx), / - config_id: object::uid_to_address(&config.id), / - asset_id: new_obj_address, / + let market_id = get_market_id(config); / + event::emit_asset_config_created( / + tx_context::sender(ctx), / + object::uid_to_address(&config.id),",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_asset"
+      ],
+      "reason": "改动了代码（fun create_asset），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-adf0675519",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/flash_loan.move",
+      "audited_lines": "166-167",
+      "production_lines": "192-215",
+      "enclosing_symbol": "fun loan",
+      "diff_preview": "- emit(FlashLoan { / - sender: _user, / + let market_id = get_market_id(config); / + event::emit_flash_loan(_user, *asset_id, _loan_amount, market_id); / + (_balance, _receipt) / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "loan",
+        "loan_v2"
+      ],
+      "reason": "改动了代码（fun loan），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-af4492d311",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/flash_loan.move",
+      "audited_lines": "170-170",
+      "production_lines": "218-224",
+      "enclosing_symbol": "fun loan_v2",
+      "diff_preview": "- }); / + pool: pool_id, / + fee_to_supplier: to_supplier, / + fee_to_treasury: to_treasury, / + };",
+      "semantic_change": "yes",
+      "identifiers": [
+        "loan_v2"
+      ],
+      "reason": "改动了代码（fun loan_v2），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-0b48a82b3c",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/flash_loan.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "230-230",
+      "enclosing_symbol": "fun repay",
+      "diff_preview": "+ storage::when_not_paused(storage);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "repay"
+      ],
+      "reason": "新增代码（fun repay），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-aaf7c16eb9",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/flash_loan.move",
+      "audited_lines": "200-206",
+      "production_lines": "255-256",
+      "enclosing_symbol": "fun repay",
+      "diff_preview": "- emit(FlashRepay { / - sender: _user, / - asset: asset, / - amount: amount, / + let market_id = storage::get_market_id(storage); / + event::emit_flash_repay(_user, asset, amount, fee_to_supplier, fee_to_treasury, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "repay"
+      ],
+      "reason": "改动了代码（fun repay），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-968f818b80",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/flash_loan.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "345-346",
+      "enclosing_symbol": "fun get_market_id",
+      "diff_preview": "+ public fun get_market_id(config: &Config): u64 { / + *dynamic_field::borrow<MARKET_ID_KEY, u64>(&config.id, MARKET_ID_KEY {})",
+      "semantic_change": "yes",
+      "identifiers": [
+        "get_market_id"
+      ],
+      "reason": "新增代码（fun get_market_id），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-fe0a89364d",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/flash_loan.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "349-353",
+      "enclosing_symbol": "fun get_market_id",
+      "diff_preview": "+ #[test_only] / + public fun create_config_with_market_id_for_testing(storage: &Storage, ctx: &mut TxContext) { / + create_config_with_market_id(storage, ctx) / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "get_market_id",
+        "create_config_with_market_id_for_testing"
+      ],
+      "reason": "新增代码（fun get_market_id），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-8f415c6a1c",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive.move",
+      "audited_lines": "16-19",
+      "production_lines": "19-22",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "- use utils::utils; / - use math::ray_math; / - use math::safe_math; / - use lending_core::storage::{Self, Storage}; / + use lending_core::utils; / + use lending_core::ray_math; / + use lending_core::safe_math; / + use lending_core::storage::{Self, Storage, OwnerCap};",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-6b732c7797",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "342-353",
+      "enclosing_symbol": "fun admin_withdraw_incentive_bal",
+      "diff_preview": "+ public entry fun admin_withdraw_incentive_bal<CoinType>( / + _: &OwnerCap, / + storage: &Storage, / + bal: &mut IncentiveBal<CoinType>,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "admin_withdraw_incentive_bal"
+      ],
+      "reason": "新增代码（fun admin_withdraw_incentive_bal），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-d43c7e789e",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v2.move",
+      "audited_lines": "2-2",
+      "production_lines": "2-2",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- #[allow(unused_use)] / + #[allow(unused_use, lint(public_entry))]",
+      "semantic_change": "yes",
+      "identifiers": [
+        "incentive_v2"
+      ],
+      "reason": "改动了代码（未知），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-129d99f39b",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v2.move",
+      "audited_lines": "16-18",
+      "production_lines": "19-21",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "- use utils::utils; / - use math::ray_math; / - use math::safe_math; / + use lending_core::utils; / + use lending_core::ray_math; / + use lending_core::safe_math;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-0c68e4bd36",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "8-8",
+      "enclosing_symbol": "module is",
+      "diff_preview": "+ #[allow(unused_variable, lint(public_entry))]",
+      "semantic_change": "yes",
+      "identifiers": [
+        "is"
+      ],
+      "reason": "新增代码（module is），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-cba2cac7ee",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "20-20",
+      "production_lines": "24-26",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "- use math::ray_math::{Self}; / + use sui::dynamic_field::{Self}; / + use lending_core::ray_math::{Self};",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-5f7b0b1ac9",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "33-33",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "+ use lending_core::event;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-888157b898",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "37-39",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "+ use lending_core::storage::StorageAdminCap; / + use sui_system::sui_system::{SuiSystemState};",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-269254c28c",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "167-189",
+      "enclosing_symbol": "struct AssetBorrowFeeRateUpdated",
+      "diff_preview": "+ struct AssetBorrowFeeRateUpdated has copy, drop { / + sender: address, / + asset_id: u8, / + user: address,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "AssetBorrowFeeRateUpdated",
+        "AssetBorrowFeeRateRemoved",
+        "BorrowFeeDeposited",
+        "ASSET_BORROW_FEES_KEY",
+        "USER_BORROW_FEES_KEY",
+        "MARKET_ID_KEY"
+      ],
+      "reason": "新增代码（struct AssetBorrowFeeRateUpdated），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-4dab08081c",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "171-171",
+      "production_lines": "204-210",
+      "enclosing_symbol": "fun create_reward_fund",
+      "diff_preview": "- public(friend) fun create_reward_fund<T>(ctx: &mut TxContext) { / + public(friend) fun create_reward_fund<T>(market_id: u64, ctx: &mut TxContext) { / + abort 0 / + } / + public(friend) fun create_reward_fund_with_market_id<T>(storage: &Storage, ctx: &mut TxContext) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_reward_fund",
+        "create_reward_fund_with_market_id"
+      ],
+      "reason": "改动了代码（fun create_reward_fund），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-9125bcf456",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "222-222",
+      "enclosing_symbol": "fun create_reward_fund_with_market_id",
+      "diff_preview": "+ dynamic_field::add(&mut fund.id, MARKET_ID_KEY {}, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_reward_fund_with_market_id"
+      ],
+      "reason": "新增代码（fun create_reward_fund_with_market_id），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-d2653f055f",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "184-188",
+      "production_lines": "225-225",
+      "enclosing_symbol": "fun create_reward_fund_with_market_id",
+      "diff_preview": "- emit(RewardFundCreated{ / - sender: tx_context::sender(ctx), / - reward_fund_id: addr, / - coin_type: coin_type, / + event::emit_reward_fund_created(tx_context::sender(ctx), addr, coin_type, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_reward_fund_with_market_id"
+      ],
+      "reason": "改动了代码（fun create_reward_fund_with_market_id），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-39e243ac46",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "195-199",
+      "production_lines": "232-238",
+      "enclosing_symbol": "fun deposit_reward_fund",
+      "diff_preview": "- emit(RewardFundDeposited{ / - sender: tx_context::sender(ctx), / - reward_fund_id: object::uid_to_address(&reward_fund.id), / - amount: amount, / + let market_id = get_fund_market_id(reward_fund); / + event::emit_reward_fund_deposited( / + tx_context::sender(ctx), / + object::uid_to_address(&reward_fund.id),",
+      "semantic_change": "yes",
+      "identifiers": [
+        "deposit_reward_fund"
+      ],
+      "reason": "改动了代码（fun deposit_reward_fund），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-fc38ae99b2",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "206-210",
+      "production_lines": "245-251",
+      "enclosing_symbol": "fun withdraw_reward_fund",
+      "diff_preview": "- emit(RewardFundWithdrawn{ / - sender: tx_context::sender(ctx), / - reward_fund_id: object::uid_to_address(&reward_fund.id), / - amount: amt, / + let market_id = get_fund_market_id(reward_fund); / + event::emit_reward_fund_withdrawn( / + tx_context::sender(ctx), / + object::uid_to_address(&reward_fund.id),",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw_reward_fund"
+      ],
+      "reason": "改动了代码（fun withdraw_reward_fund），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-d884f1cc1f",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "257-262",
+      "enclosing_symbol": "fun create_incentive_v3",
+      "diff_preview": "+ abort 0 / + } / + public(friend) fun create_incentive_v3_with_market_id(storage: &Storage, ctx: &mut TxContext) { / + storage::version_verification(storage);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_incentive_v3",
+        "create_incentive_v3_with_market_id"
+      ],
+      "reason": "新增代码（fun create_incentive_v3），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-ec8948dbe7",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "274-275",
+      "enclosing_symbol": "fun create_incentive_v3_with_market_id",
+      "diff_preview": "+ init_borrow_fee_fields(&mut i, ctx); / + dynamic_field::add(&mut i.id, MARKET_ID_KEY {}, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_incentive_v3_with_market_id"
+      ],
+      "reason": "新增代码（fun create_incentive_v3_with_market_id），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-5bfb04bd24",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "228-231",
+      "production_lines": "278-286",
+      "enclosing_symbol": "fun create_incentive_v3_with_market_id",
+      "diff_preview": "- emit(IncentiveCreated{ / - sender: tx_context::sender(ctx), / - incentive_id: addr, / - }) / + event::emit_incentive_created(tx_context::sender(ctx), addr, market_id) / + } / + public fun init_for_main_market(_: &StorageAdminCap, incentive: &mut Incentive) { / + dynamic_field::add(&mut incentive.id, MARKET_ID_KEY {}, 0u64);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_incentive_v3_with_market_id",
+        "init_for_main_market",
+        "init_fund_for_market"
+      ],
+      "reason": "改动了代码（fun create_incentive_v3_with_market_id），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-0f1d3ed727",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "291-291",
+      "enclosing_symbol": "fun create_pool",
+      "diff_preview": "+ verify_market_storage_incentive(storage, incentive);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_pool"
+      ],
+      "reason": "新增代码（fun create_pool），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-9e083d51a8",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "252-257",
+      "production_lines": "308-309",
+      "enclosing_symbol": "fun create_pool",
+      "diff_preview": "- emit(AssetPoolCreated{ / - sender: tx_context::sender(ctx), / - asset_id: asset_id, / - asset_coin_type: coin_type, / + let market_id = storage::get_market_id(storage); / + event::emit_asset_pool_created(tx_context::sender(ctx), asset_id, coin_type, addr, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_pool"
+      ],
+      "reason": "改动了代码（fun create_pool），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-ab73265a68",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "289-295",
+      "production_lines": "341-342",
+      "enclosing_symbol": "fun create_rule",
+      "diff_preview": "- emit(RuleCreated{ / - sender: tx_context::sender(ctx), / - pool: coin_type, / - rule_id: addr, / + let market_id = get_market_id(incentive); / + event::emit_rule_created(tx_context::sender(ctx), coin_type, addr, option, reward_coin_type, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_rule"
+      ],
+      "reason": "改动了代码（fun create_rule），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-1801403064",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "319-322",
+      "production_lines": "366-434",
+      "enclosing_symbol": "fun set_borrow_fee_rate",
+      "diff_preview": "- emit(BorrowFeeRateUpdated{ / - sender: tx_context::sender(ctx), / - rate: rate, / - }); / + let market_id = get_market_id(incentive); / + event::emit_borrow_fee_rate_updated(tx_context::sender(ctx), rate, market_id); / + } / + public(friend) fun init_borrow_fee_fields(incentive: &mut Incentive, ctx: &mut TxContext) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "set_borrow_fee_rate",
+        "init_borrow_fee_fields",
+        "set_asset_borrow_fee_rate",
+        "remove_asset_borrow_fee_rate",
+        "set_user_borrow_fee_rate",
+        "remove_user_borrow_fee_rate"
+      ],
+      "reason": "改动了代码（fun set_borrow_fee_rate），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-3cf303e23d",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "336-340",
+      "production_lines": "448-449",
+      "enclosing_symbol": "fun withdraw_borrow_fee",
+      "diff_preview": "- emit(BorrowFeeWithdrawn{ / - sender: tx_context::sender(ctx), / - coin_type: type_name::into_string(type_name), / - amount: amt, / + let market_id = get_market_id(incentive); / + event::emit_borrow_fee_withdrawn(tx_context::sender(ctx), type_name::into_string(type_name), amt, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw_borrow_fee"
+      ],
+      "reason": "改动了代码（fun withdraw_borrow_fee），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-149490a165",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "345-345",
+      "production_lines": "454-454",
+      "enclosing_symbol": "fun deposit_borrow_fee",
+      "diff_preview": "- fun deposit_borrow_fee<T>(incentive: &mut Incentive, balance_mut: &mut Balance<T>, fee_amount: u64) { / + fun deposit_borrow_fee<T>(incentive: &mut Incentive, balance_mut: &mut Balance<T>, fee_amount: u64, sender: address) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "deposit_borrow_fee"
+      ],
+      "reason": "改动了代码（fun deposit_borrow_fee），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-1170dd71c7",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "466-467",
+      "enclosing_symbol": "fun deposit_borrow_fee",
+      "diff_preview": "+ let market_id = get_market_id(incentive); / + event::emit_borrow_fee_deposited(sender, type_name::into_string(type_name), fee_amount, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "deposit_borrow_fee"
+      ],
+      "reason": "新增代码（fun deposit_borrow_fee），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-ad55f0be1d",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "364-368",
+      "production_lines": "476-477",
+      "enclosing_symbol": "fun set_enable_by_rule_id",
+      "diff_preview": "- emit(RewardStateUpdated{ / - sender: tx_context::sender(ctx), / - rule_id: rule_id, / - enable: enable, / + let market_id = get_market_id(incentive); / + event::emit_reward_state_updated(tx_context::sender(ctx), rule_id, enable, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "set_enable_by_rule_id"
+      ],
+      "reason": "改动了代码（fun set_enable_by_rule_id），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-6b6adcb85e",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "378-382",
+      "production_lines": "487-488",
+      "enclosing_symbol": "fun set_max_reward_rate_by_rule_id",
+      "diff_preview": "- emit(MaxRewardRateUpdated{ / - rule_id: rule_id, / - max_total_supply: max_total_supply, / - duration_ms: duration_ms, / + let market_id = get_market_id(incentive); / + event::emit_max_reward_rate_updated(rule_id, max_total_supply, duration_ms, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "set_max_reward_rate_by_rule_id"
+      ],
+      "reason": "改动了代码（fun set_max_reward_rate_by_rule_id），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-4e42333fad",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "495-496",
+      "enclosing_symbol": "fun set_reward_rate_by_rule_id",
+      "diff_preview": "+ verify_market_storage_incentive(storage, incentive); / + let market_id = get_market_id(incentive);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "set_reward_rate_by_rule_id"
+      ],
+      "reason": "新增代码（fun set_reward_rate_by_rule_id），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-f1d9837acd",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "403-411",
+      "production_lines": "510-519",
+      "enclosing_symbol": "fun set_reward_rate_by_rule_id",
+      "diff_preview": "- emit(RewardRateUpdated{ / - sender: tx_context::sender(ctx), / - pool: coin_type, / - rule_id: rule_id, / + event::emit_reward_rate_updated( / + tx_context::sender(ctx), / + coin_type, / + rule_id,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "set_reward_rate_by_rule_id"
+      ],
+      "reason": "改动了代码（fun set_reward_rate_by_rule_id），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-2ba98269c3",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "525-526",
+      "enclosing_symbol": "fun base_claim_reward_by_rules",
+      "diff_preview": "+ verify_market_storage_incentive(storage, incentive); / + verify_market_incentive_funds(incentive, reward_fund);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "base_claim_reward_by_rules"
+      ],
+      "reason": "新增代码（fun base_claim_reward_by_rules），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-ca1b98186e",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "432-438",
+      "production_lines": "542-550",
+      "enclosing_symbol": "fun base_claim_reward_by_rules",
+      "diff_preview": "- emit(RewardClaimed{ / - user: user, / - total_claimed: reward_balance_value, / - coin_type: type_name::into_string(type_name::get<RewardCoinType>()), / + let market_id = get_market_id(incentive); / + event::emit_reward_claimed( / + user, / + reward_balance_value,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "base_claim_reward_by_rules"
+      ],
+      "reason": "改动了代码（fun base_claim_reward_by_rules），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-7836b1f077",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "630-630",
+      "enclosing_symbol": "fun update_reward_state_by_asset",
+      "diff_preview": "+ verify_market_storage_incentive(storage, incentive);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "update_reward_state_by_asset"
+      ],
+      "reason": "新增代码（fun update_reward_state_by_asset），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-fbd8c7e4ea",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "795-795",
+      "enclosing_symbol": "fun get_user_claimable_rewards",
+      "diff_preview": "+ verify_market_storage_incentive(storage, incentive);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "get_user_claimable_rewards"
+      ],
+      "reason": "新增代码（fun get_user_claimable_rewards），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-465651bd3c",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "792-792",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun entry_deposit",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, asset, user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "entry_deposit"
+      ],
+      "reason": "删除代码（fun entry_deposit），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-a4ddbf6d1d",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "809-809",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun deposit_with_account_cap",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, asset, owner);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "deposit_with_account_cap"
+      ],
+      "reason": "删除代码（fun deposit_with_account_cap），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-cbd2d41938",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "827-827",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun entry_deposit_on_behalf_of_user",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, asset, user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "entry_deposit_on_behalf_of_user"
+      ],
+      "reason": "删除代码（fun entry_deposit_on_behalf_of_user），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-6ac57793ea",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "845-845",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun entry_withdraw",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, asset, user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "entry_withdraw"
+      ],
+      "reason": "删除代码（fun entry_withdraw），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-62f1b3c432",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "960-980",
+      "enclosing_symbol": "fun entry_withdraw",
+      "diff_preview": "+ let _coin = coin::from_balance(_balance, ctx); / + transfer::public_transfer(_coin, user); / + } / + public entry fun entry_withdraw_v2<CoinType>(",
+      "semantic_change": "yes",
+      "identifiers": [
+        "entry_withdraw",
+        "entry_withdraw_v2"
+      ],
+      "reason": "新增代码（fun entry_withdraw），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-fb45fc3086",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "865-865",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun withdraw_with_account_cap",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, asset, owner);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw_with_account_cap"
+      ],
+      "reason": "删除代码（fun withdraw_with_account_cap），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-a8c3919199",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "1001-1020",
+      "enclosing_symbol": "fun withdraw_with_account_cap",
+      "diff_preview": "+ } / + public fun withdraw_with_account_cap_v2<CoinType>( / + clock: &Clock, / + oracle: &PriceOracle,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw_with_account_cap",
+        "withdraw_with_account_cap_v2"
+      ],
+      "reason": "新增代码（fun withdraw_with_account_cap），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-5e803062ed",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "883-883",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun withdraw",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, asset, user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw"
+      ],
+      "reason": "删除代码（fun withdraw），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-dbebb39181",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "1039-1058",
+      "enclosing_symbol": "fun withdraw",
+      "diff_preview": "+ return _balance / + } / + public fun withdraw_v2<CoinType>( / + clock: &Clock,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw",
+        "withdraw_v2"
+      ],
+      "reason": "新增代码（fun withdraw），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-1814a3fc73",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "1066-1087",
+      "enclosing_symbol": "fun get_borrow_fee",
+      "diff_preview": "+ } else { / + 0 / + } / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "get_borrow_fee",
+        "get_borrow_fee_v2"
+      ],
+      "reason": "新增代码（fun get_borrow_fee），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-34a0091467",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "910-910",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun entry_borrow",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, asset, user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "entry_borrow"
+      ],
+      "reason": "删除代码（fun entry_borrow），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-1c6ba3c1c1",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "913-913",
+      "production_lines": "1108-1108",
+      "enclosing_symbol": "fun entry_borrow",
+      "diff_preview": "- let fee = get_borrow_fee(incentive_v3, amount); / + let fee = get_borrow_fee_v2(incentive_v3, user, asset, amount);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "entry_borrow"
+      ],
+      "reason": "改动了代码（fun entry_borrow），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-e43dc3dc73",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "917-917",
+      "production_lines": "1112-1138",
+      "enclosing_symbol": "fun entry_borrow",
+      "diff_preview": "- deposit_borrow_fee(incentive_v3, &mut _balance, fee); / + deposit_borrow_fee(incentive_v3, &mut _balance, fee, user); / + let _coin = coin::from_balance(_balance, ctx); / + transfer::public_transfer(_coin, tx_context::sender(ctx)); / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "entry_borrow",
+        "entry_borrow_v2"
+      ],
+      "reason": "改动了代码（fun entry_borrow），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-65cf611113",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "932-932",
+      "production_lines": "1154-1154",
+      "enclosing_symbol": "fun borrow_with_account_cap",
+      "diff_preview": "- account_cap: &AccountCap, / + account_cap: &AccountCap",
+      "semantic_change": "yes",
+      "identifiers": [
+        "borrow_with_account_cap"
+      ],
+      "reason": "改动了代码（fun borrow_with_account_cap），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-6e556f94cd",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "935-935",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun borrow_with_account_cap",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, asset, owner);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "borrow_with_account_cap"
+      ],
+      "reason": "删除代码（fun borrow_with_account_cap），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-69e3f3a212",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "938-938",
+      "production_lines": "1159-1159",
+      "enclosing_symbol": "fun borrow_with_account_cap",
+      "diff_preview": "- let fee = get_borrow_fee(incentive_v3, amount); / + let fee = get_borrow_fee_v2(incentive_v3, owner, asset, amount);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "borrow_with_account_cap"
+      ],
+      "reason": "改动了代码（fun borrow_with_account_cap），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-bf7c1aa52d",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "942-942",
+      "production_lines": "1163-1189",
+      "enclosing_symbol": "fun borrow_with_account_cap",
+      "diff_preview": "- deposit_borrow_fee(incentive_v3, &mut _balance, fee); / + deposit_borrow_fee(incentive_v3, &mut _balance, fee, owner); / + _balance / + } / + public fun borrow_with_account_cap_v2<CoinType>(",
+      "semantic_change": "yes",
+      "identifiers": [
+        "borrow_with_account_cap",
+        "borrow_with_account_cap_v2"
+      ],
+      "reason": "改动了代码（fun borrow_with_account_cap），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-b71a83a557",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "959-959",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun borrow",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, asset, user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "borrow"
+      ],
+      "reason": "删除代码（fun borrow），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-01c1c71ea1",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "962-962",
+      "production_lines": "1209-1209",
+      "enclosing_symbol": "fun borrow",
+      "diff_preview": "- let fee = get_borrow_fee(incentive_v3, amount); / + let fee = get_borrow_fee_v2(incentive_v3, user, asset, amount);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "borrow"
+      ],
+      "reason": "改动了代码（fun borrow），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-5efe8ed148",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "966-966",
+      "production_lines": "1213-1238",
+      "enclosing_symbol": "fun borrow",
+      "diff_preview": "- deposit_borrow_fee(incentive_v3, &mut _balance, fee); / + deposit_borrow_fee(incentive_v3, &mut _balance, fee, user); / + _balance / + } / + public fun borrow_v2<CoinType>(",
+      "semantic_change": "yes",
+      "identifiers": [
+        "borrow",
+        "borrow_v2"
+      ],
+      "reason": "改动了代码（fun borrow），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-33dd40622e",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "984-984",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun entry_repay",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, asset, tx_context::sender(ctx));",
+      "semantic_change": "yes",
+      "identifiers": [
+        "entry_repay"
+      ],
+      "reason": "删除代码（fun entry_repay），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-541a30885d",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "1009-1009",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun repay_with_account_cap",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, asset, owner);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "repay_with_account_cap"
+      ],
+      "reason": "删除代码（fun repay_with_account_cap），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-12a767e861",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "1029-1029",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun entry_repay_on_behalf_of_user",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, asset, user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "entry_repay_on_behalf_of_user"
+      ],
+      "reason": "删除代码（fun entry_repay_on_behalf_of_user），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-6c17ac6963",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "1055-1055",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun repay",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, asset, user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "repay"
+      ],
+      "reason": "删除代码（fun repay），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-4bfa8905d4",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "1077-1078",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun entry_liquidation",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, collateral_asset, @0x0); / - incentive_v2::update_reward_all(clock, incentive_v2, storage, debt_asset, @0x0);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "entry_liquidation"
+      ],
+      "reason": "删除代码（fun entry_liquidation），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-2f89728dc9",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "1360-1413",
+      "enclosing_symbol": "fun entry_liquidation",
+      "diff_preview": "+ ctx / + ); / + let _excess_value = balance::value(&_excess_balance); / + if (_excess_value > 0) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "entry_liquidation",
+        "entry_liquidation_v2"
+      ],
+      "reason": "新增代码（fun entry_liquidation），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-d69e3bd185",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "1130-1131",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun liquidation",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, collateral_asset, @0x0); / - incentive_v2::update_reward_all(clock, incentive_v2, storage, debt_asset, @0x0);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "liquidation"
+      ],
+      "reason": "删除代码（fun liquidation），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-122233327c",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "1464-1497",
+      "enclosing_symbol": "fun liquidation",
+      "diff_preview": "+ ctx / + ) / + } / + public fun liquidation_v2<DebtCoinType, CollateralCoinType>(",
+      "semantic_change": "yes",
+      "identifiers": [
+        "liquidation",
+        "liquidation_v2"
+      ],
+      "reason": "新增代码（fun liquidation），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-577d4a1dcc",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "1500-1515",
+      "enclosing_symbol": "fun liquidation_v2",
+      "diff_preview": "+ } / + public fun get_market_id(incentive_v3: &Incentive): u64 { / + *dynamic_field::borrow<MARKET_ID_KEY, u64>(&incentive_v3.id, MARKET_ID_KEY {}) / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "liquidation_v2",
+        "get_market_id",
+        "get_fund_market_id",
+        "verify_market_storage_incentive",
+        "verify_market_incentive_funds"
+      ],
+      "reason": "新增代码（fun liquidation_v2），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-feebe565b5",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "1575-1579",
+      "enclosing_symbol": "fun get_borrow_fee_v2_for_testing",
+      "diff_preview": "+ public fun get_borrow_fee_v2_for_testing(incentive_v3: &mut Incentive, user: address, asset_id: u8, amount: u64): u64 { / + get_borrow_fee_v2(incentive_v3, user, asset_id, amount) / + } / + #[test_only]",
+      "semantic_change": "yes",
+      "identifiers": [
+        "get_borrow_fee_v2_for_testing"
+      ],
+      "reason": "新增代码（fun get_borrow_fee_v2_for_testing），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-e785fe4f7c",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "1236-1236",
+      "production_lines": "1609-1624",
+      "enclosing_symbol": "fun init_for_testing",
+      "diff_preview": "- create_incentive_v3(ctx) / + let id = object::new(ctx); / + let addr = object::uid_to_address(&id); / + let i = Incentive { / + id,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "init_for_testing"
+      ],
+      "reason": "改动了代码（fun init_for_testing），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-78f954281c",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "4-4",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "- use sui::event::emit;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-ac0a17683b",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "8-8",
+      "production_lines": "7-7",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "- use utils::utils; / + use lending_core::utils;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-0a5cc814b3",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "17-19",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "+ use lending_core::event; / + use sui_system::sui_system::{SuiSystemState};",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-ef79b483f1",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "188-189",
+      "enclosing_symbol": "fun base_deposit",
+      "diff_preview": "+ storage::verify_emode_support(storage, user, asset, true, false); / + verify_market_storage_pool(storage, pool);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "base_deposit"
+      ],
+      "reason": "新增代码（fun base_deposit），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-d715962d8c",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "193-197",
+      "production_lines": "197-198",
+      "enclosing_symbol": "fun base_deposit",
+      "diff_preview": "- emit(DepositEvent { / - reserve: asset, / - sender: user, / - amount: deposit_amount, / + let market_id = storage::get_market_id(storage); / + event::emit_deposit_event(asset, user, deposit_amount, market_id)",
+      "semantic_change": "yes",
+      "identifiers": [
+        "base_deposit"
+      ],
+      "reason": "改动了代码（fun base_deposit），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-ffb3660eff",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "216-229",
+      "enclosing_symbol": "fun withdraw_coin_v2",
+      "diff_preview": "+ public(friend) fun withdraw_coin_v2<CoinType>( / + clock: &Clock, / + oracle: &PriceOracle, / + storage: &mut Storage,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw_coin_v2"
+      ],
+      "reason": "新增代码（fun withdraw_coin_v2），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-76c19da76c",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "243-243",
+      "enclosing_symbol": "fun base_withdraw",
+      "diff_preview": "+ verify_market_storage_pool(storage, pool);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "base_withdraw"
+      ],
+      "reason": "新增代码（fun base_withdraw），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-49b0e1b6b2",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "240-245",
+      "production_lines": "257-292",
+      "enclosing_symbol": "fun base_withdraw",
+      "diff_preview": "- emit(WithdrawEvent { / - reserve: asset, / - sender: user, / - to: user, / + let market_id = storage::get_market_id(storage); / + event::emit_withdraw_event(asset, user, user, withdrawable_amount, market_id); / + return _balance / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "base_withdraw",
+        "base_withdraw_v2"
+      ],
+      "reason": "改动了代码（fun base_withdraw），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-da0065f09d",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "312-325",
+      "enclosing_symbol": "fun borrow_coin_v2",
+      "diff_preview": "+ public(friend) fun borrow_coin_v2<CoinType>( / + clock: &Clock, / + oracle: &PriceOracle, / + storage: &mut Storage,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "borrow_coin_v2"
+      ],
+      "reason": "新增代码（fun borrow_coin_v2），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-5eebbf34b8",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "273-273",
+      "production_lines": "335-335",
+      "enclosing_symbol": "fun base_borrow",
+      "diff_preview": "- user: address, / + user: address",
+      "semantic_change": "yes",
+      "identifiers": [
+        "base_borrow"
+      ],
+      "reason": "改动了代码（fun base_borrow），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-1393fb6753",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "339-340",
+      "enclosing_symbol": "fun base_borrow",
+      "diff_preview": "+ storage::verify_emode_support(storage, user, asset, false, true); / + verify_market_storage_pool(storage, pool);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "base_borrow"
+      ],
+      "reason": "新增代码（fun base_borrow），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-bf8609c283",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "282-286",
+      "production_lines": "346-373",
+      "enclosing_symbol": "fun base_borrow",
+      "diff_preview": "- emit(BorrowEvent { / - reserve: asset, / - sender: user, / - amount: amount / + let market_id = storage::get_market_id(storage); / + event::emit_borrow_event(asset, user, amount, market_id); / + return _balance / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "base_borrow",
+        "base_borrow_v2"
+      ],
+      "reason": "改动了代码（fun base_borrow），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-08ecb63639",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "317-317",
+      "production_lines": "404-404",
+      "enclosing_symbol": "fun base_repay",
+      "diff_preview": "- user: address, / + user: address",
+      "semantic_change": "yes",
+      "identifiers": [
+        "base_repay"
+      ],
+      "reason": "改动了代码（fun base_repay），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-471965b308",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "408-408",
+      "enclosing_symbol": "fun base_repay",
+      "diff_preview": "+ verify_market_storage_pool(storage, pool);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "base_repay"
+      ],
+      "reason": "新增代码（fun base_repay），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-b54c9b14c1",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "330-334",
+      "production_lines": "418-419",
+      "enclosing_symbol": "fun base_repay",
+      "diff_preview": "- emit(RepayEvent { / - reserve: asset, / - sender: user, / - amount: repay_amount - excess_amount / + let market_id = storage::get_market_id(storage); / + event::emit_repay_event(asset, user, repay_amount - excess_amount, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "base_repay"
+      ],
+      "reason": "改动了代码（fun base_repay），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-1a8a63d60f",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "337-337",
+      "production_lines": "422-422",
+      "enclosing_symbol": "fun base_repay",
+      "diff_preview": "- let _balance = pool::withdraw_balance(pool, excess_amount, user); / + let _balance = pool::direct_withdraw_balance_v2(pool, excess_amount, user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "base_repay"
+      ],
+      "reason": "改动了代码（fun base_repay），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-ac10c4c855",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "462-495",
+      "enclosing_symbol": "fun liquidation_v2",
+      "diff_preview": "+ public(friend) fun liquidation_v2<DebtCoinType, CollateralCoinType>( / + clock: &Clock, / + oracle: &PriceOracle, / + storage: &mut Storage,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "liquidation_v2"
+      ],
+      "reason": "新增代码（fun liquidation_v2），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-fd66e09ae7",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "527-558",
+      "enclosing_symbol": "fun liquidation_non_entry_v2",
+      "diff_preview": "+ public(friend) fun liquidation_non_entry_v2<DebtCoinType, CollateralCoinType>( / + clock: &Clock, / + oracle: &PriceOracle, / + storage: &mut Storage,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "liquidation_non_entry_v2"
+      ],
+      "reason": "新增代码（fun liquidation_non_entry_v2），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-0cc6ec0863",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "418-418",
+      "production_lines": "571-571",
+      "enclosing_symbol": "fun base_liquidation_call",
+      "diff_preview": "- liquidate_user: address / + liquidate_user: address,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "base_liquidation_call"
+      ],
+      "reason": "改动了代码（fun base_liquidation_call），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-6cde8e2dd6",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "575-577",
+      "enclosing_symbol": "fun base_liquidation_call",
+      "diff_preview": "+ storage::when_liquidatable(storage, executor, liquidate_user); / + verify_market_storage_pool(storage, debt_pool); / + verify_market_storage_pool(storage, collateral_pool);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "base_liquidation_call"
+      ],
+      "reason": "新增代码（fun base_liquidation_call），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-29646164bd",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "459-469",
+      "production_lines": "615-700",
+      "enclosing_symbol": "fun base_liquidation_call",
+      "diff_preview": "- emit(LiquidationEvent { / - sender: executor, / - user: liquidate_user, / - collateral_asset: collateral_asset, / + let market_id = storage::get_market_id(storage); / + event::emit_liquidation_event( / + executor, / + liquidate_user,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "base_liquidation_call",
+        "base_liquidation_call_v2"
+      ],
+      "reason": "改动了代码（fun base_liquidation_call），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-279e87a1c6",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "737-749",
+      "enclosing_symbol": "fun withdraw_with_account_cap_v2",
+      "diff_preview": "+ public(friend) fun withdraw_with_account_cap_v2<CoinType>( / + clock: &Clock, / + oracle: &PriceOracle, / + storage: &mut Storage,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw_with_account_cap_v2"
+      ],
+      "reason": "新增代码（fun withdraw_with_account_cap_v2），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-153c7bdcbc",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "761-774",
+      "enclosing_symbol": "fun borrow_with_account_cap",
+      "diff_preview": "+ } / + public(friend) fun borrow_with_account_cap_v2<CoinType>( / + clock: &Clock, / + oracle: &PriceOracle,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "borrow_with_account_cap",
+        "borrow_with_account_cap_v2"
+      ],
+      "reason": "新增代码（fun borrow_with_account_cap），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-c1c96b379e",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "791-791",
+      "enclosing_symbol": "fun base_flash_loan",
+      "diff_preview": "+ verify_market_flash_loan_config_pool(config, pool);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "base_flash_loan"
+      ],
+      "reason": "新增代码（fun base_flash_loan），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-2bf8746ec7",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "795-798",
+      "enclosing_symbol": "fun base_flash_loan_v2",
+      "diff_preview": "+ fun base_flash_loan_v2<CoinType>(config: &FlashLoanConfig, pool: &mut Pool<CoinType>, user: address, amount: u64, system_state: &mut SuiSystemState, ctx: &mut TxContext): (Balance<CoinType>, FlashLoanReceipt<CoinType>) { / + verify_market_flash_loan_config_pool(config, pool); / + flash_loan::loan_v2<CoinType>(config, pool, user, amount, system_state, ctx) / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "base_flash_loan_v2"
+      ],
+      "reason": "新增代码（fun base_flash_loan_v2），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-4ea841004c",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "801-801",
+      "enclosing_symbol": "fun base_flash_repay",
+      "diff_preview": "+ verify_market_storage_pool(storage, pool);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "base_flash_repay"
+      ],
+      "reason": "新增代码（fun base_flash_repay），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-9260c5d5d0",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "810-812",
+      "enclosing_symbol": "fun flash_loan_with_ctx_v2",
+      "diff_preview": "+ public fun flash_loan_with_ctx_v2<CoinType>(config: &FlashLoanConfig, pool: &mut Pool<CoinType>, amount: u64, system_state: &mut SuiSystemState, ctx: &mut TxContext): (Balance<CoinType>, FlashLoanReceipt<CoinType>) { / + base_flash_loan_v2<CoinType>(config, pool, tx_context::sender(ctx), amount, system_state, ctx) / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "flash_loan_with_ctx_v2"
+      ],
+      "reason": "新增代码（fun flash_loan_with_ctx_v2），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-bf593d7f10",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "816-820",
+      "enclosing_symbol": "fun flash_loan_with_account_cap",
+      "diff_preview": "+ } / + public fun flash_loan_with_account_cap_v2<CoinType>(config: &FlashLoanConfig, pool: &mut Pool<CoinType>, amount: u64, account_cap: &AccountCap, system_state: &mut SuiSystemState, ctx: &mut TxContext): (Balance<CoinType>, FlashLoanReceipt<CoinType>) { / + base_flash_loan_v2<CoinType>(config, pool, account::account_owner(account_cap), amount, system_state, ctx)",
+      "semantic_change": "yes",
+      "identifiers": [
+        "flash_loan_with_account_cap",
+        "flash_loan_with_account_cap_v2"
+      ],
+      "reason": "新增代码（fun flash_loan_with_account_cap），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-5b329f2191",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "559-564",
+      "production_lines": "835-836",
+      "enclosing_symbol": "fun deposit_on_behalf_of_user",
+      "diff_preview": "- emit(DepositOnBehalfOfEvent{ / - reserve: asset, / - sender: tx_context::sender(ctx), / - user: user, / + let market_id = storage::get_market_id(storage); / + event::emit_deposit_on_behalf_of_event(asset, tx_context::sender(ctx), user, value, market_id)",
+      "semantic_change": "yes",
+      "identifiers": [
+        "deposit_on_behalf_of_user"
+      ],
+      "reason": "改动了代码（fun deposit_on_behalf_of_user），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-fa6aa9ecce",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "572-577",
+      "production_lines": "844-845",
+      "enclosing_symbol": "fun repay_on_behalf_of_user",
+      "diff_preview": "- emit(RepayOnBehalfOfEvent{ / - reserve: asset, / - sender: tx_context::sender(ctx), / - user: user, / + let market_id = storage::get_market_id(storage); / + event::emit_repay_on_behalf_of_event(asset, tx_context::sender(ctx), user, value - balance_value, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "repay_on_behalf_of_user"
+      ],
+      "reason": "改动了代码（fun repay_on_behalf_of_user），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-b602a65142",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "850-851",
+      "enclosing_symbol": "fun verify_market_storage_pool",
+      "diff_preview": "+ public fun verify_market_storage_pool<CoinType>(storage: &Storage, pool: &Pool<CoinType>) { / + assert!(storage::get_market_id(storage) == pool::get_market_id(pool), error::unmatched_market_id());",
+      "semantic_change": "yes",
+      "identifiers": [
+        "verify_market_storage_pool"
+      ],
+      "reason": "新增代码（fun verify_market_storage_pool），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-b6c30e378b",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/lending.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "854-888",
+      "enclosing_symbol": "fun verify_market_flash_loan_config_pool",
+      "diff_preview": "+ public fun verify_market_flash_loan_config_pool<CoinType>(config: &FlashLoanConfig, pool: &Pool<CoinType>) { / + assert!(flash_loan::get_market_id(config) == pool::get_market_id(pool), error::unmatched_market_id()); / + } / + public fun enter_emode(storage: &mut Storage, emode_id: u64, ctx: &mut TxContext) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "verify_market_flash_loan_config_pool",
+        "enter_emode",
+        "enter_emode_with_account_cap",
+        "exit_emode",
+        "exit_emode_with_account_cap",
+        "update_state_of_user",
+        "update_state_of_all"
+      ],
+      "reason": "新增代码（fun verify_market_flash_loan_config_pool），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-fb8abf358e",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/logic.move",
+      "audited_lines": "6-7",
+      "production_lines": "6-7",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "- use math::ray_math; / - use math::safe_math; / + use lending_core::ray_math; / + use lending_core::safe_math;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-83ee0627c2",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/logic.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "14-15",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "+ use lending_core::constants::{Self}; / + use lending_core::event;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-b8373164d2",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/logic.move",
+      "audited_lines": "81-81",
+      "production_lines": "83-83",
+      "enclosing_symbol": "fun execute_withdraw",
+      "diff_preview": "- update_state_of_all(clock, storage); / + update_state_of_user(clock, storage, user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "execute_withdraw"
+      ],
+      "reason": "改动了代码（fun execute_withdraw），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-38d36f6860",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/logic.move",
+      "audited_lines": "131-131",
+      "production_lines": "134-135",
+      "enclosing_symbol": "fun execute_borrow",
+      "diff_preview": "- update_state_of_all(clock, storage); / + update_state(clock, storage, asset); / + update_state_of_user(clock, storage, user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "execute_borrow"
+      ],
+      "reason": "改动了代码（fun execute_borrow），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-785f640771",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/logic.move",
+      "audited_lines": "151-151",
+      "production_lines": "155-155",
+      "enclosing_symbol": "fun execute_borrow",
+      "diff_preview": "- let avg_threshold = calculate_avg_threshold(clock, oracle, storage, user); / + let avg_threshold = dynamic_liquidation_threshold(clock, storage, oracle,user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "execute_borrow"
+      ],
+      "reason": "改动了代码（fun execute_borrow），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-6825565a69",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/logic.move",
+      "audited_lines": "168-168",
+      "production_lines": "173-173",
+      "enclosing_symbol": "fun execute_repay",
+      "diff_preview": "- update_state_of_all(clock, storage); / + update_state_of_user(clock, storage, user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "execute_repay"
+      ],
+      "reason": "改动了代码（fun execute_repay），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-44359cc8cb",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/logic.move",
+      "audited_lines": "207-207",
+      "production_lines": "212-214",
+      "enclosing_symbol": "fun execute_liquidate",
+      "diff_preview": "- update_state_of_all(clock, storage); / + update_state(clock, storage, debt_asset); / + update_state(clock, storage, collateral_asset); / + update_state_of_user(clock, storage, user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "execute_liquidate"
+      ],
+      "reason": "改动了代码（fun execute_liquidate），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-77296bf32d",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/logic.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "257-277",
+      "enclosing_symbol": "fun update_state_of_all",
+      "diff_preview": "+ } / + public(friend) fun update_state_of_user(clock: &Clock, storage: &mut Storage, user: address) { / + let (collaterals, loans) = storage::get_user_assets(storage, user); / + let len = vector::length(&collaterals);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "update_state_of_all",
+        "update_state_of_user"
+      ],
+      "reason": "新增代码（fun update_state_of_all），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-dea5557863",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/logic.move",
+      "audited_lines": "383-383",
+      "production_lines": "408-408",
+      "enclosing_symbol": "fun user_health_factor",
+      "diff_preview": "- let health_loan_value = user_health_loan_value(clock, oracle, storage, user); // 49500000000 / + let health_loan_value = weighted_user_health_loan_value(clock, oracle, storage, user); // 49500000000",
+      "semantic_change": "yes",
+      "identifiers": [
+        "user_health_factor"
+      ],
+      "reason": "改动了代码（fun user_health_factor），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-264c49029f",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/logic.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "423-423",
+      "enclosing_symbol": "fun dynamic_liquidation_threshold",
+      "diff_preview": "+ let in_emode = storage::is_in_emode(storage, user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "dynamic_liquidation_threshold"
+      ],
+      "reason": "新增代码（fun dynamic_liquidation_threshold），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-3e392a7984",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/logic.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "433-436",
+      "enclosing_symbol": "fun dynamic_liquidation_threshold",
+      "diff_preview": "+ if (in_emode) { / + let emode_id = storage::get_user_emode_id(storage, user); / + (_, threshold, _) = storage::get_emode_asset_info(storage, emode_id, *asset); / + };",
+      "semantic_change": "yes",
+      "identifiers": [
+        "dynamic_liquidation_threshold"
+      ],
+      "reason": "新增代码（fun dynamic_liquidation_threshold），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-d5b7618ab4",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/logic.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "489-508",
+      "enclosing_symbol": "fun user_health_loan_value",
+      "diff_preview": "+ i = i + 1; / + }; / + value / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "user_health_loan_value",
+        "weighted_user_health_loan_value"
+      ],
+      "reason": "新增代码（fun user_health_loan_value），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-5ec4cdec1a",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/logic.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "583-583",
+      "enclosing_symbol": "fun calculate_liquidation",
+      "diff_preview": "+ let in_emode = storage::is_in_emode(storage, user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "calculate_liquidation"
+      ],
+      "reason": "新增代码（fun calculate_liquidation），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-4b6d0dc5e5",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/logic.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "592-595",
+      "enclosing_symbol": "fun calculate_liquidation",
+      "diff_preview": "+ if (in_emode) { / + let emode_id = storage::get_user_emode_id(storage, user); / + (_, _, liquidation_bonus) = storage::get_emode_asset_info(storage, emode_id, collateral_asset); / + };",
+      "semantic_change": "yes",
+      "identifiers": [
+        "calculate_liquidation"
+      ],
+      "reason": "新增代码（fun calculate_liquidation），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-23149602ea",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/logic.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "698-698",
+      "enclosing_symbol": "fun calculate_avg_ltv",
+      "diff_preview": "+ let in_emode = storage::is_in_emode(storage, user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "calculate_avg_ltv"
+      ],
+      "reason": "新增代码（fun calculate_avg_ltv），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-9132c0fc5d",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/logic.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "709-712",
+      "enclosing_symbol": "fun calculate_avg_ltv",
+      "diff_preview": "+ if (in_emode) { / + let emode_id = storage::get_user_emode_id(storage, user); / + (ltv, _, _) = storage::get_emode_asset_info(storage, emode_id, *asset_id); / + };",
+      "semantic_change": "yes",
+      "identifiers": [
+        "calculate_avg_ltv"
+      ],
+      "reason": "新增代码（fun calculate_avg_ltv），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-b6ea0121d9",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/logic.move",
+      "audited_lines": "657-675",
+      "production_lines": "730-730",
+      "enclosing_symbol": "fun calculate_avg_threshold",
+      "diff_preview": "- let (collateral_assets, _) = storage::get_user_assets(storage, user); / - let i = 0; / - let total_value = 0; / - let total_value_in_threshold = 0; / + dynamic_liquidation_threshold(clock, storage, oracle, user)",
+      "semantic_change": "yes",
+      "identifiers": [
+        "calculate_avg_threshold"
+      ],
+      "reason": "改动了代码（fun calculate_avg_threshold），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-170f0e2055",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/logic.move",
+      "audited_lines": "681-688",
+      "production_lines": "736-751",
+      "enclosing_symbol": "fun emit_state_updated_event",
+      "diff_preview": "- emit(StateUpdated { / - user: user, / - asset: asset, / - user_supply_balance: user_supply_balance, / + let market_id = storage::get_market_id(storage); / + event::emit_state_updated(user, asset, user_supply_balance, user_borrow_balance, new_supply_index, new_borrow_index, market_id); / + } / + public(friend) fun enter_emode(storage: &mut Storage, emode_id: u64, user: address) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "emit_state_updated_event",
+        "enter_emode",
+        "exit_emode"
+      ],
+      "reason": "改动了代码（fun emit_state_updated_event），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-2e1f275867",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/manage.move",
+      "audited_lines": "3-3",
+      "production_lines": "3-3",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "- use sui::object; / + use sui::object::{Self, UID};",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-22ce21a594",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/manage.move",
+      "audited_lines": "13-13",
+      "production_lines": "12-12",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "- use lending_core::storage::{StorageAdminCap}; / + use lending_core::storage::{StorageAdminCap, OwnerCap as StorageOwnerCap};",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-2c7450d5e7",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/manage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "16-22",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "+ use lending_core::storage::EmodeAsset; / + struct BorrowFeeCap has key, store { / + id: UID, / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "BorrowFeeCap"
+      ],
+      "reason": "新增代码（module lending_core），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-3ca50bc840",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/manage.move",
+      "audited_lines": "19-19",
+      "production_lines": "24-28",
+      "enclosing_symbol": "fun create_flash_loan_config",
+      "diff_preview": "- flash_loan::create_config(ctx) / + abort 0; / + } / + public fun create_flash_loan_config_with_storage(_: &StorageAdminCap, storage: &Storage, ctx: &mut TxContext) { / + flash_loan::create_config_with_market_id(storage, ctx)",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_flash_loan_config",
+        "create_flash_loan_config_with_storage"
+      ],
+      "reason": "改动了代码（fun create_flash_loan_config），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-fee550c4de",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/manage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "45-46",
+      "enclosing_symbol": "fun create_flash_loan_asset",
+      "diff_preview": "+ assert!(flash_loan::get_market_id(config) == storage::get_market_id(storage), error::unmatched_market_id()); / + assert!(storage::get_market_id(storage) == pool::get_market_id(pool), error::unmatched_market_id());",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_flash_loan_asset"
+      ],
+      "reason": "新增代码（fun create_flash_loan_asset），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-b8c752334a",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/manage.move",
+      "audited_lines": "101-101",
+      "production_lines": "112-116",
+      "enclosing_symbol": "fun create_incentive_v3_reward_fund",
+      "diff_preview": "- incentive_v3::create_reward_fund<T>(ctx) / + abort 0; / + } / + public fun create_incentive_v3_reward_fund_with_storage<T>(_: &IncentiveOwnerCap, storage: &Storage, ctx: &mut TxContext) { / + incentive_v3::create_reward_fund_with_market_id<T>(storage, ctx)",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_incentive_v3_reward_fund",
+        "create_incentive_v3_reward_fund_with_storage"
+      ],
+      "reason": "改动了代码（fun create_incentive_v3_reward_fund），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-fe02a5347f",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/manage.move",
+      "audited_lines": "121-121",
+      "production_lines": "136-140",
+      "enclosing_symbol": "fun create_incentive_v3",
+      "diff_preview": "- incentive_v3::create_incentive_v3(ctx) / + abort 0; / + } / + public fun create_incentive_v3_with_storage(_: &IncentiveOwnerCap, storage: &Storage, ctx: &mut TxContext) { / + incentive_v3::create_incentive_v3_with_market_id(storage, ctx)",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_incentive_v3",
+        "create_incentive_v3_with_storage"
+      ],
+      "reason": "改动了代码（fun create_incentive_v3），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-505d2f9982",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/manage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "172-174",
+      "enclosing_symbol": "fun init_fields_batch",
+      "diff_preview": "+ public fun init_fields_batch(_: &StorageOwnerCap, storage: &mut Storage, incentive: &mut IncentiveV3, ctx: &mut TxContext) { / + incentive_v3::init_borrow_fee_fields(incentive, ctx); / + storage::init_protected_liquidation_fields(storage, ctx)",
+      "semantic_change": "yes",
+      "identifiers": [
+        "init_fields_batch"
+      ],
+      "reason": "新增代码（fun init_fields_batch），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-13fdcaaf45",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/manage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "177-245",
+      "enclosing_symbol": "fun mint_borrow_fee_cap",
+      "diff_preview": "+ public fun mint_borrow_fee_cap(_: &StorageAdminCap, recipient: address, ctx: &mut TxContext) { / + transfer::public_transfer(BorrowFeeCap {id: object::new(ctx)}, recipient); / + } / + public fun set_borrow_fee_rate(_: &BorrowFeeCap, incentive: &mut IncentiveV3, rate: u64, ctx: &mut TxContext) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "mint_borrow_fee_cap",
+        "set_borrow_fee_rate",
+        "set_asset_borrow_fee_rate",
+        "set_user_borrow_fee_rate",
+        "remove_incentive_v3_asset_borrow_fee_rate",
+        "remove_incentive_v3_user_borrow_fee_rate",
+        "set_designated_liquidators",
+        "set_protected_liquidation_users",
+        "create_emode_asset",
+        "create_emode_pair",
+        "set_emode_config_active",
+        "set_emode_asset_lt",
+        "set_emode_asset_ltv",
+        "set_emode_asset_liquidation_bonus",
+        "create_new_market",
+        "set_borrow_weight",
+        "remove_borrow_weight"
+      ],
+      "reason": "新增代码（fun mint_borrow_fee_cap），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-f0b7757175",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/pool.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "12-13",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "+ use sui::dynamic_field::{Self}; / + use sui::vec_map::{VecMap};",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-7d29f0b2a9",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/pool.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "16-22",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "+ use lending_core::pool_manager::{Self, SuiPoolManager}; / + use lending_core::event; / + use sui_system::sui_system::{SuiSystemState}; / + use sui::sui::{SUI};",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-d5f0bbd7a5",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/pool.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "77-78",
+      "enclosing_symbol": "struct PoolManagerKey",
+      "diff_preview": "+ struct PoolManagerKey has copy, drop, store {} / + struct MarketIdKey has copy, drop, store {}",
+      "semantic_change": "yes",
+      "identifiers": [
+        "PoolManagerKey",
+        "MarketIdKey"
+      ],
+      "reason": "新增代码（struct PoolManagerKey），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-f88dce2c10",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/pool.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "89-89",
+      "enclosing_symbol": "fun init",
+      "diff_preview": "+ #[allow(unused)]",
+      "semantic_change": "yes",
+      "identifiers": [
+        "init"
+      ],
+      "reason": "新增代码（fun init），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-6faed338e3",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/pool.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "91-103",
+      "enclosing_symbol": "fun create_pool",
+      "diff_preview": "+ abort error::invalid_function_call() / + } / + public fun init_pool_for_main_market<CoinType>(_: &PoolAdminCap, pool: &mut Pool<CoinType>) { / + dynamic_field::add(&mut pool.id, MarketIdKey {}, 0u64);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_pool",
+        "init_pool_for_main_market",
+        "create_pool_with_market_id"
+      ],
+      "reason": "新增代码（fun create_pool），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-cd3e165489",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/pool.move",
+      "audited_lines": "77-77",
+      "production_lines": "105-105",
+      "enclosing_symbol": "fun create_pool_with_market_id",
+      "diff_preview": "- id: object::new(ctx), / + id: pool_id,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_pool_with_market_id"
+      ],
+      "reason": "改动了代码（fun create_pool_with_market_id），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-f115ef7fdd",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/pool.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "110-110",
+      "enclosing_symbol": "fun create_pool_with_market_id",
+      "diff_preview": "+ dynamic_field::add(&mut pool.id, MarketIdKey {}, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_pool_with_market_id"
+      ],
+      "reason": "新增代码（fun create_pool_with_market_id），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-d56344ca4b",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/pool.move",
+      "audited_lines": "84-84",
+      "production_lines": "113-113",
+      "enclosing_symbol": "fun create_pool_with_market_id",
+      "diff_preview": "- emit(PoolCreate {creator: tx_context::sender(ctx)}) / + event::emit_pool_create(tx_context::sender(ctx), coin_type, pool_address, market_id)",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_pool_with_market_id"
+      ],
+      "reason": "改动了代码（fun create_pool_with_market_id），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-c27500ef8e",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/pool.move",
+      "audited_lines": "93-97",
+      "production_lines": "122-128",
+      "enclosing_symbol": "fun deposit",
+      "diff_preview": "- emit(PoolDeposit { / - sender: tx_context::sender(ctx), / - amount: mint_value, / - pool: type_name::into_string(type_name::get<CoinType>()) / + let market_id = get_market_id(pool); / + event::emit_pool_deposit( / + tx_context::sender(ctx), / + mint_value,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "deposit"
+      ],
+      "reason": "改动了代码（fun deposit），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-28b2cf3bfa",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/pool.move",
+      "audited_lines": "104-108",
+      "production_lines": "135-146",
+      "enclosing_symbol": "fun deposit_balance",
+      "diff_preview": "- emit(PoolDeposit { / - sender: user, / - amount: balance_value, / - pool: type_name::into_string(type_name::get<CoinType>()) / + if (dynamic_field::exists_(&pool.id, PoolManagerKey {})) { / + let manage = dynamic_field::borrow_mut(&mut pool.id, PoolManagerKey {}); / + pool_manager::update_deposit(manage, balance_value); / + };",
+      "semantic_change": "yes",
+      "identifiers": [
+        "deposit_balance"
+      ],
+      "reason": "改动了代码（fun deposit_balance），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-08c5c21674",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/pool.move",
+      "audited_lines": "115-120",
+      "production_lines": "154-161",
+      "enclosing_symbol": "fun withdraw",
+      "diff_preview": "- emit(PoolWithdraw { / - sender: tx_context::sender(ctx), / - recipient: recipient, / - amount: amount, / + let market_id = get_market_id(pool); / + event::emit_pool_withdraw( / + tx_context::sender(ctx), / + recipient,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw"
+      ],
+      "reason": "改动了代码（fun withdraw），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-d5cd7f20f0",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/pool.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "172-174",
+      "enclosing_symbol": "fun withdraw_balance",
+      "diff_preview": "+ if (dynamic_field::exists_(&pool.id, PoolManagerKey {})) { / + abort error::invalid_function_call() / + };",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw_balance"
+      ],
+      "reason": "新增代码（fun withdraw_balance），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-8f6e37e767",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/pool.move",
+      "audited_lines": "132-137",
+      "production_lines": "177-241",
+      "enclosing_symbol": "fun withdraw_balance",
+      "diff_preview": "- emit(PoolWithdraw { / - sender: user, / - recipient: user, / - amount: amount, / + let market_id = get_market_id(pool); / + event::emit_pool_withdraw( / + user, / + user,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw_balance",
+        "direct_withdraw_balance_v2",
+        "withdraw_balance_v2"
+      ],
+      "reason": "改动了代码（fun withdraw_balance），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-3f710a590d",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/pool.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "251-254",
+      "enclosing_symbol": "fun deposit_treasury",
+      "diff_preview": "+ if (dynamic_field::exists_(&pool.id, PoolManagerKey {})) { / + let manage = dynamic_field::borrow_mut(&mut pool.id, PoolManagerKey {}); / + pool_manager::update_withdraw(manage, deposit_amount); / + };",
+      "semantic_change": "yes",
+      "identifiers": [
+        "deposit_treasury"
+      ],
+      "reason": "新增代码（fun deposit_treasury），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-54ba4e654c",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/pool.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "272-272",
+      "enclosing_symbol": "fun withdraw_reserve_balance",
+      "diff_preview": "+ system_state: &mut SuiSystemState,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw_reserve_balance"
+      ],
+      "reason": "新增代码（fun withdraw_reserve_balance），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-6073ad9aa2",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/pool.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "275-291",
+      "enclosing_symbol": "fun withdraw_reserve_balance",
+      "diff_preview": "+ abort error::invalid_function_call() / + } / + public(friend) fun withdraw_reserve_balance_v2<CoinType>( / + _: &PoolAdminCap,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw_reserve_balance",
+        "withdraw_reserve_balance_v2"
+      ],
+      "reason": "新增代码（fun withdraw_reserve_balance），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-773debbc32",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/pool.move",
+      "audited_lines": "173-181",
+      "production_lines": "300-310",
+      "enclosing_symbol": "fun withdraw_reserve_balance_v2",
+      "diff_preview": "- emit(PoolWithdrawReserve { / - sender: tx_context::sender(ctx), / - recipient: recipient, / - amount: amount, / + let market_id = get_market_id(pool); / + event::emit_pool_withdraw_reserve( / + tx_context::sender(ctx), / + recipient,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw_reserve_balance_v2"
+      ],
+      "reason": "改动了代码（fun withdraw_reserve_balance_v2），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-fb10d9e7ed",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/pool.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "353-408",
+      "enclosing_symbol": "fun init_sui_pool_manager",
+      "diff_preview": "+ public fun init_sui_pool_manager(_: &PoolAdminCap, pool: &mut Pool<SUI>, stake_pool: StakePool, metadata: Metadata<CERT>, target_sui_amount: u64, ctx: &mut TxContext) { / + assert!(!dynamic_field::exists_(&pool.id, PoolManagerKey {}), 0); / + let pool_manager = pool_manager::new(stake_pool, metadata, balance::value(&pool.balance), target_sui_amount, ctx); / + dynamic_field::add(&mut pool.id, PoolManagerKey {}, pool_manager);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "init_sui_pool_manager",
+        "enable_manage",
+        "disable_manage",
+        "refresh_stake",
+        "withdraw_vsui_from_treasury",
+        "set_target_sui_amount",
+        "unstake_vsui",
+        "set_validator_weights_vsui",
+        "direct_deposit_sui",
+        "get_treasury_sui_amount",
+        "get_market_id"
+      ],
+      "reason": "新增代码（fun init_sui_pool_manager），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-7527c838ab",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/pool.move",
+      "audited_lines": "230-230",
+      "production_lines": "417-422",
+      "enclosing_symbol": "fun create_pool_for_testing",
+      "diff_preview": "- create_pool<T>(cap, decimal, ctx); / + create_pool_with_market_id<T>(cap, decimal, 0, ctx); / + } / + #[test_only] / + public fun create_pool_with_market_id_for_testing<T>(cap: &PoolAdminCap, decimal: u8, market_id: u64, ctx: &mut TxContext) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_pool_for_testing",
+        "create_pool_with_market_id_for_testing"
+      ],
+      "reason": "改动了代码（fun create_pool_for_testing），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-318ab7d6ee",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/pool.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "459-461",
+      "enclosing_symbol": "fun withdraw_balance_for_testing",
+      "diff_preview": "+ #[test_only] / + public fun withdraw_balance_v2_for_testing<T>(pool: &mut Pool<T>, amount: u64, user: address, system_state: &mut SuiSystemState, ctx: &mut TxContext): Balance<T> { / + withdraw_balance_v2(pool, amount, user, system_state, ctx)",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw_balance_for_testing",
+        "withdraw_balance_v2_for_testing"
+      ],
+      "reason": "新增代码（fun withdraw_balance_for_testing），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-78a5a15a7f",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/pool.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "464-468",
+      "enclosing_symbol": "fun withdraw_balance_v2_for_testing",
+      "diff_preview": "+ #[test_only] / + public fun get_pool_manager<CoinType>(pool: &mut Pool<CoinType>): &mut SuiPoolManager { / + dynamic_field::borrow_mut(&mut pool.id, PoolManagerKey {}) / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw_balance_v2_for_testing",
+        "get_pool_manager"
+      ],
+      "reason": "新增代码（fun withdraw_balance_v2_for_testing），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-0bfa9e0a01",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "5-5",
+      "production_lines": "5-5",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "- use std::ascii::{String}; / + use std::ascii::{Self ,String, string};",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-c7b14f05d9",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "15-15",
+      "production_lines": "14-17",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "- use math::ray_math; / + use sui::dynamic_field::{Self}; / + use sui_system::sui_system::{SuiSystemState}; / + use lending_core::ray_math;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-90db174e12",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "22-22",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "+ use lending_core::event;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-6b070a5937",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "26-26",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "+ friend lending_core::manage;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "lending_core"
+      ],
+      "reason": "新增代码（module lending_core），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-ecd0ff3807",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "107-132",
+      "enclosing_symbol": "struct Emode",
+      "diff_preview": "+ struct Emode has store { / + emodes_pair: Table<u64, EmodeConfig>, / + user_emode_id: Table<address, u64>, / + next_emode_id: u64, // each emode has a unique id, starting from 0",
+      "semantic_change": "yes",
+      "identifiers": [
+        "Emode",
+        "EmodeConfig",
+        "EmodeAsset",
+        "MarketInfo"
+      ],
+      "reason": "新增代码（struct Emode），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-f5c3082149",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "156-195",
+      "enclosing_symbol": "struct LiquidatorSet",
+      "diff_preview": "+ struct LiquidatorSet has copy, drop { / + liquidator: address, / + user: address, / + is_liquidatable: bool",
+      "semantic_change": "yes",
+      "identifiers": [
+        "LiquidatorSet",
+        "ProtectedUserSet",
+        "EmodePairCreated",
+        "EmodeParamSet",
+        "EmodeUserStateChanged",
+        "MarketCreated",
+        "BorrowWeightSet",
+        "BorrowWeightRemoved",
+        "DESIGNATED_LIQUIDATORS_KEY",
+        "PROTECTED_LIQUIDATION_USERS_KEY"
+      ],
+      "reason": "新增代码（struct LiquidatorSet），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-6ccbd73199",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "130-130",
+      "production_lines": "202-202",
+      "enclosing_symbol": "fun init",
+      "diff_preview": "- transfer::share_object(Storage { / + let storage = Storage {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "init"
+      ],
+      "reason": "改动了代码（fun init），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-50e30c4e40",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "138-138",
+      "production_lines": "210-217",
+      "enclosing_symbol": "fun init",
+      "diff_preview": "- }) / + }; / + init_protected_liquidation_fields(&mut storage, ctx); / + init_emode_fields(&mut storage, ctx); / + init_borrow_weight_fields(&mut storage, ctx);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "init"
+      ],
+      "reason": "改动了代码（fun init），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-6a9e551d46",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "236-236",
+      "production_lines": "316-317",
+      "enclosing_symbol": "fun init_reserve",
+      "diff_preview": "- pool::create_pool<CoinType>(pool_admin_cap, decimals, ctx); / + let market_info: &MarketInfo = dynamic_field::borrow(&storage.id, MARKET_KEY {}); / + pool::create_pool_with_market_id<CoinType>(pool_admin_cap, decimals, market_info.market_id, ctx);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "init_reserve"
+      ],
+      "reason": "改动了代码（fun init_reserve），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-3df31699b0",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "246-246",
+      "production_lines": "327-328",
+      "enclosing_symbol": "fun set_pause",
+      "diff_preview": "- emit(Paused {paused: val}) / + let market_id = get_market_id(storage); / + event::emit_paused(val, market_id)",
+      "semantic_change": "yes",
+      "identifiers": [
+        "set_pause"
+      ],
+      "reason": "改动了代码（fun set_pause），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-f1737b1a54",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "336-337",
+      "enclosing_symbol": "fun set_supply_cap",
+      "diff_preview": "+ let market_id = get_market_id(storage); / + event::emit_storage_params_updated(asset, string(b\"supply_cap_ceiling\"), supply_cap_ceiling, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "set_supply_cap"
+      ],
+      "reason": "新增代码（fun set_supply_cap），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-802e287329",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "346-347",
+      "enclosing_symbol": "fun set_borrow_cap",
+      "diff_preview": "+ let market_id = get_market_id(storage); / + event::emit_storage_params_updated(asset, string(b\"borrow_cap_ceiling\"), borrow_cap_ceiling, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "set_borrow_cap"
+      ],
+      "reason": "新增代码（fun set_borrow_cap），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-f848ec883d",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "356-357",
+      "enclosing_symbol": "fun set_ltv",
+      "diff_preview": "+ let market_id = get_market_id(storage); / + event::emit_storage_params_updated(asset, string(b\"ltv\"), ltv, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "set_ltv"
+      ],
+      "reason": "新增代码（fun set_ltv），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-7f79a331ac",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "277-277",
+      "production_lines": "365-367",
+      "enclosing_symbol": "fun set_treasury_factor",
+      "diff_preview": "- reserve.treasury_factor = treasury_factor / + reserve.treasury_factor = treasury_factor; / + let market_id = get_market_id(storage); / + event::emit_storage_params_updated(asset, string(b\"treasury_factor\"), treasury_factor, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "set_treasury_factor"
+      ],
+      "reason": "改动了代码（fun set_treasury_factor），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-d5071c5686",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "375-376",
+      "enclosing_symbol": "fun set_base_rate",
+      "diff_preview": "+ let market_id = get_market_id(storage); / + event::emit_storage_params_updated(asset, string(b\"base_rate\"), base_rate, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "set_base_rate"
+      ],
+      "reason": "新增代码（fun set_base_rate），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-f980e1fd0e",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "384-385",
+      "enclosing_symbol": "fun set_multiplier",
+      "diff_preview": "+ let market_id = get_market_id(storage); / + event::emit_storage_params_updated(asset, string(b\"multiplier\"), multiplier, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "set_multiplier"
+      ],
+      "reason": "新增代码（fun set_multiplier），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-157a5d8aa3",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "393-394",
+      "enclosing_symbol": "fun set_jump_rate_multiplier",
+      "diff_preview": "+ let market_id = get_market_id(storage); / + event::emit_storage_params_updated(asset, string(b\"jump_rate_multiplier\"), jump_rate_multiplier, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "set_jump_rate_multiplier"
+      ],
+      "reason": "新增代码（fun set_jump_rate_multiplier），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-d8fbaf4a8b",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "403-404",
+      "enclosing_symbol": "fun set_reserve_factor",
+      "diff_preview": "+ let market_id = get_market_id(storage); / + event::emit_storage_params_updated(asset, string(b\"reserve_factor\"), reserve_factor, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "set_reserve_factor"
+      ],
+      "reason": "新增代码（fun set_reserve_factor），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-830a55f6a8",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "413-414",
+      "enclosing_symbol": "fun set_optimal_utilization",
+      "diff_preview": "+ let market_id = get_market_id(storage); / + event::emit_storage_params_updated(asset, string(b\"optimal_utilization\"), optimal_utilization, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "set_optimal_utilization"
+      ],
+      "reason": "新增代码（fun set_optimal_utilization），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-10af5472de",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "423-424",
+      "enclosing_symbol": "fun set_liquidation_ratio",
+      "diff_preview": "+ let market_id = get_market_id(storage); / + event::emit_storage_params_updated(asset, string(b\"liquidation_ratio\"), liquidation_ratio, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "set_liquidation_ratio"
+      ],
+      "reason": "新增代码（fun set_liquidation_ratio），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-f49a4a58bc",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "433-434",
+      "enclosing_symbol": "fun set_liquidation_bonus",
+      "diff_preview": "+ let market_id = get_market_id(storage); / + event::emit_storage_params_updated(asset, string(b\"liquidation_bonus\"), liquidation_bonus, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "set_liquidation_bonus"
+      ],
+      "reason": "新增代码（fun set_liquidation_bonus），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-038769d6ad",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "443-444",
+      "enclosing_symbol": "fun set_liquidation_threshold",
+      "diff_preview": "+ let market_id = get_market_id(storage); / + event::emit_storage_params_updated(asset, string(b\"liquidation_threshold\"), liquidation_threshold, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "set_liquidation_threshold"
+      ],
+      "reason": "新增代码（fun set_liquidation_threshold），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-b549c9651b",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "744-759",
+      "enclosing_symbol": "fun withdraw_treasury",
+      "diff_preview": "+ abort error::invalid_function_call() / + } / + public fun withdraw_treasury_v2<CoinType>( / + _: &StorageAdminCap,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw_treasury",
+        "withdraw_treasury_v2"
+      ],
+      "reason": "新增代码（fun withdraw_treasury），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-d16ca3e33c",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "650-650",
+      "production_lines": "772-772",
+      "enclosing_symbol": "fun withdraw_treasury_v2",
+      "diff_preview": "- let withdrawable_value = math::safe_math::min((withdraw_amount as u256), treasury_value); // get the smallest one value, which is the amount that can be withdrawn / + let withdrawable_value = lending_core::safe_math::min((withdraw_amount as u256), treasury_value); // get the smallest one value, which is the amount that can be withdrawn",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "math/utils 包并入 lending_core 后只改了调用路径前缀，调用的是同一个函数"
+    },
+    {
+      "change_id": "CH-1f711eb18c",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "661-661",
+      "production_lines": "783-783",
+      "enclosing_symbol": "fun withdraw_treasury_v2",
+      "diff_preview": "- pool::withdraw_reserve_balance<CoinType>( / + pool::withdraw_reserve_balance_v2<CoinType>(",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw_treasury_v2"
+      ],
+      "reason": "改动了代码（fun withdraw_treasury_v2），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-464d6ff27c",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "788-788",
+      "enclosing_symbol": "fun withdraw_treasury_v2",
+      "diff_preview": "+ system_state,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw_treasury_v2"
+      ],
+      "reason": "新增代码（fun withdraw_treasury_v2），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-07b6a8b93b",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "670-679",
+      "production_lines": "793-804",
+      "enclosing_symbol": "fun withdraw_treasury_v2",
+      "diff_preview": "- emit(WithdrawTreasuryEvent { / - sender: tx_context::sender(ctx), / - recipient: recipient, / - asset: asset, / + let market_id = get_market_id(storage); / + event::emit_withdraw_treasury_event( / + tx_context::sender(ctx), / + recipient,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw_treasury_v2"
+      ],
+      "reason": "改动了代码（fun withdraw_treasury_v2），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-d9c3998e72",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "820-1202",
+      "enclosing_symbol": "fun percentage_ray_validation",
+      "diff_preview": "+ } / + public fun mint_owner_cap(_: &StorageAdminCap, recipient: address, ctx: &mut TxContext) { / + transfer::public_transfer(OwnerCap {id: object::new(ctx)}, recipient); / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "percentage_ray_validation",
+        "mint_owner_cap",
+        "init_protected_liquidation_fields",
+        "set_designated_liquidators",
+        "set_protected_liquidation_users",
+        "is_liquidatable",
+        "when_liquidatable",
+        "EMODE_KEY",
+        "init_emode_for_main_market",
+        "init_emode_fields",
+        "create_emode_asset",
+        "create_emode_pair",
+        "set_emode_config_active",
+        "set_emode_asset_lt",
+        "set_emode_asset_ltv",
+        "set_emode_asset_liquidation_bonus",
+        "enter_emode",
+        "exit_emode",
+        "verify_emode_support",
+        "is_passed_emode_restrictions",
+        "is_in_emode",
+        "get_user_emode_id",
+        "get_emode_info",
+        "get_emode_asset_info",
+        "get_emode_asset",
+        "get_emode_asset_mut",
+        "MARKET_KEY",
+        "init_for_main_market",
+        "init_main_market",
+        "create_new_market",
+        "get_market_id",
+        "get_storage_market_info",
+        "verify_market_storage_pool",
+        "BORROW_WEIGHT_KEY",
+        "init_borrow_weight_for_main_market",
+        "init_borrow_weight_fields",
+        "set_borrow_weight",
+        "remove_borrow_weight",
+        "get_borrow_weight"
+      ],
+      "reason": "新增代码（fun percentage_ray_validation），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-5f50eaec7c",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "1260-1344",
+      "enclosing_symbol": "fun init_reserve_for_testing",
+      "diff_preview": "+ } / + #[test_only] / + public fun init_reserve_without_metadata_for_testing<CoinType>( / + _: &StorageAdminCap,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "init_reserve_for_testing",
+        "init_reserve_without_metadata_for_testing"
+      ],
+      "reason": "新增代码（fun init_reserve_for_testing），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-9779bdfbac",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "1446-1448",
+      "enclosing_symbol": "fun increase_total_supply_balance_for_testing",
+      "diff_preview": "+ #[test_only] / + public fun create_emode_asset_for_testing(asset: u8, is_collateral: bool, is_debt: bool, ltv: u256, lt: u256, liquidation_bonus: u256): EmodeAsset { / + create_emode_asset(asset, is_collateral, is_debt, ltv, lt, liquidation_bonus)",
+      "semantic_change": "yes",
+      "identifiers": [
+        "increase_total_supply_balance_for_testing",
+        "create_emode_asset_for_testing"
+      ],
+      "reason": "新增代码（fun increase_total_supply_balance_for_testing），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-9906f58ebb",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/storage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "1450-1450",
+      "enclosing_symbol": "fun create_emode_asset_for_testing",
+      "diff_preview": "+ }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_emode_asset_for_testing"
+      ],
+      "reason": "新增代码（fun create_emode_asset_for_testing），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-79ce3559f1",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/validation.move",
+      "audited_lines": "3-3",
+      "production_lines": "3-3",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "- use math::ray_math::{Self}; / + use lending_core::ray_math::{Self};",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-46d4b88b1b",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/ray_math.move",
+      "audited_lines": "3-3",
+      "production_lines": "3-3",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "- module math::ray_math { / + module lending_core::ray_math {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "lending_core"
+      ],
+      "reason": "改动了代码（module lending_core），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-e214078f22",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/safe_math.move",
+      "audited_lines": "2-2",
+      "production_lines": "2-2",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "- module math::safe_math { / + module lending_core::safe_math {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "lending_core"
+      ],
+      "reason": "改动了代码（module lending_core），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-7ea8881a71",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/adaptor_pyth.move",
+      "audited_lines": "4-9",
+      "production_lines": "4-12",
+      "enclosing_symbol": "module oracle",
+      "diff_preview": "- use pyth::i64::{Self}; / - use pyth::pyth::{Self}; / - use pyth::price::{Self}; / - use pyth::state::{Self, State}; / + use pyth::state::{State}; / + use pyth::price_info::{PriceInfoObject}; / + use pyth_pro_compatible::i64::{Self as pro_i64}; / + use pyth_pro_compatible::pyth::{Self as pro_pyth};",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-16a483efb4",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/adaptor_pyth.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "20-20",
+      "enclosing_symbol": "function below",
+      "diff_preview": "+ #[allow(unused_variable)]",
+      "semantic_change": "yes",
+      "identifiers": [
+        "below"
+      ],
+      "reason": "新增代码（function below），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-eb53a9337f",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/adaptor_pyth.move",
+      "audited_lines": "15-21",
+      "production_lines": "22-33",
+      "enclosing_symbol": "fun get_price_native",
+      "diff_preview": "- let pyth_price_info = pyth::get_price(pyth_state, pyth_price_info, clock); / - let i64_price = price::get_price(&pyth_price_info); / - let i64_expo = price::get_expo(&pyth_price_info); / - let timestamp = price::get_timestamp(&pyth_price_info) * 1000; // timestamp from pyth in seconds, should be multiplied by 1000 / + abort 0 / + } / + public fun get_price_native_v2(clock: &Clock, pyth_state: &ProState, pyth_price_info: &ProPriceInfoObject): (u64, u64, u64){ / + let pyth_price_info = pro_pyth::get_price(pyth_state, pyth_price_info, clock);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "get_price_native",
+        "get_price_native_v2"
+      ],
+      "reason": "改动了代码（fun get_price_native），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-31f869f29f",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/adaptor_pyth.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "38-38",
+      "enclosing_symbol": "fun get_price_native_v2",
+      "diff_preview": "+ #[allow(unused_variable)]",
+      "semantic_change": "yes",
+      "identifiers": [
+        "get_price_native_v2"
+      ],
+      "reason": "新增代码（fun get_price_native_v2），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-2c2f91e01c",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/adaptor_pyth.move",
+      "audited_lines": "28-34",
+      "production_lines": "40-51",
+      "enclosing_symbol": "fun get_price_unsafe_native",
+      "diff_preview": "- let pyth_price_info_unsafe = pyth::get_price_unsafe(pyth_price_info); / - let i64_price = price::get_price(&pyth_price_info_unsafe); / - let i64_expo = price::get_expo(&pyth_price_info_unsafe); / - let timestamp = price::get_timestamp(&pyth_price_info_unsafe) * 1000; // timestamp from pyth in seconds, should be multiplied by 1000 / + abort 0 / + } / + public fun get_price_unsafe_native_v2(pyth_price_info: &ProPriceInfoObject): (u64, u64, u64) { / + let pyth_price_info_unsafe = pro_pyth::get_price_unsafe(pyth_price_info);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "get_price_unsafe_native",
+        "get_price_unsafe_native_v2"
+      ],
+      "reason": "改动了代码（fun get_price_unsafe_native），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-79135188c1",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/adaptor_pyth.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "56-56",
+      "enclosing_symbol": "fun get_price_unsafe_native_v2",
+      "diff_preview": "+ #[allow(unused_variable)]",
+      "semantic_change": "yes",
+      "identifiers": [
+        "get_price_unsafe_native_v2"
+      ],
+      "reason": "新增代码（fun get_price_unsafe_native_v2），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-f99754299e",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/adaptor_pyth.move",
+      "audited_lines": "41-41",
+      "production_lines": "58-63",
+      "enclosing_symbol": "fun get_price_to_target_decimal",
+      "diff_preview": "- let (price, decimal, timestamp) = get_price_native(clock, pyth_state, pyth_price_info); / + abort 0 / + } / + public fun get_price_to_target_decimal_v2(clock: &Clock, pyth_state: &ProState, pyth_price_info: &ProPriceInfoObject, target_decimal: u8): (u256, u64) { / + let (price, decimal, timestamp) = get_price_native_v2(clock, pyth_state, pyth_price_info);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "get_price_to_target_decimal",
+        "get_price_to_target_decimal_v2"
+      ],
+      "reason": "改动了代码（fun get_price_to_target_decimal），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-b0a98b5502",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/adaptor_pyth.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "69-69",
+      "enclosing_symbol": "fun get_price_to_target_decimal_v2",
+      "diff_preview": "+ #[allow(unused_variable)]",
+      "semantic_change": "yes",
+      "identifiers": [
+        "get_price_to_target_decimal_v2"
+      ],
+      "reason": "新增代码（fun get_price_to_target_decimal_v2），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-acee682cf0",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/adaptor_pyth.move",
+      "audited_lines": "49-49",
+      "production_lines": "71-76",
+      "enclosing_symbol": "fun get_price_unsafe_to_target_decimal",
+      "diff_preview": "- let (price, decimal, timestamp) = get_price_unsafe_native(pyth_price_info); / + abort 0 / + } / + public fun get_price_unsafe_to_target_decimal_v2(pyth_price_info: &ProPriceInfoObject, target_decimal: u8): (u256, u64) { / + let (price, decimal, timestamp) = get_price_unsafe_native_v2(pyth_price_info);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "get_price_unsafe_to_target_decimal",
+        "get_price_unsafe_to_target_decimal_v2"
+      ],
+      "reason": "改动了代码（fun get_price_unsafe_to_target_decimal），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-7c5f751079",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/adaptor_pyth.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "82-82",
+      "enclosing_symbol": "fun get_price_unsafe_to_target_decimal_v2",
+      "diff_preview": "+ #[allow(unused_variable)]",
+      "semantic_change": "yes",
+      "identifiers": [
+        "get_price_unsafe_to_target_decimal_v2"
+      ],
+      "reason": "新增代码（fun get_price_unsafe_to_target_decimal_v2），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-3078337122",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/adaptor_pyth.move",
+      "audited_lines": "56-58",
+      "production_lines": "84-84",
+      "enclosing_symbol": "fun get_identifier_to_vector",
+      "diff_preview": "- let info = price_info::get_price_info_from_price_info_object(price_info_object); / - let identifier = price_info::get_price_identifier(&info); / - price_identifier::get_bytes(&identifier) / + abort 0",
+      "semantic_change": "yes",
+      "identifiers": [
+        "get_identifier_to_vector"
+      ],
+      "reason": "改动了代码（fun get_identifier_to_vector），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-df658d2b4b",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/adaptor_pyth.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "87-93",
+      "enclosing_symbol": "fun get_identifier_to_vector_v2",
+      "diff_preview": "+ public fun get_identifier_to_vector_v2(price_info_object: &ProPriceInfoObject): vector<u8> { / + let info = pro_price_info::get_price_info_from_price_info_object(price_info_object); / + let identifier = pro_price_info::get_price_identifier(&info); / + pro_price_identifier::get_bytes(&identifier)",
+      "semantic_change": "yes",
+      "identifiers": [
+        "get_identifier_to_vector_v2"
+      ],
+      "reason": "新增代码（fun get_identifier_to_vector_v2），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-2877d2ef95",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/adaptor_pyth.move",
+      "audited_lines": "62-62",
+      "production_lines": "95-99",
+      "enclosing_symbol": "fun get_price_info_object_id",
+      "diff_preview": "- let object_id = state::get_price_info_object_id(pyth_state, sui::address::to_bytes(price_feed_id)); / + abort 0 / + } / + public fun get_price_info_object_id_v2(pyth_state: &ProState, price_feed_id: address): address { / + let object_id = pro_state::get_price_info_object_id(pyth_state, sui::address::to_bytes(price_feed_id));",
+      "semantic_change": "yes",
+      "identifiers": [
+        "get_price_info_object_id",
+        "get_price_info_object_id_v2"
+      ],
+      "reason": "改动了代码（fun get_price_info_object_id），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-b866f89db7",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/config.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "229-231",
+      "enclosing_symbol": "fun new_price_feed",
+      "diff_preview": "+ if (maximum_effective_price > 0) { / + assert!(minimum_effective_price <= maximum_effective_price, error::invalid_value()); / + };",
+      "semantic_change": "yes",
+      "identifiers": [
+        "new_price_feed"
+      ],
+      "reason": "新增代码（fun new_price_feed），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-8992d2302d",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/oracle_constants.move",
+      "audited_lines": "28-28",
+      "production_lines": "28-28",
+      "enclosing_symbol": "fun version",
+      "diff_preview": "- public fun version(): u64 { 2 } / + public fun version(): u64 { 4 }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "version"
+      ],
+      "reason": "改动了代码（fun version），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-bd2139c3d1",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/oracle_dynamic_getter.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "12-19",
+      "enclosing_symbol": "module oracle",
+      "diff_preview": "+ use pyth_pro_compatible::price_info::{PriceInfoObject as ProPriceInfoObject}; / + use switchboard::aggregator::{Aggregator}; / + #[allow(unused_variable)] / + public fun get_dynamic_single_price(clock: &Clock, oracle_config: &OracleConfig, price_oracle: &PriceOracle, supra_oracle_holder: &OracleHolder, pyth_price_info: &PriceInfoObject, feed_address: address): (u64, u256) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "get_dynamic_single_price"
+      ],
+      "reason": "新增代码（module oracle），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-c7cad48fc4",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/oracle_dynamic_getter.move",
+      "audited_lines": "16-16",
+      "production_lines": "24-24",
+      "enclosing_symbol": "fun get_dynamic_single_price_v2",
+      "diff_preview": "- public fun get_dynamic_single_price(clock: &Clock, oracle_config: &OracleConfig, price_oracle: &PriceOracle, supra_oracle_holder: &OracleHolder, pyth_price_info: &PriceInfoObject, feed_address: address): (u64, u256) { / + public fun get_dynamic_single_price_v2(clock: &Clock, oracle_config: &OracleConfig, price_oracle: &PriceOracle, supra_oracle_holder: &OracleHolder, pyth_price_info: &ProPriceInfoObject, switchboard_aggregator: &Aggregator, feed_address: address): (u64, u256) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "get_dynamic_single_price_v2",
+        "get_dynamic_single_price"
+      ],
+      "reason": "改动了代码（fun get_dynamic_single_price_v2），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-e8a347317c",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/oracle_dynamic_getter.move",
+      "audited_lines": "46-46",
+      "production_lines": "54-54",
+      "enclosing_symbol": "event or",
+      "diff_preview": "- let (primary_price, primary_updated_time) = oracle_pro::get_price_from_adaptor(primary_oracle_provider_config, decimal, supra_oracle_holder, pyth_price_info); / + let (primary_price, primary_updated_time) = oracle_pro::get_price_from_adaptor_v3(primary_oracle_provider_config, decimal, supra_oracle_holder, pyth_price_info, switchboard_aggregator);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "or"
+      ],
+      "reason": "改动了代码（event or），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-6739f6f550",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/oracle_dynamic_getter.move",
+      "audited_lines": "56-56",
+      "production_lines": "64-64",
+      "enclosing_symbol": "event or",
+      "diff_preview": "- (secondary_price, secondary_updated_time) = oracle_pro::get_price_from_adaptor(secondary_source_config, decimal, supra_oracle_holder, pyth_price_info); / + (secondary_price, secondary_updated_time) = oracle_pro::get_price_from_adaptor_v3(secondary_source_config, decimal, supra_oracle_holder, pyth_price_info, switchboard_aggregator);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "or"
+      ],
+      "reason": "改动了代码（event or），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-2837c6a1cd",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/oracle_manage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "127-145",
+      "enclosing_symbol": "fun create_switchboard_oracle_provider_config",
+      "diff_preview": "+ public fun create_switchboard_oracle_provider_config(_: &OracleAdminCap, oracle_config: &mut OracleConfig, feed_id: address, pair_id: vector<u8>, enable: bool) { / + config::version_verification(oracle_config); / + config::new_oracle_provider_config(oracle_config, feed_id, oracle_provider::switchboard_provider(), pair_id, enable) / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_switchboard_oracle_provider_config",
+        "set_switchboard_price_source_pair_id",
+        "enable_switchboard_oracle_provider",
+        "disable_switchboard_oracle_provider"
+      ],
+      "reason": "新增代码（fun create_switchboard_oracle_provider_config），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-16203a7ef9",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/oracle_pro.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "13-14",
+      "enclosing_symbol": "module oracle",
+      "diff_preview": "+ use pyth_pro_compatible::price_info::{PriceInfoObject as ProPriceInfoObject}; / + use switchboard::aggregator::{Aggregator};",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-deb2f7adfa",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/oracle_pro.move",
+      "audited_lines": "54-54",
+      "production_lines": "57-62",
+      "enclosing_symbol": "struct OracleUnavailable",
+      "diff_preview": "- public fun update_single_price(clock: &Clock, oracle_config: &mut OracleConfig, price_oracle: &mut PriceOracle, supra_oracle_holder: &OracleHolder, pyth_price_info: &PriceInfoObject, feed_address: address) { / + #[allow(unused_variable)] / + public fun update_single_price_v2(clock: &Clock, oracle_config: &mut OracleConfig, price_oracle: &mut PriceOracle, supra_oracle_holder: &OracleHolder, pyth_price_info: &PriceInfoObject, switchboard_aggregator: &Aggregator, feed_address: address) { / + abort 0 / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "OracleUnavailable",
+        "update_single_price",
+        "update_single_price_v2",
+        "update_single_price_v3"
+      ],
+      "reason": "改动了代码（struct OracleUnavailable），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-fb0b1764f2",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/oracle_pro.move",
+      "audited_lines": "83-83",
+      "production_lines": "91-91",
+      "enclosing_symbol": "event or",
+      "diff_preview": "- let (primary_price, primary_updated_time) = get_price_from_adaptor(primary_oracle_provider_config, decimal, supra_oracle_holder, pyth_price_info); / + let (primary_price, primary_updated_time) = get_price_from_adaptor_v3(primary_oracle_provider_config, decimal, supra_oracle_holder, pyth_price_info, switchboard_aggregator);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "or"
+      ],
+      "reason": "改动了代码（event or），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-710d3efdb9",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/oracle_pro.move",
+      "audited_lines": "93-93",
+      "production_lines": "101-101",
+      "enclosing_symbol": "event or",
+      "diff_preview": "- (secondary_price, secondary_updated_time) = get_price_from_adaptor(secondary_source_config, decimal, supra_oracle_holder, pyth_price_info); / + (secondary_price, secondary_updated_time) = get_price_from_adaptor_v3(secondary_source_config, decimal, supra_oracle_holder, pyth_price_info, switchboard_aggregator);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "or"
+      ],
+      "reason": "改动了代码（event or），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-39161367ab",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/oracle_pro.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "176-181",
+      "enclosing_symbol": "event or",
+      "diff_preview": "+ #[allow(unused_variable)] / + public fun update_single_price(clock: &Clock, oracle_config: &mut OracleConfig, price_oracle: &mut PriceOracle, supra_oracle_holder: &OracleHolder, pyth_price_info: &PriceInfoObject, feed_address: address) { / + abort 0 / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "or",
+        "update_single_price"
+      ],
+      "reason": "新增代码（event or），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-3e9a4ace56",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/oracle_pro.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "183-192",
+      "enclosing_symbol": "fun get_price_from_adaptor",
+      "diff_preview": "+ abort 0 / + } / + #[allow(unused_variable)] / + public fun get_price_from_adaptor_v2(oracle_provider_config: &OracleProviderConfig, target_decimal: u8, supra_oracle_holder: &OracleHolder, pyth_price_info: &PriceInfoObject, switchboard_aggregator: &Aggregator): (u256, u64) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "get_price_from_adaptor",
+        "get_price_from_adaptor_v2",
+        "get_price_from_adaptor_v3"
+      ],
+      "reason": "新增代码（fun get_price_from_adaptor），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-1c09dae613",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/oracle_pro.move",
+      "audited_lines": "176-176",
+      "production_lines": "201-201",
+      "enclosing_symbol": "fun get_price_from_adaptor_v3",
+      "diff_preview": "- let pyth_pair_id = oracle::adaptor_pyth::get_identifier_to_vector(pyth_price_info); / + let pyth_pair_id = oracle::adaptor_pyth::get_identifier_to_vector_v2(pyth_price_info);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "get_price_from_adaptor_v3"
+      ],
+      "reason": "改动了代码（fun get_price_from_adaptor_v3），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-f0a4c2d9c5",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/oracle_pro.move",
+      "audited_lines": "178-178",
+      "production_lines": "203-210",
+      "enclosing_symbol": "fun get_price_from_adaptor_v3",
+      "diff_preview": "- let (price, timestamp) = oracle::adaptor_pyth::get_price_unsafe_to_target_decimal(pyth_price_info, target_decimal); / + let (price, timestamp) = oracle::adaptor_pyth::get_price_unsafe_to_target_decimal_v2(pyth_price_info, target_decimal); / + return (price, timestamp) / + }; / + if (provider == provider::switchboard_provider()) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "get_price_from_adaptor_v3"
+      ],
+      "reason": "改动了代码（fun get_price_from_adaptor_v3），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-cd3ae48105",
+      "report_id": "AR01",
+      "production_path": "oracle/sources/oracle_provider.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "56-60",
+      "enclosing_symbol": "fun switchboard_provider",
+      "diff_preview": "+ public fun switchboard_provider(): OracleProvider { / + OracleProvider { / + name: ascii::string(b\"SwitchboardOracleProvider\"), / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "switchboard_provider"
+      ],
+      "reason": "新增代码（fun switchboard_provider），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-5c798c4f2d",
+      "report_id": "AR01",
+      "production_path": "lending_core/sources/utils.move",
+      "audited_lines": "1-1",
+      "production_lines": "1-1",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "- module utils::utils { / + module lending_core::utils {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "lending_core"
+      ],
+      "reason": "改动了代码（module lending_core），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-2cc1360b79",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v2.move",
+      "audited_lines": "2-2",
+      "production_lines": "2-2",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- #[allow(unused_use)] / + #[allow(unused_use, lint(public_entry))]",
+      "semantic_change": "yes",
+      "identifiers": [
+        "incentive_v2"
+      ],
+      "reason": "改动了代码（未知），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-9f0672f447",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v2.move",
+      "audited_lines": "16-18",
+      "production_lines": "19-21",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "- use utils::utils; / - use math::ray_math; / - use math::safe_math; / + use lending_core::utils; / + use lending_core::ray_math; / + use lending_core::safe_math;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-343efd412a",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/constants.move",
+      "audited_lines": "14-14",
+      "production_lines": "14-14",
+      "enclosing_symbol": "fun version",
+      "diff_preview": "- public fun version(): u64 {13} / + public fun version(): u64 {16}",
+      "semantic_change": "yes",
+      "identifiers": [
+        "version"
+      ],
+      "reason": "改动了代码（fun version），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-7d0c0ad6ee",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "8-8",
+      "enclosing_symbol": "module is",
+      "diff_preview": "+ #[allow(unused_variable, lint(public_entry))]",
+      "semantic_change": "yes",
+      "identifiers": [
+        "is"
+      ],
+      "reason": "新增代码（module is），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-11d420ff70",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "20-20",
+      "production_lines": "24-26",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "- use math::ray_math::{Self}; / + use sui::dynamic_field::{Self}; / + use lending_core::ray_math::{Self};",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-05e6156892",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "33-33",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "+ use lending_core::event;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-b27d4dd24e",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "37-39",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "+ use lending_core::storage::StorageAdminCap; / + use sui_system::sui_system::{SuiSystemState};",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-9bcf3eba5c",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "167-189",
+      "enclosing_symbol": "struct AssetBorrowFeeRateUpdated",
+      "diff_preview": "+ struct AssetBorrowFeeRateUpdated has copy, drop { / + sender: address, / + asset_id: u8, / + user: address,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "AssetBorrowFeeRateUpdated",
+        "AssetBorrowFeeRateRemoved",
+        "BorrowFeeDeposited",
+        "ASSET_BORROW_FEES_KEY",
+        "USER_BORROW_FEES_KEY",
+        "MARKET_ID_KEY"
+      ],
+      "reason": "新增代码（struct AssetBorrowFeeRateUpdated），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-bd717856c1",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "171-171",
+      "production_lines": "204-210",
+      "enclosing_symbol": "fun create_reward_fund",
+      "diff_preview": "- public(friend) fun create_reward_fund<T>(ctx: &mut TxContext) { / + public(friend) fun create_reward_fund<T>(market_id: u64, ctx: &mut TxContext) { / + abort 0 / + } / + public(friend) fun create_reward_fund_with_market_id<T>(storage: &Storage, ctx: &mut TxContext) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_reward_fund",
+        "create_reward_fund_with_market_id"
+      ],
+      "reason": "改动了代码（fun create_reward_fund），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-c7760c852a",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "222-222",
+      "enclosing_symbol": "fun create_reward_fund_with_market_id",
+      "diff_preview": "+ dynamic_field::add(&mut fund.id, MARKET_ID_KEY {}, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_reward_fund_with_market_id"
+      ],
+      "reason": "新增代码（fun create_reward_fund_with_market_id），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-5322024c58",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "184-188",
+      "production_lines": "225-225",
+      "enclosing_symbol": "fun create_reward_fund_with_market_id",
+      "diff_preview": "- emit(RewardFundCreated{ / - sender: tx_context::sender(ctx), / - reward_fund_id: addr, / - coin_type: coin_type, / + event::emit_reward_fund_created(tx_context::sender(ctx), addr, coin_type, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_reward_fund_with_market_id"
+      ],
+      "reason": "改动了代码（fun create_reward_fund_with_market_id），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-1624ed8a6a",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "195-199",
+      "production_lines": "232-238",
+      "enclosing_symbol": "fun deposit_reward_fund",
+      "diff_preview": "- emit(RewardFundDeposited{ / - sender: tx_context::sender(ctx), / - reward_fund_id: object::uid_to_address(&reward_fund.id), / - amount: amount, / + let market_id = get_fund_market_id(reward_fund); / + event::emit_reward_fund_deposited( / + tx_context::sender(ctx), / + object::uid_to_address(&reward_fund.id),",
+      "semantic_change": "yes",
+      "identifiers": [
+        "deposit_reward_fund"
+      ],
+      "reason": "改动了代码（fun deposit_reward_fund），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-3a354e8f27",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "206-210",
+      "production_lines": "245-251",
+      "enclosing_symbol": "fun withdraw_reward_fund",
+      "diff_preview": "- emit(RewardFundWithdrawn{ / - sender: tx_context::sender(ctx), / - reward_fund_id: object::uid_to_address(&reward_fund.id), / - amount: amt, / + let market_id = get_fund_market_id(reward_fund); / + event::emit_reward_fund_withdrawn( / + tx_context::sender(ctx), / + object::uid_to_address(&reward_fund.id),",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw_reward_fund"
+      ],
+      "reason": "改动了代码（fun withdraw_reward_fund），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-2ce7618916",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "257-262",
+      "enclosing_symbol": "fun create_incentive_v3",
+      "diff_preview": "+ abort 0 / + } / + public(friend) fun create_incentive_v3_with_market_id(storage: &Storage, ctx: &mut TxContext) { / + storage::version_verification(storage);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_incentive_v3",
+        "create_incentive_v3_with_market_id"
+      ],
+      "reason": "新增代码（fun create_incentive_v3），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-d6b7e4a2a8",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "274-275",
+      "enclosing_symbol": "fun create_incentive_v3_with_market_id",
+      "diff_preview": "+ init_borrow_fee_fields(&mut i, ctx); / + dynamic_field::add(&mut i.id, MARKET_ID_KEY {}, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_incentive_v3_with_market_id"
+      ],
+      "reason": "新增代码（fun create_incentive_v3_with_market_id），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-7fc2b826f0",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "228-231",
+      "production_lines": "278-286",
+      "enclosing_symbol": "fun create_incentive_v3_with_market_id",
+      "diff_preview": "- emit(IncentiveCreated{ / - sender: tx_context::sender(ctx), / - incentive_id: addr, / - }) / + event::emit_incentive_created(tx_context::sender(ctx), addr, market_id) / + } / + public fun init_for_main_market(_: &StorageAdminCap, incentive: &mut Incentive) { / + dynamic_field::add(&mut incentive.id, MARKET_ID_KEY {}, 0u64);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_incentive_v3_with_market_id",
+        "init_for_main_market",
+        "init_fund_for_market"
+      ],
+      "reason": "改动了代码（fun create_incentive_v3_with_market_id），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-e1e460f4fc",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "291-291",
+      "enclosing_symbol": "fun create_pool",
+      "diff_preview": "+ verify_market_storage_incentive(storage, incentive);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_pool"
+      ],
+      "reason": "新增代码（fun create_pool），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-8e7f43aee2",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "252-257",
+      "production_lines": "308-309",
+      "enclosing_symbol": "fun create_pool",
+      "diff_preview": "- emit(AssetPoolCreated{ / - sender: tx_context::sender(ctx), / - asset_id: asset_id, / - asset_coin_type: coin_type, / + let market_id = storage::get_market_id(storage); / + event::emit_asset_pool_created(tx_context::sender(ctx), asset_id, coin_type, addr, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_pool"
+      ],
+      "reason": "改动了代码（fun create_pool），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-a139bfcb9c",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "289-295",
+      "production_lines": "341-342",
+      "enclosing_symbol": "fun create_rule",
+      "diff_preview": "- emit(RuleCreated{ / - sender: tx_context::sender(ctx), / - pool: coin_type, / - rule_id: addr, / + let market_id = get_market_id(incentive); / + event::emit_rule_created(tx_context::sender(ctx), coin_type, addr, option, reward_coin_type, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_rule"
+      ],
+      "reason": "改动了代码（fun create_rule），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-9f4aab9858",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "319-322",
+      "production_lines": "366-434",
+      "enclosing_symbol": "fun set_borrow_fee_rate",
+      "diff_preview": "- emit(BorrowFeeRateUpdated{ / - sender: tx_context::sender(ctx), / - rate: rate, / - }); / + let market_id = get_market_id(incentive); / + event::emit_borrow_fee_rate_updated(tx_context::sender(ctx), rate, market_id); / + } / + public(friend) fun init_borrow_fee_fields(incentive: &mut Incentive, ctx: &mut TxContext) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "set_borrow_fee_rate",
+        "init_borrow_fee_fields",
+        "set_asset_borrow_fee_rate",
+        "remove_asset_borrow_fee_rate",
+        "set_user_borrow_fee_rate",
+        "remove_user_borrow_fee_rate"
+      ],
+      "reason": "改动了代码（fun set_borrow_fee_rate），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-c5abdcec94",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "336-340",
+      "production_lines": "448-449",
+      "enclosing_symbol": "fun withdraw_borrow_fee",
+      "diff_preview": "- emit(BorrowFeeWithdrawn{ / - sender: tx_context::sender(ctx), / - coin_type: type_name::into_string(type_name), / - amount: amt, / + let market_id = get_market_id(incentive); / + event::emit_borrow_fee_withdrawn(tx_context::sender(ctx), type_name::into_string(type_name), amt, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw_borrow_fee"
+      ],
+      "reason": "改动了代码（fun withdraw_borrow_fee），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-48571d0949",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "345-345",
+      "production_lines": "454-454",
+      "enclosing_symbol": "fun deposit_borrow_fee",
+      "diff_preview": "- fun deposit_borrow_fee<T>(incentive: &mut Incentive, balance_mut: &mut Balance<T>, fee_amount: u64) { / + fun deposit_borrow_fee<T>(incentive: &mut Incentive, balance_mut: &mut Balance<T>, fee_amount: u64, sender: address) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "deposit_borrow_fee"
+      ],
+      "reason": "改动了代码（fun deposit_borrow_fee），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-50a4b01688",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "466-467",
+      "enclosing_symbol": "fun deposit_borrow_fee",
+      "diff_preview": "+ let market_id = get_market_id(incentive); / + event::emit_borrow_fee_deposited(sender, type_name::into_string(type_name), fee_amount, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "deposit_borrow_fee"
+      ],
+      "reason": "新增代码（fun deposit_borrow_fee），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-1b29f9af7c",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "364-368",
+      "production_lines": "476-477",
+      "enclosing_symbol": "fun set_enable_by_rule_id",
+      "diff_preview": "- emit(RewardStateUpdated{ / - sender: tx_context::sender(ctx), / - rule_id: rule_id, / - enable: enable, / + let market_id = get_market_id(incentive); / + event::emit_reward_state_updated(tx_context::sender(ctx), rule_id, enable, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "set_enable_by_rule_id"
+      ],
+      "reason": "改动了代码（fun set_enable_by_rule_id），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-b4bd408345",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "378-382",
+      "production_lines": "487-488",
+      "enclosing_symbol": "fun set_max_reward_rate_by_rule_id",
+      "diff_preview": "- emit(MaxRewardRateUpdated{ / - rule_id: rule_id, / - max_total_supply: max_total_supply, / - duration_ms: duration_ms, / + let market_id = get_market_id(incentive); / + event::emit_max_reward_rate_updated(rule_id, max_total_supply, duration_ms, market_id);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "set_max_reward_rate_by_rule_id"
+      ],
+      "reason": "改动了代码（fun set_max_reward_rate_by_rule_id），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-91d7de717a",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "495-496",
+      "enclosing_symbol": "fun set_reward_rate_by_rule_id",
+      "diff_preview": "+ verify_market_storage_incentive(storage, incentive); / + let market_id = get_market_id(incentive);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "set_reward_rate_by_rule_id"
+      ],
+      "reason": "新增代码（fun set_reward_rate_by_rule_id），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-5d758ef884",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "403-411",
+      "production_lines": "510-519",
+      "enclosing_symbol": "fun set_reward_rate_by_rule_id",
+      "diff_preview": "- emit(RewardRateUpdated{ / - sender: tx_context::sender(ctx), / - pool: coin_type, / - rule_id: rule_id, / + event::emit_reward_rate_updated( / + tx_context::sender(ctx), / + coin_type, / + rule_id,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "set_reward_rate_by_rule_id"
+      ],
+      "reason": "改动了代码（fun set_reward_rate_by_rule_id），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-d6112e1f49",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "525-526",
+      "enclosing_symbol": "fun base_claim_reward_by_rules",
+      "diff_preview": "+ verify_market_storage_incentive(storage, incentive); / + verify_market_incentive_funds(incentive, reward_fund);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "base_claim_reward_by_rules"
+      ],
+      "reason": "新增代码（fun base_claim_reward_by_rules），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-8292bd2b6d",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "432-438",
+      "production_lines": "542-550",
+      "enclosing_symbol": "fun base_claim_reward_by_rules",
+      "diff_preview": "- emit(RewardClaimed{ / - user: user, / - total_claimed: reward_balance_value, / - coin_type: type_name::into_string(type_name::get<RewardCoinType>()), / + let market_id = get_market_id(incentive); / + event::emit_reward_claimed( / + user, / + reward_balance_value,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "base_claim_reward_by_rules"
+      ],
+      "reason": "改动了代码（fun base_claim_reward_by_rules），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-d2b1dddc84",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "630-630",
+      "enclosing_symbol": "fun update_reward_state_by_asset",
+      "diff_preview": "+ verify_market_storage_incentive(storage, incentive);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "update_reward_state_by_asset"
+      ],
+      "reason": "新增代码（fun update_reward_state_by_asset），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-6731cb64cc",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "795-795",
+      "enclosing_symbol": "fun get_user_claimable_rewards",
+      "diff_preview": "+ verify_market_storage_incentive(storage, incentive);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "get_user_claimable_rewards"
+      ],
+      "reason": "新增代码（fun get_user_claimable_rewards），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-f7c8b79639",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "792-792",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun entry_deposit",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, asset, user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "entry_deposit"
+      ],
+      "reason": "删除代码（fun entry_deposit），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-b2e1377978",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "809-809",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun deposit_with_account_cap",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, asset, owner);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "deposit_with_account_cap"
+      ],
+      "reason": "删除代码（fun deposit_with_account_cap），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-ed21d5e8ee",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "827-827",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun entry_deposit_on_behalf_of_user",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, asset, user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "entry_deposit_on_behalf_of_user"
+      ],
+      "reason": "删除代码（fun entry_deposit_on_behalf_of_user），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-e7dd3427f8",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "845-845",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun entry_withdraw",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, asset, user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "entry_withdraw"
+      ],
+      "reason": "删除代码（fun entry_withdraw），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-ddab136147",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "960-980",
+      "enclosing_symbol": "fun entry_withdraw",
+      "diff_preview": "+ let _coin = coin::from_balance(_balance, ctx); / + transfer::public_transfer(_coin, user); / + } / + public entry fun entry_withdraw_v2<CoinType>(",
+      "semantic_change": "yes",
+      "identifiers": [
+        "entry_withdraw",
+        "entry_withdraw_v2"
+      ],
+      "reason": "新增代码（fun entry_withdraw），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-5a5b1d5963",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "865-865",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun withdraw_with_account_cap",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, asset, owner);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw_with_account_cap"
+      ],
+      "reason": "删除代码（fun withdraw_with_account_cap），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-df10208e16",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "1001-1020",
+      "enclosing_symbol": "fun withdraw_with_account_cap",
+      "diff_preview": "+ } / + public fun withdraw_with_account_cap_v2<CoinType>( / + clock: &Clock, / + oracle: &PriceOracle,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw_with_account_cap",
+        "withdraw_with_account_cap_v2"
+      ],
+      "reason": "新增代码（fun withdraw_with_account_cap），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-e73ef87600",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "883-883",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun withdraw",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, asset, user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw"
+      ],
+      "reason": "删除代码（fun withdraw），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-7da893bf1f",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "1039-1058",
+      "enclosing_symbol": "fun withdraw",
+      "diff_preview": "+ return _balance / + } / + public fun withdraw_v2<CoinType>( / + clock: &Clock,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw",
+        "withdraw_v2"
+      ],
+      "reason": "新增代码（fun withdraw），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-4777f7de0f",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "1066-1087",
+      "enclosing_symbol": "fun get_borrow_fee",
+      "diff_preview": "+ } else { / + 0 / + } / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "get_borrow_fee",
+        "get_borrow_fee_v2"
+      ],
+      "reason": "新增代码（fun get_borrow_fee），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-20741ae1d1",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "910-910",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun entry_borrow",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, asset, user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "entry_borrow"
+      ],
+      "reason": "删除代码（fun entry_borrow），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-8e0c807aa7",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "913-913",
+      "production_lines": "1108-1108",
+      "enclosing_symbol": "fun entry_borrow",
+      "diff_preview": "- let fee = get_borrow_fee(incentive_v3, amount); / + let fee = get_borrow_fee_v2(incentive_v3, user, asset, amount);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "entry_borrow"
+      ],
+      "reason": "改动了代码（fun entry_borrow），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-e2af1985cb",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "917-917",
+      "production_lines": "1112-1138",
+      "enclosing_symbol": "fun entry_borrow",
+      "diff_preview": "- deposit_borrow_fee(incentive_v3, &mut _balance, fee); / + deposit_borrow_fee(incentive_v3, &mut _balance, fee, user); / + let _coin = coin::from_balance(_balance, ctx); / + transfer::public_transfer(_coin, tx_context::sender(ctx)); / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "entry_borrow",
+        "entry_borrow_v2"
+      ],
+      "reason": "改动了代码（fun entry_borrow），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-978d72f685",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "932-932",
+      "production_lines": "1154-1154",
+      "enclosing_symbol": "fun borrow_with_account_cap",
+      "diff_preview": "- account_cap: &AccountCap, / + account_cap: &AccountCap",
+      "semantic_change": "yes",
+      "identifiers": [
+        "borrow_with_account_cap"
+      ],
+      "reason": "改动了代码（fun borrow_with_account_cap），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-dc26089b8d",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "935-935",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun borrow_with_account_cap",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, asset, owner);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "borrow_with_account_cap"
+      ],
+      "reason": "删除代码（fun borrow_with_account_cap），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-735f30c6d9",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "938-938",
+      "production_lines": "1159-1159",
+      "enclosing_symbol": "fun borrow_with_account_cap",
+      "diff_preview": "- let fee = get_borrow_fee(incentive_v3, amount); / + let fee = get_borrow_fee_v2(incentive_v3, owner, asset, amount);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "borrow_with_account_cap"
+      ],
+      "reason": "改动了代码（fun borrow_with_account_cap），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-89a0f774c0",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "942-942",
+      "production_lines": "1163-1189",
+      "enclosing_symbol": "fun borrow_with_account_cap",
+      "diff_preview": "- deposit_borrow_fee(incentive_v3, &mut _balance, fee); / + deposit_borrow_fee(incentive_v3, &mut _balance, fee, owner); / + _balance / + } / + public fun borrow_with_account_cap_v2<CoinType>(",
+      "semantic_change": "yes",
+      "identifiers": [
+        "borrow_with_account_cap",
+        "borrow_with_account_cap_v2"
+      ],
+      "reason": "改动了代码（fun borrow_with_account_cap），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-02ab9dcc7e",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "959-959",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun borrow",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, asset, user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "borrow"
+      ],
+      "reason": "删除代码（fun borrow），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-f070e5956a",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "962-962",
+      "production_lines": "1209-1209",
+      "enclosing_symbol": "fun borrow",
+      "diff_preview": "- let fee = get_borrow_fee(incentive_v3, amount); / + let fee = get_borrow_fee_v2(incentive_v3, user, asset, amount);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "borrow"
+      ],
+      "reason": "改动了代码（fun borrow），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-cd22d44729",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "966-966",
+      "production_lines": "1213-1238",
+      "enclosing_symbol": "fun borrow",
+      "diff_preview": "- deposit_borrow_fee(incentive_v3, &mut _balance, fee); / + deposit_borrow_fee(incentive_v3, &mut _balance, fee, user); / + _balance / + } / + public fun borrow_v2<CoinType>(",
+      "semantic_change": "yes",
+      "identifiers": [
+        "borrow",
+        "borrow_v2"
+      ],
+      "reason": "改动了代码（fun borrow），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-c32f3f2c26",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "984-984",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun entry_repay",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, asset, tx_context::sender(ctx));",
+      "semantic_change": "yes",
+      "identifiers": [
+        "entry_repay"
+      ],
+      "reason": "删除代码（fun entry_repay），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-5bfcf141f8",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "1009-1009",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun repay_with_account_cap",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, asset, owner);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "repay_with_account_cap"
+      ],
+      "reason": "删除代码（fun repay_with_account_cap），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-acf1aad6f6",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "1029-1029",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun entry_repay_on_behalf_of_user",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, asset, user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "entry_repay_on_behalf_of_user"
+      ],
+      "reason": "删除代码（fun entry_repay_on_behalf_of_user），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-d7287b89a3",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "1055-1055",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun repay",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, asset, user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "repay"
+      ],
+      "reason": "删除代码（fun repay），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-9579e890f9",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "1077-1078",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun entry_liquidation",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, collateral_asset, @0x0); / - incentive_v2::update_reward_all(clock, incentive_v2, storage, debt_asset, @0x0);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "entry_liquidation"
+      ],
+      "reason": "删除代码（fun entry_liquidation），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-af8f8fe332",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "1360-1413",
+      "enclosing_symbol": "fun entry_liquidation",
+      "diff_preview": "+ ctx / + ); / + let _excess_value = balance::value(&_excess_balance); / + if (_excess_value > 0) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "entry_liquidation",
+        "entry_liquidation_v2"
+      ],
+      "reason": "新增代码（fun entry_liquidation），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-d0a89dcdbc",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "1130-1131",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun liquidation",
+      "diff_preview": "- incentive_v2::update_reward_all(clock, incentive_v2, storage, collateral_asset, @0x0); / - incentive_v2::update_reward_all(clock, incentive_v2, storage, debt_asset, @0x0);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "liquidation"
+      ],
+      "reason": "删除代码（fun liquidation），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-3641ad5486",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "1464-1497",
+      "enclosing_symbol": "fun liquidation",
+      "diff_preview": "+ ctx / + ) / + } / + public fun liquidation_v2<DebtCoinType, CollateralCoinType>(",
+      "semantic_change": "yes",
+      "identifiers": [
+        "liquidation",
+        "liquidation_v2"
+      ],
+      "reason": "新增代码（fun liquidation），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-d395489edb",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "1500-1515",
+      "enclosing_symbol": "fun liquidation_v2",
+      "diff_preview": "+ } / + public fun get_market_id(incentive_v3: &Incentive): u64 { / + *dynamic_field::borrow<MARKET_ID_KEY, u64>(&incentive_v3.id, MARKET_ID_KEY {}) / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "liquidation_v2",
+        "get_market_id",
+        "get_fund_market_id",
+        "verify_market_storage_incentive",
+        "verify_market_incentive_funds"
+      ],
+      "reason": "新增代码（fun liquidation_v2），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-f8ab74211f",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "1575-1579",
+      "enclosing_symbol": "fun get_borrow_fee_v2_for_testing",
+      "diff_preview": "+ public fun get_borrow_fee_v2_for_testing(incentive_v3: &mut Incentive, user: address, asset_id: u8, amount: u64): u64 { / + get_borrow_fee_v2(incentive_v3, user, asset_id, amount) / + } / + #[test_only]",
+      "semantic_change": "yes",
+      "identifiers": [
+        "get_borrow_fee_v2_for_testing"
+      ],
+      "reason": "新增代码（fun get_borrow_fee_v2_for_testing），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-e174ab4c38",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/incentive_v3.move",
+      "audited_lines": "1236-1236",
+      "production_lines": "1609-1624",
+      "enclosing_symbol": "fun init_for_testing",
+      "diff_preview": "- create_incentive_v3(ctx) / + let id = object::new(ctx); / + let addr = object::uid_to_address(&id); / + let i = Incentive { / + id,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "init_for_testing"
+      ],
+      "reason": "改动了代码（fun init_for_testing），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-3553706bb8",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/error.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "13-13",
+      "enclosing_symbol": "fun invalid_function_call",
+      "diff_preview": "+ public fun invalid_function_call(): u64 {1508}",
+      "semantic_change": "yes",
+      "identifiers": [
+        "invalid_function_call"
+      ],
+      "reason": "新增代码（fun invalid_function_call），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-1910e65afb",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/error.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "22-22",
+      "enclosing_symbol": "fun not_liquidatable",
+      "diff_preview": "+ public fun not_liquidatable(): u64 {1607}",
+      "semantic_change": "yes",
+      "identifiers": [
+        "not_liquidatable"
+      ],
+      "reason": "新增代码（fun not_liquidatable），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-ee34f7ee0f",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/error.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "42-47",
+      "enclosing_symbol": "fun duplicate_emode",
+      "diff_preview": "+ public fun duplicate_emode(): u64 {3000} / + public fun ineligible_for_emode(): u64 {3001} / + public fun not_in_emode(): u64 {3002} / + public fun emode_is_not_active(): u64 {3003}",
+      "semantic_change": "yes",
+      "identifiers": [
+        "duplicate_emode",
+        "ineligible_for_emode",
+        "not_in_emode",
+        "emode_is_not_active",
+        "unmatched_market_id"
+      ],
+      "reason": "新增代码（fun duplicate_emode），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-7300716353",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/manage.move",
+      "audited_lines": "3-3",
+      "production_lines": "3-3",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "- use sui::object; / + use sui::object::{Self, UID};",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-6966fb0eb4",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/manage.move",
+      "audited_lines": "13-13",
+      "production_lines": "12-12",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "- use lending_core::storage::{StorageAdminCap}; / + use lending_core::storage::{StorageAdminCap, OwnerCap as StorageOwnerCap};",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只改了 use 导入语句，不改变执行逻辑；调用处的变化另行判断"
+    },
+    {
+      "change_id": "CH-bee6bdcc1f",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/manage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "16-22",
+      "enclosing_symbol": "module lending_core",
+      "diff_preview": "+ use lending_core::storage::EmodeAsset; / + struct BorrowFeeCap has key, store { / + id: UID, / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "BorrowFeeCap"
+      ],
+      "reason": "新增代码（module lending_core），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-a4015ce9c3",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/manage.move",
+      "audited_lines": "19-19",
+      "production_lines": "24-28",
+      "enclosing_symbol": "fun create_flash_loan_config",
+      "diff_preview": "- flash_loan::create_config(ctx) / + abort 0; / + } / + public fun create_flash_loan_config_with_storage(_: &StorageAdminCap, storage: &Storage, ctx: &mut TxContext) { / + flash_loan::create_config_with_market_id(storage, ctx)",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_flash_loan_config",
+        "create_flash_loan_config_with_storage"
+      ],
+      "reason": "改动了代码（fun create_flash_loan_config），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-dd620cd675",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/manage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "45-46",
+      "enclosing_symbol": "fun create_flash_loan_asset",
+      "diff_preview": "+ assert!(flash_loan::get_market_id(config) == storage::get_market_id(storage), error::unmatched_market_id()); / + assert!(storage::get_market_id(storage) == pool::get_market_id(pool), error::unmatched_market_id());",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_flash_loan_asset"
+      ],
+      "reason": "新增代码（fun create_flash_loan_asset），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-ba983d7ff5",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/manage.move",
+      "audited_lines": "101-101",
+      "production_lines": "112-116",
+      "enclosing_symbol": "fun create_incentive_v3_reward_fund",
+      "diff_preview": "- incentive_v3::create_reward_fund<T>(ctx) / + abort 0; / + } / + public fun create_incentive_v3_reward_fund_with_storage<T>(_: &IncentiveOwnerCap, storage: &Storage, ctx: &mut TxContext) { / + incentive_v3::create_reward_fund_with_market_id<T>(storage, ctx)",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_incentive_v3_reward_fund",
+        "create_incentive_v3_reward_fund_with_storage"
+      ],
+      "reason": "改动了代码（fun create_incentive_v3_reward_fund），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-54ebdf794b",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/manage.move",
+      "audited_lines": "121-121",
+      "production_lines": "136-140",
+      "enclosing_symbol": "fun create_incentive_v3",
+      "diff_preview": "- incentive_v3::create_incentive_v3(ctx) / + abort 0; / + } / + public fun create_incentive_v3_with_storage(_: &IncentiveOwnerCap, storage: &Storage, ctx: &mut TxContext) { / + incentive_v3::create_incentive_v3_with_market_id(storage, ctx)",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_incentive_v3",
+        "create_incentive_v3_with_storage"
+      ],
+      "reason": "改动了代码（fun create_incentive_v3），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-7c1dfd0ac8",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/manage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "172-174",
+      "enclosing_symbol": "fun init_fields_batch",
+      "diff_preview": "+ public fun init_fields_batch(_: &StorageOwnerCap, storage: &mut Storage, incentive: &mut IncentiveV3, ctx: &mut TxContext) { / + incentive_v3::init_borrow_fee_fields(incentive, ctx); / + storage::init_protected_liquidation_fields(storage, ctx)",
+      "semantic_change": "yes",
+      "identifiers": [
+        "init_fields_batch"
+      ],
+      "reason": "新增代码（fun init_fields_batch），按「拿不准填 yes」处理"
+    },
+    {
+      "change_id": "CH-f6cabe5ccc",
+      "report_id": "AR02",
+      "production_path": "lending_core/sources/manage.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "177-245",
+      "enclosing_symbol": "fun mint_borrow_fee_cap",
+      "diff_preview": "+ public fun mint_borrow_fee_cap(_: &StorageAdminCap, recipient: address, ctx: &mut TxContext) { / + transfer::public_transfer(BorrowFeeCap {id: object::new(ctx)}, recipient); / + } / + public fun set_borrow_fee_rate(_: &BorrowFeeCap, incentive: &mut IncentiveV3, rate: u64, ctx: &mut TxContext) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "mint_borrow_fee_cap",
+        "set_borrow_fee_rate",
+        "set_asset_borrow_fee_rate",
+        "set_user_borrow_fee_rate",
+        "remove_incentive_v3_asset_borrow_fee_rate",
+        "remove_incentive_v3_user_borrow_fee_rate",
+        "set_designated_liquidators",
+        "set_protected_liquidation_users",
+        "create_emode_asset",
+        "create_emode_pair",
+        "set_emode_config_active",
+        "set_emode_asset_lt",
+        "set_emode_asset_ltv",
+        "set_emode_asset_liquidation_bonus",
+        "create_new_market",
+        "set_borrow_weight",
+        "remove_borrow_weight"
+      ],
+      "reason": "新增代码（fun mint_borrow_fee_cap），按「拿不准填 yes」处理"
+    }
+  ]
+}

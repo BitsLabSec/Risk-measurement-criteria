@@ -1,0 +1,122 @@
+{
+  "items": [
+    {
+      "item_id": "I1",
+      "status": "conform",
+      "reason": "https://frax.com/lend and https://docs.frax.finance/fraxlend resolve cleanly and identify Fraxlend under Frax Finance.",
+      "evidence": [
+        "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-I1"
+      ]
+    },
+    {
+      "item_id": "I2",
+      "status": "conform",
+      "reason": "DefiLlama and Frax Finance documentation corroborate @fraxfinance.",
+      "evidence": [
+        "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-I2"
+      ]
+    },
+    {
+      "item_id": "I3",
+      "status": "conform",
+      "reason": "Official Frax Finance channels verified via CoinGecko: Telegram (https://t.me/fraxfinance) and Discord (https://discord.gg/MTZu6Hf57d).",
+      "evidence": [
+        "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-I3"
+      ]
+    },
+    {
+      "item_id": "S1",
+      "status": "partial",
+      "reason": "https://docs.frax.finance/other/audits publishes Nov 2022 Trail of Bits Fraxlend & Fraxferry PDF, Jan 2023 Trail of Bits Fraxlend & veFPIS, Oct 2023 Trail of Bits Frax Oracles PDF, Code4rena Aug 2022 Fraxlend contest, and parent Frax Mar 2025 Fraxtal North Star PDF; however, latest Fraxlend-specific audit exceeds 540 days relative to 2026-11-24 -> Partial (STALE_AUDIT).",
+      "evidence": [
+        "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-S1"
+      ]
+    },
+    {
+      "item_id": "S2",
+      "status": "conform",
+      "reason": "Live-verified official Frax Finance smart-contract bug bounty at https://docs.frax.finance/smart-contracts/bug-bounty: up to $10,000,000 (lower of 10% of possible exploit or $10M paid in liquid FRAX+FXS, max 5-day turnaround), explicitly naming Fraxlend.",
+      "evidence": [
+        "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-S2"
+      ]
+    },
+    {
+      "item_id": "S3",
+      "status": "conform",
+      "reason": "DefiLlama Hacks lookup completed on 2026-11-24T05:18:24Z; 0 direct Fraxlend exploit records matched (lookup completion only, not a guarantee of zero incidents).",
+      "evidence": [
+        "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-S3"
+      ]
+    },
+    {
+      "item_id": "S4",
+      "status": "conform",
+      "reason": "Founders Sam Kazemian (Founder & CEO, https://en.wikipedia.org/wiki/Sam_Kazemian), Travis Moore (Co-founder & CTO), and Jason Huan (Co-founder) corroborated across Frax Finance documentation and Wikipedia.",
+      "evidence": [
+        "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-S4"
+      ]
+    },
+    {
+      "item_id": "S5",
+      "status": "conform",
+      "reason": "Institutional backers Dragonfly Capital, Electric Capital, Robot Ventures, Mechanism Capital, and ParaFi Capital corroborated across public funding disclosures.",
+      "evidence": [
+        "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-S5"
+      ]
+    },
+    {
+      "item_id": "M1",
+      "status": "conform",
+      "reason": "DefiLlama fraxlend TVL = $28,290,918 across Ethereum, Arbitrum, and Fraxtal as of 2026-11-24T05:18:24Z.",
+      "evidence": [
+        "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-M1"
+      ]
+    },
+    {
+      "item_id": "M2",
+      "status": "conform",
+      "reason": "CoinGecko frax-share (Frax, prev. FXS) price $0.197998 and market cap $22,803,307 as of 2026-11-24.",
+      "evidence": [
+        "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-M2"
+      ]
+    },
+    {
+      "item_id": "M3",
+      "status": "conform",
+      "reason": "DexScreener Ethereum mainnet Curve USDe/FRAX (0x5dc1BF6f1e983C0b21EfB003c105133736fA0743, liquidity $26,069,565.24) and Uniswap WFRAX/FXS ($200,707.41).",
+      "evidence": [
+        "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-M3"
+      ]
+    },
+    {
+      "item_id": "G1",
+      "status": "conform",
+      "reason": "Verified Snapshot space frax.eth (Frax, 521 proposals; latest '[FIP-451] Add Royco SLP to sfrxUSD Strategies').",
+      "evidence": [
+        "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-G1"
+      ]
+    },
+    {
+      "item_id": "A1",
+      "status": "conform",
+      "reason": "47 public hosts under frax.com (including app.frax.com, api.frax.com) corroborated via CT / passive DNS on 2026-11-24.",
+      "evidence": [
+        "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-A1"
+      ]
+    },
+    {
+      "item_id": "A2",
+      "status": "conform",
+      "reason": "Official repositories verified: github.com/FraxFinance/fraxlend (52 stars) and github.com/fraxfinance/frax-solidity.",
+      "evidence": [
+        "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-A2"
+      ]
+    }
+  ],
+  "operator_flags": [
+    {
+      "code": "STALE_AUDIT",
+      "detail": "Latest located Fraxlend-specific audit review (>540 days old relative to 2026-11-24; Frax Oracles ToB review is Oct 2023 and Fraxlend V1 ToB reviews are Nov 2022 / Jan 2023)."
+    }
+  ]
+}

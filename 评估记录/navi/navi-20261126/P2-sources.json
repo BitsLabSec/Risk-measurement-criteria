@@ -17,10 +17,13 @@
       "excluded_globs": [
         "**/tests/**"
       ],
-      "verify_method": "not_verified",
-      "verify_result": "not_verified",
+      "verify_method": "rebuild_and_compare",
+      "verify_result": "match",
       "verify_evidence": [
-        "https://github.com/naviprotocol/navi-smart-contracts/blob/db60087a454c84279c285bbd29c8e0e2543e1c07/lending_core/Published.toml"
+        "cmd:python3 工作流/scripts/sui_read.py 评估记录/navi/navi-20261126 bytecode-compare 工作流/.src-cache/navi-smart-contracts@db60087a454c/lending_core --package 0x512f28261c1a293f49416d8885b8d5d32bde6dd68a99a0be36fe42b248e6833a --version 26 --at 349261112",
+        "file:证据/raw/bytecode-lending_core-v26.json",
+        "cmd:python3 工作流/scripts/sui_read.py 评估记录/navi/navi-20261126 bytecode-compare 工作流/.src-cache/navi-smart-contracts@db60087a454c/oracle --package 0x4837ae94425107554c8847721cf9954c1ad8e10520433b9e37dc11c507148bea --version 5 --at 349261112",
+        "file:证据/raw/bytecode-oracle-v5.json"
       ]
     }
   ]

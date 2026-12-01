@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-26T06:16:53Z",
+  "generatedAt": "2026-11-30T06:31:50Z",
   "assessments": [
     {
       "assessmentId": "navi-20261126",
@@ -9,23 +9,31 @@
       "reason": "first",
       "dimensions": {
         "code_security": {
-          "status": "not_assessed",
-          "score": null
+          "status": "rated",
+          "score": 67.09
         },
         "onchain": {
           "status": "rated",
           "score": 62.0
         },
         "business_security": {
-          "status": "not_assessed",
-          "score": null
+          "status": "rated",
+          "score": 37.5
         },
         "intelligence": {
-          "status": "not_assessed",
-          "score": null
+          "status": "rated",
+          "score": 92.86
         }
       },
       "snapshots": [
+        {
+          "dimension": "code_security",
+          "purpose": "部署基线：代码安全评估的是这个时点实际执行的代码",
+          "chainId": "sui:mainnet",
+          "blockOrCheckpoint": "349261112",
+          "hash": "5cBnTTqw39GFNPrxEdMALAVKq7aGUC5Tz2tT4Sg9VhV2",
+          "timeUtc": "2026-11-26T02:15:08.135Z"
+        },
         {
           "dimension": "onchain",
           "purpose": "链上快照：权限、参数、资金都按这个时点读取",
@@ -36,9 +44,11 @@
         }
       ],
       "ruleVersions": {
-        "skeleton": "1.1",
-        "codeSecurity": null,
+        "skeleton": "1.2",
+        "codeSecurity": "1.1",
         "onchain": "1.1",
+        "businessSecurity": "0.7",
+        "intelligence": "0.1",
         "workflow": "1.0",
         "specialties": {
           "lending": "1.2"

@@ -1,0 +1,25 @@
+{
+  "a1_multi_firm": "yes",
+  "a1_evidence": "核心文件 lending.move、logic.move、storage.move、pool.move 由 OtterSec（AR01，全量）和 MoveBit（AR03，E-Mode 增量）分别审计；oracle_pro.move 由 OtterSec（AR01）和 MoveBit（AR03、AR04）审计",
+  "a1_report_ids": [
+    "AR01",
+    "AR03",
+    "AR04"
+  ],
+  "a2_incremental_review": "yes",
+  "a2_evidence": "升级都有增量审计：v24 的 E-Mode 升级（MoveBit AR03）；v26 的 Pyth Pro 预言机迁移（MoveBit AR04）",
+  "a2_report_ids": [
+    "AR03",
+    "AR04"
+  ],
+  "a3_formal_verification": "yes",
+  "a3_evidence": "Asymptotic 用 Sui Prover 验证 v26 的借贷核心、算术内核、预言机和 E-Mode，500+ 条规格（AR05）；函数级覆盖区间未映射，不计入覆盖分",
+  "a3_report_ids": [
+    "AR05"
+  ],
+  "b1_observations": [],
+  "b1_human_decision": "not_applicable",
+  "b1_human_reviewer": "无",
+  "b3_unaudited_cross_module": "no",
+  "b3_evidence": "无"
+}

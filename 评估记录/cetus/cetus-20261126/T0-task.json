@@ -4,7 +4,9 @@
   "reason": "first",
   "project": "Cetus Protocol",
   "dimensions": [
-    "onchain"
+    "onchain",
+    "business_security",
+    "intelligence"
   ],
   "chains": [
     {

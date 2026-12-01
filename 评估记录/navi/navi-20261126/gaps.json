@@ -6,8 +6,68 @@
       "object_ids": [
         "S01"
       ],
-      "missing": "未做字节码级源码核验（sui client verify-source），只核对了 Published.toml 与链上版本号一致",
-      "searched": "仓库 Published.toml；UpgradeCap 的 package 和 version",
+      "missing": "lending_core 21 个模块中 10 个与链上 v26 只差 use 声明（模块句柄表）顺序，按 P2 卡的规则算一致；oracle 14 个模块逐字节一致。未做 sui client verify-source：它对升级过的包会拿原始包地址比对，--verify-deps 也会因链上依赖已升级而失败",
+      "searched": "file:证据/raw/bytecode-lending_core-v26.json；file:证据/raw/bytecode-oracle-v5.json",
+      "blocks_denominator": false
+    },
+    {
+      "id": "G02",
+      "step": "C2",
+      "object_ids": [
+        "AR01",
+        "AR02"
+      ],
+      "missing": "报告写的受审 commit（6ae8e49、d46b85f、dd8d847）在 NAVI 私有仓库 naviprotocol/protocol，公开仓库没有。受审版本改按包版本登记：依据是项目方 audits/README 的版本对应表和公开仓库 Move.mainnet.toml 的 published-at，未经审计方确认",
+      "searched": "报告 Scope 页；audits/README.md；公开仓库全部提交的 Published.toml／Move.mainnet.toml；MoveBit 文件 SHA-1 与公开历史逐一比对",
+      "blocks_denominator": false
+    },
+    {
+      "id": "G03",
+      "step": "C2",
+      "object_ids": [
+        "AR03"
+      ],
+      "missing": "E-Mode 增量审计（MoveBit 2026）只审 2954d3b→bc86742 的差异，两个 commit 都在私有仓库；lending_core 8 个受审文件与公开历史任何版本都不一致，差异区间无法还原，本轮不计覆盖",
+      "searched": "报告第 2–3 页；文件 SHA-1 与公开仓库全部提交比对",
+      "blocks_denominator": false
+    },
+    {
+      "id": "G04",
+      "step": "C2",
+      "object_ids": [
+        "AR04"
+      ],
+      "missing": "Pyth Pro 增量审计只审 PR #47；PR 差异在私有仓库，只审区间用公开 v24（8e8e0e4）→v26（b592ccf）在 5 个受审文件中的改动区间代替，需人工确认两者一致",
+      "searched": "报告第 2–3 页；5 个文件 SHA-1 与公开 b592ccf、db60087 一致",
+      "blocks_denominator": false
+    },
+    {
+      "id": "G05",
+      "step": "C2",
+      "object_ids": [
+        "AR05"
+      ],
+      "missing": "Asymptotic 形式化验证（v26）只计被验证函数，函数级区间未映射，本轮不计覆盖；报告证明的两处缺陷已登记为发现",
+      "searched": "报告全文（PDF 文本层断字严重）",
+      "blocks_denominator": false
+    },
+    {
+      "id": "G06",
+      "step": "C2",
+      "object_ids": [],
+      "missing": "未登记的报告：OtterSec 2025 Pool 增量（v23，范围只写功能，没有文件表）；Veridise 2026 E-Mode 增量（只审 2954d3b 之后的差异，私有仓库）；MoveBit 2023、OtterSec 2023、Veridise 2024、OtterSec 2024、Veridise 2024 Oracle（lending_core v1／v14／v16、oracle v1／v3，公开仓库从 2025-10 起，v22 之前的版本没有公开源码；Veridise Oracle 2024 的 oracle v3 与 AR01 同版本，不增加覆盖）；Salus 2023 是渗透测试，不属代码审计",
+      "searched": "audits/ 目录全部 13 份 PDF；公开仓库提交历史",
+      "blocks_denominator": false
+    },
+    {
+      "id": "G07",
+      "step": "P1",
+      "object_ids": [
+        "I01",
+        "I02"
+      ],
+      "missing": "快照之后两个包都已升级：oracle v6（0xaada…39b5）在 2026-11-26T02:51:01Z（检查点 349269964）发布，lending_core v27（0xb3e3…0089）在 03:01:06Z（检查点 349272450）发布，分别比快照（检查点 349261112，02:15:08Z）晚 36 和 46 分钟。v27 新增坏账处理（constants 新增 bad_debt_max_collateral_value、bad_debt_max_socialize_ratio、bad_debt_min_supply_index 等），公开仓库没有 v27、v6 的源码，也没有对应审计。本次结果按快照时点成立；按有效期规则（合约升级即失效），需要针对新版本重评",
+      "searched": "file:证据/raw/bytecode-lending_core-v26.json 与 bytecode-oracle-v5.json 的 newer_versions；file:证据/raw/lending_core-v27-modules.json",
       "blocks_denominator": false
     }
   ]

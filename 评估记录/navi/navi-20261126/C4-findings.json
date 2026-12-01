@@ -1,0 +1,383 @@
+{
+  "findings": [
+    {
+      "report_id": "AR01",
+      "finding_id": "OS-NVP-ADV-00",
+      "title": "Inaccurate Withdrawal Due to Truncated Normalization",
+      "severity": "high",
+      "assessor_severity": "same",
+      "assessor_severity_reason": "无",
+      "production_applicable": "unknown",
+      "applicability_evidence": "未逐行核对生产代码；修复提交在私有仓库，无法对照（不参与封顶，单独列出）",
+      "applicability_refs": [
+        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Full_Audit_OtterSec_2025.pdf"
+      ],
+      "fix_status": "fixed_and_reviewed",
+      "fix_evidence": "报告标 Resolved，修复提交 bf485b5（私有仓库），由 OtterSec 复核",
+      "fix_refs": [
+        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Full_Audit_OtterSec_2025.pdf"
+      ],
+      "centralization_only": false,
+      "root_cause_group": "无"
+    },
+    {
+      "report_id": "AR01",
+      "finding_id": "OS-NVP-ADV-01",
+      "title": "Inconsistent Handling of Residual Balance",
+      "severity": "high",
+      "assessor_severity": "same",
+      "assessor_severity_reason": "无",
+      "production_applicable": "unknown",
+      "applicability_evidence": "未逐行核对生产代码；修复提交在私有仓库，无法对照（不参与封顶，单独列出）",
+      "applicability_refs": [
+        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Full_Audit_OtterSec_2025.pdf"
+      ],
+      "fix_status": "fixed_and_reviewed",
+      "fix_evidence": "报告标 Resolved，修复提交 044f386、6af978f、7d0182f（私有仓库），由 OtterSec 复核",
+      "fix_refs": [
+        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Full_Audit_OtterSec_2025.pdf"
+      ],
+      "centralization_only": false,
+      "root_cause_group": "无"
+    },
+    {
+      "report_id": "AR01",
+      "finding_id": "OS-NVP-ADV-02",
+      "title": "Rounding Discrepancy During Withdrawal",
+      "severity": "low",
+      "assessor_severity": "same",
+      "assessor_severity_reason": "无",
+      "production_applicable": "unknown",
+      "applicability_evidence": "未逐行核对生产代码；修复提交在私有仓库，无法对照（不参与封顶，单独列出）",
+      "applicability_refs": [
+        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Full_Audit_OtterSec_2025.pdf"
+      ],
+      "fix_status": "fixed_and_reviewed",
+      "fix_evidence": "报告标 Resolved，修复提交 ee8c0b2（私有仓库），由 OtterSec 复核",
+      "fix_refs": [
+        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Full_Audit_OtterSec_2025.pdf"
+      ],
+      "centralization_only": false,
+      "root_cause_group": "无"
+    },
+    {
+      "report_id": "AR01",
+      "finding_id": "OS-NVP-ADV-03",
+      "title": "Improper Validation Logic During Oracle Configuration",
+      "severity": "low",
+      "assessor_severity": "same",
+      "assessor_severity_reason": "无",
+      "production_applicable": "unknown",
+      "applicability_evidence": "未逐行核对生产代码；修复提交在私有仓库，无法对照（不参与封顶，单独列出）",
+      "applicability_refs": [
+        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Full_Audit_OtterSec_2025.pdf"
+      ],
+      "fix_status": "fixed_and_reviewed",
+      "fix_evidence": "报告标 Resolved，修复提交 d6a6ad7（私有仓库），由 OtterSec 复核",
+      "fix_refs": [
+        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Full_Audit_OtterSec_2025.pdf"
+      ],
+      "centralization_only": false,
+      "root_cause_group": "无"
+    },
+    {
+      "report_id": "AR01",
+      "finding_id": "OS-NVP-SUG-00",
+      "title": "Code Maturity",
+      "severity": "informational",
+      "assessor_severity": "same",
+      "assessor_severity_reason": "无",
+      "production_applicable": "unknown",
+      "applicability_evidence": "未逐行核对生产代码；修复提交在私有仓库，无法对照（不参与封顶，单独列出）",
+      "applicability_refs": [
+        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Full_Audit_OtterSec_2025.pdf"
+      ],
+      "fix_status": "not_fixed",
+      "fix_evidence": "报告未写修复状态，按未修复登记（informational 不参与封顶）",
+      "fix_refs": [],
+      "centralization_only": false,
+      "root_cause_group": "无"
+    },
+    {
+      "report_id": "AR01",
+      "finding_id": "OS-NVP-SUG-01",
+      "title": "Missing Validation Logic",
+      "severity": "informational",
+      "assessor_severity": "same",
+      "assessor_severity_reason": "无",
+      "production_applicable": "unknown",
+      "applicability_evidence": "未逐行核对生产代码；修复提交在私有仓库，无法对照（不参与封顶，单独列出）",
+      "applicability_refs": [
+        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Full_Audit_OtterSec_2025.pdf"
+      ],
+      "fix_status": "not_fixed",
+      "fix_evidence": "报告未写修复状态，按未修复登记（informational 不参与封顶）",
+      "fix_refs": [],
+      "centralization_only": false,
+      "root_cause_group": "无"
+    },
+    {
+      "report_id": "AR01",
+      "finding_id": "OS-NVP-SUG-02",
+      "title": "Additional Safety Checks",
+      "severity": "informational",
+      "assessor_severity": "same",
+      "assessor_severity_reason": "无",
+      "production_applicable": "unknown",
+      "applicability_evidence": "未逐行核对生产代码；修复提交在私有仓库，无法对照（不参与封顶，单独列出）",
+      "applicability_refs": [
+        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Full_Audit_OtterSec_2025.pdf"
+      ],
+      "fix_status": "not_fixed",
+      "fix_evidence": "报告未写修复状态，按未修复登记（informational 不参与封顶）",
+      "fix_refs": [],
+      "centralization_only": false,
+      "root_cause_group": "无"
+    },
+    {
+      "report_id": "AR02",
+      "finding_id": "IV3-1",
+      "title": "Centralization Risk",
+      "severity": "medium",
+      "assessor_severity": "same",
+      "assessor_severity_reason": "无",
+      "production_applicable": "unknown",
+      "applicability_evidence": "未逐行核对生产代码；修复提交在私有仓库，无法对照（不参与封顶，单独列出）",
+      "applicability_refs": [
+        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Incentive_Increment_Audit_Movebit_2025.pdf"
+      ],
+      "fix_status": "fixed_and_reviewed",
+      "fix_evidence": "报告标 Fixed（MoveBit 复核）",
+      "fix_refs": [
+        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Incentive_Increment_Audit_Movebit_2025.pdf"
+      ],
+      "centralization_only": true,
+      "root_cause_group": "无"
+    },
+    {
+      "report_id": "AR02",
+      "finding_id": "IV3-2",
+      "title": "Unnecessary mut Parameter",
+      "severity": "low",
+      "assessor_severity": "same",
+      "assessor_severity_reason": "无",
+      "production_applicable": "unknown",
+      "applicability_evidence": "未逐行核对生产代码；修复提交在私有仓库，无法对照（不参与封顶，单独列出）",
+      "applicability_refs": [
+        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Incentive_Increment_Audit_Movebit_2025.pdf"
+      ],
+      "fix_status": "acknowledged",
+      "fix_evidence": "报告标 Acknowledged，项目方接受",
+      "fix_refs": [],
+      "centralization_only": false,
+      "root_cause_group": "无"
+    },
+    {
+      "report_id": "AR02",
+      "finding_id": "IV3-3",
+      "title": "Missing Entry Keyword for claim_reward_entry",
+      "severity": "informational",
+      "assessor_severity": "same",
+      "assessor_severity_reason": "无",
+      "production_applicable": "unknown",
+      "applicability_evidence": "未逐行核对生产代码；修复提交在私有仓库，无法对照（不参与封顶，单独列出）",
+      "applicability_refs": [
+        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Incentive_Increment_Audit_Movebit_2025.pdf"
+      ],
+      "fix_status": "fixed_and_reviewed",
+      "fix_evidence": "报告标 Fixed（MoveBit 复核）",
+      "fix_refs": [
+        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Incentive_Increment_Audit_Movebit_2025.pdf"
+      ],
+      "centralization_only": false,
+      "root_cause_group": "无"
+    },
+    {
+      "report_id": "AR03",
+      "finding_id": "ASW-5",
+      "title": "Redundant Code in get_price_native()",
+      "severity": "informational",
+      "assessor_severity": "same",
+      "assessor_severity_reason": "无",
+      "production_applicable": "unknown",
+      "applicability_evidence": "未逐行核对生产代码；修复提交在私有仓库，无法对照（不参与封顶，单独列出）",
+      "applicability_refs": [
+        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_EMode_Increment_Audit_MoveBit_2026.pdf"
+      ],
+      "fix_status": "acknowledged",
+      "fix_evidence": "报告标 Acknowledged",
+      "fix_refs": [],
+      "centralization_only": false,
+      "root_cause_group": "无"
+    },
+    {
+      "report_id": "AR03",
+      "finding_id": "LOG-3",
+      "title": "Missing E-Mode Compatibility in calculate_avg_threshold()",
+      "severity": "low",
+      "assessor_severity": "same",
+      "assessor_severity_reason": "无",
+      "production_applicable": "unknown",
+      "applicability_evidence": "未逐行核对生产代码；修复提交在私有仓库，无法对照（不参与封顶，单独列出）",
+      "applicability_refs": [
+        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_EMode_Increment_Audit_MoveBit_2026.pdf"
+      ],
+      "fix_status": "fixed_and_reviewed",
+      "fix_evidence": "报告标 Fixed（MoveBit 复核，修复复审到 61d4292）",
+      "fix_refs": [
+        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_EMode_Increment_Audit_MoveBit_2026.pdf"
+      ],
+      "centralization_only": false,
+      "root_cause_group": "无"
+    },
+    {
+      "report_id": "AR03",
+      "finding_id": "STO-1",
+      "title": "Lack of Event Emit",
+      "severity": "informational",
+      "assessor_severity": "same",
+      "assessor_severity_reason": "无",
+      "production_applicable": "unknown",
+      "applicability_evidence": "未逐行核对生产代码；修复提交在私有仓库，无法对照（不参与封顶，单独列出）",
+      "applicability_refs": [
+        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_EMode_Increment_Audit_MoveBit_2026.pdf"
+      ],
+      "fix_status": "fixed_and_reviewed",
+      "fix_evidence": "报告标 Fixed（MoveBit 复核）",
+      "fix_refs": [
+        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_EMode_Increment_Audit_MoveBit_2026.pdf"
+      ],
+      "centralization_only": false,
+      "root_cause_group": "无"
+    },
+    {
+      "report_id": "AR03",
+      "finding_id": "STO-4",
+      "title": "Missing State Check in set_emode_config_active()",
+      "severity": "informational",
+      "assessor_severity": "same",
+      "assessor_severity_reason": "无",
+      "production_applicable": "unknown",
+      "applicability_evidence": "未逐行核对生产代码；修复提交在私有仓库，无法对照（不参与封顶，单独列出）",
+      "applicability_refs": [
+        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_EMode_Increment_Audit_MoveBit_2026.pdf"
+      ],
+      "fix_status": "acknowledged",
+      "fix_evidence": "报告标 Acknowledged",
+      "fix_refs": [],
+      "centralization_only": false,
+      "root_cause_group": "无"
+    },
+    {
+      "report_id": "AR03",
+      "finding_id": "STO-6",
+      "title": "Missing Validation in withdraw_treasury_v2()",
+      "severity": "medium",
+      "assessor_severity": "same",
+      "assessor_severity_reason": "无",
+      "production_applicable": "unknown",
+      "applicability_evidence": "未逐行核对生产代码；修复提交在私有仓库，无法对照（不参与封顶，单独列出）",
+      "applicability_refs": [
+        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_EMode_Increment_Audit_MoveBit_2026.pdf"
+      ],
+      "fix_status": "fixed_and_reviewed",
+      "fix_evidence": "报告标 Fixed（MoveBit 复核，修复复审到 61d4292）",
+      "fix_refs": [
+        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_EMode_Increment_Audit_MoveBit_2026.pdf"
+      ],
+      "centralization_only": false,
+      "root_cause_group": "无"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "DCA-1",
+      "title": "Division by Zero in dynamic_health_factor May Cause Denial of Service for Empty-Account Previews",
+      "severity": "low",
+      "assessor_severity": "same",
+      "assessor_severity_reason": "无",
+      "production_applicable": "unknown",
+      "applicability_evidence": "未逐行核对生产代码；修复提交在私有仓库，无法对照（不参与封顶，单独列出）",
+      "applicability_refs": [
+        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Oracle_PythPro_Increment_Audit_MoveBit_2026.pdf"
+      ],
+      "fix_status": "acknowledged",
+      "fix_evidence": "报告标 Acknowledged，项目方接受",
+      "fix_refs": [],
+      "centralization_only": false,
+      "root_cause_group": "无"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "DCA-2",
+      "title": "Inconsistent Borrow Rate Preview Formula Above optimal_utilization",
+      "severity": "low",
+      "assessor_severity": "same",
+      "assessor_severity_reason": "无",
+      "production_applicable": "unknown",
+      "applicability_evidence": "未逐行核对生产代码；修复提交在私有仓库，无法对照（不参与封顶，单独列出）",
+      "applicability_refs": [
+        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Oracle_PythPro_Increment_Audit_MoveBit_2026.pdf"
+      ],
+      "fix_status": "acknowledged",
+      "fix_evidence": "报告标 Acknowledged，项目方接受",
+      "fix_refs": [],
+      "centralization_only": false,
+      "root_cause_group": "无"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "OPR-3",
+      "title": "Missing Confidence Interval Validation in Pyth Price Handling",
+      "severity": "low",
+      "assessor_severity": "same",
+      "assessor_severity_reason": "无",
+      "production_applicable": "yes",
+      "applicability_evidence": "oracle_pro.move 与报告受审文件 SHA-1 一致（即生产版本）；get_price_from_adaptor_v3 的 Pyth 分支直接取 get_price_unsafe_to_target_decimal_v2 的价格，没有检查置信区间",
+      "applicability_refs": [
+        "oracle/sources/oracle_pro.move:192-215",
+        "oracle/sources/adaptor_pyth.move:75-90"
+      ],
+      "fix_status": "acknowledged",
+      "fix_evidence": "报告标 Acknowledged，项目方接受",
+      "fix_refs": [],
+      "centralization_only": false,
+      "root_cause_group": "无"
+    },
+    {
+      "report_id": "AR05",
+      "finding_id": "MI-01/MI-24",
+      "title": "Borrow guard does not re-establish reserve solvency after rounding",
+      "severity": "unrated",
+      "assessor_severity": "low",
+      "assessor_severity_reason": "两次 half-up 舍入只消耗 1 个最小单位的余量，借款指数超过约 2 RAY 后才可触发；影响是储备偿付不变式差 1 个最小单位，不能被利用来转走资金",
+      "production_applicable": "yes",
+      "applicability_evidence": "生产 validate_borrow 的守卫仍是 ray_mul(总借款, 借款指数) + amount < ray_mul(总存款, 存款指数)，与报告反例中的守卫一致",
+      "applicability_refs": [
+        "lending_core/sources/validation.move:55-73"
+      ],
+      "fix_status": "not_fixed",
+      "fix_evidence": "报告以闭式反例证明该性质在 v26 不成立，未给出修复",
+      "fix_refs": [],
+      "centralization_only": false,
+      "root_cause_group": "rounding-solvency"
+    },
+    {
+      "report_id": "AR05",
+      "finding_id": "MI-09/MI-02",
+      "title": "Withdrawal dust sweep credits treasury without a matching debit",
+      "severity": "unrated",
+      "assessor_severity": "low",
+      "assessor_severity_reason": "每次重复计入不超过 1000 个最小单位（按实际单位计）；要把这部分提走需要管理员权限；不影响用户本金，属记账不一致",
+      "production_applicable": "yes",
+      "applicability_evidence": "生产 execute_withdraw 在剩余不超过 1000 个最小单位时，把剩余额记入 treasury（increase_treasury_balance），用户记录未扣减，与报告描述一致",
+      "applicability_refs": [
+        "lending_core/sources/logic.move:102-105"
+      ],
+      "fix_status": "not_fixed",
+      "fix_evidence": "报告证明该性质在 v26 不成立，未给出修复",
+      "fix_refs": [],
+      "centralization_only": false,
+      "root_cause_group": "dust-sweep"
+    }
+  ]
+}

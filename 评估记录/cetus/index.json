@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-26T06:16:09Z",
+  "generatedAt": "2026-11-30T04:42:50Z",
   "assessments": [
     {
       "assessmentId": "cetus-20261126",
@@ -17,12 +17,12 @@
           "score": 92.0
         },
         "business_security": {
-          "status": "not_assessed",
-          "score": null
+          "status": "rated",
+          "score": 18.45
         },
         "intelligence": {
-          "status": "not_assessed",
-          "score": null
+          "status": "rated",
+          "score": 92.86
         }
       },
       "snapshots": [
@@ -36,9 +36,11 @@
         }
       ],
       "ruleVersions": {
-        "skeleton": "1.1",
+        "skeleton": "1.2",
         "codeSecurity": null,
         "onchain": "1.1",
+        "businessSecurity": "0.7",
+        "intelligence": "0.1",
         "workflow": "1.0",
         "specialties": {
           "dex_amm": "1.1"

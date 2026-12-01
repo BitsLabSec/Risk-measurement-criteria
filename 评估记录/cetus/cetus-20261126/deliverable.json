@@ -1,11 +1,11 @@
 {
-  "schemaVersion": "3.0",
+  "schemaVersion": "3.1",
   "assessmentId": "cetus-20261126",
   "history": {
     "previousAssessmentId": null,
     "reason": "first"
   },
-  "generatedAt": "2026-11-26T06:18:12Z",
+  "generatedAt": "2026-11-30T06:35:05Z",
   "project": {
     "name": "Cetus Protocol",
     "chains": [
@@ -16,9 +16,11 @@
     ]
   },
   "ruleVersions": {
-    "skeleton": "1.1",
+    "skeleton": "1.2",
     "codeSecurity": null,
     "onchain": "1.1",
+    "businessSecurity": "0.7",
+    "intelligence": "0.1",
     "workflow": "1.0",
     "specialties": {
       "dex_amm": "1.1"
@@ -45,16 +47,33 @@
     "id": "root",
     "kind": "root",
     "label": "Cetus Protocol",
-    "status": null,
+    "status": "incomplete",
     "score": null,
+    "scoreExact": null,
+    "scoreText": null,
     "weight": null,
     "rule": {
-      "method": "none",
-      "text": "根节点不出总分，只挂四个维度"
+      "method": "weighted_mean",
+      "text": "0.3 × 代码安全 + 0.3 × 业务攻防 + 0.3 × 链上安全 + 0.1 × 盘外情报；任一维度没有分数时总分待定"
     },
-    "summary": null,
+    "summary": "总分待定：代码安全 没有分数。",
     "refId": null,
-    "data": {},
+    "data": {
+      "overall": {
+        "status": "pending",
+        "missingDimensions": [
+          "code_security"
+        ],
+        "grade": null,
+        "band": null
+      },
+      "weights": {
+        "code_security": 0.3,
+        "business_security": 0.3,
+        "onchain": 0.3,
+        "intelligence": 0.1
+      }
+    },
     "evidenceIds": [],
     "children": [
       {
@@ -63,7 +82,9 @@
         "label": "代码安全",
         "status": "not_assessed",
         "score": null,
-        "weight": null,
+        "scoreExact": null,
+        "scoreText": null,
+        "weight": 0.3,
         "rule": {
           "method": "none",
           "text": "本轮未评估"
@@ -80,7 +101,9 @@
         "label": "链上安全",
         "status": "rated",
         "score": 92.0,
-        "weight": null,
+        "scoreExact": "92",
+        "scoreText": "92.00",
+        "weight": 0.3,
         "rule": {
           "method": "weighted_mean",
           "text": "Σ 业务分 × 业务权重；业务权重 = max(TVL 占比, 5%) 后归一"
@@ -109,6 +132,8 @@
             "label": "CLMM 原生做市与兑换",
             "status": "rated",
             "score": 92.0,
+            "scoreExact": "92",
+            "scoreText": "92.00",
             "weight": 1.0,
             "rule": {
               "method": "weighted_mean",
@@ -141,6 +166,8 @@
                 "label": "权限管理",
                 "status": "rated",
                 "score": 80.0,
+                "scoreExact": "80",
+                "scoreText": "80.00",
                 "weight": 0.4,
                 "rule": {
                   "method": "min",
@@ -229,6 +256,8 @@
                     "label": "H1",
                     "status": "rated",
                     "score": 80.0,
+                    "scoreExact": "80",
+                    "scoreText": "80.00",
                     "weight": null,
                     "rule": {
                       "method": "min",
@@ -245,6 +274,8 @@
                         "label": "UpgradeCap 由多签 B（5/10 加权）持有，无时间锁，兼容升级可替换全部池和头寸的处理逻辑",
                         "status": "rated",
                         "score": 80.0,
+                        "scoreExact": "80",
+                        "scoreText": "80.00",
                         "weight": null,
                         "rule": {
                           "method": "lookup",
@@ -276,6 +307,8 @@
                             "label": "0xdbfd0b17fa804c98f51d552b050fb7f850b85db96fa2a0d79e50119525814a47",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -298,6 +331,8 @@
                                 "label": "OT06.members_threshold",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -326,6 +361,8 @@
                                 "label": "0xda7e6003d390c35eb54aa3f67ec4dfe98a0f958e2cfec05e861cb15e80e6d113",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -349,6 +386,8 @@
                                 "label": "0x94718229b8b79c06e81ea7d32a9c226cd20c905ab493fabab28998ab4cd0ab9c",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -372,6 +411,8 @@
                                 "label": "0xd2029d6ded1bc3cf4b16b7bbc5b1f496966a0073e8b5275ecee42868a297f9b8",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -395,6 +436,8 @@
                                 "label": "0xf5c5735651726d57dab28f32d2e62c0821e5448ac4a597db94cc1adc92025f9f",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -418,6 +461,8 @@
                                 "label": "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -441,6 +486,8 @@
                                 "label": "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -466,6 +513,8 @@
                             "label": "OT01.owner",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -494,6 +543,8 @@
                             "label": "OT01.policy",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -522,6 +573,8 @@
                             "label": "OT06.members_threshold",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -552,6 +605,8 @@
                         "label": "AdminCap（多签 B）调用 emergent_withdraw 取走奖励金库中 LP 已累计的奖励；不涉及池中本金",
                         "status": "rated",
                         "score": 80.0,
+                        "scoreExact": "80",
+                        "scoreText": "80.00",
                         "weight": null,
                         "rule": {
                           "method": "lookup",
@@ -583,6 +638,8 @@
                             "label": "0xdbfd0b17fa804c98f51d552b050fb7f850b85db96fa2a0d79e50119525814a47",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -605,6 +662,8 @@
                                 "label": "OT06.members_threshold",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -633,6 +692,8 @@
                                 "label": "0xda7e6003d390c35eb54aa3f67ec4dfe98a0f958e2cfec05e861cb15e80e6d113",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -656,6 +717,8 @@
                                 "label": "0x94718229b8b79c06e81ea7d32a9c226cd20c905ab493fabab28998ab4cd0ab9c",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -679,6 +742,8 @@
                                 "label": "0xd2029d6ded1bc3cf4b16b7bbc5b1f496966a0073e8b5275ecee42868a297f9b8",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -702,6 +767,8 @@
                                 "label": "0xf5c5735651726d57dab28f32d2e62c0821e5448ac4a597db94cc1adc92025f9f",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -725,6 +792,8 @@
                                 "label": "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -748,6 +817,8 @@
                                 "label": "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -773,6 +844,8 @@
                             "label": "OT02.owner",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -801,6 +874,8 @@
                             "label": "OT17.balances.size",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -829,6 +904,8 @@
                             "label": "OT06.members_threshold",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -861,6 +938,8 @@
                     "label": "H2",
                     "status": "rated",
                     "score": 80.0,
+                    "scoreExact": "80",
+                    "scoreText": "80.00",
                     "weight": null,
                     "rule": {
                       "method": "min",
@@ -877,6 +956,8 @@
                         "label": "池管理员（多签 A，2/3）调整已有池的手续费率，上限 20%",
                         "status": "rated",
                         "score": 80.0,
+                        "scoreExact": "80",
+                        "scoreText": "80.00",
                         "weight": null,
                         "rule": {
                           "method": "lookup",
@@ -908,6 +989,8 @@
                             "label": "0x2891c6b8dca29a075d263c1bb21c7b88adf3ff6baddae1b8743cc00b66bd2c47",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -930,6 +1013,8 @@
                                 "label": "OT07.members_threshold",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -958,6 +1043,8 @@
                                 "label": "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -981,6 +1068,8 @@
                                 "label": "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -1004,6 +1093,8 @@
                                 "label": "0xf5c5735651726d57dab28f32d2e62c0821e5448ac4a597db94cc1adc92025f9f",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -1029,6 +1120,8 @@
                             "label": "OT05.member[0x2891c6b8dca29a075d263c1bb21c7b88adf3ff6baddae1b8743cc00b66bd2c47]",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -1057,6 +1150,8 @@
                             "label": "OT07.members_threshold",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -1087,6 +1182,8 @@
                         "label": "池管理员（多签 A）调整全部池的协议分成，上限 30%",
                         "status": "rated",
                         "score": 80.0,
+                        "scoreExact": "80",
+                        "scoreText": "80.00",
                         "weight": null,
                         "rule": {
                           "method": "lookup",
@@ -1118,6 +1215,8 @@
                             "label": "0x2891c6b8dca29a075d263c1bb21c7b88adf3ff6baddae1b8743cc00b66bd2c47",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -1140,6 +1239,8 @@
                                 "label": "OT07.members_threshold",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -1168,6 +1269,8 @@
                                 "label": "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -1191,6 +1294,8 @@
                                 "label": "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -1214,6 +1319,8 @@
                                 "label": "0xf5c5735651726d57dab28f32d2e62c0821e5448ac4a597db94cc1adc92025f9f",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -1239,6 +1346,8 @@
                             "label": "OT05.member[0x2891c6b8dca29a075d263c1bb21c7b88adf3ff6baddae1b8743cc00b66bd2c47]",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -1267,6 +1376,8 @@
                             "label": "OT07.members_threshold",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -1297,6 +1408,8 @@
                         "label": "间接路径：AdminCap（多签 B）先给自己授予池管理员角色，再调整费率或协议分成",
                         "status": "rated",
                         "score": 80.0,
+                        "scoreExact": "80",
+                        "scoreText": "80.00",
                         "weight": null,
                         "rule": {
                           "method": "lookup",
@@ -1328,6 +1441,8 @@
                             "label": "0xdbfd0b17fa804c98f51d552b050fb7f850b85db96fa2a0d79e50119525814a47",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -1350,6 +1465,8 @@
                                 "label": "OT06.members_threshold",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -1378,6 +1495,8 @@
                                 "label": "0xda7e6003d390c35eb54aa3f67ec4dfe98a0f958e2cfec05e861cb15e80e6d113",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -1401,6 +1520,8 @@
                                 "label": "0x94718229b8b79c06e81ea7d32a9c226cd20c905ab493fabab28998ab4cd0ab9c",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -1424,6 +1545,8 @@
                                 "label": "0xd2029d6ded1bc3cf4b16b7bbc5b1f496966a0073e8b5275ecee42868a297f9b8",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -1447,6 +1570,8 @@
                                 "label": "0xf5c5735651726d57dab28f32d2e62c0821e5448ac4a597db94cc1adc92025f9f",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -1470,6 +1595,8 @@
                                 "label": "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -1493,6 +1620,8 @@
                                 "label": "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -1518,6 +1647,8 @@
                             "label": "OT02.owner",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -1546,6 +1677,8 @@
                             "label": "OT06.members_threshold",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -1578,6 +1711,8 @@
                     "label": "H3",
                     "status": "rated",
                     "score": 80.0,
+                    "scoreExact": "80",
+                    "scoreText": "80.00",
                     "weight": null,
                     "rule": {
                       "method": "min",
@@ -1594,6 +1729,8 @@
                         "label": "池管理员（多签 A）可关闭撤资和领费开关，没有到期时间；多签 B 能用 AdminCap 撤掉 A 的角色并给自己授权恢复，所以阻断能否持续取决于 B",
                         "status": "rated",
                         "score": 80.0,
+                        "scoreExact": "80",
+                        "scoreText": "80.00",
                         "weight": null,
                         "rule": {
                           "method": "lookup",
@@ -1627,6 +1764,8 @@
                             "label": "0xdbfd0b17fa804c98f51d552b050fb7f850b85db96fa2a0d79e50119525814a47",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -1649,6 +1788,8 @@
                                 "label": "OT06.members_threshold",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -1677,6 +1818,8 @@
                                 "label": "0xda7e6003d390c35eb54aa3f67ec4dfe98a0f958e2cfec05e861cb15e80e6d113",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -1700,6 +1843,8 @@
                                 "label": "0x94718229b8b79c06e81ea7d32a9c226cd20c905ab493fabab28998ab4cd0ab9c",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -1723,6 +1868,8 @@
                                 "label": "0xd2029d6ded1bc3cf4b16b7bbc5b1f496966a0073e8b5275ecee42868a297f9b8",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -1746,6 +1893,8 @@
                                 "label": "0xf5c5735651726d57dab28f32d2e62c0821e5448ac4a597db94cc1adc92025f9f",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -1769,6 +1918,8 @@
                                 "label": "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -1792,6 +1943,8 @@
                                 "label": "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -1817,6 +1970,8 @@
                             "label": "OT05.member[0x2891c6b8dca29a075d263c1bb21c7b88adf3ff6baddae1b8743cc00b66bd2c47]",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -1845,6 +2000,8 @@
                             "label": "OT02.owner",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -1873,6 +2030,8 @@
                             "label": "OT06.members_threshold",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -1903,6 +2062,8 @@
                         "label": "4 个单签地址都能紧急暂停全部池；只有多签 B 能解除（角色位 5），并能用 AdminCap 撤掉暂停者的角色，所以阻断能否持续取决于 B",
                         "status": "rated",
                         "score": 80.0,
+                        "scoreExact": "80",
+                        "scoreText": "80.00",
                         "weight": null,
                         "rule": {
                           "method": "lookup",
@@ -1939,6 +2100,8 @@
                             "label": "0xdbfd0b17fa804c98f51d552b050fb7f850b85db96fa2a0d79e50119525814a47",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -1961,6 +2124,8 @@
                                 "label": "OT06.members_threshold",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -1989,6 +2154,8 @@
                                 "label": "0xda7e6003d390c35eb54aa3f67ec4dfe98a0f958e2cfec05e861cb15e80e6d113",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -2012,6 +2179,8 @@
                                 "label": "0x94718229b8b79c06e81ea7d32a9c226cd20c905ab493fabab28998ab4cd0ab9c",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -2035,6 +2204,8 @@
                                 "label": "0xd2029d6ded1bc3cf4b16b7bbc5b1f496966a0073e8b5275ecee42868a297f9b8",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -2058,6 +2229,8 @@
                                 "label": "0xf5c5735651726d57dab28f32d2e62c0821e5448ac4a597db94cc1adc92025f9f",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -2081,6 +2254,8 @@
                                 "label": "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -2104,6 +2279,8 @@
                                 "label": "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -2129,6 +2306,8 @@
                             "label": "OT05.member[0xdbfd0b17fa804c98f51d552b050fb7f850b85db96fa2a0d79e50119525814a47]",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -2157,6 +2336,8 @@
                             "label": "OT05.member[0x94718229b8b79c06e81ea7d32a9c226cd20c905ab493fabab28998ab4cd0ab9c]",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -2185,6 +2366,8 @@
                             "label": "OT05.member[0xf5c5735651726d57dab28f32d2e62c0821e5448ac4a597db94cc1adc92025f9f]",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -2213,6 +2396,8 @@
                             "label": "OT05.member[0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580]",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -2241,6 +2426,8 @@
                             "label": "OT05.member[0x2891c6b8dca29a075d263c1bb21c7b88adf3ff6baddae1b8743cc00b66bd2c47]",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -2269,6 +2456,8 @@
                             "label": "OT05.member[0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee]",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -2297,6 +2486,8 @@
                             "label": "OT05.member[0x2713eff5875e0c59ce5ee5b561df3d8c8cbe5d086033e0a59be14efeb5e39c81]",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -2325,6 +2516,8 @@
                             "label": "OT06.members_threshold",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -2355,6 +2548,8 @@
                         "label": "AdminCap（多签 B）把 package_version 调到代码版本之上，全部入口失效，只能靠升级恢复",
                         "status": "rated",
                         "score": 80.0,
+                        "scoreExact": "80",
+                        "scoreText": "80.00",
                         "weight": null,
                         "rule": {
                           "method": "lookup",
@@ -2385,6 +2580,8 @@
                             "label": "0xdbfd0b17fa804c98f51d552b050fb7f850b85db96fa2a0d79e50119525814a47",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -2407,6 +2604,8 @@
                                 "label": "OT06.members_threshold",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -2435,6 +2634,8 @@
                                 "label": "0xda7e6003d390c35eb54aa3f67ec4dfe98a0f958e2cfec05e861cb15e80e6d113",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -2458,6 +2659,8 @@
                                 "label": "0x94718229b8b79c06e81ea7d32a9c226cd20c905ab493fabab28998ab4cd0ab9c",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -2481,6 +2684,8 @@
                                 "label": "0xd2029d6ded1bc3cf4b16b7bbc5b1f496966a0073e8b5275ecee42868a297f9b8",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -2504,6 +2709,8 @@
                                 "label": "0xf5c5735651726d57dab28f32d2e62c0821e5448ac4a597db94cc1adc92025f9f",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -2527,6 +2734,8 @@
                                 "label": "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -2550,6 +2759,8 @@
                                 "label": "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee",
                                 "status": "info",
                                 "score": null,
+                                "scoreExact": null,
+                                "scoreText": null,
                                 "weight": null,
                                 "rule": {
                                   "method": "none",
@@ -2575,6 +2786,8 @@
                             "label": "OT02.owner",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -2603,6 +2816,8 @@
                             "label": "OT03.package_version",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -2631,6 +2846,8 @@
                             "label": "OT06.members_threshold",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -2665,6 +2882,8 @@
                 "label": "参数配置",
                 "status": "rated",
                 "score": 100.0,
+                "scoreExact": "100",
+                "scoreText": "100.00",
                 "weight": 0.3,
                 "rule": {
                   "method": "weighted_mean",
@@ -2681,6 +2900,8 @@
                     "label": "haSUI-SUI（费率 0.01%）",
                     "status": "rated",
                     "score": 100.0,
+                    "scoreExact": "100",
+                    "scoreText": "100.00",
                     "weight": 0.365218,
                     "rule": {
                       "method": "min",
@@ -2704,6 +2925,8 @@
                         "label": "DX-C1.1",
                         "status": "rated",
                         "score": 100.0,
+                        "scoreExact": "100",
+                        "scoreText": "100.00",
                         "weight": null,
                         "rule": {
                           "method": "answer",
@@ -2727,6 +2950,8 @@
                             "label": "OT08.type",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -2755,6 +2980,8 @@
                             "label": "OT08.tick_spacing",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -2783,6 +3010,8 @@
                             "label": "OT08.fee_rate",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -2813,6 +3042,8 @@
                         "label": "DX-C2.1",
                         "status": "rated",
                         "score": 100.0,
+                        "scoreExact": "100",
+                        "scoreText": "100.00",
                         "weight": null,
                         "rule": {
                           "method": "answer",
@@ -2836,6 +3067,8 @@
                             "label": "OT08.fee_rate",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -2864,6 +3097,8 @@
                             "label": "OT03.protocol_fee_rate",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -2894,6 +3129,8 @@
                         "label": "DX-C3.1",
                         "status": "rated",
                         "score": 100.0,
+                        "scoreExact": "100",
+                        "scoreText": "100.00",
                         "weight": null,
                         "rule": {
                           "method": "answer",
@@ -2919,6 +3156,8 @@
                             "label": "OT03.package_version",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -2947,6 +3186,8 @@
                             "label": "OT04.dynamic_fields",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -2975,6 +3216,8 @@
                             "label": "OT08.is_pause",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -3003,6 +3246,8 @@
                             "label": "OT09.dynamic_fields",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -3035,6 +3280,8 @@
                     "label": "USDC-USDY（费率 0.01%）",
                     "status": "rated",
                     "score": 100.0,
+                    "scoreExact": "100",
+                    "scoreText": "100.00",
                     "weight": 0.32666,
                     "rule": {
                       "method": "min",
@@ -3058,6 +3305,8 @@
                         "label": "DX-C1.1",
                         "status": "rated",
                         "score": 100.0,
+                        "scoreExact": "100",
+                        "scoreText": "100.00",
                         "weight": null,
                         "rule": {
                           "method": "answer",
@@ -3081,6 +3330,8 @@
                             "label": "OT11.type",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -3109,6 +3360,8 @@
                             "label": "OT11.tick_spacing",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -3137,6 +3390,8 @@
                             "label": "OT11.fee_rate",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -3167,6 +3422,8 @@
                         "label": "DX-C2.1",
                         "status": "rated",
                         "score": 100.0,
+                        "scoreExact": "100",
+                        "scoreText": "100.00",
                         "weight": null,
                         "rule": {
                           "method": "answer",
@@ -3190,6 +3447,8 @@
                             "label": "OT11.fee_rate",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -3218,6 +3477,8 @@
                             "label": "OT03.protocol_fee_rate",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -3248,6 +3509,8 @@
                         "label": "DX-C3.1",
                         "status": "rated",
                         "score": 100.0,
+                        "scoreExact": "100",
+                        "scoreText": "100.00",
                         "weight": null,
                         "rule": {
                           "method": "answer",
@@ -3273,6 +3536,8 @@
                             "label": "OT03.package_version",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -3301,6 +3566,8 @@
                             "label": "OT04.dynamic_fields",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -3329,6 +3596,8 @@
                             "label": "OT11.is_pause",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -3357,6 +3626,8 @@
                             "label": "OT12.dynamic_fields",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -3389,6 +3660,8 @@
                     "label": "USDC-SUI（费率 0.25%）",
                     "status": "rated",
                     "score": 100.0,
+                    "scoreExact": "100",
+                    "scoreText": "100.00",
                     "weight": 0.308122,
                     "rule": {
                       "method": "min",
@@ -3412,6 +3685,8 @@
                         "label": "DX-C1.1",
                         "status": "rated",
                         "score": 100.0,
+                        "scoreExact": "100",
+                        "scoreText": "100.00",
                         "weight": null,
                         "rule": {
                           "method": "answer",
@@ -3435,6 +3710,8 @@
                             "label": "OT14.type",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -3463,6 +3740,8 @@
                             "label": "OT14.tick_spacing",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -3491,6 +3770,8 @@
                             "label": "OT14.fee_rate",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -3521,6 +3802,8 @@
                         "label": "DX-C2.1",
                         "status": "rated",
                         "score": 100.0,
+                        "scoreExact": "100",
+                        "scoreText": "100.00",
                         "weight": null,
                         "rule": {
                           "method": "answer",
@@ -3544,6 +3827,8 @@
                             "label": "OT14.fee_rate",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -3572,6 +3857,8 @@
                             "label": "OT03.protocol_fee_rate",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -3602,6 +3889,8 @@
                         "label": "DX-C3.1",
                         "status": "rated",
                         "score": 100.0,
+                        "scoreExact": "100",
+                        "scoreText": "100.00",
                         "weight": null,
                         "rule": {
                           "method": "answer",
@@ -3627,6 +3916,8 @@
                             "label": "OT03.package_version",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -3655,6 +3946,8 @@
                             "label": "OT04.dynamic_fields",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -3683,6 +3976,8 @@
                             "label": "OT14.is_pause",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -3711,6 +4006,8 @@
                             "label": "OT15.dynamic_fields",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -3745,6 +4042,8 @@
                 "label": "资金与外部依赖",
                 "status": "rated",
                 "score": 100.0,
+                "scoreExact": "100",
+                "scoreText": "100.00",
                 "weight": 0.3,
                 "rule": {
                   "method": "weighted_mean",
@@ -3761,6 +4060,8 @@
                     "label": "haSUI-SUI（费率 0.01%）",
                     "status": "rated",
                     "score": 100.0,
+                    "scoreExact": "100",
+                    "scoreText": "100.00",
                     "weight": 0.365218,
                     "rule": {
                       "method": "min",
@@ -3784,6 +4085,8 @@
                         "label": "DX-F1.1",
                         "status": "rated",
                         "score": 100.0,
+                        "scoreExact": "100",
+                        "scoreText": "100.00",
                         "weight": null,
                         "rule": {
                           "method": "formula",
@@ -3807,6 +4110,8 @@
                             "label": "due@coin_a ← RD031",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -3839,6 +4144,8 @@
                             "label": "balance@coin_a ← RD022",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -3871,6 +4178,8 @@
                             "label": "reserved@coin_a ← RD024",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -3903,6 +4212,8 @@
                             "label": "due@coin_b ← RD032",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -3935,6 +4246,8 @@
                             "label": "balance@coin_b ← RD023",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -3967,6 +4280,8 @@
                             "label": "reserved@coin_b ← RD025",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -4001,6 +4316,8 @@
                         "label": "DX-F2.1",
                         "status": "not_applicable",
                         "score": null,
+                        "scoreExact": null,
+                        "scoreText": null,
                         "weight": null,
                         "rule": {
                           "method": "none",
@@ -4024,6 +4341,8 @@
                         "label": "DX-D1.1",
                         "status": "not_applicable",
                         "score": null,
+                        "scoreExact": null,
+                        "scoreText": null,
                         "weight": null,
                         "rule": {
                           "method": "none",
@@ -4047,6 +4366,8 @@
                         "label": "DX-D2.2",
                         "status": "not_applicable",
                         "score": null,
+                        "scoreExact": null,
+                        "scoreText": null,
                         "weight": null,
                         "rule": {
                           "method": "none",
@@ -4072,6 +4393,8 @@
                     "label": "USDC-USDY（费率 0.01%）",
                     "status": "rated",
                     "score": 100.0,
+                    "scoreExact": "100",
+                    "scoreText": "100.00",
                     "weight": 0.32666,
                     "rule": {
                       "method": "min",
@@ -4095,6 +4418,8 @@
                         "label": "DX-F1.1",
                         "status": "rated",
                         "score": 100.0,
+                        "scoreExact": "100",
+                        "scoreText": "100.00",
                         "weight": null,
                         "rule": {
                           "method": "formula",
@@ -4118,6 +4443,8 @@
                             "label": "due@coin_a ← RD045",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -4150,6 +4477,8 @@
                             "label": "balance@coin_a ← RD036",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -4182,6 +4511,8 @@
                             "label": "reserved@coin_a ← RD038",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -4214,6 +4545,8 @@
                             "label": "due@coin_b ← RD046",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -4246,6 +4579,8 @@
                             "label": "balance@coin_b ← RD037",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -4278,6 +4613,8 @@
                             "label": "reserved@coin_b ← RD039",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -4312,6 +4649,8 @@
                         "label": "DX-F2.1",
                         "status": "not_applicable",
                         "score": null,
+                        "scoreExact": null,
+                        "scoreText": null,
                         "weight": null,
                         "rule": {
                           "method": "none",
@@ -4335,6 +4674,8 @@
                         "label": "DX-D1.1",
                         "status": "not_applicable",
                         "score": null,
+                        "scoreExact": null,
+                        "scoreText": null,
                         "weight": null,
                         "rule": {
                           "method": "none",
@@ -4358,6 +4699,8 @@
                         "label": "DX-D2.2",
                         "status": "not_applicable",
                         "score": null,
+                        "scoreExact": null,
+                        "scoreText": null,
                         "weight": null,
                         "rule": {
                           "method": "none",
@@ -4383,6 +4726,8 @@
                     "label": "USDC-SUI（费率 0.25%）",
                     "status": "rated",
                     "score": 100.0,
+                    "scoreExact": "100",
+                    "scoreText": "100.00",
                     "weight": 0.308122,
                     "rule": {
                       "method": "min",
@@ -4406,6 +4751,8 @@
                         "label": "DX-F1.1",
                         "status": "rated",
                         "score": 100.0,
+                        "scoreExact": "100",
+                        "scoreText": "100.00",
                         "weight": null,
                         "rule": {
                           "method": "formula",
@@ -4429,6 +4776,8 @@
                             "label": "due@coin_a ← RD059",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -4461,6 +4810,8 @@
                             "label": "balance@coin_a ← RD050",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -4493,6 +4844,8 @@
                             "label": "reserved@coin_a ← RD052",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -4525,6 +4878,8 @@
                             "label": "due@coin_b ← RD060",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -4557,6 +4912,8 @@
                             "label": "balance@coin_b ← RD051",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -4589,6 +4946,8 @@
                             "label": "reserved@coin_b ← RD053",
                             "status": "info",
                             "score": null,
+                            "scoreExact": null,
+                            "scoreText": null,
                             "weight": null,
                             "rule": {
                               "method": "none",
@@ -4623,6 +4982,8 @@
                         "label": "DX-F2.1",
                         "status": "not_applicable",
                         "score": null,
+                        "scoreExact": null,
+                        "scoreText": null,
                         "weight": null,
                         "rule": {
                           "method": "none",
@@ -4646,6 +5007,8 @@
                         "label": "DX-D1.1",
                         "status": "not_applicable",
                         "score": null,
+                        "scoreExact": null,
+                        "scoreText": null,
                         "weight": null,
                         "rule": {
                           "method": "none",
@@ -4669,6 +5032,8 @@
                         "label": "DX-D2.2",
                         "status": "not_applicable",
                         "score": null,
+                        "scoreExact": null,
+                        "scoreText": null,
                         "weight": null,
                         "rule": {
                           "method": "none",
@@ -4698,35 +5063,2548 @@
         "id": "business_security",
         "kind": "dimension",
         "label": "业务攻防",
-        "status": "not_assessed",
-        "score": null,
-        "weight": null,
+        "status": "rated",
+        "score": 18.45,
+        "scoreExact": "775/42",
+        "scoreText": "18.45",
+        "weight": 0.3,
         "rule": {
-          "method": "none",
-          "text": "本轮未评估"
+          "method": "min",
+          "text": "min(覆盖 18.45, 关键验证项 59, 封顶 100)"
         },
-        "summary": "本轮未评估。",
+        "summary": "18.45 分：测试覆盖 18.45，关键验证项 59，保留风险封顶 100。",
         "refId": null,
-        "data": {},
+        "data": {
+          "ruleVersion": "0.7",
+          "reports": [
+            {
+              "id": "PT01",
+              "title": "Cetus Web & API Security Assessment — Phase 1",
+              "firm": "Phase 1 external web & API engagement report",
+              "date": "2026-11-23",
+              "url": "file:RISK_Report_Frontend/public/cetus/Cetus_WebEstate_Assessment_R1.pdf#CETUS-OP-R1",
+              "environment": "cetus.zone & *.cetus.zone (22 hosts, 350 JS bundles / 8.3 MB, anonymous negative checks, top-3 TVL Sui mainnet parity)"
+            },
+            {
+              "id": "PT02",
+              "title": "Cetus Phase 2 Verification & On-Chain Reconciliation",
+              "firm": "Phase 2 targeted verification & independent on-chain reconciliation",
+              "date": "2026-11-23",
+              "url": "file:RISK_Report_Frontend/public/cetus/cetus_scan_r2_harvest.md#CETUS-OP-R2",
+              "environment": "Follow-up checks across staging API 503 behavior, market-data WebSocket streams, Cloudflare proxy gating, 19 DNS host records, 37 margin boundary tests, and 3-way Sui mainnet pricing"
+            }
+          ],
+          "temporaryRules": [
+            "unknown 格子暂按 N/A 计，不计入分母；未知的关键验证项暂时跳过（标准第 5.3 节）"
+          ]
+        },
         "evidenceIds": [],
-        "children": []
+        "children": [
+          {
+            "id": "business_security/coverage",
+            "kind": "op_coverage",
+            "label": "测试覆盖",
+            "status": "rated",
+            "score": 18.45,
+            "scoreExact": "775/42",
+            "scoreText": "18.45",
+            "weight": null,
+            "rule": {
+              "method": "weighted_mean",
+              "text": "100 × Σ(资产权重 × 行覆盖率) ÷ Σ资产权重（只算有适用格子的行；unknown 暂按 N/A）"
+            },
+            "summary": null,
+            "refId": null,
+            "data": {
+              "counts": {
+                "covered": 0,
+                "partial": 8,
+                "uncovered": 11,
+                "unknown": 12,
+                "na": 23
+              },
+              "totalWeight": 21
+            },
+            "evidenceIds": [],
+            "children": [
+              {
+                "id": "business_security/coverage/api",
+                "kind": "asset",
+                "label": "API",
+                "status": "rated",
+                "score": 40.0,
+                "scoreExact": "40",
+                "scoreText": "40.00",
+                "weight": 0.238095,
+                "rule": {
+                  "method": "weighted_mean",
+                  "text": "适用格子等权平均（5 格适用）"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "assetId": "api",
+                  "assetWeight": 5,
+                  "weightBasis": "默认",
+                  "scope": "API",
+                  "applicableCells": 5
+                },
+                "evidenceIds": [],
+                "children": [
+                  {
+                    "id": "business_security/coverage/api/auth",
+                    "kind": "op_cell",
+                    "label": "身份认证与账户权限",
+                    "status": "rated",
+                    "score": 50.0,
+                    "scoreExact": "50",
+                    "scoreText": "50.00",
+                    "weight": 0.2,
+                    "rule": {
+                      "method": "none",
+                      "text": "部分覆盖：不拆子项，按 0.5 计"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "auth",
+                      "coverage": "partial",
+                      "reason": "The external engagement verified anonymous access gates and public read boundaries. Authenticated roles and cross-account boundaries were not exercised.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01",
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c",
+                      "EV-ccb2f7aeb6"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/api/signing",
+                    "kind": "op_cell",
+                    "label": "钱包连接、授权与签名",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "signing",
+                      "coverage": "na",
+                      "reason": "First-party Cetus REST and WebSocket APIs do not custody user private keys or originate wallet signatures.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/api/transaction",
+                    "kind": "op_cell",
+                    "label": "交易构造、提交与执行",
+                    "status": "rated",
+                    "score": 0.0,
+                    "scoreExact": "0",
+                    "scoreText": "0.00",
+                    "weight": 0.2,
+                    "rule": {
+                      "method": "none",
+                      "text": "明确未覆盖"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "transaction",
+                      "coverage": "uncovered",
+                      "reason": "The Phase 1/2 assessment did not execute this path. Read-only artifact review and the published bounty scope do not establish a completed test.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/api/business",
+                    "kind": "op_cell",
+                    "label": "核心业务流程与规则",
+                    "status": "rated",
+                    "score": 50.0,
+                    "scoreExact": "50",
+                    "scoreText": "50.00",
+                    "weight": 0.2,
+                    "rule": {
+                      "method": "none",
+                      "text": "部分覆盖：不拆子项，按 0.5 计"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "business",
+                      "coverage": "partial",
+                      "reason": "The assessment verified sampled read-side market data and negative cases. State-changing swap and order business rules remain outside this evidence.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01",
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c",
+                      "EV-ccb2f7aeb6"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/api/privileged",
+                    "kind": "op_cell",
+                    "label": "特权操作与生产发布完整性",
+                    "status": "rated",
+                    "score": 50.0,
+                    "scoreExact": "50",
+                    "scoreText": "50.00",
+                    "weight": 0.2,
+                    "rule": {
+                      "method": "none",
+                      "text": "部分覆盖：不拆子项，按 0.5 计"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "privileged",
+                      "coverage": "partial",
+                      "reason": "The external assessment verified that sampled administrative and debug surfaces were not exposed as public access. Internal privilege and release controls remain unverified.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01",
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c",
+                      "EV-ccb2f7aeb6"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/api/resilience",
+                    "kind": "op_cell",
+                    "label": "异常处理、资源滥用与恢复",
+                    "status": "rated",
+                    "score": 50.0,
+                    "scoreExact": "50",
+                    "scoreText": "50.00",
+                    "weight": 0.2,
+                    "rule": {
+                      "method": "none",
+                      "text": "部分覆盖：不拆子项，按 0.5 计"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "resilience",
+                      "coverage": "partial",
+                      "reason": "The external assessment verified error handling and bounded rate-limit behavior. Sustained-load, failover and recovery checks were not exercised.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01",
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c",
+                      "EV-ccb2f7aeb6"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "business_security/coverage/sdk",
+                "kind": "asset",
+                "label": "SDK",
+                "status": "rated",
+                "score": 12.5,
+                "scoreExact": "25/2",
+                "scoreText": "12.50",
+                "weight": 0.142857,
+                "rule": {
+                  "method": "weighted_mean",
+                  "text": "适用格子等权平均（4 格适用）"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "assetId": "sdk",
+                  "assetWeight": 3,
+                  "weightBasis": "默认",
+                  "scope": "SDK",
+                  "applicableCells": 4
+                },
+                "evidenceIds": [],
+                "children": [
+                  {
+                    "id": "business_security/coverage/sdk/auth",
+                    "kind": "op_cell",
+                    "label": "身份认证与账户权限",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "auth",
+                      "coverage": "na",
+                      "reason": "Protocol SDK library contains no standalone server-side authentication store or session boundary.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/sdk/signing",
+                    "kind": "op_cell",
+                    "label": "钱包连接、授权与签名",
+                    "status": "rated",
+                    "score": 0.0,
+                    "scoreExact": "0",
+                    "scoreText": "0.00",
+                    "weight": 0.25,
+                    "rule": {
+                      "method": "none",
+                      "text": "明确未覆盖"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "signing",
+                      "coverage": "uncovered",
+                      "reason": "The Phase 1/2 assessment did not execute this path. Read-only artifact review and the published bounty scope do not establish a completed test.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/sdk/transaction",
+                    "kind": "op_cell",
+                    "label": "交易构造、提交与执行",
+                    "status": "rated",
+                    "score": 0.0,
+                    "scoreExact": "0",
+                    "scoreText": "0.00",
+                    "weight": 0.25,
+                    "rule": {
+                      "method": "none",
+                      "text": "明确未覆盖"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "transaction",
+                      "coverage": "uncovered",
+                      "reason": "The Phase 1/2 assessment did not execute this path. Read-only artifact review and the published bounty scope do not establish a completed test.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/sdk/business",
+                    "kind": "op_cell",
+                    "label": "核心业务流程与规则",
+                    "status": "rated",
+                    "score": 50.0,
+                    "scoreExact": "50",
+                    "scoreText": "50.00",
+                    "weight": 0.25,
+                    "rule": {
+                      "method": "none",
+                      "text": "部分覆盖：不拆子项，按 0.5 计"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "business",
+                      "coverage": "partial",
+                      "reason": "Phase 2 verified sampled client-side pricing calculations and package selection against recorded observations. The remaining SDK business paths were not validated.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01",
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c",
+                      "EV-ccb2f7aeb6"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/sdk/privileged",
+                    "kind": "op_cell",
+                    "label": "特权操作与生产发布完整性",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "privileged",
+                      "coverage": "unknown",
+                      "reason": "NPM registry publishing controls (@cetusprotocol/cetus-sui-clmm-sdk) and maintainer release permissions were not audited.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/sdk/resilience",
+                    "kind": "op_cell",
+                    "label": "异常处理、资源滥用与恢复",
+                    "status": "rated",
+                    "score": 0.0,
+                    "scoreExact": "0",
+                    "scoreText": "0.00",
+                    "weight": 0.25,
+                    "rule": {
+                      "method": "none",
+                      "text": "明确未覆盖"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "resilience",
+                      "coverage": "uncovered",
+                      "reason": "The Phase 1/2 assessment did not execute this path. Read-only artifact review and the published bounty scope do not establish a completed test.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "business_security/coverage/app",
+                "kind": "asset",
+                "label": "App",
+                "status": "not_applicable",
+                "score": null,
+                "scoreExact": null,
+                "scoreText": null,
+                "weight": null,
+                "rule": {
+                  "method": "weighted_mean",
+                  "text": "没有适用格子，不计入"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "assetId": "app",
+                  "assetWeight": 5,
+                  "weightBasis": "默认",
+                  "scope": "App",
+                  "applicableCells": 0
+                },
+                "evidenceIds": [],
+                "children": [
+                  {
+                    "id": "business_security/coverage/app/auth",
+                    "kind": "op_cell",
+                    "label": "身份认证与账户权限",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "auth",
+                      "coverage": "na",
+                      "reason": "Cetus Protocol operates via web SPAs, SDKs, and Sui wallet integrations with no standalone native mobile or desktop app package in scope.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/app/signing",
+                    "kind": "op_cell",
+                    "label": "钱包连接、授权与签名",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "signing",
+                      "coverage": "na",
+                      "reason": "Cetus Protocol operates via web SPAs, SDKs, and Sui wallet integrations with no standalone native mobile or desktop app package in scope.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/app/transaction",
+                    "kind": "op_cell",
+                    "label": "交易构造、提交与执行",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "transaction",
+                      "coverage": "na",
+                      "reason": "Cetus Protocol operates via web SPAs, SDKs, and Sui wallet integrations with no standalone native mobile or desktop app package in scope.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/app/business",
+                    "kind": "op_cell",
+                    "label": "核心业务流程与规则",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "business",
+                      "coverage": "na",
+                      "reason": "Cetus Protocol operates via web SPAs, SDKs, and Sui wallet integrations with no standalone native mobile or desktop app package in scope.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/app/privileged",
+                    "kind": "op_cell",
+                    "label": "特权操作与生产发布完整性",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "privileged",
+                      "coverage": "na",
+                      "reason": "Cetus Protocol operates via web SPAs, SDKs, and Sui wallet integrations with no standalone native mobile or desktop app package in scope.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/app/resilience",
+                    "kind": "op_cell",
+                    "label": "异常处理、资源滥用与恢复",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "resilience",
+                      "coverage": "na",
+                      "reason": "Cetus Protocol operates via web SPAs, SDKs, and Sui wallet integrations with no standalone native mobile or desktop app package in scope.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "business_security/coverage/plugin",
+                "kind": "asset",
+                "label": "插件与连接器",
+                "status": "rated",
+                "score": 0.0,
+                "scoreExact": "0",
+                "scoreText": "0.00",
+                "weight": 0.238095,
+                "rule": {
+                  "method": "weighted_mean",
+                  "text": "适用格子等权平均（3 格适用）"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "assetId": "plugin",
+                  "assetWeight": 5,
+                  "weightBasis": "默认",
+                  "scope": "Plugins & Connectors",
+                  "applicableCells": 3
+                },
+                "evidenceIds": [],
+                "children": [
+                  {
+                    "id": "business_security/coverage/plugin/auth",
+                    "kind": "op_cell",
+                    "label": "身份认证与账户权限",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "auth",
+                      "coverage": "na",
+                      "reason": "Third-party Sui wallets manage local key auth; Cetus connectors contain no separate server-side extension auth store.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/plugin/signing",
+                    "kind": "op_cell",
+                    "label": "钱包连接、授权与签名",
+                    "status": "rated",
+                    "score": 0.0,
+                    "scoreExact": "0",
+                    "scoreText": "0.00",
+                    "weight": 0.333333,
+                    "rule": {
+                      "method": "none",
+                      "text": "明确未覆盖"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "signing",
+                      "coverage": "uncovered",
+                      "reason": "The Phase 1/2 assessment did not execute this path. Read-only artifact review and the published bounty scope do not establish a completed test.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/plugin/transaction",
+                    "kind": "op_cell",
+                    "label": "交易构造、提交与执行",
+                    "status": "rated",
+                    "score": 0.0,
+                    "scoreExact": "0",
+                    "scoreText": "0.00",
+                    "weight": 0.333333,
+                    "rule": {
+                      "method": "none",
+                      "text": "明确未覆盖"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "transaction",
+                      "coverage": "uncovered",
+                      "reason": "The Phase 1/2 assessment did not execute this path. Read-only artifact review and the published bounty scope do not establish a completed test.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/plugin/business",
+                    "kind": "op_cell",
+                    "label": "核心业务流程与规则",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "business",
+                      "coverage": "na",
+                      "reason": "DEX pricing, CLMM/DLMM pools, limit/DCA, and margin business rules live in Frontend SPAs, SDK, Backend, and contracts rather than wallet connectors.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/plugin/privileged",
+                    "kind": "op_cell",
+                    "label": "特权操作与生产发布完整性",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "privileged",
+                      "coverage": "na",
+                      "reason": "No first-party browser extension listing or privileged connector backend exists to administer.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/plugin/resilience",
+                    "kind": "op_cell",
+                    "label": "异常处理、资源滥用与恢复",
+                    "status": "rated",
+                    "score": 0.0,
+                    "scoreExact": "0",
+                    "scoreText": "0.00",
+                    "weight": 0.333333,
+                    "rule": {
+                      "method": "none",
+                      "text": "明确未覆盖"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "resilience",
+                      "coverage": "uncovered",
+                      "reason": "The Phase 1/2 assessment did not execute this path. Read-only artifact review and the published bounty scope do not establish a completed test.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "business_security/coverage/frontend",
+                "kind": "asset",
+                "label": "前端",
+                "status": "rated",
+                "score": 30.0,
+                "scoreExact": "30",
+                "scoreText": "30.00",
+                "weight": 0.238095,
+                "rule": {
+                  "method": "weighted_mean",
+                  "text": "适用格子等权平均（5 格适用）"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "assetId": "frontend",
+                  "assetWeight": 5,
+                  "weightBasis": "默认",
+                  "scope": "Frontend",
+                  "applicableCells": 5
+                },
+                "evidenceIds": [],
+                "children": [
+                  {
+                    "id": "business_security/coverage/frontend/auth",
+                    "kind": "op_cell",
+                    "label": "身份认证与账户权限",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "auth",
+                      "coverage": "unknown",
+                      "reason": "Bundle inspection and public bounty scope do not establish active testing of the frontend authentication and account boundary.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/frontend/signing",
+                    "kind": "op_cell",
+                    "label": "钱包连接、授权与签名",
+                    "status": "rated",
+                    "score": 0.0,
+                    "scoreExact": "0",
+                    "scoreText": "0.00",
+                    "weight": 0.2,
+                    "rule": {
+                      "method": "none",
+                      "text": "明确未覆盖"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "signing",
+                      "coverage": "uncovered",
+                      "reason": "The Phase 1/2 assessment did not execute this path. Read-only artifact review and the published bounty scope do not establish a completed test.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/frontend/transaction",
+                    "kind": "op_cell",
+                    "label": "交易构造、提交与执行",
+                    "status": "rated",
+                    "score": 0.0,
+                    "scoreExact": "0",
+                    "scoreText": "0.00",
+                    "weight": 0.2,
+                    "rule": {
+                      "method": "none",
+                      "text": "明确未覆盖"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "transaction",
+                      "coverage": "uncovered",
+                      "reason": "The Phase 1/2 assessment did not execute this path. Read-only artifact review and the published bounty scope do not establish a completed test.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/frontend/business",
+                    "kind": "op_cell",
+                    "label": "核心业务流程与规则",
+                    "status": "rated",
+                    "score": 50.0,
+                    "scoreExact": "50",
+                    "scoreText": "50.00",
+                    "weight": 0.2,
+                    "rule": {
+                      "method": "none",
+                      "text": "部分覆盖：不拆子项，按 0.5 计"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "business",
+                      "coverage": "partial",
+                      "reason": "Phase 2 reconciled the sampled quote-display path and its data sources. This did not exercise the broader state-changing trading flows.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01",
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c",
+                      "EV-ccb2f7aeb6"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/frontend/privileged",
+                    "kind": "op_cell",
+                    "label": "特权操作与生产发布完整性",
+                    "status": "rated",
+                    "score": 50.0,
+                    "scoreExact": "50",
+                    "scoreText": "50.00",
+                    "weight": 0.2,
+                    "rule": {
+                      "method": "none",
+                      "text": "部分覆盖：不拆子项，按 0.5 计"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "privileged",
+                      "coverage": "partial",
+                      "reason": "Phase 2 verified separation of sampled QA references from the production trading path. Deployment permissions and release controls were not verified.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01",
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c",
+                      "EV-ccb2f7aeb6"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/frontend/resilience",
+                    "kind": "op_cell",
+                    "label": "异常处理、资源滥用与恢复",
+                    "status": "rated",
+                    "score": 50.0,
+                    "scoreExact": "50",
+                    "scoreText": "50.00",
+                    "weight": 0.2,
+                    "rule": {
+                      "method": "none",
+                      "text": "部分覆盖：不拆子项，按 0.5 计"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "resilience",
+                      "coverage": "partial",
+                      "reason": "Phase 2 verified isolation of an observed data-source defect from the sampled quote path. Interactive timeout recovery and failover were not tested.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01",
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c",
+                      "EV-ccb2f7aeb6"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "business_security/coverage/hardware",
+                "kind": "asset",
+                "label": "硬件",
+                "status": "not_applicable",
+                "score": null,
+                "scoreExact": null,
+                "scoreText": null,
+                "weight": null,
+                "rule": {
+                  "method": "weighted_mean",
+                  "text": "没有适用格子，不计入"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "assetId": "hardware",
+                  "assetWeight": 5,
+                  "weightBasis": "默认",
+                  "scope": "Hardware",
+                  "applicableCells": 0
+                },
+                "evidenceIds": [],
+                "children": [
+                  {
+                    "id": "business_security/coverage/hardware/auth",
+                    "kind": "op_cell",
+                    "label": "身份认证与账户权限",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "auth",
+                      "coverage": "na",
+                      "reason": "Cetus Protocol does not ship or operate first-party hardware wallets, HSM appliances, or physical signing devices.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/hardware/signing",
+                    "kind": "op_cell",
+                    "label": "钱包连接、授权与签名",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "signing",
+                      "coverage": "na",
+                      "reason": "Cetus Protocol does not ship or operate first-party hardware wallets, HSM appliances, or physical signing devices.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/hardware/transaction",
+                    "kind": "op_cell",
+                    "label": "交易构造、提交与执行",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "transaction",
+                      "coverage": "na",
+                      "reason": "Cetus Protocol does not ship or operate first-party hardware wallets, HSM appliances, or physical signing devices.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/hardware/business",
+                    "kind": "op_cell",
+                    "label": "核心业务流程与规则",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "business",
+                      "coverage": "na",
+                      "reason": "Cetus Protocol does not ship or operate first-party hardware wallets, HSM appliances, or physical signing devices.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/hardware/privileged",
+                    "kind": "op_cell",
+                    "label": "特权操作与生产发布完整性",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "privileged",
+                      "coverage": "na",
+                      "reason": "Cetus Protocol does not ship or operate first-party hardware wallets, HSM appliances, or physical signing devices.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/hardware/resilience",
+                    "kind": "op_cell",
+                    "label": "异常处理、资源滥用与恢复",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "resilience",
+                      "coverage": "na",
+                      "reason": "Cetus Protocol does not ship or operate first-party hardware wallets, HSM appliances, or physical signing devices.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "business_security/coverage/backend",
+                "kind": "asset",
+                "label": "后端",
+                "status": "not_applicable",
+                "score": null,
+                "scoreExact": null,
+                "scoreText": null,
+                "weight": null,
+                "rule": {
+                  "method": "weighted_mean",
+                  "text": "没有适用格子，不计入"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "assetId": "backend",
+                  "assetWeight": 5,
+                  "weightBasis": "默认",
+                  "scope": "Backend",
+                  "applicableCells": 0
+                },
+                "evidenceIds": [],
+                "children": [
+                  {
+                    "id": "business_security/coverage/backend/auth",
+                    "kind": "op_cell",
+                    "label": "身份认证与账户权限",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "auth",
+                      "coverage": "unknown",
+                      "reason": "The available external observations identify behavior at the public API boundary. No separate backend test or internal control conclusion is established for this cell.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/backend/signing",
+                    "kind": "op_cell",
+                    "label": "钱包连接、授权与签名",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "signing",
+                      "coverage": "na",
+                      "reason": "Cetus indexer and routing backends are non-custodial for user funds; operational deployment keys are tracked under Operations & Infrastructure.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/backend/transaction",
+                    "kind": "op_cell",
+                    "label": "交易构造、提交与执行",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "transaction",
+                      "coverage": "unknown",
+                      "reason": "The available external observations identify behavior at the public API boundary. No separate backend test or internal control conclusion is established for this cell.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/backend/business",
+                    "kind": "op_cell",
+                    "label": "核心业务流程与规则",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "business",
+                      "coverage": "unknown",
+                      "reason": "The available external observations identify behavior at the public API boundary. No separate backend test or internal control conclusion is established for this cell.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/backend/privileged",
+                    "kind": "op_cell",
+                    "label": "特权操作与生产发布完整性",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "privileged",
+                      "coverage": "unknown",
+                      "reason": "The available external observations identify behavior at the public API boundary. No separate backend test or internal control conclusion is established for this cell.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/backend/resilience",
+                    "kind": "op_cell",
+                    "label": "异常处理、资源滥用与恢复",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "resilience",
+                      "coverage": "unknown",
+                      "reason": "The available external observations identify behavior at the public API boundary. No separate backend test or internal control conclusion is established for this cell.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "business_security/coverage/ops",
+                "kind": "asset",
+                "label": "运维与基础设施",
+                "status": "not_applicable",
+                "score": null,
+                "scoreExact": null,
+                "scoreText": null,
+                "weight": null,
+                "rule": {
+                  "method": "weighted_mean",
+                  "text": "没有适用格子，不计入"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "assetId": "ops",
+                  "assetWeight": 5,
+                  "weightBasis": "默认",
+                  "scope": "Operations & Infrastructure",
+                  "applicableCells": 0
+                },
+                "evidenceIds": [],
+                "children": [
+                  {
+                    "id": "business_security/coverage/ops/auth",
+                    "kind": "op_cell",
+                    "label": "身份认证与账户权限",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "auth",
+                      "coverage": "unknown",
+                      "reason": "AWS, Cloudflare, Netlify, and GitHub organization SSO and IAM permissions were not audited in external scope.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/ops/signing",
+                    "kind": "op_cell",
+                    "label": "钱包连接、授权与签名",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "signing",
+                      "coverage": "unknown",
+                      "reason": "Operational signing keys, multisig KMS hardware, and upgrade governance key storage sit outside external web/API testing scope.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/ops/transaction",
+                    "kind": "op_cell",
+                    "label": "交易构造、提交与执行",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "transaction",
+                      "coverage": "na",
+                      "reason": "Infrastructure and operations tooling does not construct user DEX transactions (covered under Frontend, SDK, and API).",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/ops/business",
+                    "kind": "op_cell",
+                    "label": "核心业务流程与规则",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "business",
+                      "coverage": "na",
+                      "reason": "Core DEX trading, vault, and margin logic do not execute inside DNS, CDN, or CI infrastructure.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/ops/privileged",
+                    "kind": "op_cell",
+                    "label": "特权操作与生产发布完整性",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "privileged",
+                      "coverage": "unknown",
+                      "reason": "QA upstream revival monitoring, CI/CD artifact provenance, and production origin IAM were not directly verified.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01",
+                        "PT02"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c",
+                      "EV-ccb2f7aeb6"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/ops/resilience",
+                    "kind": "op_cell",
+                    "label": "异常处理、资源滥用与恢复",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "resilience",
+                      "coverage": "unknown",
+                      "reason": "CloudFront/Cloudflare/Route53 failover drills, capacity tests above 5 req/s, and secret/DNS rotation recovery were not executed.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "business_security/coverage/dependencies",
+                "kind": "asset",
+                "label": "依赖",
+                "status": "rated",
+                "score": 0.0,
+                "scoreExact": "0",
+                "scoreText": "0.00",
+                "weight": 0.142857,
+                "rule": {
+                  "method": "weighted_mean",
+                  "text": "适用格子等权平均（2 格适用）"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "assetId": "dependencies",
+                  "assetWeight": 3,
+                  "weightBasis": "默认",
+                  "scope": "Dependencies",
+                  "applicableCells": 2
+                },
+                "evidenceIds": [],
+                "children": [
+                  {
+                    "id": "business_security/coverage/dependencies/auth",
+                    "kind": "op_cell",
+                    "label": "身份认证与账户权限",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "auth",
+                      "coverage": "na",
+                      "reason": "External price feeds, CDNs, and public Sui RPC dependencies do not manage Cetus user accounts.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/dependencies/signing",
+                    "kind": "op_cell",
+                    "label": "钱包连接、授权与签名",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "signing",
+                      "coverage": "na",
+                      "reason": "Third-party market feeds and static asset CDNs do not hold or process transaction signatures.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/dependencies/transaction",
+                    "kind": "op_cell",
+                    "label": "交易构造、提交与执行",
+                    "status": "rated",
+                    "score": 0.0,
+                    "scoreExact": "0",
+                    "scoreText": "0.00",
+                    "weight": 0.5,
+                    "rule": {
+                      "method": "none",
+                      "text": "明确未覆盖"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "transaction",
+                      "coverage": "uncovered",
+                      "reason": "HackenProof Web marks third-party applications out of scope; alternative aggregator venues and external Sui RPC broadcast failover were not evidenced by public program scope or the supplemental assessment.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c",
+                      "EV-91d1fbe6c3"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/dependencies/business",
+                    "kind": "op_cell",
+                    "label": "核心业务流程与规则",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "business",
+                      "coverage": "na",
+                      "reason": "AMM/CLMM/margin accounting is executed in Cetus first-party contracts and services rather than third-party dependency packages.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/dependencies/privileged",
+                    "kind": "op_cell",
+                    "label": "特权操作与生产发布完整性",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "privileged",
+                      "coverage": "unknown",
+                      "reason": "The public domain and ownership checks are inventory evidence. Third-party privilege and release controls remain unverified.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/dependencies/resilience",
+                    "kind": "op_cell",
+                    "label": "异常处理、资源滥用与恢复",
+                    "status": "rated",
+                    "score": 0.0,
+                    "scoreExact": "0",
+                    "scoreText": "0.00",
+                    "weight": 0.5,
+                    "rule": {
+                      "method": "none",
+                      "text": "明确未覆盖"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "resilience",
+                      "coverage": "uncovered",
+                      "reason": "Third-party Pyth/RPC outage failover sits outside the published Cetus Web bounty scope and was not exercised in the supplemental Phase 1/2 pass.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-ee24fb5e1c",
+                      "EV-91d1fbe6c3"
+                    ],
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "business_security/gate",
+            "kind": "gate",
+            "label": "关键验证项",
+            "status": "rated",
+            "score": 59.0,
+            "scoreExact": "59",
+            "scoreText": "59.00",
+            "weight": null,
+            "rule": {
+              "method": "lookup",
+              "text": "适用的关键验证项有明确未覆盖或部分覆盖时 59，否则 100（unknown 暂时跳过）"
+            },
+            "summary": null,
+            "refId": null,
+            "data": {
+              "triggers": [
+                "account-auth",
+                "wallet-submit"
+              ],
+              "skippedUnknown": [
+                "privileged-ops"
+              ]
+            },
+            "evidenceIds": [],
+            "children": [
+              {
+                "id": "business_security/gate/account-auth",
+                "kind": "critical_check",
+                "label": "Identity authentication & account permissions",
+                "status": "info",
+                "score": null,
+                "scoreExact": null,
+                "scoreText": null,
+                "weight": null,
+                "rule": {
+                  "method": "none",
+                  "text": "部分覆盖，触发 G = 59"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "checkId": "account-auth",
+                  "applicable": true,
+                  "coverage": "partial",
+                  "reason": "External testing verified anonymous access boundaries. Authenticated account roles and cross-account permissions were not exercised.",
+                  "triggers": true,
+                  "reportIds": [
+                    "PT01",
+                    "PT02"
+                  ]
+                },
+                "evidenceIds": [
+                  "EV-ee24fb5e1c",
+                  "EV-ccb2f7aeb6"
+                ],
+                "children": []
+              },
+              {
+                "id": "business_security/gate/served-state",
+                "kind": "critical_check",
+                "label": "Core business flows & served vs Sui mainnet state consistency",
+                "status": "info",
+                "score": null,
+                "scoreExact": null,
+                "scoreText": null,
+                "weight": null,
+                "rule": {
+                  "method": "none",
+                  "text": "已覆盖"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "checkId": "served-state",
+                  "applicable": true,
+                  "coverage": "covered",
+                  "reason": "Three-way on-chain differential verified top-3 TVL pool snapshots bit-exact against Sui mainnet and confirmed healthy frontend sqrt_price + Pyth/Coingecko feeds while isolating stats_pools.price/decimals defect.",
+                  "triggers": false,
+                  "reportIds": [
+                    "PT01",
+                    "PT02"
+                  ]
+                },
+                "evidenceIds": [
+                  "EV-ee24fb5e1c",
+                  "EV-ccb2f7aeb6"
+                ],
+                "children": []
+              },
+              {
+                "id": "business_security/gate/wallet-submit",
+                "kind": "critical_check",
+                "label": "Transaction construction, submit & wallet signing path",
+                "status": "info",
+                "score": null,
+                "scoreExact": null,
+                "scoreText": null,
+                "weight": null,
+                "rule": {
+                  "method": "none",
+                  "text": "明确未覆盖，触发 G = 59"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "checkId": "wallet-submit",
+                  "applicable": true,
+                  "coverage": "uncovered",
+                  "reason": "The two-phase engagement excluded live wallet signing and state-changing submission. Unsigned review does not exercise the critical path.",
+                  "triggers": true,
+                  "reportIds": [
+                    "PT01",
+                    "PT02"
+                  ]
+                },
+                "evidenceIds": [
+                  "EV-ee24fb5e1c",
+                  "EV-ccb2f7aeb6"
+                ],
+                "children": []
+              },
+              {
+                "id": "business_security/gate/privileged-ops",
+                "kind": "critical_check",
+                "label": "Admin console & privileged execution boundaries",
+                "status": "info",
+                "score": null,
+                "scoreExact": null,
+                "scoreText": null,
+                "weight": null,
+                "rule": {
+                  "method": "none",
+                  "text": "未知（暂按 N/A 计）"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "checkId": "privileged-ops",
+                  "applicable": true,
+                  "coverage": "unknown",
+                  "reason": "External QA and access-boundary observations do not establish verification of internal administrative operations.",
+                  "triggers": false,
+                  "reportIds": [
+                    "PT01",
+                    "PT02"
+                  ]
+                },
+                "evidenceIds": [
+                  "EV-ee24fb5e1c",
+                  "EV-ccb2f7aeb6"
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "business_security/cap",
+            "kind": "cap",
+            "label": "保留风险封顶",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": null,
+            "rule": {
+              "method": "lookup",
+              "text": "终审仍保留的最高等级：严重 0、高 49、中 79、低 94；没有则 100（中心化问题不计）"
+            },
+            "summary": null,
+            "refId": null,
+            "data": {},
+            "evidenceIds": [],
+            "children": []
+          }
+        ]
       },
       {
         "id": "intelligence",
         "kind": "dimension",
         "label": "盘外情报",
-        "status": "not_assessed",
-        "score": null,
-        "weight": null,
+        "status": "rated",
+        "score": 92.86,
+        "scoreExact": "650/7",
+        "scoreText": "92.86",
+        "weight": 0.1,
         "rule": {
-          "method": "none",
-          "text": "本轮未评估"
+          "method": "weighted_mean",
+          "text": "得分 26 ÷ (2 × 适用项 14) × 100"
         },
-        "summary": "本轮未评估。",
+        "summary": "92.86 分：14 个适用小项得 26／28。",
         "refId": null,
-        "data": {},
+        "data": {
+          "ruleVersion": "0.1",
+          "counts": {
+            "conform": 13,
+            "partial": 0,
+            "nonconform": 1,
+            "not_applicable": 0
+          },
+          "operatorFlags": [
+            {
+              "code": "ATTACK_HISTORY",
+              "detail": "2025-05-22 Sui CLMM incident documented with Sui Foundation recovery."
+            }
+          ]
+        },
         "evidenceIds": [],
-        "children": []
+        "children": [
+          {
+            "id": "intelligence/I1",
+            "kind": "intel_item",
+            "label": "I1 官网",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "I1",
+            "data": {
+              "itemId": "I1",
+              "group": "identity",
+              "conformance": "conform",
+              "reason": "Official homepage verified with docs, app, and CetusProtocol GitHub org."
+            },
+            "evidenceIds": [
+              "EV-cc90f9caf8",
+              "EV-9725ab87bb",
+              "EV-55f1b394bb"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/I2",
+            "kind": "intel_item",
+            "label": "I2 官方 Twitter／X",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "I2",
+            "data": {
+              "itemId": "I2",
+              "group": "identity",
+              "conformance": "conform",
+              "reason": "@CetusProtocol cross-linked from website and official docs."
+            },
+            "evidenceIds": [
+              "EV-af528f2d24",
+              "EV-9725ab87bb",
+              "EV-cc90f9caf8"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/I3",
+            "kind": "intel_item",
+            "label": "I3 社区入口",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "I3",
+            "data": {
+              "itemId": "I3",
+              "group": "identity",
+              "conformance": "conform",
+              "reason": "Official Discord and developer Telegram confirmed."
+            },
+            "evidenceIds": [
+              "EV-5177f26f3a",
+              "EV-9725ab87bb",
+              "EV-bf14069872",
+              "EV-f8b575f403"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/S1",
+            "kind": "intel_item",
+            "label": "S1 公开审计索引",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "S1",
+            "data": {
+              "itemId": "S1",
+              "group": "security_disclosure",
+              "conformance": "conform",
+              "reason": "Official audit archive includes Oct 2026 CLMM & DLMM audits within 540-day window."
+            },
+            "evidenceIds": [
+              "EV-479bf80255",
+              "EV-3ad1d4abfb",
+              "EV-42c06dcea2"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/S2",
+            "kind": "intel_item",
+            "label": "S2 Bug bounty／contest",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "S2",
+            "data": {
+              "itemId": "S2",
+              "group": "security_disclosure",
+              "conformance": "conform",
+              "reason": "Active HackenProof contract and web bug bounty pages."
+            },
+            "evidenceIds": [
+              "EV-e0a3147983",
+              "EV-91d1fbe6c3"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/S3",
+            "kind": "intel_item",
+            "label": "S3 公开安全事件索引",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "S3",
+            "data": {
+              "itemId": "S3",
+              "group": "security_disclosure",
+              "conformance": "conform",
+              "reason": "Public incident index lookup completed; May 2025 CLMM incident and Sui Foundation recovery documented."
+            },
+            "evidenceIds": [
+              "EV-a8b3d0c815",
+              "EV-2f90918e51",
+              "EV-cbc825f7fa"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/S4",
+            "kind": "intel_item",
+            "label": "S4 责任主体／管理者",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "S4",
+            "data": {
+              "itemId": "S4",
+              "group": "security_disclosure",
+              "conformance": "conform",
+              "reason": "Cetus Technology Limited and co-founder Henry Du publicly corroborated."
+            },
+            "evidenceIds": [
+              "EV-bc9b8345ef",
+              "EV-bac2311279",
+              "EV-a95188eac7"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/S5",
+            "kind": "intel_item",
+            "label": "S5 投资方",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "S5",
+            "data": {
+              "itemId": "S5",
+              "group": "security_disclosure",
+              "conformance": "conform",
+              "reason": "2023 seed round co-led by OKX Ventures and KuCoin Ventures corroborated."
+            },
+            "evidenceIds": [
+              "EV-a932362299",
+              "EV-a95188eac7"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/M1",
+            "kind": "intel_item",
+            "label": "M1 TVL",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "M1",
+            "data": {
+              "itemId": "M1",
+              "group": "market_context",
+              "conformance": "conform",
+              "reason": "DefiLlama Cetus parent protocol Sui TVL $18,133,536."
+            },
+            "evidenceIds": [
+              "EV-2ec1f667d9",
+              "EV-cb3e547166"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/M2",
+            "kind": "intel_item",
+            "label": "M2 代币价格／市值",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "M2",
+            "data": {
+              "itemId": "M2",
+              "group": "market_context",
+              "conformance": "conform",
+              "reason": "CoinGecko CETUS $0.01651331 and MC $16,082,569 verified by Sui CoinType."
+            },
+            "evidenceIds": [
+              "EV-1f4943489a",
+              "EV-6e74fed3c4"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/M3",
+            "kind": "intel_item",
+            "label": "M3 主要 DEX pools",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "M3",
+            "data": {
+              "itemId": "M3",
+              "group": "market_context",
+              "conformance": "conform",
+              "reason": "Cetus CETUS/SUI pool ~$579,862 liquidity verified."
+            },
+            "evidenceIds": [
+              "EV-a22fbe6758",
+              "EV-f47eca9df5",
+              "EV-6e74fed3c4"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/G1",
+            "kind": "intel_item",
+            "label": "G1 治理空间",
+            "status": "rated",
+            "score": 0.0,
+            "scoreExact": "0",
+            "scoreText": "0.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "不符合（0 分）"
+            },
+            "summary": null,
+            "refId": "G1",
+            "data": {
+              "itemId": "G1",
+              "group": "governance",
+              "conformance": "nonconform",
+              "reason": "xCETUS docs describe governance utility, but no verifiable proposal space was located on Snapshot or Tally."
+            },
+            "evidenceIds": [
+              "EV-c547be6c43",
+              "EV-e356b5355e",
+              "EV-1cfdfc2825",
+              "EV-cbc825f7fa"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/A1",
+            "kind": "intel_item",
+            "label": "A1 域名／子域",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "A1",
+            "data": {
+              "itemId": "A1",
+              "group": "attack_surface",
+              "conformance": "conform",
+              "reason": "Website, app, Terminal, and API subdomains corroborated via certificate transparency."
+            },
+            "evidenceIds": [
+              "EV-cc90f9caf8",
+              "EV-7f57f1c7cb",
+              "EV-be5a629a31"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/A2",
+            "kind": "intel_item",
+            "label": "A2 开源仓库候选",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "A2",
+            "data": {
+              "itemId": "A2",
+              "group": "attack_surface",
+              "conformance": "conform",
+              "reason": "CetusProtocol GitHub org, CLMM source, DLMM interface, and Aggregator repos confirmed."
+            },
+            "evidenceIds": [
+              "EV-55f1b394bb",
+              "EV-a02c617ed5",
+              "EV-b2eaf1357a",
+              "EV-476078be52",
+              "EV-cc90f9caf8"
+            ],
+            "children": []
+          }
+        ]
       }
     ]
   },
@@ -5792,6 +8670,16 @@
       "ref": "https://api-sui.cetus.zone/v2/sui/stats_pools?is_vaults=false&display_all_pools=true&has_mining=true&has_farming=true&no_incentives=true&order_by=-tvl&limit=10&offset=0",
       "url": "https://api-sui.cetus.zone/v2/sui/stats_pools?is_vaults=false&display_all_pools=true&has_mining=true&has_farming=true&no_incentives=true&order_by=-tvl&limit=10&offset=0"
     },
+    "EV-1cfdfc2825": {
+      "kind": "url",
+      "ref": "https://www.tally.xyz/",
+      "url": "https://www.tally.xyz/"
+    },
+    "EV-1f4943489a": {
+      "kind": "url",
+      "ref": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=cetus-protocol",
+      "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=cetus-protocol"
+    },
     "EV-28f33496ff": {
       "kind": "code",
       "ref": "sources/config.move:540-569",
@@ -5807,10 +8695,20 @@
       "ref": "file:证据/raw/caps-AdminCap.json",
       "url": null
     },
+    "EV-2ec1f667d9": {
+      "kind": "url",
+      "ref": "https://api.llama.fi/protocol/cetus",
+      "url": "https://api.llama.fi/protocol/cetus"
+    },
     "EV-2f2f1ce17c": {
       "kind": "file",
       "ref": "file:证据/raw/acl-members.json",
       "url": null
+    },
+    "EV-2f90918e51": {
+      "kind": "url",
+      "ref": "https://cetusprotocol.notion.site/Cetus-Incident-Report-May-22-2025-Attack-Disclosure-1ff1dbf3ac8680d7a98de6158597d416",
+      "url": "https://cetusprotocol.notion.site/Cetus-Incident-Report-May-22-2025-Attack-Disclosure-1ff1dbf3ac8680d7a98de6158597d416"
     },
     "EV-32604a569f": {
       "kind": "file",
@@ -5822,6 +8720,11 @@
       "ref": "file:证据/raw/pool-usdc-usdy.json",
       "url": null
     },
+    "EV-3ad1d4abfb": {
+      "kind": "url",
+      "ref": "https://github.com/CetusProtocol/Audit/blob/e6cde26e7505281af6c7a3167fc4b18c54b85f6c/01-clmm/README.md",
+      "url": "https://github.com/CetusProtocol/Audit/blob/e6cde26e7505281af6c7a3167fc4b18c54b85f6c/01-clmm/README.md"
+    },
     "EV-3e226398da": {
       "kind": "file",
       "ref": "file:证据/raw/globalconfig.json",
@@ -5831,6 +8734,31 @@
       "kind": "file",
       "ref": "file:证据/raw/pool-usdc-sui.json",
       "url": null
+    },
+    "EV-42c06dcea2": {
+      "kind": "url",
+      "ref": "https://github.com/CetusProtocol/Audit/blob/e6cde26e7505281af6c7a3167fc4b18c54b85f6c/02-dlmm/README.md",
+      "url": "https://github.com/CetusProtocol/Audit/blob/e6cde26e7505281af6c7a3167fc4b18c54b85f6c/02-dlmm/README.md"
+    },
+    "EV-476078be52": {
+      "kind": "url",
+      "ref": "https://github.com/CetusProtocol/aggregator/tree/ae5bc1e7fe710d96a60ca5dbcc2591966d29de9c",
+      "url": "https://github.com/CetusProtocol/aggregator/tree/ae5bc1e7fe710d96a60ca5dbcc2591966d29de9c"
+    },
+    "EV-479bf80255": {
+      "kind": "url",
+      "ref": "https://github.com/CetusProtocol/Audit/tree/e6cde26e7505281af6c7a3167fc4b18c54b85f6c",
+      "url": "https://github.com/CetusProtocol/Audit/tree/e6cde26e7505281af6c7a3167fc4b18c54b85f6c"
+    },
+    "EV-5177f26f3a": {
+      "kind": "url",
+      "ref": "https://discord.gg/cetusprotocol",
+      "url": "https://discord.gg/cetusprotocol"
+    },
+    "EV-55f1b394bb": {
+      "kind": "url",
+      "ref": "https://github.com/CetusProtocol",
+      "url": "https://github.com/CetusProtocol"
     },
     "EV-57c4dccd63": {
       "kind": "file",
@@ -5847,10 +8775,20 @@
       "ref": "file:证据/raw/due-usdc-usdy.json",
       "url": null
     },
+    "EV-6e74fed3c4": {
+      "kind": "url",
+      "ref": "https://cetus-1.gitbook.io/cetus-docs/tokenomics/cetus",
+      "url": "https://cetus-1.gitbook.io/cetus-docs/tokenomics/cetus"
+    },
     "EV-732070e835": {
       "kind": "code",
       "ref": "sources/config.move:242-257",
       "url": null
+    },
+    "EV-7f57f1c7cb": {
+      "kind": "url",
+      "ref": "https://cetus-1.gitbook.io/cetus-developer-docs/developer/cetus-aggregator/getting-started.md",
+      "url": "https://cetus-1.gitbook.io/cetus-developer-docs/developer/cetus-aggregator/getting-started.md"
     },
     "EV-8232f3bbdb": {
       "kind": "code",
@@ -5862,14 +8800,104 @@
       "ref": "file:证据/raw/msig-2891.json",
       "url": null
     },
+    "EV-91d1fbe6c3": {
+      "kind": "url",
+      "ref": "https://hackenproof.com/programs/cetus-web",
+      "url": "https://hackenproof.com/programs/cetus-web"
+    },
     "EV-93c9e37758": {
       "kind": "code",
       "ref": "sources/pool.move:758-843",
       "url": null
     },
+    "EV-9725ab87bb": {
+      "kind": "url",
+      "ref": "https://cetus-1.gitbook.io/cetus-docs/overview/contact",
+      "url": "https://cetus-1.gitbook.io/cetus-docs/overview/contact"
+    },
+    "EV-a02c617ed5": {
+      "kind": "url",
+      "ref": "https://github.com/CetusProtocol/cetus-contracts/tree/clmm-v15",
+      "url": "https://github.com/CetusProtocol/cetus-contracts/tree/clmm-v15"
+    },
+    "EV-a22fbe6758": {
+      "kind": "url",
+      "ref": "https://dexscreener.com/sui/0x2e041f3fd93646dcc877f783c1f2b7fa62d30271bdef1f21ef002cebf857bded",
+      "url": "https://dexscreener.com/sui/0x2e041f3fd93646dcc877f783c1f2b7fa62d30271bdef1f21ef002cebf857bded"
+    },
     "EV-a3df8a6c22": {
       "kind": "file",
       "ref": "file:证据/raw/pool-hasui-sui-dynfields.json",
+      "url": null
+    },
+    "EV-a8b3d0c815": {
+      "kind": "url",
+      "ref": "https://defillama.com/protocol/cetus-clmm",
+      "url": "https://defillama.com/protocol/cetus-clmm"
+    },
+    "EV-a932362299": {
+      "kind": "url",
+      "ref": "https://medium.com/@CetusProtocol/cetus-completed-its-seed-round-fundraising-with-okx-ventures-and-kucoin-ventures-as-lead-investors-5a751184dcc4",
+      "url": "https://medium.com/@CetusProtocol/cetus-completed-its-seed-round-fundraising-with-okx-ventures-and-kucoin-ventures-as-lead-investors-5a751184dcc4"
+    },
+    "EV-a95188eac7": {
+      "kind": "url",
+      "ref": "https://okxventures.medium.com/okx-ventures-announces-investment-in-cetus-protocol-71c3911863a3",
+      "url": "https://okxventures.medium.com/okx-ventures-announces-investment-in-cetus-protocol-71c3911863a3"
+    },
+    "EV-af528f2d24": {
+      "kind": "url",
+      "ref": "https://x.com/CetusProtocol",
+      "url": "https://x.com/CetusProtocol"
+    },
+    "EV-b2eaf1357a": {
+      "kind": "url",
+      "ref": "https://cetus-1.gitbook.io/cetus-developer-docs/developer/via-dlmm-contract.md",
+      "url": "https://cetus-1.gitbook.io/cetus-developer-docs/developer/via-dlmm-contract.md"
+    },
+    "EV-bac2311279": {
+      "kind": "url",
+      "ref": "https://www.coinbase.com/developer-platform/discover/customer-stories/cetus",
+      "url": "https://www.coinbase.com/developer-platform/discover/customer-stories/cetus"
+    },
+    "EV-bc9b8345ef": {
+      "kind": "url",
+      "ref": "https://www.cetus.zone/terms",
+      "url": "https://www.cetus.zone/terms"
+    },
+    "EV-be5a629a31": {
+      "kind": "url",
+      "ref": "https://api.certspotter.com/v1/issuances?domain=cetus.zone&include_subdomains=true&expand=dns_names",
+      "url": "https://api.certspotter.com/v1/issuances?domain=cetus.zone&include_subdomains=true&expand=dns_names"
+    },
+    "EV-bf14069872": {
+      "kind": "url",
+      "ref": "https://t.me/CetusDevNews",
+      "url": "https://t.me/CetusDevNews"
+    },
+    "EV-c547be6c43": {
+      "kind": "url",
+      "ref": "https://cetus-1.gitbook.io/cetus-docs/tokenomics/xcetus",
+      "url": "https://cetus-1.gitbook.io/cetus-docs/tokenomics/xcetus"
+    },
+    "EV-cb3e547166": {
+      "kind": "url",
+      "ref": "https://api.llama.fi/protocol/cetus-clmm",
+      "url": "https://api.llama.fi/protocol/cetus-clmm"
+    },
+    "EV-cbc825f7fa": {
+      "kind": "url",
+      "ref": "https://www.sui.io/blog/cetus-incident-response-onchain-community-vote",
+      "url": "https://www.sui.io/blog/cetus-incident-response-onchain-community-vote"
+    },
+    "EV-cc90f9caf8": {
+      "kind": "url",
+      "ref": "https://www.cetus.zone/",
+      "url": "https://www.cetus.zone/"
+    },
+    "EV-ccb2f7aeb6": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/cetus/cetus_scan_r2_harvest.md#CETUS-OP-R2",
       "url": null
     },
     "EV-d31da1ace5": {
@@ -5881,6 +8909,11 @@
       "kind": "code",
       "ref": "sources/config.move:339-374",
       "url": null
+    },
+    "EV-e0a3147983": {
+      "kind": "url",
+      "ref": "https://hackenproof.com/programs/cetus-smart-contracts",
+      "url": "https://hackenproof.com/programs/cetus-smart-contracts"
     },
     "EV-e0f339f5ed": {
       "kind": "code",
@@ -5897,6 +8930,11 @@
       "ref": "file:证据/raw/upgradecap-clmm.json",
       "url": null
     },
+    "EV-e356b5355e": {
+      "kind": "url",
+      "ref": "https://hub.snapshot.org/graphql",
+      "url": "https://hub.snapshot.org/graphql"
+    },
     "EV-e43dbf4ae4": {
       "kind": "file",
       "ref": "file:证据/raw/rewarder-vault.json",
@@ -5911,6 +8949,21 @@
       "kind": "file",
       "ref": "file:证据/raw/pool-hasui-sui.json",
       "url": null
+    },
+    "EV-ee24fb5e1c": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/cetus/Cetus_WebEstate_Assessment_R1.pdf#CETUS-OP-R1",
+      "url": null
+    },
+    "EV-f47eca9df5": {
+      "kind": "url",
+      "ref": "https://api.dexscreener.com/latest/dex/pairs/sui/0x2e041f3fd93646dcc877f783c1f2b7fa62d30271bdef1f21ef002cebf857bded",
+      "url": "https://api.dexscreener.com/latest/dex/pairs/sui/0x2e041f3fd93646dcc877f783c1f2b7fa62d30271bdef1f21ef002cebf857bded"
+    },
+    "EV-f8b575f403": {
+      "kind": "url",
+      "ref": "https://github.com/CetusProtocol/cetus-skills/blob/main/skills/cetus-clmm/SKILL.md",
+      "url": "https://github.com/CetusProtocol/cetus-skills/blob/main/skills/cetus-clmm/SKILL.md"
     },
     "EV-fd7af3353b": {
       "kind": "file",

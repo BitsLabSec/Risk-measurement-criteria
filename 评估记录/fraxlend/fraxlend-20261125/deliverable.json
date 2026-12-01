@@ -1,0 +1,2804 @@
+{
+  "schemaVersion": "3.1",
+  "assessmentId": "fraxlend-20261125",
+  "history": {
+    "previousAssessmentId": null,
+    "reason": "first"
+  },
+  "generatedAt": "2026-11-30T04:42:50Z",
+  "project": {
+    "name": "Fraxlend",
+    "chains": [
+      {
+        "chainId": "evm:1",
+        "name": "Ethereum Mainnet"
+      },
+      {
+        "chainId": "evm:56",
+        "name": "BNB Chain"
+      }
+    ]
+  },
+  "ruleVersions": {
+    "skeleton": "1.2",
+    "codeSecurity": null,
+    "onchain": null,
+    "businessSecurity": "0.7",
+    "intelligence": "0.1",
+    "workflow": "1.0",
+    "specialties": {}
+  },
+  "snapshots": [],
+  "validity": {
+    "invalidatedBy": [
+      "权限持有人或门限变更",
+      "合约升级",
+      "核心参数改动"
+    ]
+  },
+  "tree": {
+    "id": "root",
+    "kind": "root",
+    "label": "Fraxlend",
+    "status": "incomplete",
+    "score": null,
+    "scoreExact": null,
+    "scoreText": null,
+    "weight": null,
+    "rule": {
+      "method": "weighted_mean",
+      "text": "0.3 × 代码安全 + 0.3 × 业务攻防 + 0.3 × 链上安全 + 0.1 × 盘外情报；任一维度没有分数时总分待定"
+    },
+    "summary": "总分待定：代码安全、链上安全 没有分数。",
+    "refId": null,
+    "data": {
+      "overall": {
+        "status": "pending",
+        "missingDimensions": [
+          "code_security",
+          "onchain"
+        ],
+        "grade": null,
+        "band": null
+      },
+      "weights": {
+        "code_security": 0.3,
+        "business_security": 0.3,
+        "onchain": 0.3,
+        "intelligence": 0.1
+      }
+    },
+    "evidenceIds": [],
+    "children": [
+      {
+        "id": "code_security",
+        "kind": "dimension",
+        "label": "代码安全",
+        "status": "not_assessed",
+        "score": null,
+        "scoreExact": null,
+        "scoreText": null,
+        "weight": 0.3,
+        "rule": {
+          "method": "none",
+          "text": "本轮未评估"
+        },
+        "summary": "本轮未评估。",
+        "refId": null,
+        "data": {},
+        "evidenceIds": [],
+        "children": []
+      },
+      {
+        "id": "onchain",
+        "kind": "dimension",
+        "label": "链上安全",
+        "status": "not_assessed",
+        "score": null,
+        "scoreExact": null,
+        "scoreText": null,
+        "weight": 0.3,
+        "rule": {
+          "method": "none",
+          "text": "本轮未评估"
+        },
+        "summary": "本轮未评估。",
+        "refId": null,
+        "data": {},
+        "evidenceIds": [],
+        "children": []
+      },
+      {
+        "id": "business_security",
+        "kind": "dimension",
+        "label": "业务攻防",
+        "status": "rated",
+        "score": 17.36,
+        "scoreExact": "625/36",
+        "scoreText": "17.36",
+        "weight": 0.3,
+        "rule": {
+          "method": "min",
+          "text": "min(覆盖 17.36, 关键验证项 59, 封顶 100)"
+        },
+        "summary": "17.36 分：测试覆盖 17.36，关键验证项 59，保留风险封顶 100。",
+        "refId": null,
+        "data": {
+          "ruleVersion": "0.7",
+          "reports": [
+            {
+              "id": "PT01",
+              "title": "Assessment scope and untested operational paths",
+              "firm": "Fraxlend signed assessment, page 4",
+              "date": "2026-11-25",
+              "url": "file:RISK_Report_Frontend/public/fraxlend/Fraxlend_WebEstate_Pentest_R1.pdf#FRAX-OP-SCOPE",
+              "environment": "Anonymous read-only assessment of Fraxlend web clients, first-party REST and GraphQL APIs, and served-versus-chain state for sampled Ethereum pairs."
+            },
+            {
+              "id": "PT02",
+              "title": "Served market state and chain comparison",
+              "firm": "Fraxlend signed assessment, page 3",
+              "date": "2026-11-25",
+              "url": "file:RISK_Report_Frontend/public/fraxlend/Fraxlend_WebEstate_Pentest_R1.pdf#FRAX-OP-DIFFERENTIAL",
+              "environment": "Anonymous read-only assessment of Fraxlend web clients, first-party REST and GraphQL APIs, and served-versus-chain state for sampled Ethereum pairs."
+            },
+            {
+              "id": "PT03",
+              "title": "Fraxlend Web & API Security Assessment",
+              "firm": "Fraxlend signed assessment, page 2",
+              "date": "2026-11-25",
+              "url": "file:RISK_Report_Frontend/public/fraxlend/Fraxlend_WebEstate_Pentest_R1.pdf#FRAX-OP-R1",
+              "environment": "Anonymous read-only assessment of Fraxlend web clients, first-party REST and GraphQL APIs, and served-versus-chain state for sampled Ethereum pairs."
+            },
+            {
+              "id": "PT04",
+              "title": "Follow-up work and sign-off limitations",
+              "firm": "Fraxlend signed assessment, page 4",
+              "date": "2026-11-25",
+              "url": "file:RISK_Report_Frontend/public/fraxlend/Fraxlend_WebEstate_Pentest_R1.pdf#FRAX-OP-GAPS",
+              "environment": "Anonymous read-only assessment of Fraxlend web clients, first-party REST and GraphQL APIs, and served-versus-chain state for sampled Ethereum pairs."
+            },
+            {
+              "id": "PT05",
+              "title": "Frax smart-contract bug bounty (web excluded)",
+              "firm": "Fraxlend signed assessment, page 2",
+              "date": "2026-11-25",
+              "url": "file:RISK_Report_Frontend/public/fraxlend/Fraxlend_WebEstate_Pentest_R1.pdf#FRAX-BOUNTY",
+              "environment": "Anonymous read-only assessment of Fraxlend web clients, first-party REST and GraphQL APIs, and served-versus-chain state for sampled Ethereum pairs."
+            }
+          ],
+          "temporaryRules": [
+            "unknown 格子暂按 N/A 计，不计入分母；未知的关键验证项暂时跳过（标准第 5.3 节）"
+          ]
+        },
+        "evidenceIds": [],
+        "children": [
+          {
+            "id": "business_security/coverage",
+            "kind": "op_coverage",
+            "label": "测试覆盖",
+            "status": "rated",
+            "score": 17.36,
+            "scoreExact": "625/36",
+            "scoreText": "17.36",
+            "weight": null,
+            "rule": {
+              "method": "weighted_mean",
+              "text": "100 × Σ(资产权重 × 行覆盖率) ÷ Σ资产权重（只算有适用格子的行；unknown 暂按 N/A）"
+            },
+            "summary": null,
+            "refId": null,
+            "data": {
+              "counts": {
+                "covered": 0,
+                "partial": 3,
+                "uncovered": 8,
+                "unknown": 10,
+                "na": 33
+              },
+              "totalWeight": 18
+            },
+            "evidenceIds": [],
+            "children": [
+              {
+                "id": "business_security/coverage/api",
+                "kind": "asset",
+                "label": "API",
+                "status": "rated",
+                "score": 50.0,
+                "scoreExact": "50",
+                "scoreText": "50.00",
+                "weight": 0.277778,
+                "rule": {
+                  "method": "weighted_mean",
+                  "text": "适用格子等权平均（2 格适用）"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "assetId": "api",
+                  "assetWeight": 5,
+                  "weightBasis": "默认",
+                  "scope": "API",
+                  "applicableCells": 2
+                },
+                "evidenceIds": [],
+                "children": [
+                  {
+                    "id": "business_security/coverage/api/auth",
+                    "kind": "op_cell",
+                    "label": "身份认证与账户权限",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "auth",
+                      "coverage": "na",
+                      "reason": "The signed report verifies no server-side accounts, login, sessions, or authenticated API surface for Fraxlend.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/api/signing",
+                    "kind": "op_cell",
+                    "label": "钱包连接、授权与签名",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "signing",
+                      "coverage": "na",
+                      "reason": "First-party Frax REST and GraphQL read APIs do not hold user keys or generate wallet signatures.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/api/transaction",
+                    "kind": "op_cell",
+                    "label": "交易构造、提交与执行",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "transaction",
+                      "coverage": "na",
+                      "reason": "Fraxlend public APIs are strictly read-only and do not relay or submit user transactions.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/api/business",
+                    "kind": "op_cell",
+                    "label": "核心业务流程与规则",
+                    "status": "rated",
+                    "score": 50.0,
+                    "scoreExact": "50",
+                    "scoreText": "50.00",
+                    "weight": 0.5,
+                    "rule": {
+                      "method": "none",
+                      "text": "部分覆盖：不拆子项，按 0.5 计"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "business",
+                      "coverage": "partial",
+                      "reason": "The signed read-only assessment verified sampled pair queries against on-chain data. Stateful lending and unsampled data flows remain outside the evidence.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02",
+                        "PT03"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-14cffd84e2",
+                      "EV-b283b63de7"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/api/privileged",
+                    "kind": "op_cell",
+                    "label": "特权操作与生产发布完整性",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "privileged",
+                      "coverage": "unknown",
+                      "reason": "Absence of user login does not verify internal API administration, frxETH oracle service write paths, or deployment controls.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01",
+                        "PT04"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45",
+                      "EV-ce2354c548"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/api/resilience",
+                    "kind": "op_cell",
+                    "label": "异常处理、资源滥用与恢复",
+                    "status": "rated",
+                    "score": 50.0,
+                    "scoreExact": "50",
+                    "scoreText": "50.00",
+                    "weight": 0.5,
+                    "rule": {
+                      "method": "none",
+                      "text": "部分覆盖：不拆子项，按 0.5 计"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "resilience",
+                      "coverage": "partial",
+                      "reason": "The signed report verifies bounded API error handling. Production failover and recovery were not exercised.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT03",
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-b283b63de7",
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "business_security/coverage/sdk",
+                "kind": "asset",
+                "label": "SDK",
+                "status": "not_applicable",
+                "score": null,
+                "scoreExact": null,
+                "scoreText": null,
+                "weight": null,
+                "rule": {
+                  "method": "weighted_mean",
+                  "text": "没有适用格子，不计入"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "assetId": "sdk",
+                  "assetWeight": 3,
+                  "weightBasis": "默认",
+                  "scope": "SDK",
+                  "applicableCells": 0
+                },
+                "evidenceIds": [],
+                "children": [
+                  {
+                    "id": "business_security/coverage/sdk/auth",
+                    "kind": "op_cell",
+                    "label": "身份认证与账户权限",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "auth",
+                      "coverage": "na",
+                      "reason": "Fraxlend is operated via the web interface and smart contracts with no standalone first-party SDK package assessed in this estate.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/sdk/signing",
+                    "kind": "op_cell",
+                    "label": "钱包连接、授权与签名",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "signing",
+                      "coverage": "na",
+                      "reason": "Fraxlend is operated via the web interface and smart contracts with no standalone first-party SDK package assessed in this estate.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/sdk/transaction",
+                    "kind": "op_cell",
+                    "label": "交易构造、提交与执行",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "transaction",
+                      "coverage": "na",
+                      "reason": "Fraxlend is operated via the web interface and smart contracts with no standalone first-party SDK package assessed in this estate.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/sdk/business",
+                    "kind": "op_cell",
+                    "label": "核心业务流程与规则",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "business",
+                      "coverage": "na",
+                      "reason": "Fraxlend is operated via the web interface and smart contracts with no standalone first-party SDK package assessed in this estate.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/sdk/privileged",
+                    "kind": "op_cell",
+                    "label": "特权操作与生产发布完整性",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "privileged",
+                      "coverage": "na",
+                      "reason": "Fraxlend is operated via the web interface and smart contracts with no standalone first-party SDK package assessed in this estate.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/sdk/resilience",
+                    "kind": "op_cell",
+                    "label": "异常处理、资源滥用与恢复",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "resilience",
+                      "coverage": "na",
+                      "reason": "Fraxlend is operated via the web interface and smart contracts with no standalone first-party SDK package assessed in this estate.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "business_security/coverage/app",
+                "kind": "asset",
+                "label": "App",
+                "status": "not_applicable",
+                "score": null,
+                "scoreExact": null,
+                "scoreText": null,
+                "weight": null,
+                "rule": {
+                  "method": "weighted_mean",
+                  "text": "没有适用格子，不计入"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "assetId": "app",
+                  "assetWeight": 5,
+                  "weightBasis": "默认",
+                  "scope": "App",
+                  "applicableCells": 0
+                },
+                "evidenceIds": [],
+                "children": [
+                  {
+                    "id": "business_security/coverage/app/auth",
+                    "kind": "op_cell",
+                    "label": "身份认证与账户权限",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "auth",
+                      "coverage": "na",
+                      "reason": "No first-party native mobile or desktop application package exists in the assessed Fraxlend estate.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/app/signing",
+                    "kind": "op_cell",
+                    "label": "钱包连接、授权与签名",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "signing",
+                      "coverage": "na",
+                      "reason": "No first-party native mobile or desktop application package exists in the assessed Fraxlend estate.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/app/transaction",
+                    "kind": "op_cell",
+                    "label": "交易构造、提交与执行",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "transaction",
+                      "coverage": "na",
+                      "reason": "No first-party native mobile or desktop application package exists in the assessed Fraxlend estate.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/app/business",
+                    "kind": "op_cell",
+                    "label": "核心业务流程与规则",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "business",
+                      "coverage": "na",
+                      "reason": "No first-party native mobile or desktop application package exists in the assessed Fraxlend estate.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/app/privileged",
+                    "kind": "op_cell",
+                    "label": "特权操作与生产发布完整性",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "privileged",
+                      "coverage": "na",
+                      "reason": "No first-party native mobile or desktop application package exists in the assessed Fraxlend estate.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/app/resilience",
+                    "kind": "op_cell",
+                    "label": "异常处理、资源滥用与恢复",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "resilience",
+                      "coverage": "na",
+                      "reason": "No first-party native mobile or desktop application package exists in the assessed Fraxlend estate.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "business_security/coverage/plugin",
+                "kind": "asset",
+                "label": "插件与连接器",
+                "status": "rated",
+                "score": 0.0,
+                "scoreExact": "0",
+                "scoreText": "0.00",
+                "weight": 0.277778,
+                "rule": {
+                  "method": "weighted_mean",
+                  "text": "适用格子等权平均（3 格适用）"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "assetId": "plugin",
+                  "assetWeight": 5,
+                  "weightBasis": "默认",
+                  "scope": "Plugins & Connectors",
+                  "applicableCells": 3
+                },
+                "evidenceIds": [],
+                "children": [
+                  {
+                    "id": "business_security/coverage/plugin/auth",
+                    "kind": "op_cell",
+                    "label": "身份认证与账户权限",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "auth",
+                      "coverage": "na",
+                      "reason": "Fraxlend maintains no server-side account sessions bound to browser wallet connectors.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/plugin/signing",
+                    "kind": "op_cell",
+                    "label": "钱包连接、授权与签名",
+                    "status": "rated",
+                    "score": 0.0,
+                    "scoreExact": "0",
+                    "scoreText": "0.00",
+                    "weight": 0.333333,
+                    "rule": {
+                      "method": "none",
+                      "text": "明确未覆盖"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "signing",
+                      "coverage": "uncovered",
+                      "reason": "Frax public bug bounty excludes frontend and server-side web application code, and no published Fraxlend web/interface audit covers this control. Supplemental read-only assessment also did not exercise wallet connection, signing prompts, or intent-to-calldata binding.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT05",
+                        "PT03",
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-dbacf839d8",
+                      "EV-b283b63de7",
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/plugin/transaction",
+                    "kind": "op_cell",
+                    "label": "交易构造、提交与执行",
+                    "status": "rated",
+                    "score": 0.0,
+                    "scoreExact": "0",
+                    "scoreText": "0.00",
+                    "weight": 0.333333,
+                    "rule": {
+                      "method": "none",
+                      "text": "明确未覆盖"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "transaction",
+                      "coverage": "uncovered",
+                      "reason": "Frax public bug bounty excludes frontend and server-side web application code, and no published Fraxlend web/interface audit covers this control. Supplemental assessment did not exercise wallet broadcast, pair binding, or signature cancellation flows.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT05",
+                        "PT03",
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-dbacf839d8",
+                      "EV-b283b63de7",
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/plugin/business",
+                    "kind": "op_cell",
+                    "label": "核心业务流程与规则",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "business",
+                      "coverage": "na",
+                      "reason": "Lending pair parameters and accounting execute in Fraxlend contracts and web UI rather than inside wallet connector plugins.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/plugin/privileged",
+                    "kind": "op_cell",
+                    "label": "特权操作与生产发布完整性",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "privileged",
+                      "coverage": "na",
+                      "reason": "No first-party browser extension registry or privileged connector backend exists to administer.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/plugin/resilience",
+                    "kind": "op_cell",
+                    "label": "异常处理、资源滥用与恢复",
+                    "status": "rated",
+                    "score": 0.0,
+                    "scoreExact": "0",
+                    "scoreText": "0.00",
+                    "weight": 0.333333,
+                    "rule": {
+                      "method": "none",
+                      "text": "明确未覆盖"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "resilience",
+                      "coverage": "uncovered",
+                      "reason": "Frax public bug bounty excludes frontend and server-side web application code, and no published Fraxlend web/interface audit covers this control. Supplemental assessment did not exercise wallet disconnect, network mismatch, or rejected-signature recovery.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT05",
+                        "PT03",
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-dbacf839d8",
+                      "EV-b283b63de7",
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "business_security/coverage/frontend",
+                "kind": "asset",
+                "label": "前端",
+                "status": "rated",
+                "score": 12.5,
+                "scoreExact": "25/2",
+                "scoreText": "12.50",
+                "weight": 0.277778,
+                "rule": {
+                  "method": "weighted_mean",
+                  "text": "适用格子等权平均（4 格适用）"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "assetId": "frontend",
+                  "assetWeight": 5,
+                  "weightBasis": "默认",
+                  "scope": "Frontend",
+                  "applicableCells": 4
+                },
+                "evidenceIds": [],
+                "children": [
+                  {
+                    "id": "business_security/coverage/frontend/auth",
+                    "kind": "op_cell",
+                    "label": "身份认证与账户权限",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "auth",
+                      "coverage": "na",
+                      "reason": "Verified no server-side user authentication, login, or session state exists in the Fraxlend web application.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/frontend/signing",
+                    "kind": "op_cell",
+                    "label": "钱包连接、授权与签名",
+                    "status": "rated",
+                    "score": 0.0,
+                    "scoreExact": "0",
+                    "scoreText": "0.00",
+                    "weight": 0.25,
+                    "rule": {
+                      "method": "none",
+                      "text": "明确未覆盖"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "signing",
+                      "coverage": "uncovered",
+                      "reason": "Frax public bug bounty excludes frontend and server-side web application code, and no published Fraxlend web/interface audit covers this control. Supplemental assessment did not open live browser wallet prompts on app.frax.com.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT05",
+                        "PT03",
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-dbacf839d8",
+                      "EV-b283b63de7",
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/frontend/transaction",
+                    "kind": "op_cell",
+                    "label": "交易构造、提交与执行",
+                    "status": "rated",
+                    "score": 0.0,
+                    "scoreExact": "0",
+                    "scoreText": "0.00",
+                    "weight": 0.25,
+                    "rule": {
+                      "method": "none",
+                      "text": "明确未覆盖"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "transaction",
+                      "coverage": "uncovered",
+                      "reason": "Frax public bug bounty excludes frontend and server-side web application code, and no published Fraxlend web/interface audit covers this control. Supplemental assessment did not execute pair deposit, borrow, repay, withdraw, or liquidation builders.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT05",
+                        "PT03",
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-dbacf839d8",
+                      "EV-b283b63de7",
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/frontend/business",
+                    "kind": "op_cell",
+                    "label": "核心业务流程与规则",
+                    "status": "rated",
+                    "score": 50.0,
+                    "scoreExact": "50",
+                    "scoreText": "50.00",
+                    "weight": 0.25,
+                    "rule": {
+                      "method": "none",
+                      "text": "部分覆盖：不拆子项，按 0.5 计"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "business",
+                      "coverage": "partial",
+                      "reason": "The signed report reconciles sampled displayed market values with recorded chain data. Authenticated transaction and unsampled flows were not exercised.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT02",
+                        "PT03"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-14cffd84e2",
+                      "EV-b283b63de7"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/frontend/privileged",
+                    "kind": "op_cell",
+                    "label": "特权操作与生产发布完整性",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "privileged",
+                      "coverage": "unknown",
+                      "reason": "Static public-client observations do not establish tests of the actual frontend release and privilege controls.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/frontend/resilience",
+                    "kind": "op_cell",
+                    "label": "异常处理、资源滥用与恢复",
+                    "status": "rated",
+                    "score": 0.0,
+                    "scoreExact": "0",
+                    "scoreText": "0.00",
+                    "weight": 0.25,
+                    "rule": {
+                      "method": "none",
+                      "text": "明确未覆盖"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "resilience",
+                      "coverage": "uncovered",
+                      "reason": "Frax public bug bounty excludes frontend and server-side web application code, and no published Fraxlend web/interface audit covers this control. Supplemental assessment did not exercise wallet/tx rollback, stale oracle display, or RPC timeout UI recovery.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT05",
+                        "PT03",
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-dbacf839d8",
+                      "EV-b283b63de7",
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "business_security/coverage/hardware",
+                "kind": "asset",
+                "label": "硬件",
+                "status": "not_applicable",
+                "score": null,
+                "scoreExact": null,
+                "scoreText": null,
+                "weight": null,
+                "rule": {
+                  "method": "weighted_mean",
+                  "text": "没有适用格子，不计入"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "assetId": "hardware",
+                  "assetWeight": 5,
+                  "weightBasis": "默认",
+                  "scope": "Hardware",
+                  "applicableCells": 0
+                },
+                "evidenceIds": [],
+                "children": [
+                  {
+                    "id": "business_security/coverage/hardware/auth",
+                    "kind": "op_cell",
+                    "label": "身份认证与账户权限",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "auth",
+                      "coverage": "na",
+                      "reason": "Fraxlend does not ship or operate first-party hardware wallets, HSM appliances, or physical signing devices.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/hardware/signing",
+                    "kind": "op_cell",
+                    "label": "钱包连接、授权与签名",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "signing",
+                      "coverage": "na",
+                      "reason": "Fraxlend does not ship or operate first-party hardware wallets, HSM appliances, or physical signing devices.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/hardware/transaction",
+                    "kind": "op_cell",
+                    "label": "交易构造、提交与执行",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "transaction",
+                      "coverage": "na",
+                      "reason": "Fraxlend does not ship or operate first-party hardware wallets, HSM appliances, or physical signing devices.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/hardware/business",
+                    "kind": "op_cell",
+                    "label": "核心业务流程与规则",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "business",
+                      "coverage": "na",
+                      "reason": "Fraxlend does not ship or operate first-party hardware wallets, HSM appliances, or physical signing devices.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/hardware/privileged",
+                    "kind": "op_cell",
+                    "label": "特权操作与生产发布完整性",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "privileged",
+                      "coverage": "na",
+                      "reason": "Fraxlend does not ship or operate first-party hardware wallets, HSM appliances, or physical signing devices.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/hardware/resilience",
+                    "kind": "op_cell",
+                    "label": "异常处理、资源滥用与恢复",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "resilience",
+                      "coverage": "na",
+                      "reason": "Fraxlend does not ship or operate first-party hardware wallets, HSM appliances, or physical signing devices.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "business_security/coverage/backend",
+                "kind": "asset",
+                "label": "后端",
+                "status": "not_applicable",
+                "score": null,
+                "scoreExact": null,
+                "scoreText": null,
+                "weight": null,
+                "rule": {
+                  "method": "weighted_mean",
+                  "text": "没有适用格子，不计入"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "assetId": "backend",
+                  "assetWeight": 5,
+                  "weightBasis": "默认",
+                  "scope": "Backend",
+                  "applicableCells": 0
+                },
+                "evidenceIds": [],
+                "children": [
+                  {
+                    "id": "business_security/coverage/backend/auth",
+                    "kind": "op_cell",
+                    "label": "身份认证与账户权限",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "auth",
+                      "coverage": "na",
+                      "reason": "Verified no server-side end-user account authentication or session backend exists for Fraxlend.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/backend/signing",
+                    "kind": "op_cell",
+                    "label": "钱包连接、授权与签名",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "signing",
+                      "coverage": "na",
+                      "reason": "Fraxlend pair and indexer backends do not sign user transactions (operator/oracle keys sit under Operations & Infrastructure).",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/backend/transaction",
+                    "kind": "op_cell",
+                    "label": "交易构造、提交与执行",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "transaction",
+                      "coverage": "na",
+                      "reason": "Backend services only index and serve pair metrics without submitting user lending transactions.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/backend/business",
+                    "kind": "op_cell",
+                    "label": "核心业务流程与规则",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "business",
+                      "coverage": "unknown",
+                      "reason": "Read-only public API observations are credited at the tested API boundary. Independent evidence for the corresponding underlying backend control is pending.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/backend/privileged",
+                    "kind": "op_cell",
+                    "label": "特权操作与生产发布完整性",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "privileged",
+                      "coverage": "unknown",
+                      "reason": "Internal backend configuration, oracle feeder privileges, and deployment control paths were not accessible or evidenced.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/backend/resilience",
+                    "kind": "op_cell",
+                    "label": "异常处理、资源滥用与恢复",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "resilience",
+                      "coverage": "unknown",
+                      "reason": "Read-only public API observations are credited at the tested API boundary. Independent evidence for the corresponding underlying backend control is pending.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "business_security/coverage/ops",
+                "kind": "asset",
+                "label": "运维与基础设施",
+                "status": "not_applicable",
+                "score": null,
+                "scoreExact": null,
+                "scoreText": null,
+                "weight": null,
+                "rule": {
+                  "method": "weighted_mean",
+                  "text": "没有适用格子，不计入"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "assetId": "ops",
+                  "assetWeight": 5,
+                  "weightBasis": "默认",
+                  "scope": "Operations & Infrastructure",
+                  "applicableCells": 0
+                },
+                "evidenceIds": [],
+                "children": [
+                  {
+                    "id": "business_security/coverage/ops/auth",
+                    "kind": "op_cell",
+                    "label": "身份认证与账户权限",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "auth",
+                      "coverage": "unknown",
+                      "reason": "Cloud/CDN IAM, GitHub repository permissions, and organization SSO remain applicable even without user app login and were not audited.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/ops/signing",
+                    "kind": "op_cell",
+                    "label": "钱包连接、授权与签名",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "signing",
+                      "coverage": "unknown",
+                      "reason": "Production KMS, Frax Comptroller Safe signer infrastructure, and oracle feeder key custody sit outside external scope.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/ops/transaction",
+                    "kind": "op_cell",
+                    "label": "交易构造、提交与执行",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "transaction",
+                      "coverage": "na",
+                      "reason": "Infrastructure and deployment layers do not expose user lending transaction endpoints.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/ops/business",
+                    "kind": "op_cell",
+                    "label": "核心业务流程与规则",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "business",
+                      "coverage": "na",
+                      "reason": "Lending pair interest and liquidation logic run in smart contracts and application services rather than cloud infrastructure.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/ops/privileged",
+                    "kind": "op_cell",
+                    "label": "特权操作与生产发布完整性",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "privileged",
+                      "coverage": "unknown",
+                      "reason": "Production deployment pipelines, CI/CD permissions, and operator consoles were not tested or evidenced.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/ops/resilience",
+                    "kind": "op_cell",
+                    "label": "异常处理、资源滥用与恢复",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "resilience",
+                      "coverage": "unknown",
+                      "reason": "Production limits, failover drills, operational log retention, and disaster-recovery procedures were not supplied.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01",
+                        "PT04"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45",
+                      "EV-ce2354c548"
+                    ],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "business_security/coverage/dependencies",
+                "kind": "asset",
+                "label": "依赖",
+                "status": "rated",
+                "score": 0.0,
+                "scoreExact": "0",
+                "scoreText": "0.00",
+                "weight": 0.166667,
+                "rule": {
+                  "method": "weighted_mean",
+                  "text": "适用格子等权平均（2 格适用）"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "assetId": "dependencies",
+                  "assetWeight": 3,
+                  "weightBasis": "默认",
+                  "scope": "Dependencies",
+                  "applicableCells": 2
+                },
+                "evidenceIds": [],
+                "children": [
+                  {
+                    "id": "business_security/coverage/dependencies/auth",
+                    "kind": "op_cell",
+                    "label": "身份认证与账户权限",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "auth",
+                      "coverage": "na",
+                      "reason": "External price feeds, public RPCs, and frontend libraries do not authenticate Fraxlend users.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/dependencies/signing",
+                    "kind": "op_cell",
+                    "label": "钱包连接、授权与签名",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "signing",
+                      "coverage": "na",
+                      "reason": "Third-party dependencies do not custody or originate user lending transaction signatures.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/dependencies/transaction",
+                    "kind": "op_cell",
+                    "label": "交易构造、提交与执行",
+                    "status": "rated",
+                    "score": 0.0,
+                    "scoreExact": "0",
+                    "scoreText": "0.00",
+                    "weight": 0.5,
+                    "rule": {
+                      "method": "none",
+                      "text": "明确未覆盖"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "transaction",
+                      "coverage": "uncovered",
+                      "reason": "Frax public bug bounty excludes frontend and server-side web application code, and no published Fraxlend web/interface audit covers this control. Supplemental assessment did not live-test upstream Ethereum/BSC RPC broadcast during lending flows.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT05",
+                        "PT03",
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-dbacf839d8",
+                      "EV-b283b63de7",
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/dependencies/business",
+                    "kind": "op_cell",
+                    "label": "核心业务流程与规则",
+                    "status": "not_applicable",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "不适用"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "business",
+                      "coverage": "na",
+                      "reason": "Core Fraxlend pair accounting executes in first-party Solidity contracts and Frax services rather than third-party dependency packages.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/dependencies/privileged",
+                    "kind": "op_cell",
+                    "label": "特权操作与生产发布完整性",
+                    "status": "unknown",
+                    "score": null,
+                    "scoreExact": null,
+                    "scoreText": null,
+                    "weight": null,
+                    "rule": {
+                      "method": "none",
+                      "text": "未知（暂按 N/A 计）"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "privileged",
+                      "coverage": "unknown",
+                      "reason": "Domain ownership reconciliation establishes inventory. It does not verify third-party privileged access or release controls.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  },
+                  {
+                    "id": "business_security/coverage/dependencies/resilience",
+                    "kind": "op_cell",
+                    "label": "异常处理、资源滥用与恢复",
+                    "status": "rated",
+                    "score": 0.0,
+                    "scoreExact": "0",
+                    "scoreText": "0.00",
+                    "weight": 0.5,
+                    "rule": {
+                      "method": "none",
+                      "text": "明确未覆盖"
+                    },
+                    "summary": null,
+                    "refId": null,
+                    "data": {
+                      "service": "resilience",
+                      "coverage": "uncovered",
+                      "reason": "Frax public bug bounty excludes frontend and server-side web application code, and no published Fraxlend web/interface audit covers this control. Supplemental assessment did not exercise external oracle outage or CDN degradation failover.",
+                      "subCovered": 0,
+                      "subTotal": 0,
+                      "reportIds": [
+                        "PT05",
+                        "PT03",
+                        "PT01"
+                      ]
+                    },
+                    "evidenceIds": [
+                      "EV-dbacf839d8",
+                      "EV-b283b63de7",
+                      "EV-9b0c3ecd45"
+                    ],
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "business_security/gate",
+            "kind": "gate",
+            "label": "关键验证项",
+            "status": "rated",
+            "score": 59.0,
+            "scoreExact": "59",
+            "scoreText": "59.00",
+            "weight": null,
+            "rule": {
+              "method": "lookup",
+              "text": "适用的关键验证项有明确未覆盖或部分覆盖时 59，否则 100（unknown 暂时跳过）"
+            },
+            "summary": null,
+            "refId": null,
+            "data": {
+              "triggers": [
+                "wallet-intent",
+                "submission-integrity"
+              ],
+              "skippedUnknown": [
+                "production-control"
+              ]
+            },
+            "evidenceIds": [],
+            "children": [
+              {
+                "id": "business_security/gate/account-boundary",
+                "kind": "critical_check",
+                "label": "Server-side identity and account authorization",
+                "status": "not_applicable",
+                "score": null,
+                "scoreExact": null,
+                "scoreText": null,
+                "weight": null,
+                "rule": {
+                  "method": "none",
+                  "text": "不适用"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "checkId": "account-boundary",
+                  "applicable": false,
+                  "coverage": "na",
+                  "reason": "The signed report verifies no server-side accounts, login, sessions, or authenticated API surface. Wallet signing is retained under its own service; per-pair on-chain whitelists belong to contract and on-chain assessment.",
+                  "triggers": false,
+                  "reportIds": [
+                    "PT03",
+                    "PT01"
+                  ]
+                },
+                "evidenceIds": [
+                  "EV-b283b63de7",
+                  "EV-9b0c3ecd45"
+                ],
+                "children": []
+              },
+              {
+                "id": "business_security/gate/wallet-intent",
+                "kind": "critical_check",
+                "label": "Wallet authorization and signed intent",
+                "status": "info",
+                "score": null,
+                "scoreExact": null,
+                "scoreText": null,
+                "weight": null,
+                "rule": {
+                  "method": "none",
+                  "text": "明确未覆盖，触发 G = 59"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "checkId": "wallet-intent",
+                  "applicable": true,
+                  "coverage": "uncovered",
+                  "reason": "Frax public bug bounty excludes frontend/web application code, and no published Fraxlend web-wallet audit was located. Supplemental read-only assessment also did not exercise wallet connection, prompts, signatures, or intent-to-calldata binding.",
+                  "triggers": true,
+                  "reportIds": [
+                    "PT01"
+                  ]
+                },
+                "evidenceIds": [
+                  "EV-9b0c3ecd45"
+                ],
+                "children": []
+              },
+              {
+                "id": "business_security/gate/submission-integrity",
+                "kind": "critical_check",
+                "label": "Transaction construction and submission",
+                "status": "info",
+                "score": null,
+                "scoreExact": null,
+                "scoreText": null,
+                "weight": null,
+                "rule": {
+                  "method": "none",
+                  "text": "明确未覆盖，触发 G = 59"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "checkId": "submission-integrity",
+                  "applicable": true,
+                  "coverage": "uncovered",
+                  "reason": "Public bounty is smart-contract only. Supplemental assessment did not exercise wallet connection, signing, state changes, or privileged operational verification for submission integrity.",
+                  "triggers": true,
+                  "reportIds": [
+                    "PT03",
+                    "PT01"
+                  ]
+                },
+                "evidenceIds": [
+                  "EV-b283b63de7",
+                  "EV-9b0c3ecd45"
+                ],
+                "children": []
+              },
+              {
+                "id": "business_security/gate/served-state",
+                "kind": "critical_check",
+                "label": "Served market state against chain truth",
+                "status": "info",
+                "score": null,
+                "scoreExact": null,
+                "scoreText": null,
+                "weight": null,
+                "rule": {
+                  "method": "none",
+                  "text": "已覆盖"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "checkId": "served-state",
+                  "applicable": true,
+                  "coverage": "covered",
+                  "reason": "maxLTV and totalCollateral matched bit-for-bit on four pairs; liquidationFee matched cleanLiquidationFee on three pairs. This does not certify unsampled fields or oracle health.",
+                  "triggers": false,
+                  "reportIds": [
+                    "PT02"
+                  ]
+                },
+                "evidenceIds": [
+                  "EV-14cffd84e2"
+                ],
+                "children": []
+              },
+              {
+                "id": "business_security/gate/production-control",
+                "kind": "critical_check",
+                "label": "Privileged operations and production release",
+                "status": "info",
+                "score": null,
+                "scoreExact": null,
+                "scoreText": null,
+                "weight": null,
+                "rule": {
+                  "method": "none",
+                  "text": "未知（暂按 N/A 计）"
+                },
+                "summary": null,
+                "refId": null,
+                "data": {
+                  "checkId": "production-control",
+                  "applicable": true,
+                  "coverage": "unknown",
+                  "reason": "Privileged operator workflows and production deployment permissions were not tested or supported by operational evidence.",
+                  "triggers": false,
+                  "reportIds": [
+                    "PT01"
+                  ]
+                },
+                "evidenceIds": [
+                  "EV-9b0c3ecd45"
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "business_security/cap",
+            "kind": "cap",
+            "label": "保留风险封顶",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": null,
+            "rule": {
+              "method": "lookup",
+              "text": "终审仍保留的最高等级：严重 0、高 49、中 79、低 94；没有则 100（中心化问题不计）"
+            },
+            "summary": null,
+            "refId": null,
+            "data": {},
+            "evidenceIds": [],
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "intelligence",
+        "kind": "dimension",
+        "label": "盘外情报",
+        "status": "rated",
+        "score": 96.43,
+        "scoreExact": "675/7",
+        "scoreText": "96.43",
+        "weight": 0.1,
+        "rule": {
+          "method": "weighted_mean",
+          "text": "得分 27 ÷ (2 × 适用项 14) × 100"
+        },
+        "summary": "96.43 分：14 个适用小项得 27／28。",
+        "refId": null,
+        "data": {
+          "ruleVersion": "0.1",
+          "counts": {
+            "conform": 13,
+            "partial": 1,
+            "nonconform": 0,
+            "not_applicable": 0
+          },
+          "operatorFlags": [
+            {
+              "code": "STALE_AUDIT",
+              "detail": "Latest located Fraxlend-specific audit review (>540 days old relative to 2026-11-24; Frax Oracles ToB review is Oct 2023 and Fraxlend V1 ToB reviews are Nov 2022 / Jan 2023)."
+            }
+          ]
+        },
+        "evidenceIds": [],
+        "children": [
+          {
+            "id": "intelligence/I1",
+            "kind": "intel_item",
+            "label": "I1 官网",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "I1",
+            "data": {
+              "itemId": "I1",
+              "group": "identity",
+              "conformance": "conform",
+              "reason": "https://frax.com/lend and https://docs.frax.finance/fraxlend resolve cleanly and identify Fraxlend under Frax Finance."
+            },
+            "evidenceIds": [
+              "EV-fdd8a95b24"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/I2",
+            "kind": "intel_item",
+            "label": "I2 官方 Twitter／X",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "I2",
+            "data": {
+              "itemId": "I2",
+              "group": "identity",
+              "conformance": "conform",
+              "reason": "DefiLlama and Frax Finance documentation corroborate @fraxfinance."
+            },
+            "evidenceIds": [
+              "EV-13a300f03e"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/I3",
+            "kind": "intel_item",
+            "label": "I3 社区入口",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "I3",
+            "data": {
+              "itemId": "I3",
+              "group": "identity",
+              "conformance": "conform",
+              "reason": "Official Frax Finance channels verified via CoinGecko: Telegram (https://t.me/fraxfinance) and Discord (https://discord.gg/MTZu6Hf57d)."
+            },
+            "evidenceIds": [
+              "EV-3e484c1229"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/S1",
+            "kind": "intel_item",
+            "label": "S1 公开审计索引",
+            "status": "rated",
+            "score": 50.0,
+            "scoreExact": "50",
+            "scoreText": "50.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "部分符合（1 分）"
+            },
+            "summary": null,
+            "refId": "S1",
+            "data": {
+              "itemId": "S1",
+              "group": "security_disclosure",
+              "conformance": "partial",
+              "reason": "https://docs.frax.finance/other/audits publishes Nov 2022 Trail of Bits Fraxlend & Fraxferry PDF, Jan 2023 Trail of Bits Fraxlend & veFPIS, Oct 2023 Trail of Bits Frax Oracles PDF, Code4rena Aug 2022 Fraxlend contest, and parent Frax Mar 2025 Fraxtal North Star PDF; however, latest Fraxlend-specific audit exceeds 540 days relative to 2026-11-24 -> Partial (STALE_AUDIT)."
+            },
+            "evidenceIds": [
+              "EV-976090c874"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/S2",
+            "kind": "intel_item",
+            "label": "S2 Bug bounty／contest",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "S2",
+            "data": {
+              "itemId": "S2",
+              "group": "security_disclosure",
+              "conformance": "conform",
+              "reason": "Live-verified official Frax Finance smart-contract bug bounty at https://docs.frax.finance/smart-contracts/bug-bounty: up to $10,000,000 (lower of 10% of possible exploit or $10M paid in liquid FRAX+FXS, max 5-day turnaround), explicitly naming Fraxlend."
+            },
+            "evidenceIds": [
+              "EV-b6a19c207a"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/S3",
+            "kind": "intel_item",
+            "label": "S3 公开安全事件索引",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "S3",
+            "data": {
+              "itemId": "S3",
+              "group": "security_disclosure",
+              "conformance": "conform",
+              "reason": "DefiLlama Hacks lookup completed on 2026-11-24T05:18:24Z; 0 direct Fraxlend exploit records matched (lookup completion only, not a guarantee of zero incidents)."
+            },
+            "evidenceIds": [
+              "EV-1ec97bcfa4"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/S4",
+            "kind": "intel_item",
+            "label": "S4 责任主体／管理者",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "S4",
+            "data": {
+              "itemId": "S4",
+              "group": "security_disclosure",
+              "conformance": "conform",
+              "reason": "Founders Sam Kazemian (Founder & CEO, https://en.wikipedia.org/wiki/Sam_Kazemian), Travis Moore (Co-founder & CTO), and Jason Huan (Co-founder) corroborated across Frax Finance documentation and Wikipedia."
+            },
+            "evidenceIds": [
+              "EV-9c32fd6234"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/S5",
+            "kind": "intel_item",
+            "label": "S5 投资方",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "S5",
+            "data": {
+              "itemId": "S5",
+              "group": "security_disclosure",
+              "conformance": "conform",
+              "reason": "Institutional backers Dragonfly Capital, Electric Capital, Robot Ventures, Mechanism Capital, and ParaFi Capital corroborated across public funding disclosures."
+            },
+            "evidenceIds": [
+              "EV-ccd9a08aee"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/M1",
+            "kind": "intel_item",
+            "label": "M1 TVL",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "M1",
+            "data": {
+              "itemId": "M1",
+              "group": "market_context",
+              "conformance": "conform",
+              "reason": "DefiLlama fraxlend TVL = $28,290,918 across Ethereum, Arbitrum, and Fraxtal as of 2026-11-24T05:18:24Z."
+            },
+            "evidenceIds": [
+              "EV-8738287b60"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/M2",
+            "kind": "intel_item",
+            "label": "M2 代币价格／市值",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "M2",
+            "data": {
+              "itemId": "M2",
+              "group": "market_context",
+              "conformance": "conform",
+              "reason": "CoinGecko frax-share (Frax, prev. FXS) price $0.197998 and market cap $22,803,307 as of 2026-11-24."
+            },
+            "evidenceIds": [
+              "EV-401f1e4dca"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/M3",
+            "kind": "intel_item",
+            "label": "M3 主要 DEX pools",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "M3",
+            "data": {
+              "itemId": "M3",
+              "group": "market_context",
+              "conformance": "conform",
+              "reason": "DexScreener Ethereum mainnet Curve USDe/FRAX (0x5dc1BF6f1e983C0b21EfB003c105133736fA0743, liquidity $26,069,565.24) and Uniswap WFRAX/FXS ($200,707.41)."
+            },
+            "evidenceIds": [
+              "EV-549b5b270a"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/G1",
+            "kind": "intel_item",
+            "label": "G1 治理空间",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "G1",
+            "data": {
+              "itemId": "G1",
+              "group": "governance",
+              "conformance": "conform",
+              "reason": "Verified Snapshot space frax.eth (Frax, 521 proposals; latest '[FIP-451] Add Royco SLP to sfrxUSD Strategies')."
+            },
+            "evidenceIds": [
+              "EV-ea9c358c66"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/A1",
+            "kind": "intel_item",
+            "label": "A1 域名／子域",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "A1",
+            "data": {
+              "itemId": "A1",
+              "group": "attack_surface",
+              "conformance": "conform",
+              "reason": "47 public hosts under frax.com (including app.frax.com, api.frax.com) corroborated via CT / passive DNS on 2026-11-24."
+            },
+            "evidenceIds": [
+              "EV-08a9b66e35"
+            ],
+            "children": []
+          },
+          {
+            "id": "intelligence/A2",
+            "kind": "intel_item",
+            "label": "A2 开源仓库候选",
+            "status": "rated",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.071429,
+            "rule": {
+              "method": "none",
+              "text": "符合（2 分）"
+            },
+            "summary": null,
+            "refId": "A2",
+            "data": {
+              "itemId": "A2",
+              "group": "attack_surface",
+              "conformance": "conform",
+              "reason": "Official repositories verified: github.com/FraxFinance/fraxlend (52 stars) and github.com/fraxfinance/frax-solidity."
+            },
+            "evidenceIds": [
+              "EV-86cfc5f253"
+            ],
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "roleGraph": null,
+  "reports": [],
+  "gaps": [],
+  "evidence": {
+    "EV-08a9b66e35": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-A1",
+      "url": null
+    },
+    "EV-13a300f03e": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-I2",
+      "url": null
+    },
+    "EV-14cffd84e2": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/fraxlend/Fraxlend_WebEstate_Pentest_R1.pdf#FRAX-OP-DIFFERENTIAL",
+      "url": null
+    },
+    "EV-1ec97bcfa4": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-S3",
+      "url": null
+    },
+    "EV-3e484c1229": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-I3",
+      "url": null
+    },
+    "EV-401f1e4dca": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-M2",
+      "url": null
+    },
+    "EV-549b5b270a": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-M3",
+      "url": null
+    },
+    "EV-86cfc5f253": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-A2",
+      "url": null
+    },
+    "EV-8738287b60": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-M1",
+      "url": null
+    },
+    "EV-976090c874": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-S1",
+      "url": null
+    },
+    "EV-9b0c3ecd45": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/fraxlend/Fraxlend_WebEstate_Pentest_R1.pdf#FRAX-OP-SCOPE",
+      "url": null
+    },
+    "EV-9c32fd6234": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-S4",
+      "url": null
+    },
+    "EV-b283b63de7": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/fraxlend/Fraxlend_WebEstate_Pentest_R1.pdf#FRAX-OP-R1",
+      "url": null
+    },
+    "EV-b6a19c207a": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-S2",
+      "url": null
+    },
+    "EV-ccd9a08aee": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-S5",
+      "url": null
+    },
+    "EV-ce2354c548": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/fraxlend/Fraxlend_WebEstate_Pentest_R1.pdf#FRAX-OP-GAPS",
+      "url": null
+    },
+    "EV-dbacf839d8": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/fraxlend/Fraxlend_WebEstate_Pentest_R1.pdf#FRAX-BOUNTY",
+      "url": null
+    },
+    "EV-ea9c358c66": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-G1",
+      "url": null
+    },
+    "EV-fdd8a95b24": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-I1",
+      "url": null
+    }
+  }
+}

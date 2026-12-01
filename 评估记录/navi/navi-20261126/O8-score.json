@@ -1,11 +1,17 @@
 {
-  "rule_version": "onchain-v1.1 / skeleton-v1.1 / workflow-v1.0",
+  "rule_version": "onchain-v1.1 / skeleton-v1.2 / workflow-v1.0",
   "status": "已评分",
   "project_score": 62.0,
+  "project_score_exact": "62",
   "dimension_view": {
     "permissions": 80.0,
     "configuration": 0.0,
-    "funds_dependencies": 100.00000000000001
+    "funds_dependencies": 100.0
+  },
+  "dimension_view_exact": {
+    "permissions": "80",
+    "configuration": "0",
+    "funds_dependencies": "100"
   },
   "weight_note": "max(TVL 占比, 5%) 后归一",
   "blocking_gaps": [],
@@ -259,7 +265,8 @@
             ],
             "all_paths_keys": 3
           },
-          "temporary_block": null
+          "temporary_block": null,
+          "score_exact": "80"
         },
         "configuration": {
           "score": 0.0,
@@ -2203,10 +2210,11 @@
               "dimension": "configuration"
             }
           ],
-          "disclosures": []
+          "disclosures": [],
+          "score_exact": "0"
         },
         "funds_dependencies": {
-          "score": 100.00000000000001,
+          "score": 100.0,
           "markets": [
             {
               "market_id": "MK01",
@@ -2482,7 +2490,8 @@
               "result": "disclosure",
               "dimension": "funds_dependencies"
             }
-          ]
+          ],
+          "score_exact": "100"
         }
       },
       "incomplete": [],
@@ -2635,8 +2644,10 @@
       "raw_score": 62.0,
       "score": 62.0,
       "status": "已评分",
+      "score_exact": "62",
       "tvl_usd": 113349153.2,
       "weight": 1.0,
+      "weight_exact": "1",
       "market_coverage": {
         "selected_tvl_usd": 113349153.19999999,
         "business_tvl_usd": 113349153.2,

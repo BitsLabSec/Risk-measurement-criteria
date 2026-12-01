@@ -1,0 +1,752 @@
+{
+  "reports": [
+    {
+      "id": "PT01",
+      "title": "Cetus Web & API Security Assessment — Phase 1",
+      "firm": "Phase 1 external web & API engagement report",
+      "date": "2026-11-23",
+      "url": "file:RISK_Report_Frontend/public/cetus/Cetus_WebEstate_Assessment_R1.pdf#CETUS-OP-R1",
+      "environment": "cetus.zone & *.cetus.zone (22 hosts, 350 JS bundles / 8.3 MB, anonymous negative checks, top-3 TVL Sui mainnet parity)"
+    },
+    {
+      "id": "PT02",
+      "title": "Cetus Phase 2 Verification & On-Chain Reconciliation",
+      "firm": "Phase 2 targeted verification & independent on-chain reconciliation",
+      "date": "2026-11-23",
+      "url": "file:RISK_Report_Frontend/public/cetus/cetus_scan_r2_harvest.md#CETUS-OP-R2",
+      "environment": "Follow-up checks across staging API 503 behavior, market-data WebSocket streams, Cloudflare proxy gating, 19 DNS host records, 37 margin boundary tests, and 3-way Sui mainnet pricing"
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "api",
+      "weight": 5,
+      "weight_basis": "默认",
+      "scope": "API",
+      "cells": [
+        {
+          "service": "auth",
+          "status": "partial",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The external engagement verified anonymous access gates and public read boundaries. Authenticated roles and cross-account boundaries were not exercised.",
+          "report_ids": [
+            "PT01",
+            "PT02"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "signing",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "First-party Cetus REST and WebSocket APIs do not custody user private keys or originate wallet signatures.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "transaction",
+          "status": "uncovered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The Phase 1/2 assessment did not execute this path. Read-only artifact review and the published bounty scope do not establish a completed test.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "business",
+          "status": "partial",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The assessment verified sampled read-side market data and negative cases. State-changing swap and order business rules remain outside this evidence.",
+          "report_ids": [
+            "PT01",
+            "PT02"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "privileged",
+          "status": "partial",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The external assessment verified that sampled administrative and debug surfaces were not exposed as public access. Internal privilege and release controls remain unverified.",
+          "report_ids": [
+            "PT01",
+            "PT02"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "resilience",
+          "status": "partial",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The external assessment verified error handling and bounded rate-limit behavior. Sustained-load, failover and recovery checks were not exercised.",
+          "report_ids": [
+            "PT01",
+            "PT02"
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "asset_id": "sdk",
+      "weight": 3,
+      "weight_basis": "默认",
+      "scope": "SDK",
+      "cells": [
+        {
+          "service": "auth",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Protocol SDK library contains no standalone server-side authentication store or session boundary.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "signing",
+          "status": "uncovered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The Phase 1/2 assessment did not execute this path. Read-only artifact review and the published bounty scope do not establish a completed test.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "transaction",
+          "status": "uncovered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The Phase 1/2 assessment did not execute this path. Read-only artifact review and the published bounty scope do not establish a completed test.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "business",
+          "status": "partial",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Phase 2 verified sampled client-side pricing calculations and package selection against recorded observations. The remaining SDK business paths were not validated.",
+          "report_ids": [
+            "PT01",
+            "PT02"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "privileged",
+          "status": "unknown",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "NPM registry publishing controls (@cetusprotocol/cetus-sui-clmm-sdk) and maintainer release permissions were not audited.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "resilience",
+          "status": "uncovered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The Phase 1/2 assessment did not execute this path. Read-only artifact review and the published bounty scope do not establish a completed test.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "asset_id": "app",
+      "weight": 5,
+      "weight_basis": "默认",
+      "scope": "App",
+      "cells": [
+        {
+          "service": "auth",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Cetus Protocol operates via web SPAs, SDKs, and Sui wallet integrations with no standalone native mobile or desktop app package in scope.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "signing",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Cetus Protocol operates via web SPAs, SDKs, and Sui wallet integrations with no standalone native mobile or desktop app package in scope.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "transaction",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Cetus Protocol operates via web SPAs, SDKs, and Sui wallet integrations with no standalone native mobile or desktop app package in scope.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "business",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Cetus Protocol operates via web SPAs, SDKs, and Sui wallet integrations with no standalone native mobile or desktop app package in scope.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "privileged",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Cetus Protocol operates via web SPAs, SDKs, and Sui wallet integrations with no standalone native mobile or desktop app package in scope.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "resilience",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Cetus Protocol operates via web SPAs, SDKs, and Sui wallet integrations with no standalone native mobile or desktop app package in scope.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "asset_id": "plugin",
+      "weight": 5,
+      "weight_basis": "默认",
+      "scope": "Plugins & Connectors",
+      "cells": [
+        {
+          "service": "auth",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Third-party Sui wallets manage local key auth; Cetus connectors contain no separate server-side extension auth store.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "signing",
+          "status": "uncovered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The Phase 1/2 assessment did not execute this path. Read-only artifact review and the published bounty scope do not establish a completed test.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "transaction",
+          "status": "uncovered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The Phase 1/2 assessment did not execute this path. Read-only artifact review and the published bounty scope do not establish a completed test.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "business",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "DEX pricing, CLMM/DLMM pools, limit/DCA, and margin business rules live in Frontend SPAs, SDK, Backend, and contracts rather than wallet connectors.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "privileged",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "No first-party browser extension listing or privileged connector backend exists to administer.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "resilience",
+          "status": "uncovered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The Phase 1/2 assessment did not execute this path. Read-only artifact review and the published bounty scope do not establish a completed test.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "asset_id": "frontend",
+      "weight": 5,
+      "weight_basis": "默认",
+      "scope": "Frontend",
+      "cells": [
+        {
+          "service": "auth",
+          "status": "unknown",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Bundle inspection and public bounty scope do not establish active testing of the frontend authentication and account boundary.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "signing",
+          "status": "uncovered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The Phase 1/2 assessment did not execute this path. Read-only artifact review and the published bounty scope do not establish a completed test.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "transaction",
+          "status": "uncovered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The Phase 1/2 assessment did not execute this path. Read-only artifact review and the published bounty scope do not establish a completed test.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "business",
+          "status": "partial",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Phase 2 reconciled the sampled quote-display path and its data sources. This did not exercise the broader state-changing trading flows.",
+          "report_ids": [
+            "PT01",
+            "PT02"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "privileged",
+          "status": "partial",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Phase 2 verified separation of sampled QA references from the production trading path. Deployment permissions and release controls were not verified.",
+          "report_ids": [
+            "PT01",
+            "PT02"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "resilience",
+          "status": "partial",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Phase 2 verified isolation of an observed data-source defect from the sampled quote path. Interactive timeout recovery and failover were not tested.",
+          "report_ids": [
+            "PT01",
+            "PT02"
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "asset_id": "hardware",
+      "weight": 5,
+      "weight_basis": "默认",
+      "scope": "Hardware",
+      "cells": [
+        {
+          "service": "auth",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Cetus Protocol does not ship or operate first-party hardware wallets, HSM appliances, or physical signing devices.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "signing",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Cetus Protocol does not ship or operate first-party hardware wallets, HSM appliances, or physical signing devices.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "transaction",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Cetus Protocol does not ship or operate first-party hardware wallets, HSM appliances, or physical signing devices.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "business",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Cetus Protocol does not ship or operate first-party hardware wallets, HSM appliances, or physical signing devices.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "privileged",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Cetus Protocol does not ship or operate first-party hardware wallets, HSM appliances, or physical signing devices.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "resilience",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Cetus Protocol does not ship or operate first-party hardware wallets, HSM appliances, or physical signing devices.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "asset_id": "backend",
+      "weight": 5,
+      "weight_basis": "默认",
+      "scope": "Backend",
+      "cells": [
+        {
+          "service": "auth",
+          "status": "unknown",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The available external observations identify behavior at the public API boundary. No separate backend test or internal control conclusion is established for this cell.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "signing",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Cetus indexer and routing backends are non-custodial for user funds; operational deployment keys are tracked under Operations & Infrastructure.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "transaction",
+          "status": "unknown",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The available external observations identify behavior at the public API boundary. No separate backend test or internal control conclusion is established for this cell.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "business",
+          "status": "unknown",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The available external observations identify behavior at the public API boundary. No separate backend test or internal control conclusion is established for this cell.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "privileged",
+          "status": "unknown",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The available external observations identify behavior at the public API boundary. No separate backend test or internal control conclusion is established for this cell.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "resilience",
+          "status": "unknown",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The available external observations identify behavior at the public API boundary. No separate backend test or internal control conclusion is established for this cell.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "asset_id": "ops",
+      "weight": 5,
+      "weight_basis": "默认",
+      "scope": "Operations & Infrastructure",
+      "cells": [
+        {
+          "service": "auth",
+          "status": "unknown",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "AWS, Cloudflare, Netlify, and GitHub organization SSO and IAM permissions were not audited in external scope.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "signing",
+          "status": "unknown",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Operational signing keys, multisig KMS hardware, and upgrade governance key storage sit outside external web/API testing scope.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "transaction",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Infrastructure and operations tooling does not construct user DEX transactions (covered under Frontend, SDK, and API).",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "business",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Core DEX trading, vault, and margin logic do not execute inside DNS, CDN, or CI infrastructure.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "privileged",
+          "status": "unknown",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "QA upstream revival monitoring, CI/CD artifact provenance, and production origin IAM were not directly verified.",
+          "report_ids": [
+            "PT01",
+            "PT02"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "resilience",
+          "status": "unknown",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "CloudFront/Cloudflare/Route53 failover drills, capacity tests above 5 req/s, and secret/DNS rotation recovery were not executed.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "asset_id": "dependencies",
+      "weight": 3,
+      "weight_basis": "默认",
+      "scope": "Dependencies",
+      "cells": [
+        {
+          "service": "auth",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "External price feeds, CDNs, and public Sui RPC dependencies do not manage Cetus user accounts.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "signing",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Third-party market feeds and static asset CDNs do not hold or process transaction signatures.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "transaction",
+          "status": "uncovered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "HackenProof Web marks third-party applications out of scope; alternative aggregator venues and external Sui RPC broadcast failover were not evidenced by public program scope or the supplemental assessment.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": [
+            "https://hackenproof.com/programs/cetus-web"
+          ]
+        },
+        {
+          "service": "business",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "AMM/CLMM/margin accounting is executed in Cetus first-party contracts and services rather than third-party dependency packages.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "privileged",
+          "status": "unknown",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The public domain and ownership checks are inventory evidence. Third-party privilege and release controls remain unverified.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "resilience",
+          "status": "uncovered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Third-party Pyth/RPC outage failover sits outside the published Cetus Web bounty scope and was not exercised in the supplemental Phase 1/2 pass.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": [
+            "https://hackenproof.com/programs/cetus-web"
+          ]
+        }
+      ]
+    }
+  ],
+  "critical_checks": [
+    {
+      "id": "account-auth",
+      "label": "Identity authentication & account permissions",
+      "applicable": true,
+      "status": "partial",
+      "reason": "External testing verified anonymous access boundaries. Authenticated account roles and cross-account permissions were not exercised.",
+      "report_ids": [
+        "PT01",
+        "PT02"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "served-state",
+      "label": "Core business flows & served vs Sui mainnet state consistency",
+      "applicable": true,
+      "status": "covered",
+      "reason": "Three-way on-chain differential verified top-3 TVL pool snapshots bit-exact against Sui mainnet and confirmed healthy frontend sqrt_price + Pyth/Coingecko feeds while isolating stats_pools.price/decimals defect.",
+      "report_ids": [
+        "PT01",
+        "PT02"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "wallet-submit",
+      "label": "Transaction construction, submit & wallet signing path",
+      "applicable": true,
+      "status": "uncovered",
+      "reason": "The two-phase engagement excluded live wallet signing and state-changing submission. Unsigned review does not exercise the critical path.",
+      "report_ids": [
+        "PT01",
+        "PT02"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "privileged-ops",
+      "label": "Admin console & privileged execution boundaries",
+      "applicable": true,
+      "status": "unknown",
+      "reason": "External QA and access-boundary observations do not establish verification of internal administrative operations.",
+      "report_ids": [
+        "PT01",
+        "PT02"
+      ],
+      "evidence": []
+    }
+  ],
+  "findings": []
+}

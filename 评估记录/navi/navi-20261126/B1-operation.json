@@ -1,0 +1,800 @@
+{
+  "reports": [
+    {
+      "id": "PT01",
+      "title": "NAVI Protocol Security Assessment Report (EN)",
+      "firm": "BitsLab Security NAVI Protocol Security Assessment Report",
+      "date": "2026-11-02",
+      "url": "file:RISK_Report_Frontend/public/navi/NAVI_Protocol_Security_Assessment_Report_EN.pdf#NAVI-OP-R1",
+      "environment": "*.naviprotocol.io web & API estate"
+    },
+    {
+      "id": "PT02",
+      "title": "Post-disclosure severity revision (2026-11-03)",
+      "firm": "Post-Disclosure Severity Revision chapter",
+      "date": "2026-11-03",
+      "url": "file:RISK_Report_Frontend/public/navi/NAVI_Protocol_Security_Assessment_Report_EN.pdf#NAVI-OP-REV",
+      "environment": "defi-mcp sandbox escape"
+    },
+    {
+      "id": "PT03",
+      "title": "NAVI MCP Sandbox Escape Advisory (EN)",
+      "firm": "NAVI_MCP_Sandbox_Escape_Advisory_EN.pdf",
+      "date": "2026-11-02",
+      "url": "file:RISK_Report_Frontend/public/navi/NAVI_MCP_Sandbox_Escape_Advisory_EN.pdf#NAVI-OP-ADV-EN",
+      "environment": "defi-mcp.naviprotocol.io"
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "api",
+      "weight": 5,
+      "weight_basis": "默认",
+      "scope": "API",
+      "cells": [
+        {
+          "service": "auth",
+          "status": "covered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "OAuth dynamic client registration gap and 401/API-key parity verified across production and staging share, sync, and partner API routes.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "signing",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "First-party NAVI REST and MCP APIs do not hold user private keys or originate wallet signatures; client signing sits under Frontend and Plugins & Connectors.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "transaction",
+          "status": "uncovered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The signed assessment bounded transaction work to inspection and read-only checks. This live state-changing submission path was not exercised.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "business",
+          "status": "partial",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Read-side lending APIs were exercised. State-changing lending flows were excluded from this portion of testing.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "privileged",
+          "status": "covered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Unauthenticated staging partner endpoints returning mainnet data and publicly reachable internal tool-dispatch endpoints verified with PoCs.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "resilience",
+          "status": "partial",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The report observed public API error handling under bounded conditions. Sustained load and recovery were not exercised.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "asset_id": "sdk",
+      "weight": 3,
+      "weight_basis": "默认",
+      "scope": "SDK",
+      "cells": [
+        {
+          "service": "auth",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Client-side protocol SDK library contains no standalone server authentication store or multi-tenant session boundary.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "signing",
+          "status": "uncovered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "SDK transaction-signing helper validation and message formatting were not executed.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "transaction",
+          "status": "uncovered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The signed assessment bounded transaction work to inspection and read-only checks. This live state-changing submission path was not exercised.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "business",
+          "status": "uncovered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "SDK-level lending quote, slippage, and pool validation wrappers were not independently tested.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "privileged",
+          "status": "unknown",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "SDK package publishing pipeline, registry provenance, and maintainer release controls were not audited.; status is unknown pending white-box or operator evidence.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "resilience",
+          "status": "uncovered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "SDK error propagation, RPC timeout fallback, and malformed provider response handling were not tested.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "asset_id": "app",
+      "weight": 5,
+      "weight_basis": "默认",
+      "scope": "App",
+      "cells": [
+        {
+          "service": "auth",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "No first-party native iOS, Android, or desktop application binary is part of the assessed NAVI Protocol product surface.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "signing",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "No first-party native iOS, Android, or desktop application binary is part of the assessed NAVI Protocol product surface.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "transaction",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "No first-party native iOS, Android, or desktop application binary is part of the assessed NAVI Protocol product surface.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "business",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "No first-party native iOS, Android, or desktop application binary is part of the assessed NAVI Protocol product surface.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "privileged",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "No first-party native iOS, Android, or desktop application binary is part of the assessed NAVI Protocol product surface.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "resilience",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "No first-party native iOS, Android, or desktop application binary is part of the assessed NAVI Protocol product surface.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "asset_id": "plugin",
+      "weight": 5,
+      "weight_basis": "默认",
+      "scope": "Plugins & Connectors",
+      "cells": [
+        {
+          "service": "auth",
+          "status": "covered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "MCP OAuth dynamic client registration reaching tools without consent screen and tool-dispatch authentication boundaries tested.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "signing",
+          "status": "uncovered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Live Sui wallet connector authorization, approval prompts, and signature signing were not executed under engagement boundaries.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "transaction",
+          "status": "uncovered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "End-to-end wallet connector transaction signing and submission were excluded by non-destructive engagement boundaries.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "business",
+          "status": "partial",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The assessment exercised scoped MCP isolation. Wallet-connected lending workflows were not covered by this check.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "privileged",
+          "status": "covered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "MCP container egress limits, internal tool-dispatch credentials, and post-disclosure ephemeral isolation verified.",
+          "report_ids": [
+            "PT01",
+            "PT02",
+            "PT03"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "resilience",
+          "status": "partial",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The report verified scoped isolation behavior. Wallet connector recovery and failover were not exercised.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "asset_id": "frontend",
+      "weight": 5,
+      "weight_basis": "默认",
+      "scope": "Frontend",
+      "cells": [
+        {
+          "service": "auth",
+          "status": "unknown",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Static frontend observations do not establish testing of this live session or release control.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "signing",
+          "status": "uncovered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Live wallet connection and signature signing UX on app.naviprotocol.io were not executed under engagement boundaries.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "transaction",
+          "status": "uncovered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The signed assessment bounded transaction work to inspection and read-only checks. This live state-changing submission path was not exercised.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "business",
+          "status": "partial",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The assessment checked lending and copilot read views. Authenticated position changes remained outside the exercised scope.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "privileged",
+          "status": "unknown",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Static frontend observations do not establish testing of this live session or release control.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "resilience",
+          "status": "partial",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The report verified sampled frontend error handling. RPC failover and offline recovery were not exercised.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "asset_id": "hardware",
+      "weight": 5,
+      "weight_basis": "默认",
+      "scope": "Hardware",
+      "cells": [
+        {
+          "service": "auth",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "NAVI Protocol does not ship or operate a first-party hardware wallet, HSM appliance, or physical signing device.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "signing",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "NAVI Protocol does not ship or operate a first-party hardware wallet, HSM appliance, or physical signing device.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "transaction",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "NAVI Protocol does not ship or operate a first-party hardware wallet, HSM appliance, or physical signing device.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "business",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "NAVI Protocol does not ship or operate a first-party hardware wallet, HSM appliance, or physical signing device.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "privileged",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "NAVI Protocol does not ship or operate a first-party hardware wallet, HSM appliance, or physical signing device.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "resilience",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "NAVI Protocol does not ship or operate a first-party hardware wallet, HSM appliance, or physical signing device.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "asset_id": "backend",
+      "weight": 5,
+      "weight_basis": "默认",
+      "scope": "Backend",
+      "cells": [
+        {
+          "service": "auth",
+          "status": "covered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Production backend 401 gating compared against missing enforcement on staging partner endpoints and unauthenticated /api/shorten share writes.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "signing",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Non-custodial NAVI application backends do not hold user signing keys; operator deployment and KMS custody sit under Operations & Infrastructure.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "transaction",
+          "status": "uncovered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The signed assessment bounded transaction work to inspection and read-only checks. This live state-changing submission path was not exercised.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "business",
+          "status": "partial",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The report verified bounded backend data and record-handling behavior. Authenticated lending state changes were not exercised.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "privileged",
+          "status": "covered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Staging partner routes serving live mainnet user data and internal dispatch service boundaries exercised directly.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "resilience",
+          "status": "partial",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "The report compared error handling on scoped deployments. Restart recovery, failover and sustained load were not verified.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "asset_id": "ops",
+      "weight": 5,
+      "weight_basis": "默认",
+      "scope": "Operations & Infrastructure",
+      "cells": [
+        {
+          "service": "auth",
+          "status": "unknown",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Organization SSO, GitHub repository permissions, and cloud IAM roles were not audited in external assessment scope.; status is unknown pending white-box or operator evidence.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "signing",
+          "status": "unknown",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "KMS policies, operator signing workflows, and Sui UpgradeCap multisig operational key custody sit outside external web/API scope.; status is unknown pending white-box or operator evidence.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "transaction",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Infrastructure and operations tooling does not expose user transaction-construction endpoints (evaluated under API, Frontend, SDK, and Backend).",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "business",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Protocol business-logic workflows run in frontend/API/backend and smart contracts rather than in DNS, KMS, or CI/CD runners.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "privileged",
+          "status": "unknown",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "CI/CD deployment pipelines, secret-rotation tooling, and production server hardening were not accessible in external scope.; status is unknown pending white-box or operator evidence.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "resilience",
+          "status": "unknown",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Cloud failover drills, backup restore, KMS rotation recovery, and centralized log retention were not tested.; status is unknown pending white-box or operator evidence.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "asset_id": "dependencies",
+      "weight": 3,
+      "weight_basis": "默认",
+      "scope": "Dependencies",
+      "cells": [
+        {
+          "service": "auth",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "External public RPCs, Pyth feeds, and frontend libraries do not manage NAVI user account authentication.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "signing",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Wallet extension signing sits under Plugins & Connectors and Hardware; third-party market/RPC dependencies do not originate user signatures.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "transaction",
+          "status": "uncovered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Alternative public RPC broadcast parity and fallback relayer behavior were not live-tested.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "business",
+          "status": "na",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Core protocol lending and staking rules are enforced in first-party contracts and APIs rather than third-party dependency libraries.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "privileged",
+          "status": "unknown",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Third-party SaaS vendor permissions, DNS registrar access, and lockfile pinning governance were not reviewed.; status is unknown pending white-box or operator evidence.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        },
+        {
+          "service": "resilience",
+          "status": "uncovered",
+          "sub_covered": 0,
+          "sub_total": 0,
+          "reason": "Upstream RPC or oracle outage failover and vendor rate-limit degradation were not exercised.",
+          "report_ids": [
+            "PT01"
+          ],
+          "evidence": []
+        }
+      ]
+    }
+  ],
+  "critical_checks": [
+    {
+      "id": "account-auth",
+      "label": "Identity auth & access boundaries",
+      "applicable": true,
+      "status": "covered",
+      "reason": "OAuth/MCP registration and partner API auth boundaries tested across API, plugin, and backend surfaces.",
+      "report_ids": [
+        "PT01"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "served-state",
+      "label": "Served market state vs Sui mainnet",
+      "applicable": true,
+      "status": "covered",
+      "reason": "Public API position/order outputs verified against Sui mainnet GraphQL across frontend and backend surfaces.",
+      "report_ids": [
+        "PT01"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "wallet-submit",
+      "label": "Wallet signing & transaction submission paths",
+      "applicable": true,
+      "status": "uncovered",
+      "reason": "Live wallet signing and state-changing transaction submission were not exercised under the signed assessment scope.",
+      "report_ids": [
+        "PT01"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "privileged-ops",
+      "label": "Privileged endpoints & production release boundaries",
+      "applicable": true,
+      "status": "covered",
+      "reason": "Staging partner endpoints and internal dispatch privilege boundaries tested with confirmed PoCs.",
+      "report_ids": [
+        "PT01"
+      ],
+      "evidence": []
+    }
+  ],
+  "findings": [
+    {
+      "report_id": "PT01",
+      "finding_id": "vuln-0005",
+      "title": "Stage partner API unauthenticated mainnet data",
+      "severity": "high",
+      "retained": true,
+      "centralization_only": false,
+      "evidence": []
+    },
+    {
+      "report_id": "PT02",
+      "finding_id": "vuln-0003",
+      "title": "defi-mcp sandbox escape (revised Critical→Medium 2026-11-03)",
+      "severity": "medium",
+      "retained": true,
+      "centralization_only": false,
+      "evidence": []
+    },
+    {
+      "report_id": "PT01",
+      "finding_id": "vuln-0001",
+      "title": "Unauthenticated share-record creation",
+      "severity": "medium",
+      "retained": true,
+      "centralization_only": false,
+      "evidence": []
+    },
+    {
+      "report_id": "PT01",
+      "finding_id": "vuln-0002",
+      "title": "Hardcoded RPC token in production bundle",
+      "severity": "medium",
+      "retained": true,
+      "centralization_only": false,
+      "evidence": []
+    },
+    {
+      "report_id": "PT01",
+      "finding_id": "vuln-0004",
+      "title": "Internal tool-dispatch publicly reachable",
+      "severity": "medium",
+      "retained": true,
+      "centralization_only": false,
+      "evidence": []
+    },
+    {
+      "report_id": "PT01",
+      "finding_id": "vuln-0006",
+      "title": "Prisma/MySQL error disclosure on staging",
+      "severity": "medium",
+      "retained": true,
+      "centralization_only": false,
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "assessment_id": "fraxlend-20261125",
+  "previous_assessment_id": "无",
+  "reason": "first",
+  "project": "Fraxlend",
+  "dimensions": [
+    "business_security",
+    "intelligence"
+  ],
+  "chains": [
+    {
+      "chain_id": "evm:1",
+      "name": "Ethereum Mainnet"
+    },
+    {
+      "chain_id": "evm:56",
+      "name": "BNB Chain"
+    }
+  ],
+  "scope_statement": "前端格式对齐：只导入业务攻防与盘外情报的已有结果",
+  "known_entries": [],
+  "known_repos": [],
+  "out_of_scope": [
+    "代码安全、链上安全：本次未按工作流评估"
+  ],
+  "assessor": "claude（格式对齐）",
+  "date": "2026-11-25"
+}

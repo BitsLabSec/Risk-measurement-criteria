@@ -1,0 +1,807 @@
+{
+  "reports": [
+    {
+      "id": "AR01",
+      "firm": "OtterSec",
+      "type": "audit",
+      "date": "2025-05-23",
+      "url": "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Full_Audit_OtterSec_2025.pdf",
+      "audited_source": {
+        "kind": "git",
+        "repo_path": "工作流/.src-cache/navi-smart-contracts@db60087a454c",
+        "commit": "053c333f77dfc57b1910563f344b97b366b9f403",
+        "dir_path": "无"
+      },
+      "scope_evidence": "第 3 页 02 Scope：整个 protocol 仓库，commit 6ae8e49（NAVI 内部私有仓库）。受审版本按包版本登记：audits/README 写明本报告对应 lending_core v22、oracle v3；公开仓库 053c333 的 Move.mainnet.toml published-at 正是 v22（0x81c4…c18f）与 oracle v3（0xc2d4…5a83），e9376a2–053c333 之间源码无改动。见缺口 G02",
+      "scope": [
+        {
+          "audited_path": "lending_core/sources/account.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/account.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/calculator.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/calculator.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/constants.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/constants.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/dynamic_calculator.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/dynamic_calculator.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/error.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/error.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/flash_loan.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/flash_loan.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/incentive.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/incentive.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/incentive_v2.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/incentive_v2.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/incentive_v3.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/incentive_v3.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/lending.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/lending.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/logic.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/logic.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/manage.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/manage.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/pool.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/pool.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/storage.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/storage.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/validation.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/validation.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/version.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/version.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "math/sources/ray_math.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/ray_math.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "math/sources/safe_math.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/safe_math.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "oracle/sources/adaptor_pyth.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/adaptor_pyth.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "oracle/sources/adaptor_supra.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/adaptor_supra.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "oracle/sources/config.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/config.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "oracle/sources/oracle.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/oracle.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "oracle/sources/oracle_constants.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/oracle_constants.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "oracle/sources/oracle_dynamic_getter.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/oracle_dynamic_getter.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "oracle/sources/oracle_error.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/oracle_error.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "oracle/sources/oracle_manage.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/oracle_manage.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "oracle/sources/oracle_pro.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/oracle_pro.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "oracle/sources/oracle_provider.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/oracle_provider.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "oracle/sources/oracle_utils.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/oracle_utils.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "oracle/sources/oracle_version.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/oracle_version.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "oracle/sources/strategy.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/strategy.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "utils/sources/utils.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/utils.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        }
+      ]
+    },
+    {
+      "id": "AR02",
+      "firm": "MoveBit",
+      "type": "incremental_audit",
+      "date": "2025-02-06",
+      "url": "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Incentive_Increment_Audit_Movebit_2025.pdf",
+      "audited_source": {
+        "kind": "git",
+        "repo_path": "工作流/.src-cache/navi-smart-contracts@db60087a454c",
+        "commit": "053c333f77dfc57b1910563f344b97b366b9f403",
+        "dir_path": "无"
+      },
+      "scope_evidence": "第 3 页 1.2 Files in Scope（5 个文件及 SHA-1）。commits d46b85f／dd8d847 在私有仓库；audits/README 写明对应 lending_core v22。error.move 的 SHA-1 与公开 v22 一致，其余 4 个文件是修复前的初审版本，与公开 v22 不一致，终审版本按 v22 登记。见缺口 G02",
+      "scope": [
+        {
+          "audited_path": "lending_core/sources/incentive_v2.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/incentive_v2.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/constants.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/constants.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/incentive_v3.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/incentive_v3.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/error.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/error.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/manage.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/manage.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        }
+      ]
+    },
+    {
+      "id": "AR03",
+      "firm": "MoveBit",
+      "type": "incremental_audit",
+      "date": "2026-01-28",
+      "url": "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_EMode_Increment_Audit_MoveBit_2026.pdf",
+      "audited_source": {
+        "kind": "unavailable",
+        "repo_path": "无",
+        "commit": "无",
+        "dir_path": "无"
+      },
+      "scope_evidence": "第 2–3 页：只审 2954d3b 到 bc86742 之间的差异（私有仓库），1.2 Files in Scope 列 14 个文件。oracle 4 个文件 SHA-1 与公开 v24（0835533）一致，lending_core 的 8 个文件在公开历史中找不到同内容版本，差异区间无法还原。见缺口 G03",
+      "scope": [
+        {
+          "audited_path": "oracle/sources/adaptor_swtichboard.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/adaptor_switchboard.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "oracle/sources/oracle_provider.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/oracle_provider.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "oracle/sources/oracle_pro.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/oracle_pro.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "oracle/sources/oracle_manage.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/oracle_manage.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/account.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/account.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/dynamic_calculator.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/dynamic_calculator.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/lending.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/lending.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/incentive_v3.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/incentive_v3.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/logic.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/logic.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/pool.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/pool.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/storage.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/storage.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/flash_loan.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/flash_loan.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/manage.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/manage.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/pool_manager.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/pool_manager.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        }
+      ]
+    },
+    {
+      "id": "AR04",
+      "firm": "MoveBit",
+      "type": "incremental_audit",
+      "date": "2026-07-23",
+      "url": "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Oracle_PythPro_Increment_Audit_MoveBit_2026.pdf",
+      "audited_source": {
+        "kind": "git",
+        "repo_path": "工作流/.src-cache/navi-smart-contracts@db60087a454c",
+        "commit": "b592ccf6dd3a01d76f9adc057ffa96b58a8894cd",
+        "dir_path": "无"
+      },
+      "scope_evidence": "第 2 页：只审 PR #47（762f00a→eab7a4e，私有仓库）；第 3 页 1.2 Files in Scope 列 5 个文件及 SHA-1，5 个 SHA-1 都与公开 b592ccf（v26）及生产 db60087 的文件逐字节一致。只审区间取公开 v24（8e8e0e4）→ v26（b592ccf）在这 5 个文件里的改动区间，见缺口 G04",
+      "scope": [
+        {
+          "audited_path": "oracle/sources/adaptor_pyth.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/adaptor_pyth.move",
+          "only_line_ranges": [
+            [
+              4,
+              12
+            ],
+            [
+              15,
+              20
+            ],
+            [
+              22,
+              23
+            ],
+            [
+              25,
+              33
+            ],
+            [
+              38,
+              38
+            ],
+            [
+              40,
+              41
+            ],
+            [
+              43,
+              51
+            ],
+            [
+              56,
+              56
+            ],
+            [
+              58,
+              63
+            ],
+            [
+              69,
+              69
+            ],
+            [
+              71,
+              76
+            ],
+            [
+              82,
+              82
+            ],
+            [
+              84,
+              84
+            ],
+            [
+              87,
+              93
+            ],
+            [
+              95,
+              99
+            ],
+            [
+              102,
+              102
+            ]
+          ],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "oracle/sources/oracle_constants.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/oracle_constants.move",
+          "only_line_ranges": [
+            [
+              28,
+              28
+            ]
+          ],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "oracle/sources/oracle_pro.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/oracle_pro.move",
+          "only_line_ranges": [
+            [
+              13,
+              13
+            ],
+            [
+              56,
+              57
+            ],
+            [
+              59,
+              62
+            ],
+            [
+              91,
+              91
+            ],
+            [
+              101,
+              101
+            ],
+            [
+              186,
+              187
+            ],
+            [
+              189,
+              192
+            ],
+            [
+              201,
+              201
+            ],
+            [
+              203,
+              203
+            ]
+          ],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "oracle/sources/oracle_dynamic_getter.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/oracle_dynamic_getter.move",
+          "only_line_ranges": [
+            [
+              12,
+              19
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              54,
+              54
+            ],
+            [
+              64,
+              64
+            ]
+          ],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/constants.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/constants.move",
+          "only_line_ranges": [
+            [
+              14,
+              14
+            ]
+          ],
+          "excluded_line_ranges": []
+        }
+      ]
+    },
+    {
+      "id": "AR05",
+      "firm": "Asymptotic",
+      "type": "formal_verification",
+      "date": "2026-09-28",
+      "url": "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Formal_Verification_Asymptotic_2026.pdf",
+      "audited_source": {
+        "kind": "unavailable",
+        "repo_path": "无",
+        "commit": "无",
+        "dir_path": "无"
+      },
+      "scope_evidence": "第 8 页 Reproducibility：验证修订 96fa224（私有仓库）；audits/README 写明对应 lending_core v26、oracle v5。形式化验证只计被验证的函数，报告按规格模块列出 500+ 条规格，函数级区间尚未逐一映射，本轮不计覆盖。日期取公开仓库加入该报告的提交 7ca9079。见缺口 G05",
+      "scope": [
+        {
+          "audited_path": "lending_core/sources/storage.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/storage.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/logic.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/logic.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/lending.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/lending.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/pool.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/pool.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/validation.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/validation.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/flash_loan.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/flash_loan.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/incentive_v2.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/incentive_v2.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/incentive_v3.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/incentive_v3.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/manage.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/manage.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/account.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/account.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/dynamic_calculator.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/dynamic_calculator.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/calculator.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/calculator.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/ray_math.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/ray_math.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/safe_math.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/safe_math.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/utils.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/utils.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "lending_core/sources/constants.move",
+          "production_source_id": "S01",
+          "production_path": "lending_core/sources/constants.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "oracle/sources/oracle.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/oracle.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "oracle/sources/oracle_manage.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/oracle_manage.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "oracle/sources/config.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/config.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "oracle/sources/oracle_pro.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/oracle_pro.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "oracle/sources/oracle_provider.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/oracle_provider.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "oracle/sources/strategy.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/strategy.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "oracle/sources/adaptor_pyth.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/adaptor_pyth.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "oracle/sources/adaptor_supra.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/adaptor_supra.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "oracle/sources/adaptor_switchboard.move",
+          "production_source_id": "S01",
+          "production_path": "oracle/sources/adaptor_switchboard.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        }
+      ]
+    }
+  ],
+  "search_log": [
+    {
+      "target": "lending_core、oracle（生产 lending_core v26、oracle v5）",
+      "channels": [
+        "https://github.com/naviprotocol/navi-smart-contracts/tree/main/audits",
+        "https://github.com/naviprotocol/navi-smart-contracts/blob/main/audits/README.md",
+        "https://naviprotocol.gitbook.io/navi-protocol-docs"
+      ],
+      "date": "2026-11-29",
+      "found_report_ids": [
+        "AR01",
+        "AR02",
+        "AR03",
+        "AR04",
+        "AR05"
+      ]
+    },
+    {
+      "target": "未登记的报告：OtterSec 2025 Pool 增量、Veridise 2026 E-Mode 增量、2023–2024 的 5 份报告、Salus 2023 渗透测试",
+      "channels": [
+        "https://github.com/naviprotocol/navi-smart-contracts/tree/main/audits",
+        "https://github.com/naviprotocol/navi-smart-contracts/blob/main/audits/README.md"
+      ],
+      "date": "2026-11-29",
+      "found_report_ids": []
+    }
+  ]
+}

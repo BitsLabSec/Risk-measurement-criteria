@@ -4,7 +4,10 @@
   "reason": "first",
   "project": "NAVI Protocol",
   "dimensions": [
-    "onchain"
+    "code_security",
+    "onchain",
+    "business_security",
+    "intelligence"
   ],
   "chains": [
     {
