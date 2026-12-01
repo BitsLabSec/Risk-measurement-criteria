@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""BitsScore 工作流脚本：前期准备、代码安全、链上。
+"""BitsScore 工作流脚本：前期准备、代码安全、链上、业务攻防、盘外情报。
 
 用法（<目录> 是这一轮评估的工作目录）：
   python3 bitsscore.py init <目录>        生成空白模板
@@ -24,13 +24,14 @@
   python3 bitsscore.py history <项目目录> 扫描项目下的各次评估，生成 index.json 和 index.md
   python3 bitsscore.py export <目录>      重新计分并生成交付 JSON deliverable.json（前端数据源）
 
-规则依据：评分骨架 v1.1 第 2、3 节，代码安全评分标准 v1.1，链上安全评估标准 v1.1。
-计分只在本脚本和 onchain.py 中实现。
+规则依据：评分骨架 v1.2（第 4 节总分），代码安全评分标准 v1.1，链上安全评估标准 v1.1，业务攻防评级标准 v0.7，盘外情报评级标准 v0.1。
+计分只在本脚本、onchain.py 和 operation.py 中实现。
 """
 import fnmatch
 import glob
 import hashlib
 import json
+from fractions import Fraction
 import os
 import re
 import subprocess
@@ -38,10 +39,11 @@ import sys
 from difflib import SequenceMatcher
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from schema import BLANK, FILES, ID_PATTERNS, ONCHAIN_ORDER, STEP_ORDER  # noqa: E402
+from schema import BLANK, FILES, ID_PATTERNS, ONCHAIN_ORDER, OTHER_ORDER, STEP_ORDER  # noqa: E402
 import onchain  # noqa: E402
+import operation  # noqa: E402
 
-RULE_VERSION = "code-security-v1.1 / skeleton-v1.1 / workflow-v1.0"
+RULE_VERSION = "code-security-v1.1 / skeleton-v1.2 / workflow-v1.0"
 TIER_WEIGHT = {5: 5, 3: 3, 1: 1}
 TIER_NAME = {5: "核心", 3: "重要", 1: "辅助"}
 CAP = {"critical": 0, "high": 49, "medium": 79, "low": 94}
@@ -65,9 +67,27 @@ def jload(path):
         return json.load(f)
 
 
+def exactify(x):
+    """落盘前把 Fraction 写成浮点数。精确值由计分函数另写在 *_exact 字段里。"""
+    if isinstance(x, Fraction):
+        return float(x)
+    if isinstance(x, dict):
+        return {k: exactify(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [exactify(v) for v in x]
+    return x
+
+
+def ex(x):
+    """精确值的分式字符串，例如 2311/30；不是分数时为 None。"""
+    if isinstance(x, bool) or not isinstance(x, (int, float, Fraction)):
+        return None
+    return str(onchain.Q(x))
+
+
 def jsave(path, data):
     with open(path, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+        json.dump(exactify(data), f, ensure_ascii=False, indent=2)
         f.write("\n")
 
 
@@ -279,8 +299,10 @@ def validate(d, upto=None, quiet=False, skip=()):
             required = STEP_ORDER[: STEP_ORDER.index(upto) + 1]
         elif upto in ONCHAIN_ORDER:
             required = STEP_ORDER[: STEP_ORDER.index("P5") + 1] + ONCHAIN_ORDER[: ONCHAIN_ORDER.index(upto) + 1]
+        elif upto in OTHER_ORDER:
+            required = ["T0", upto]  # 业务攻防、盘外情报不依赖前期准备
         else:
-            die("--step 只能是 %s" % (STEP_ORDER + ONCHAIN_ORDER))
+            die("--step 只能是 %s" % (STEP_ORDER + ONCHAIN_ORDER + OTHER_ORDER))
     # 全量检查时，只检查 T0 里选了的维度（init 会生成全部模板，没选的维度不用填）
     off_steps = set()
     t0p = fp(d, "T0-task.json")
@@ -294,6 +316,10 @@ def validate(d, upto=None, quiet=False, skip=()):
                 off_steps |= {"C1", "C2", "C3", "C4", "C5", "C6"}
             if "onchain" not in dims:
                 off_steps |= set(ONCHAIN_ORDER)
+            if "business_security" not in dims:
+                off_steps.add("B1")
+            if "intelligence" not in dims:
+                off_steps.add("I1")
     for name, f in FILES.items():
         if name in skip or f["step"] in off_steps:
             continue
@@ -474,6 +500,7 @@ def validate(d, upto=None, quiet=False, skip=()):
             ctx.err("C5-overall.json", "$.b1_human_reviewer", "人确认后要写确认人")
 
     onchain.validate_onchain(data, ctx, is_blank)
+    operation.validate(data, ctx, is_blank)
     if not quiet and data.get("O2-targets.json") and data.get("O1-scope.json"):
         n = len({"%s|%s" % (t.get("chain_id"), str(t.get("address", "")).lower())
                  for t in data["O2-targets.json"].get("targets", []) if isinstance(t, dict)})
@@ -954,19 +981,20 @@ def cmd_score(d):
     applicable = [int(t) for t in ("5", "3", "1") if t in bt and bt[t]["lines"] > 0]
     wsum = sum(TIER_WEIGHT[t] for t in applicable)
     tiers = []
-    coverage_score = 0.0
+    coverage_score = Fraction(0)
     for t in (5, 3, 1):
         b = bt.get(str(t))
         if t not in applicable:
             tiers.append({"tier": t, "name": TIER_NAME[t], "status": "不适用"})
             continue
-        full = 90.0 * TIER_WEIGHT[t] / wsum
-        rate = b["covered"] / b["lines"]
+        full = Fraction(90 * TIER_WEIGHT[t], wsum)
+        rate = Fraction(b["covered"], b["lines"])
         sc = rate * full
         coverage_score += sc
         tiers.append({"tier": t, "name": TIER_NAME[t], "status": "适用", "lines": b["lines"], "covered": b["covered"],
                       "covered_direct": b["covered_direct"], "covered_carried": b["covered_carried"],
-                      "uncovered_by_reason": b["uncovered_by_reason"], "rate": rate, "full": full, "score": sc})
+                      "uncovered_by_reason": b["uncovered_by_reason"], "rate": rate, "full": full, "score": sc,
+                      "score_exact": ex(sc)})
 
     lines, _, _ = compute_lines(d, data)
     long_funcs = long_core_functions(data, lines)
@@ -1004,7 +1032,8 @@ def cmd_score(d):
         "status": status,
         "blockers": blockers,
         "tiers": tiers,
-        "coverage_score": round(coverage_score, 6),
+        "coverage_score": coverage_score,
+        "coverage_score_exact": ex(coverage_score),
         "overall_score": overall,
         "overall_items": [{"code": c, "points": p, "fact": f} for c, p, f in overall_items],
         "a4_failed_because": cov["a4_failed_because"],
@@ -1014,7 +1043,8 @@ def cmd_score(d):
                               "severity": f["effective_severity"], "fix_status": f["fix_status"]} for f in capping],
         "applicability_unknown_findings": [{"report_id": f["report_id"], "finding_id": f["finding_id"], "title": f["title"],
                                             "severity": f["severity"]} for f in unknown],
-        "final_score": None if final is None else round(final, 6),
+        "final_score": final,
+        "final_score_exact": ex(final),
     }
     jsave(fp(d, "C6-score.json"), res)
     md = ["# 代码安全评分结果：%s" % res["project"], "",
@@ -1137,7 +1167,7 @@ def cmd_role_graph(d):
 def fmt(x):
     if isinstance(x, bool) or x is None:
         return "—"
-    if isinstance(x, (int, float)):
+    if isinstance(x, (int, float, Fraction)):
         return "%.2f" % x
     return {"incomplete": "评估未完成", "reference": "参见其他大项", "N/A": "N/A",
             "disclosure": "只披露"}.get(x, str(x))
@@ -1229,15 +1259,21 @@ def cmd_export(d):
     import export
     t0 = jload(fp(d, "T0-task.json"))
     dims = t0.get("dimensions") or []
-    c6 = o8 = None
+    c6 = o8 = b2 = i2 = None
+    if "business_security" in dims:
+        b1 = need_valid(d, "B1")["B1-operation.json"]
+        b2 = operation.score_operation(b1)
+    if "intelligence" in dims:
+        i1 = need_valid(d, "I1")["I1-intelligence.json"]
+        i2 = operation.score_intelligence(i1)
     if "code_security" in dims:
         cmd_score(d)
         c6 = jload(fp(d, "C6-score.json"))
     if "onchain" in dims:
         cmd_onchain_score(d)
         o8 = jload(fp(d, "O8-score.json"))
-    if not c6 and not o8:
-        die("T0 的 dimensions 里没有 code_security 或 onchain，没有可交付的结果")
+    if not (c6 or o8 or b2 or i2):
+        die("T0 的 dimensions 里没有选任何维度，没有可交付的结果")
     data = {}
     for name in FILES:
         p = fp(d, name)
@@ -1247,7 +1283,7 @@ def cmd_export(d):
     if c6:
         code_lines = compute_lines(d, data)[0]
         cov = jload(fp(d, "C3-coverage.json"))
-    doc = export.build(data, c6, o8, code_lines, cov)
+    doc = export.build(data, c6, o8, code_lines, cov, b2, i2)
     errs = export.self_check(doc)
     if errs:
         print("交付 JSON 不符合格式，没有写出（这是脚本的问题，请交给人处理）：")

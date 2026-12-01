@@ -27,6 +27,7 @@ ID_PATTERNS = {
     "path": r"^PA\d{2,}$",
     "check": r"^CK\d{2,}$",
     "fatal": r"^XF\d{2,}$",
+    "pentest_report": r"^PT\d{2,}$",
 }
 
 
@@ -92,7 +93,7 @@ RANGE = O("一段源码区间", {
 GAP = O("一条证据缺口", {
     "id": S("缺口 ID，格式 G01", id="gap"),
     "step": E("在哪一步发现", ["P1", "P2", "P3", "P4", "P5", "C2", "C3", "C4",
-                               "O1", "O2", "O3", "O4", "O5", "O6", "O7", "O8"]),
+                               "O1", "O2", "O3", "O4", "O5", "O6", "O7", "O8", "B1", "I1"]),
     "object_ids": L("受影响的对象 ID", S("ID")),
     "missing": S("缺什么证据（具体到文件、地址或报告）"),
     "searched": S("已经查过哪些来源"),
@@ -117,7 +118,7 @@ FILES = {
             "reason": E("为什么做这次评估：first 首次；scheduled 定期复评；permission_change 权限持有人或门限变了；upgrade 合约升级；parameter_change 核心参数改了；rule_change 评分规则升版；correction 纠正上次的错误",
                         ["first", "scheduled", "permission_change", "upgrade", "parameter_change", "rule_change", "correction"]),
             "project": S("项目名称"),
-            "dimensions": L("本轮评估维度", E("维度", ["code_security", "onchain"]), min_items=1),
+            "dimensions": L("本轮评估维度", E("维度", ["code_security", "onchain", "business_security", "intelligence"]), min_items=1),
             "chains": L("涉及的链", O("链", {
                 "chain_id": CHAIN,
                 "name": S("链的名称，例如 Sui Mainnet"),
@@ -565,3 +566,92 @@ FILES.update({
 })
 
 ONCHAIN_ORDER = ["O1", "O2", "O3", "O4", "O5", "O6", "O7", "O8"]
+
+
+# ================================================================ 业务攻防（B1）与盘外情报（I1）
+# 规则：业务攻防评级标准 v0.7、盘外情报评级标准 v0.1。资产、服务、小项的固定清单只在这里定义一次。
+
+OPERATION_ASSETS = [
+    ("api", "API", 5), ("sdk", "SDK", 3), ("app", "App", 5), ("plugin", "插件与连接器", 5),
+    ("frontend", "前端", 5), ("hardware", "硬件", 5), ("backend", "后端", 5),
+    ("ops", "运维与基础设施", 5), ("dependencies", "依赖", 3),
+]
+OPERATION_SERVICES = [
+    ("auth", "身份认证与账户权限"), ("signing", "钱包连接、授权与签名"), ("transaction", "交易构造、提交与执行"),
+    ("business", "核心业务流程与规则"), ("privileged", "特权操作与生产发布完整性"), ("resilience", "异常处理、资源滥用与恢复"),
+]
+CELL_STATUS = ["covered", "partial", "uncovered", "unknown", "na"]
+SEVERITY = ["critical", "high", "medium", "low", "informational"]
+INTEL_ITEMS = [
+    ("I1", "identity", "官网"), ("I2", "identity", "官方 Twitter／X"), ("I3", "identity", "社区入口"),
+    ("S1", "security_disclosure", "公开审计索引"), ("S2", "security_disclosure", "Bug bounty／contest"),
+    ("S3", "security_disclosure", "公开安全事件索引"), ("S4", "security_disclosure", "责任主体／管理者"),
+    ("S5", "security_disclosure", "投资方"), ("M1", "market_context", "TVL"), ("M2", "market_context", "代币价格／市值"),
+    ("M3", "market_context", "主要 DEX pools"), ("G1", "governance", "治理空间"), ("A1", "attack_surface", "域名／子域"),
+    ("A2", "attack_surface", "开源仓库候选"),
+]
+OTHER_ORDER = ["B1", "I1"]
+
+FILES["B1-operation.json"] = {
+    "step": "B1",
+    "root": O("业务攻防：终审渗透报告映射到资产 × 服务矩阵", {
+        "reports": L("本轮采信的终审渗透报告", O("报告", {
+            "id": S("报告 ID，格式 PT01", id="pentest_report"),
+            "title": S("报告标题"),
+            "firm": S("出具方"),
+            "date": S("终审日期 YYYY-MM-DD", pattern=r"^\d{4}-\d{2}-\d{2}$"),
+            "url": S("报告链接；不公开写 无"),
+            "environment": S("测试环境和版本，例如 生产 cetus.zone 2026-11-23；镜像环境写明差异"),
+        }), min_items=1),
+        "assets": L("九类资产，必须按固定顺序列全：%s" % "、".join(a for a, _, _ in OPERATION_ASSETS), O("一类资产", {
+            "asset_id": E("资产类型", [a for a, _, _ in OPERATION_ASSETS]),
+            "weight": E("权重：默认 API／App／插件／前端／硬件／后端／运维 5，SDK／依赖 3；改了要写依据", [5, 3, 1]),
+            "weight_basis": S("权重依据；用默认权重写 默认"),
+            "scope": S("这个项目里这类资产具体是什么（域名、仓库、服务名）；没有写 无"),
+            "cells": L("六项安全服务，每项一格：%s" % "、".join(x for x, _ in OPERATION_SERVICES), O("一个格子", {
+                "service": E("安全服务", [x for x, _ in OPERATION_SERVICES]),
+                "status": E("covered 已覆盖；partial 部分覆盖；uncovered 明确未覆盖；unknown 无法确认（暂按 N/A 计）；na 不适用", CELL_STATUS),
+                "sub_covered": I("部分覆盖时已测的子项数；不拆子项填 0（按 0.5 计）", min=0),
+                "sub_total": I("部分覆盖时的子项总数；不拆子项填 0", min=0),
+                "reason": S("依据：报告怎么写的，为什么落在这个状态"),
+                "report_ids": REFS("pentest_report", "依据的报告 ID"),
+                "evidence": L("证据：报告章节、页面或文件", EV),
+            }), min_items=6),
+        }), min_items=9),
+        "critical_checks": L("关键验证项（按项目确定）", O("关键验证项", {
+            "id": S("短 ID，小写字母和连字符，例如 wallet-submit", pattern=r"^[a-z][a-z0-9-]*$"),
+            "label": S("关键验证项名称"),
+            "applicable": B("是否适用"),
+            "status": E("覆盖状态", CELL_STATUS),
+            "reason": S("依据"),
+            "report_ids": REFS("pentest_report", "依据的报告 ID"),
+            "evidence": L("证据", EV),
+        }), min_items=1),
+        "findings": L("终审报告里的发现（只列仍保留的和中心化问题；已关闭的不列）", O("发现", {
+            "report_id": REF("pentest_report", "报告 ID"),
+            "finding_id": S("报告里的编号"),
+            "title": S("标题"),
+            "severity": E("终审等级", SEVERITY),
+            "retained": B("终审是否仍保留"),
+            "centralization_only": B("是否纯中心化问题（是则不参与封顶，交给链上权限评价）"),
+            "evidence": L("证据", EV),
+        })),
+    }),
+}
+
+FILES["I1-intelligence.json"] = {
+    "step": "I1",
+    "root": O("盘外情报：14 个固定小项的符合度", {
+        "items": L("14 个小项，必须按固定顺序列全：%s" % "、".join(i for i, _, _ in INTEL_ITEMS), O("一个小项", {
+            "item_id": E("小项", [i for i, _, _ in INTEL_ITEMS]),
+            "status": E("conform 符合（2 分）；partial 部分符合（1 分）；nonconform 不符合（0 分）；not_applicable 不适用（不计入分母，必须写理由）",
+                        ["conform", "partial", "nonconform", "not_applicable"]),
+            "reason": S("判定依据"),
+            "evidence": L("证据", EV),
+        }), min_items=14),
+        "operator_flags": L("操作员旗标（不计分），例如 ATTACK_HISTORY", O("旗标", {
+            "code": S("旗标代码"),
+            "detail": S("说明"),
+        })),
+    }),
+}

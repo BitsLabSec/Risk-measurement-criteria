@@ -8,14 +8,15 @@ import itertools
 import os
 import re
 from decimal import Decimal, InvalidOperation
+from fractions import Fraction
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ONCHAIN_DIR = os.path.normpath(os.path.join(HERE, "..", "..", "onchain"))
-RULE_VERSION = "onchain-v1.1 / skeleton-v1.1 / workflow-v1.0"
+RULE_VERSION = "onchain-v1.1 / skeleton-v1.2 / workflow-v1.0"
 
-WEIGHTS = {"permissions": 0.4, "configuration": 0.3, "funds_dependencies": 0.3}
+WEIGHTS = {"permissions": Fraction(2, 5), "configuration": Fraction(3, 10), "funds_dependencies": Fraction(3, 10)}
 DIM_NAME = {"permissions": "权限管理", "configuration": "参数配置", "funds_dependencies": "资金与外部依赖"}
-MIN_BUSINESS_WEIGHT = 0.05
+MIN_BUSINESS_WEIGHT = Fraction(1, 20)
 DAY = 24 * 3600
 MAX_LEAVES = 22
 
@@ -895,17 +896,29 @@ def validate_onchain(data, ctx, is_blank):
 # ---------------------------------------------------------------- 汇总
 
 def is_score(x):
-    return isinstance(x, (int, float)) and not isinstance(x, bool)
+    return isinstance(x, (int, float, Fraction)) and not isinstance(x, bool)
+
+
+def Q(x):
+    """转成精确分数：整数和分数原样，浮点按十进制字面值（避免二进制误差）。"""
+    if isinstance(x, (int, Fraction)):
+        return Fraction(x)
+    return Fraction(str(x))
+
+
+def exact(x):
+    """精确值的分式字符串；不是分数（例如 incomplete、N/A）时为 None。"""
+    return str(Q(x)) if is_score(x) else None
 
 
 def weighted(items):
-    """items: [(score, weight)]；权重全为 0 时等权。"""
+    """items: [(score, weight)]；权重全为 0 时等权。按精确分数计算，返回 Fraction。"""
     if not items:
         return None
-    tw = sum(w for _, w in items)
+    tw = sum(Q(w) for _, w in items)
     if tw <= 0:
-        return sum(s for s, _ in items) / len(items)
-    return sum(s * w for s, w in items) / tw
+        return sum(Q(s) for s, _ in items) / len(items)
+    return sum(Q(s) * Q(w) for s, w in items) / tw
 
 
 def score_onchain(data):
@@ -1010,7 +1023,7 @@ def score_onchain(data):
             raw = weighted(items) if items else None
             br["raw_score"] = raw
             if any(x["human_decision"] == "confirmed" for x in fx):
-                br["score"] = 0.0
+                br["score"] = 0
                 br["status"] = "已评分（致命项）"
             elif any(x["human_decision"] == "pending" for x in fx):
                 br["score"] = None
@@ -1022,21 +1035,25 @@ def score_onchain(data):
             else:
                 br["score"] = raw
                 br["status"] = "已评分"
+        br["score_exact"] = exact(br["score"])
+        for v in br["dimensions"].values():
+            v["score_exact"] = exact(v["score"])
         results.append(br)
 
     # 业务权重
     tvl = {x["business_id"]: x["tvl_usd"] for x in o8["businesses"]}
     total = sum(tvl.get(b, 0) for b in biz)
     if o8["tvl_available"] != "yes" or total <= 0:
-        raw_w = {b: 1.0 for b in biz}
+        raw_w = {b: Fraction(1) for b in biz}
         weight_note = "拿不到 TVL，所有业务等权"
     else:
-        raw_w = {b: max(tvl.get(b, 0) / total, MIN_BUSINESS_WEIGHT) for b in biz}
+        raw_w = {b: max(Q(tvl.get(b, 0)) / Q(total), MIN_BUSINESS_WEIGHT) for b in biz}
         weight_note = "max(TVL 占比, 5%) 后归一"
     sw = sum(raw_w.values())
     for br in results:
         br["tvl_usd"] = tvl.get(br["business_id"])
         br["weight"] = raw_w[br["business_id"]] / sw
+        br["weight_exact"] = exact(br["weight"])
         mk_ids = [m["id"] for m in biz[br["business_id"]].get("markets", [])]
         if mk_ids and o8["tvl_available"] == "yes" and br["tvl_usd"]:
             sel = sum(market_tvl.get(m, 0) for m in mk_ids)
@@ -1054,7 +1071,7 @@ def score_onchain(data):
         status, project = "待人工确认", None
     else:
         status = "已评分"
-        project = sum(br["score"] * br["weight"] for br in results)
+        project = sum(Q(br["score"]) * br["weight"] for br in results)
     dim_view = {}
     for k in WEIGHTS:
         items = [(br["dimensions"][k]["score"], br["weight"]) for br in results if is_score(br["dimensions"][k]["score"])]
@@ -1063,7 +1080,9 @@ def score_onchain(data):
         "rule_version": RULE_VERSION,
         "status": status,
         "project_score": project,
+        "project_score_exact": exact(project),
         "dimension_view": dim_view,
+        "dimension_view_exact": {k: exact(v) for k, v in dim_view.items()},
         "weight_note": weight_note,
         "blocking_gaps": [{"id": g["id"], "missing": g["missing"]} for g in gaps],
         "businesses": results,

@@ -8,11 +8,14 @@ PHASES = [
     ("代码安全", ["C2-reports.json", "C3-semantic-changes.json", "C4-findings.json", "C5-overall.json"]),
     ("链上", ["O1-scope.json", "O2-targets.json", "O3-readings.json", "O4-permissions.json", "O5-config.json",
             "O6-funds.json", "O7-fatal.json", "O8-tvl.json"]),
+    ("业务攻防", ["B1-operation.json"]),
+    ("盘外情报", ["I1-intelligence.json"]),
 ]
 STEP_NAME = {"T0": "任务单", "P1": "锁定生产部署", "P2": "核验源码", "P3": "业务与模块", "P4": "职责与档位",
              "P5": "角色与控制", "*": "各步共用", "C2": "登记审计报告", "C3": "判定覆盖", "C4": "登记发现",
              "C5": "总体评价", "O1": "范围与快照", "O2": "读取清单", "O3": "读数回填", "O4": "角色关系与权限路径",
-             "O5": "参数配置", "O6": "资金与依赖", "O7": "致命项", "O8": "TVL 与计分"}
+             "O5": "参数配置", "O6": "资金与依赖", "O7": "致命项", "O8": "TVL 与计分",
+             "B1": "渗透映射", "I1": "盘外小项"}
 
 GENERATED = [
     ("前期准备", "P6-graph.md", "P6", "`graph`", "模块与角色关系图（Mermaid）：业务、模块、职责（带档位）、角色、控制、缺口，以及它们之间的使用、调用、实现、授予、可调用、作用于关系"),

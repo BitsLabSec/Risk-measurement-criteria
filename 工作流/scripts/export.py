@@ -8,12 +8,21 @@ import hashlib
 import json
 import os
 import re
+from fractions import Fraction
 
 import onchain
+import operation
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCHEMA_PATH = os.path.join(HERE, "deliverable.schema.json")
-VERSIONS = {"skeleton": "1.1", "codeSecurity": "1.1", "onchain": "1.1", "workflow": "1.0"}
+VERSIONS = {"skeleton": "1.2", "codeSecurity": "1.1", "onchain": "1.1", "workflow": "1.0",
+            "businessSecurity": operation.OPERATION_VERSION, "intelligence": operation.INTEL_VERSION}
+# 骨架第 4 节：总分权重与评级表
+OVERALL_WEIGHTS = {"code_security": Fraction(3, 10), "business_security": Fraction(3, 10),
+                   "onchain": Fraction(3, 10), "intelligence": Fraction(1, 10)}
+GRADES = [(97, "SSS", "S"), (93, "SS", "S"), (90, "S", "S"), (87, "AAA", "A"), (83, "AA", "A"), (80, "A", "A"),
+          (77, "BBB", "B"), (73, "BB", "B"), (70, "B", "B"), (67, "CCC", "C"), (63, "CC", "C"), (60, "C", "C"),
+          (40, "DDD", "D"), (20, "DD", "D"), (0, "D", "D")]
 DIM_KEY = {"permissions": "permissions", "configuration": "configuration", "funds_dependencies": "fundsDependencies"}
 VALIDITY = ["权限持有人或门限变更", "合约升级", "核心参数改动"]
 
@@ -91,10 +100,30 @@ STATUS_CN = {"rated": "已评分", "incomplete": "评估未完成", "pending_rev
 DIM_CN = {"permissions": "权限管理", "configuration": "参数配置", "funds_dependencies": "资金与外部依赖"}
 
 
+def to_q(score, exact=None):
+    """分数的精确值：优先用计分脚本给出的分式；整数直接用；浮点按十进制字面值。"""
+    if exact is not None:
+        return Fraction(exact)
+    if isinstance(score, (int, Fraction)):
+        return Fraction(score)
+    return Fraction(str(score))
+
+
+def half_up(q, decimals=2):
+    """四舍五入（0.5 进位），返回字符串，例如 77.10。"""
+    f = 10 ** decimals
+    sign = "-" if q < 0 else ""
+    v = int(abs(q) * f + Fraction(1, 2))
+    return "%s%d.%0*d" % (sign, v // f, decimals, v % f)
+
+
 def node(nid, kind, label, status, score=None, weight=None, method="none", text="", summary=None,
-         data=None, evidence_ids=None, children=None, ref=None):
+         data=None, evidence_ids=None, children=None, ref=None, exact=None):
+    q = to_q(score, exact) if status == "rated" and score is not None else None
     return {"id": nid, "kind": kind, "label": label, "status": status,
-            "score": r2(score) if status == "rated" and score is not None else None,
+            "score": None if q is None else float(half_up(q)),
+            "scoreExact": None if q is None else str(q),
+            "scoreText": None if q is None else half_up(q),
             "weight": None if weight is None else round(float(weight), 6),
             "rule": {"method": method, "text": text}, "summary": summary, "refId": ref,
             "data": data or {}, "evidenceIds": evidence_ids or [], "children": children or []}
@@ -209,7 +238,7 @@ def build_code_tree(c6, data, code_lines, cov, ev):
                                    evidence_ids=eids))
             r = resp_info[rid]
             resp_nodes.append(node("%s/%s" % (tid, rid), "responsibility", "%s %s" % (rid, r["result"]), "rated",
-                                   score=100.0 * covered / len(ks), weight=len(ks) / t["lines"],
+                                   score=Fraction(100 * covered, len(ks)), weight=len(ks) / t["lines"],
                                    method="weighted_mean", text="覆盖行数 %d ÷ 有效行数 %d" % (covered, len(ks)),
                                    data={"lines": len(ks), "covered": covered,
                                          "q1": r["q1_assets_or_authority"], "q1Evidence": r["q1_evidence"],
@@ -217,7 +246,7 @@ def build_code_tree(c6, data, code_lines, cov, ev):
                                    evidence_ids=ev.ids(["%s:%d-%d" % (g["file"], g["start"], g["end"]) for g in r["ranges"]]
                                                        + r["q1_locations"] + r["q2_locations"]),
                                    children=ranges, ref=rid))
-        tier_nodes.append(node(tid, "tier", "%s档" % t["name"], "rated", score=100.0 * t["rate"],
+        tier_nodes.append(node(tid, "tier", "%s档" % t["name"], "rated", score=Fraction(100 * t["covered"], t["lines"]),
                                weight=TIER_W[t["tier"]] / wsum, method="weighted_mean",
                                text="覆盖行数 %d ÷ 有效行数 %d（直接 %d，沿用 %d）" % (
                                    t["covered"], t["lines"], t["covered_direct"], t["covered_carried"]),
@@ -226,6 +255,7 @@ def build_code_tree(c6, data, code_lines, cov, ev):
                                      "uncoveredByReason": t["uncovered_by_reason"]},
                                children=resp_nodes))
     coverage = node("code/coverage", "coverage", "审计覆盖", "rated", score=c6["coverage_score"],
+                    exact=c6.get("coverage_score_exact"),
                     method="weighted_mean", text="90 × Σ(档权重 × 覆盖率) ÷ Σ档权重，档权重 核心 5、重要 3、辅助 1",
                     data={"max": 90}, children=tier_nodes)
     items = [node("code/overall/base", "adjustment", "基准", "info", text="基准 5 分", data={"points": 5})]
@@ -273,7 +303,8 @@ def build_code_tree(c6, data, code_lines, cov, ev):
     else:
         text = "min(覆盖分 + 总体评价, 封顶)"
         summary = "%s。%s" % (STATUS_CN[status], "；".join(c6["blockers"][:3]))
-    return node("code_security", "dimension", "代码安全", status, score=c6["final_score"], method="cap", text=text,
+    return node("code_security", "dimension", "代码安全", status, score=c6["final_score"],
+                exact=c6.get("final_score_exact"), weight=0.3, method="cap", text=text,
                 summary=summary, data={"blockers": c6["blockers"], "ruleVersion": VERSIONS["codeSecurity"]},
                 children=[coverage, overall, cap])
 
@@ -398,6 +429,7 @@ class OnchainTree:
         if tb:
             data["temporaryBlock"] = {"minKeys": tb["min_keys"], "pathIds": tb["paths"]}
         return node(nid, "aspect", DIM_CN["permissions"], st(s), score=s if is_num(s) else None, weight=0.4,
+                    exact=perm.get("score_exact"),
                     method="min", text="H1、H2、H3 取最低", data=data, children=cons)
 
     def check(self, pid, c):
@@ -443,7 +475,7 @@ class OnchainTree:
         if not mks:
             kids = [self.check(nid, c) for c in d["checks"]]
             return node(nid, "aspect", DIM_CN[key], st(s), score=s if is_num(s) else None, weight=weight,
-                        method="min", text="各检查取最低（N/A、只披露、引用不参与）", children=kids)
+                        exact=d.get("score_exact"), method="min", text="各检查取最低（N/A、只披露、引用不参与）", children=kids)
         scored = {m["market_id"]: m for m in d["markets"]}
         w = share([(m["market_id"], self.mtvl.get(m["market_id"], 0)) for m in d["markets"] if is_num(m["score"])])
         kids = []
@@ -456,7 +488,7 @@ class OnchainTree:
                              data={"object": m["object"], "tvlUsd": self.mtvl.get(m["id"]), "discoveredBy": m["discovered_by"], "key": None if m.get("key", "无") == "无" else m["key"]},
                              evidence_ids=self.ev.ids(m["discovery_evidence"]), children=cks, ref=m["id"]))
         return node(nid, "aspect", DIM_CN[key], st(s), score=s if is_num(s) else None, weight=weight,
-                    method="weighted_mean", text="各市场按 TVL 加权", children=kids)
+                    exact=d.get("score_exact"), method="weighted_mean", text="各市场按 TVL 加权", children=kids)
 
     def business(self, br):
         bid = br["business_id"]
@@ -481,6 +513,7 @@ class OnchainTree:
         else:
             method, text = "weighted_mean", "0.4 × 权限 + 0.3 × 配置 + 0.3 × 资金与依赖（N/A 或只有引用的大项去掉后重新归一）"
         return node(nid, "business", self.p3[bid]["name"], status, score=br["score"], weight=br["weight"],
+                    exact=br.get("score_exact"),
                     method=method, text=text,
                     data={"specialty": br["specialty"], "specialtyVersion": specialty_version(br["specialty"]),
                           "tvlUsd": br.get("tvl_usd"), "notes": br.get("notes", []),
@@ -505,7 +538,8 @@ class OnchainTree:
             head, len(kids), f(dv["permissions"]), f(dv["configuration"]), f(dv["funds_dependencies"]))
         tvl = o8["weight_note"].startswith("max")
         targets = {"%s|%s" % (t["chain_id"], t["address"].lower()) for t in self.targets.values()}
-        return node("onchain", "dimension", "链上安全", status, score=o8["project_score"], method="weighted_mean",
+        return node("onchain", "dimension", "链上安全", status, score=o8["project_score"],
+                    exact=o8.get("project_score_exact"), weight=0.3, method="weighted_mean",
                     text="Σ 业务分 × 业务权重；业务权重 = %s" % ("max(TVL 占比, 5%) 后归一" if tvl else "等权（拿不到 TVL）"),
                     summary=summary,
                     data={"weighting": "tvl" if tvl else "equal", "budget": {"limit": o8["budget"], "used": len(targets)},
@@ -518,18 +552,146 @@ class OnchainTree:
 # ---------------------------------------------------------------- 汇总
 
 def not_assessed(nid, label):
-    return node(nid, "dimension", label, "not_assessed", text="本轮未评估", summary="本轮未评估。")
+    return node(nid, "dimension", label, "not_assessed", weight=float(OVERALL_WEIGHTS[nid]), text="本轮未评估",
+                summary="本轮未评估。")
 
 
-def build(data, c6, o8, code_lines=None, cov=None):
+CELL_NODE_STATUS = {"covered": "rated", "partial": "rated", "uncovered": "rated", "unknown": "unknown",
+                    "na": "not_applicable"}
+CELL_CN = {"covered": "已覆盖", "partial": "部分覆盖", "uncovered": "明确未覆盖", "unknown": "未知（暂按 N/A 计）",
+           "na": "不适用"}
+
+
+def build_operation_tree(b2, b1, ev):
+    rep_url = {r["id"]: r["url"] for r in b1["reports"]}
+
+    def evs(x):
+        return ev.ids([rep_url[r] for r in x.get("report_ids", []) if rep_url.get(r, "无") != "无"] + x.get("evidence", []))
+    rows = []
+    for r in b2["rows"]:
+        nid = "business_security/coverage/%s" % r["asset_id"]
+        cells = []
+        for c in r["cells"]:
+            v = c["value"]
+            text = CELL_CN[c["status"]]
+            if c["status"] == "partial":
+                text += "：%s" % ("%d／%d 子项" % (c["sub_covered"], c["sub_total"]) if c["sub_total"] else "不拆子项，按 0.5 计")
+            cells.append(node("%s/%s" % (nid, c["service"]), "op_cell", operation.SERVICE_LABEL[c["service"]],
+                              CELL_NODE_STATUS[c["status"]], score=None if v is None else 100 * v,
+                              weight=None if v is None else 1 / r["applicable"], method="none", text=text,
+                              data={"service": c["service"], "coverage": c["status"], "reason": c["reason"],
+                                    "subCovered": c["sub_covered"], "subTotal": c["sub_total"],
+                                    "reportIds": c["report_ids"]},
+                              evidence_ids=evs(c)))
+        ok = r["rate"] is not None
+        rows.append(node(nid, "asset", operation.ASSET_LABEL[r["asset_id"]], "rated" if ok else "not_applicable",
+                         score=100 * r["rate"] if ok else None,
+                         weight=r["weight"] / b2["total_weight"] if ok else None, method="weighted_mean",
+                         text="适用格子等权平均（%d 格适用）" % r["applicable"] if ok else "没有适用格子，不计入",
+                         data={"assetId": r["asset_id"], "assetWeight": r["weight"], "weightBasis": r["weight_basis"],
+                               "scope": r["scope"], "applicableCells": r["applicable"]},
+                         children=cells))
+    cov = b2["coverage"]
+    coverage = node("business_security/coverage", "op_coverage", "测试覆盖", "rated" if cov is not None else "incomplete",
+                    score=cov, method="weighted_mean",
+                    text="100 × Σ(资产权重 × 行覆盖率) ÷ Σ资产权重（只算有适用格子的行；unknown 暂按 N/A）",
+                    data={"counts": b2["counts"], "totalWeight": b2["total_weight"]}, children=rows)
+    checks = []
+    for k in b1["critical_checks"]:
+        checks.append(node("business_security/gate/%s" % k["id"], "critical_check", k["label"],
+                           "info" if k["applicable"] else "not_applicable",
+                           text="%s%s" % (CELL_CN[k["status"]], "，触发 G = 59" if k["id"] in b2["gate_triggers"] else ""),
+                           data={"checkId": k["id"], "applicable": k["applicable"], "coverage": k["status"],
+                                 "reason": k["reason"], "triggers": k["id"] in b2["gate_triggers"],
+                                 "reportIds": k["report_ids"]},
+                           evidence_ids=evs(k)))
+    gate = node("business_security/gate", "gate", "关键验证项", "rated", score=b2["gate"], method="lookup",
+                text="适用的关键验证项有明确未覆盖或部分覆盖时 59，否则 100（unknown 暂时跳过）",
+                data={"triggers": b2["gate_triggers"], "skippedUnknown": b2["gate_skipped_unknown"]}, children=checks)
+    finds = []
+    for x in b2["capping"] + b2["centralization"]:
+        cen = x["centralization_only"]
+        finds.append(node("business_security/cap/%s-%s" % (x["report_id"], x["finding_id"]), "finding", x["title"],
+                          "disclosure" if cen else "info",
+                          text="纯中心化问题，不参与封顶，交给链上权限评价" if cen else "%s，终审仍保留" % x["severity"],
+                          data={"reportId": x["report_id"], "findingId": x["finding_id"], "severity": x["severity"],
+                                "retained": x["retained"], "capping": not cen},
+                          evidence_ids=evs(x)))
+    cap = node("business_security/cap", "cap", "保留风险封顶", "rated", score=b2["cap"], method="lookup",
+               text="终审仍保留的最高等级：严重 0、高 49、中 79、低 94；没有则 100（中心化问题不计）", children=finds)
+    status = b2["status"]
+    if status == "rated":
+        summary = "%s 分：测试覆盖 %s，关键验证项 %d，保留风险封顶 %d。" % (
+            half_up(b2["final"]), half_up(cov), b2["gate"], b2["cap"])
+        text = "min(覆盖 %s, 关键验证项 %d, 封顶 %d)" % (half_up(cov), b2["gate"], b2["cap"])
+    else:
+        summary, text = "评估未完成：没有任何适用格子。", "min(C, G, R)"
+    return node("business_security", "dimension", "业务攻防", status, score=b2["final"],
+                weight=float(OVERALL_WEIGHTS["business_security"]), method="min", text=text, summary=summary,
+                data={"ruleVersion": VERSIONS["businessSecurity"],
+                      "reports": [dict(r) for r in b1["reports"]],
+                      "temporaryRules": ["unknown 格子暂按 N/A 计，不计入分母；未知的关键验证项暂时跳过（标准第 5.3 节）"]},
+                children=[coverage, gate, cap])
+
+
+INTEL_CN = {"conform": "符合（2 分）", "partial": "部分符合（1 分）", "nonconform": "不符合（0 分）",
+            "not_applicable": "不适用"}
+
+
+def build_intel_tree(i2, i1, ev):
+    n = i2["applicable"]
+    items = []
+    for x in i1["items"]:
+        na = x["status"] == "not_applicable"
+        items.append(node("intelligence/%s" % x["item_id"], "intel_item",
+                          "%s %s" % (x["item_id"], operation.INTEL_LABEL[x["item_id"]]),
+                          "not_applicable" if na else "rated",
+                          score=None if na else Fraction(100 * operation.INTEL_POINTS[x["status"]], 2),
+                          weight=None if na else 1 / n, text=INTEL_CN[x["status"]],
+                          data={"itemId": x["item_id"], "group": operation.INTEL_GROUP[x["item_id"]],
+                                "conformance": x["status"], "reason": x["reason"]},
+                          evidence_ids=ev.ids(x["evidence"]), ref=x["item_id"]))
+    status = i2["status"]
+    summary = ("%s 分：%d 个适用小项得 %d／%d。" % (half_up(i2["final"]), n, i2["earned"], i2["max"])
+               if status == "rated" else "没有适用小项，不出分。")
+    return node("intelligence", "dimension", "盘外情报", status, score=i2["final"],
+                weight=float(OVERALL_WEIGHTS["intelligence"]), method="weighted_mean",
+                text="得分 %d ÷ (2 × 适用项 %d) × 100" % (i2["earned"], n), summary=summary,
+                data={"ruleVersion": VERSIONS["intelligence"], "counts": i2["counts"],
+                      "operatorFlags": i1.get("operator_flags", [])},
+                children=items)
+
+
+def overall(dims):
+    """骨架第 4 节：四个维度都有分才合成总分，否则待定。"""
+    missing = [d["id"] for d in dims if d["status"] != "rated"]
+    if missing:
+        return None, {"status": "pending", "missingDimensions": missing, "grade": None, "band": None}
+    total = sum(OVERALL_WEIGHTS[d["id"]] * Fraction(d["scoreExact"]) for d in dims)
+    rounded = Fraction(half_up(total))
+    grade, band = next((g, b) for m, g, b in GRADES if rounded >= m)
+    return total, {"status": "rated", "missingDimensions": [], "grade": grade, "band": band}
+
+
+def build(data, c6, o8, code_lines=None, cov=None, b2=None, i2=None):
     ev = Evidence()
     t0 = data["T0-task.json"]
     code = build_code_tree(c6, data, code_lines, cov, ev) if c6 else not_assessed("code_security", "代码安全")
     onc = OnchainTree(o8, data, ev).build() if o8 else not_assessed("onchain", "链上安全")
-    root = node("root", "root", t0["project"], None, method="none", text="根节点不出总分，只挂四个维度",
-                children=[code, onc, not_assessed("business_security", "业务攻防"),
-                          not_assessed("intelligence", "盘外情报")])
-    root["status"] = None
+    biz = build_operation_tree(b2, data["B1-operation.json"], ev) if b2 else not_assessed("business_security", "业务攻防")
+    intel = build_intel_tree(i2, data["I1-intelligence.json"], ev) if i2 else not_assessed("intelligence", "盘外情报")
+    dims = [code, onc, biz, intel]
+    total, ov = overall(dims)
+    names = {"code_security": "代码安全", "onchain": "链上安全", "business_security": "业务攻防", "intelligence": "盘外情报"}
+    if total is None:
+        summary = "总分待定：%s 没有分数。" % "、".join(names[m] for m in ov["missingDimensions"])
+    else:
+        summary = "总分 %s，评级 %s。" % (half_up(total), ov["grade"])
+    root = node("root", "root", t0["project"], "rated" if total is not None else "incomplete", score=total,
+                method="weighted_mean", summary=summary,
+                text="0.3 × 代码安全 + 0.3 × 业务攻防 + 0.3 × 链上安全 + 0.1 × 盘外情报；任一维度没有分数时总分待定",
+                data={"overall": ov, "weights": {k: float(v) for k, v in OVERALL_WEIGHTS.items()}},
+                children=dims)
     snapshots = []
     if c6:
         snapshots += [{"dimension": "code_security", "purpose": "部署基线：代码安全评估的是这个时点实际执行的代码",
@@ -548,7 +710,7 @@ def build(data, c6, o8, code_lines=None, cov=None):
             if v:
                 specialties[br["specialty"]] = v
     return {
-        "schemaVersion": "3.0",
+        "schemaVersion": "3.1",
         "assessmentId": t0["assessment_id"],
         "history": {"previousAssessmentId": None if t0["previous_assessment_id"] == "无" else t0["previous_assessment_id"],
                     "reason": t0["reason"]},
@@ -557,6 +719,8 @@ def build(data, c6, o8, code_lines=None, cov=None):
         "ruleVersions": {"skeleton": VERSIONS["skeleton"],
                          "codeSecurity": VERSIONS["codeSecurity"] if c6 else None,
                          "onchain": VERSIONS["onchain"] if o8 else None,
+                         "businessSecurity": VERSIONS["businessSecurity"] if b2 else None,
+                         "intelligence": VERSIONS["intelligence"] if i2 else None,
                          "workflow": VERSIONS["workflow"], "specialties": specialties},
         "snapshots": snapshots,
         "validity": {"invalidatedBy": VALIDITY},
@@ -699,8 +863,14 @@ def self_check(doc):
         seen.add(n["id"])
         if (n["score"] is not None) and n["status"] != "rated":
             errs.append("%s：只有 rated 的节点才有分数" % p)
-        if n["status"] == "rated" and n["score"] is None and n["kind"] not in ("root",):
+        if n["status"] == "rated" and n["score"] is None:
             errs.append("%s：rated 的节点必须有分数" % p)
+        if n["score"] is not None:
+            q = Fraction(n["scoreExact"])
+            if n["scoreText"] != half_up(q) or n["score"] != float(half_up(q)):
+                errs.append("%s：三种分数写法不一致（%s／%s／%s）" % (p, n["score"], n["scoreExact"], n["scoreText"]))
+        elif n["scoreExact"] is not None or n["scoreText"] is not None:
+            errs.append("%s：没有分数时 scoreExact、scoreText 也要为 null" % p)
         for i, c in enumerate(n["children"]):
             tree(c, "%s.children[%d]" % (p, i))
     tree(doc["tree"], "$.tree")
