@@ -1,0 +1,800 @@
+{
+  "说明": "交付文件 glossary 的来源：前端展示的固定条目（维度、部件、档位、大项、检查项、资产类、安全服务、情报小项）的中英文名称和一句话说明。只写含义，不写阈值和分值；规则以 source 指向的标准为准。中文名称和中文说明已经在标准表格或脚本常量里的（检查项、总体评价加减分、H1–H3、C1–D2、OR），由 export.py 从原处读取，这里只写英文。export 用到的每个条目都必须有英文，缺了会报错。格式见 交付格式.md 第 3 节。",
+  "terms": {
+    "dimension.code_security": {
+      "en": "Code security",
+      "zh_desc": "生产环境实际运行的代码，有多少被审计或形式化验证覆盖，以及仍未修复的审计发现。",
+      "en_desc": "How much of the code running in production is covered by audits or formal verification, and which audit findings remain unfixed.",
+      "source": "code-security/code-security-rating-standard.md"
+    },
+    "dimension.onchain": {
+      "en": "On-chain security",
+      "zh_desc": "在快照时点读取链上状态：谁能动用户资产、参数配置是否安全、资金和外部依赖是否撑得住必要操作。",
+      "en_desc": "On-chain state read at a snapshot: who can touch user assets, whether parameters are safe, and whether funds and external dependencies can support the essential user operations.",
+      "source": "onchain/链上安全评估标准.md"
+    },
+    "dimension.business_security": {
+      "en": "Operation security",
+      "zh_desc": "终审渗透报告对项目各类资产（API、App、前端、后端等）和各项安全服务的测试覆盖，以及仍保留的风险。",
+      "en_desc": "How well final penetration-test reports cover each asset type (API, app, frontend, backend, ...) across the security services, and which risks remain.",
+      "source": "业务攻防/web3-business-security-rating-standard.md"
+    },
+    "dimension.intelligence": {
+      "en": "Off-chain intelligence",
+      "zh_desc": "公开信息的完整度：身份、安全披露、市场背景、治理和攻击面共 14 个小项。",
+      "en_desc": "Completeness of public information across 14 items: identity, security disclosure, market context, governance and attack surface.",
+      "source": "盘外情报/offchain-intelligence-rating-standard.md"
+    },
+    "code.coverage": {
+      "en": "Audit coverage",
+      "zh_desc": "按档位加权的审计覆盖：每一行生产代码是否被某份审计或形式化验证覆盖（直接覆盖，或受审版本到生产版本没有实质改动而沿用）。",
+      "en_desc": "Tier-weighted audit coverage: whether each production line is covered by an audit or formal verification, either directly or carried over because it is unchanged since the audited version.",
+      "source": "code-security/code-security-rating-standard.md#第-4-步算覆盖分90-分"
+    },
+    "code.overall": {
+      "en": "Overall evaluation",
+      "zh_desc": "从基准出发，按审计深度（多家审计、增量审计、形式化验证等）加分，按代码结构风险扣分。",
+      "en_desc": "Starts from a baseline, adds points for audit depth (multiple firms, incremental audits, formal verification) and deducts points for structural code risks.",
+      "source": "code-security/code-security-rating-standard.md#第-5-步总体评价10-分"
+    },
+    "code.cap": {
+      "en": "Risk cap",
+      "zh_desc": "仍存在、且修复未经复核的审计发现，按最高严重程度给代码安全分设上限。",
+      "en_desc": "Audit findings that still apply and whose fixes have not been re-verified cap the code score according to the highest severity.",
+      "source": "code-security/code-security-rating-standard.md#第-6-步风险封顶"
+    },
+    "code.tier.5": {
+      "en": "Core tier",
+      "zh_desc": "直接改变资产、余额、价值计算或授权边界，或决定核心实现及其升级的代码。权重最高。",
+      "en_desc": "Code that directly changes assets, balances, valuation or authorization boundaries, or controls the core implementation and its upgrades. Highest weight.",
+      "source": "code-security/code-security-rating-standard.md#第-1-步建分母"
+    },
+    "code.tier.3": {
+      "en": "Important tier",
+      "zh_desc": "不直接动资产，但影响关键调用的前提、执行限制、时机或可用性（包括暂停开关）的代码。",
+      "en_desc": "Code that does not move assets itself but affects the preconditions, limits, timing or availability of key calls (including pause switches).",
+      "source": "code-security/code-security-rating-standard.md#第-1-步建分母"
+    },
+    "code.tier.1": {
+      "en": "Auxiliary tier",
+      "zh_desc": "其余在范围内的代码，例如只读查询、事件和辅助工具。权重最低。",
+      "en_desc": "All other in-scope code, such as read-only queries, events and helpers. Lowest weight.",
+      "source": "code-security/code-security-rating-standard.md#第-1-步建分母"
+    },
+    "code.adjust.base": {
+      "en": "Baseline",
+      "zh_desc": "总体评价的起点，之后按加分和扣分项调整。",
+      "en_desc": "Starting point of the overall evaluation before additions and deductions.",
+      "source": "code-security/code-security-rating-standard.md#第-5-步总体评价10-分"
+    },
+    "code.adjust.A1": {
+      "en": "Core modules audited by two or more independent firms",
+      "source": "code-security/code-security-rating-standard.md#第-5-步总体评价10-分"
+    },
+    "code.adjust.A2": {
+      "en": "Incremental audit or re-audit covering upgrades",
+      "source": "code-security/code-security-rating-standard.md#第-5-步总体评价10-分"
+    },
+    "code.adjust.A3": {
+      "en": "Core logic formally verified",
+      "source": "code-security/code-security-rating-standard.md#第-5-步总体评价10-分"
+    },
+    "code.adjust.A4": {
+      "en": "Uncovered core lines come only from small post-audit changes",
+      "source": "code-security/code-security-rating-standard.md#第-5-步总体评价10-分"
+    },
+    "code.adjust.B1": {
+      "en": "Anomalous code logic (confirmed by a reviewer)",
+      "source": "code-security/code-security-rating-standard.md#第-5-步总体评价10-分"
+    },
+    "code.adjust.B2": {
+      "en": "A single function containing core-tier code exceeds 200 effective lines",
+      "source": "code-security/code-security-rating-standard.md#第-5-步总体评价10-分"
+    },
+    "code.adjust.B3": {
+      "en": "A core cross-module call chain not fully audited by any report",
+      "source": "code-security/code-security-rating-standard.md#第-5-步总体评价10-分"
+    },
+    "onchain.aspect.permissions": {
+      "en": "Permissions",
+      "zh_desc": "谁能处分用户资产、改变存量用户的条件、或阻断必要操作；按最弱的控制路径（最少几把密钥、多长延时）评分。",
+      "en_desc": "Who can dispose of user assets, change terms for existing users, or block essential operations; scored by the weakest control path (fewest keys, shortest delay).",
+      "source": "onchain/链上安全评估标准.md#3-权限管理"
+    },
+    "onchain.aspect.configuration": {
+      "en": "Configuration",
+      "zh_desc": "关键对象是否绑定正确、当前生效的参数组合是否违反硬约束或触发警戒、开关对必要操作的实际作用。",
+      "en_desc": "Whether key objects are bound correctly, whether live parameter combinations break hard limits or trigger warnings, and how switches actually affect essential operations.",
+      "source": "onchain/链上安全评估标准.md#4-参数配置"
+    },
+    "onchain.aspect.funds_dependencies": {
+      "en": "Funds & dependencies",
+      "zh_desc": "欠用户的是否有同币种的可用资金、资金能否调回，以及价格等必要输入和外部组件当前是否有效。",
+      "en_desc": "Whether obligations to users are backed by available funds in the same asset, whether funds can be recalled, and whether prices and other external inputs and components are currently valid.",
+      "source": "onchain/链上安全评估标准.md#5-资金与外部依赖"
+    },
+    "onchain.consequence.H1": {
+      "en": "H1 · Dispose of user assets or rewrite user entitlements",
+      "source": "onchain/链上安全评估标准.md#31-三类后果",
+      "en_desc": "For example: moving assets out of a pool; replacing accounting logic through an upgrade; directly changing user balances or debt."
+    },
+    "onchain.consequence.H2": {
+      "en": "H2 · Change terms for existing users within limits",
+      "source": "onchain/链上安全评估标准.md#31-三类后果",
+      "en_desc": "For example: changing liquidation thresholds, fees or collateral ratios in a way that applies to existing positions."
+    },
+    "onchain.consequence.H3": {
+      "en": "H3 · Block essential operations indefinitely",
+      "source": "onchain/链上安全评估标准.md#31-三类后果",
+      "en_desc": "For example: pausing repayment, withdrawal or exit with no automatic expiry and no independent recovery path."
+    },
+    "onchain.group.C1": {
+      "en": "Key object bindings",
+      "en_desc": "Whether assets, pools or markets, recipients, price feeds, strategies and settlement components are bound correctly, with consistent units and decimals.",
+      "source": "onchain/链上安全评估标准.md#41-检查项"
+    },
+    "onchain.group.C2": {
+      "en": "Parameters and combinations",
+      "en_desc": "Live fees, limits and risk parameters, computed together as the code uses them, checked against hard limits and warning thresholds.",
+      "source": "onchain/链上安全评估标准.md#41-检查项"
+    },
+    "onchain.group.C3": {
+      "en": "Essential-operation switches",
+      "en_desc": "What pause, freeze, allow-list and limit switches actually do to essential operations.",
+      "source": "onchain/链上安全评估标准.md#41-检查项"
+    },
+    "onchain.group.F1": {
+      "en": "Obligations and available funds",
+      "en_desc": "What is owed to users (asset, amount or share, term, eligibility), checked against available funds in the same asset.",
+      "source": "onchain/链上安全评估标准.md#51-检查项"
+    },
+    "onchain.group.F2": {
+      "en": "Fund recall",
+      "en_desc": "Where funds actually sit from the payout or exit entry, how much can be recalled, how long it takes and under what limits.",
+      "source": "onchain/链上安全评估标准.md#51-检查项"
+    },
+    "onchain.group.D1": {
+      "en": "Essential inputs",
+      "en_desc": "Whether quotes, prices, signatures, exchange rates and other inputs used by essential operations are currently valid.",
+      "source": "onchain/链上安全评估标准.md#51-检查项"
+    },
+    "onchain.group.D2": {
+      "en": "Dependency paths and fallbacks",
+      "en_desc": "Whether external components needed for execution, settlement and exit are available, and whether fallbacks can actually take over.",
+      "source": "onchain/链上安全评估标准.md#51-检查项"
+    },
+    "onchain.check.OR-1": {
+      "en": "Price-read function and staleness parameters",
+      "source": "onchain/链上安全评估标准.md#53-通用预言机检查or"
+    },
+    "onchain.check.OR-2": {
+      "en": "Maximum allowed price age; heartbeat for push-based feeds",
+      "source": "onchain/链上安全评估标准.md#53-通用预言机检查or"
+    },
+    "onchain.check.OR-3": {
+      "en": "Confidence-interval check (feeds that provide one)",
+      "source": "onchain/链上安全评估标准.md#53-通用预言机检查or"
+    },
+    "onchain.check.OR-4": {
+      "en": "L2 sequencer uptime check (EVM L2s only)",
+      "source": "onchain/链上安全评估标准.md#53-通用预言机检查or"
+    },
+    "onchain.check.BR-C1.1": {
+      "en": "Asset mapping between the two chains (source token ↔ destination token) and decimals",
+      "source": "onchain/"
+    },
+    "onchain.check.BR-C2.1": {
+      "en": "Source-chain confirmation count or finality requirement",
+      "source": "onchain/"
+    },
+    "onchain.check.BR-C2.2": {
+      "en": "Outflow rate-limit configuration",
+      "source": "onchain/"
+    },
+    "onchain.check.BR-C3.1": {
+      "en": "Redemption and refund switches",
+      "source": "onchain/"
+    },
+    "onchain.check.BR-F1.1": {
+      "en": "Lock-and-mint: locked amount on the source chain vs total minted on the destination",
+      "source": "onchain/"
+    },
+    "onchain.check.BR-F1.2": {
+      "en": "Liquidity network: destination pool balances and in-flight redemptions",
+      "source": "onchain/"
+    },
+    "onchain.check.BR-D2.1": {
+      "en": "Message relaying: whether users can relay themselves",
+      "source": "onchain/"
+    },
+    "onchain.check.BR-D2.2": {
+      "en": "Liveness of the validator set",
+      "source": "onchain/"
+    },
+    "onchain.check.CD-C1.1": {
+      "en": "Type, decimals, price feed and vault of each collateral",
+      "source": "onchain/"
+    },
+    "onchain.check.CD-C2.1": {
+      "en": "MCR and p for each collateral",
+      "source": "onchain/"
+    },
+    "onchain.check.CD-C2.2": {
+      "en": "Debt ceiling for each collateral",
+      "source": "onchain/"
+    },
+    "onchain.check.CD-C3.1": {
+      "en": "Switches for repay, liquidation, withdrawal and redemption",
+      "source": "onchain/"
+    },
+    "onchain.check.CD-F1.1": {
+      "en": "System-wide collateral value vs total stablecoin debt",
+      "source": "onchain/"
+    },
+    "onchain.check.CD-F1.2": {
+      "en": "Stability pool balance vs total stablecoin debt",
+      "source": "onchain/"
+    },
+    "onchain.check.CD-D1.1": {
+      "en": "Price feed for each collateral",
+      "source": "onchain/"
+    },
+    "onchain.check.CD-D2.1": {
+      "en": "External components liquidation depends on (auctions, DEXs, keepers)",
+      "source": "onchain/"
+    },
+    "onchain.check.DX-C1.1": {
+      "en": "Native pools: asset order, fee tier, fee recipient, position-manager version",
+      "source": "onchain/"
+    },
+    "onchain.check.DX-C1.2": {
+      "en": "Aggregator routing: matching build and confirm entry versions; adapters, refund objects",
+      "source": "onchain/"
+    },
+    "onchain.check.DX-C1.3": {
+      "en": "RFQ: quote book, market makers, token directions, signature-verification objects",
+      "source": "onchain/"
+    },
+    "onchain.check.DX-C2.1": {
+      "en": "Native pools: effective fees (base, dynamic parameters, caps) and protocol share",
+      "source": "onchain/"
+    },
+    "onchain.check.DX-C2.2": {
+      "en": "Aggregator routing: minimum net output calculation and fee order",
+      "source": "onchain/"
+    },
+    "onchain.check.DX-C2.3": {
+      "en": "RFQ: quote validity, size per level, time-based price adjustment cap",
+      "source": "onchain/"
+    },
+    "onchain.check.DX-C3.1": {
+      "en": "Effect of global and pool switches on swaps, withdrawals, fee claims and inventory recall",
+      "source": "onchain/"
+    },
+    "onchain.check.DX-F1.1": {
+      "en": "Native pools: real balances and non-LP balances vs principal owed to all positions",
+      "source": "onchain/"
+    },
+    "onchain.check.DX-F1.2": {
+      "en": "RFQ: market-maker inventory and reserved amounts per token",
+      "source": "onchain/"
+    },
+    "onchain.check.DX-F2.1": {
+      "en": "Native pools: recallable amount and steps when assets sit in external fund components",
+      "source": "onchain/"
+    },
+    "onchain.check.DX-D1.1": {
+      "en": "Native AMM: whether withdrawals and fee claims need external quotes",
+      "source": "onchain/"
+    },
+    "onchain.check.DX-D1.2": {
+      "en": "RFQ: remaining validity and certified depth of cached quotes per direction",
+      "source": "onchain/"
+    },
+    "onchain.check.DX-D2.1": {
+      "en": "Aggregator routing: availability of venues and adapters the route needs",
+      "source": "onchain/"
+    },
+    "onchain.check.DX-D2.2": {
+      "en": "Native AMM: hooks, asset managers and other required external components",
+      "source": "onchain/"
+    },
+    "onchain.check.FA-C1.1": {
+      "en": "Binding of receipts to original positions, reward pools and reward tokens; effective shares and totals",
+      "source": "onchain/"
+    },
+    "onchain.check.FA-C2.1": {
+      "en": "Emission rate, duration, total and per-pool allocation, accrued and paid rewards per reward token",
+      "source": "onchain/"
+    },
+    "onchain.check.FA-C3.1": {
+      "en": "Claim and withdrawal switches and their link to reward settlement",
+      "source": "onchain/"
+    },
+    "onchain.check.FA-F1.1": {
+      "en": "Per reward token: reward vault balance and all obligations that may draw on it",
+      "source": "onchain/"
+    },
+    "onchain.check.FA-F1.2": {
+      "en": "Original positions held in custody",
+      "source": "onchain/"
+    },
+    "onchain.check.FA-D2.1": {
+      "en": "Keepers, quotes or third-party settlement that claims and withdrawals depend on",
+      "source": "onchain/"
+    },
+    "onchain.check.T-C1.1": {
+      "en": "Token version, decimals, fee recipient and external validation components (e.g. transfer hooks)",
+      "source": "onchain/"
+    },
+    "onchain.check.T-C2.1": {
+      "en": "Live fee rates, fixed fees, caps, directions and exemption lists",
+      "source": "onchain/"
+    },
+    "onchain.check.T-C3.1": {
+      "en": "Global pause, list mode, default state for new accounts, transfer directions and limits",
+      "source": "onchain/"
+    },
+    "onchain.check.T-F1.1": {
+      "en": "Whether the token carries fixed redemption, payout or custody obligations",
+      "source": "onchain/"
+    },
+    "onchain.check.T-D2.1": {
+      "en": "Whether plain transfers must call an external validation component, and its current state",
+      "source": "onchain/"
+    },
+    "onchain.check.LA-C1.1": {
+      "en": "Mapping of launch pools to sale token, raise token, purchase receipts and allow-list; receipt claims",
+      "source": "onchain/"
+    },
+    "onchain.check.LA-C2.1": {
+      "en": "Effective raise, subscriptions, price precision, caps, oversubscription ratio and rounding",
+      "source": "onchain/"
+    },
+    "onchain.check.LA-C2.2": {
+      "en": "Separation of issuer-withdrawable, liquidity-injection and user-reserved amounts",
+      "source": "onchain/"
+    },
+    "onchain.check.LA-C3.1": {
+      "en": "Switches and deadlines for phases, settlement, cancellation, claims and refunds",
+      "source": "onchain/"
+    },
+    "onchain.check.LA-F1.1": {
+      "en": "Per pool and token: allocation inventory, refund cash, issuer-withdrawable and other reserved uses",
+      "source": "onchain/"
+    },
+    "onchain.check.LA-D2.1": {
+      "en": "Whether claims and refunds depend on prices, liquidity injection or other external components",
+      "source": "onchain/"
+    },
+    "onchain.check.L-C1.1": {
+      "en": "Per-market asset type, decimals, price-feed ID, lending-use flags and mode membership",
+      "source": "onchain/"
+    },
+    "onchain.check.L-C2.1": {
+      "en": "b, λ and β for each collateral × borrow asset × mode combination",
+      "source": "onchain/"
+    },
+    "onchain.check.L-C2.2": {
+      "en": "Interest-rate model parameters",
+      "source": "onchain/"
+    },
+    "onchain.check.L-C2.3": {
+      "en": "Special-mode member assets, allowed borrow directions and override parameters",
+      "source": "onchain/"
+    },
+    "onchain.check.L-C2.4": {
+      "en": "For each collateral asset: whether it is a mainstream asset; supply-cap settings",
+      "source": "onchain/"
+    },
+    "onchain.check.L-C3.1": {
+      "en": "Pause, freeze and emergency states at global, market and asset level",
+      "source": "onchain/"
+    },
+    "onchain.check.L-F1.1": {
+      "en": "S, B and C for each pool; whether treasury shares are included in S",
+      "source": "onchain/"
+    },
+    "onchain.check.L-F1.2": {
+      "en": "Dedicated reserves or insurance funds: balance, purpose and transfer rights",
+      "source": "onchain/"
+    },
+    "onchain.check.L-F2.1": {
+      "en": "Funds in external strategies or managers: location, recallable amount and time needed",
+      "source": "onchain/"
+    },
+    "onchain.check.L-D1.1": {
+      "en": "Current price of each collateral and borrow asset: source, update time and maximum allowed delay",
+      "source": "onchain/"
+    },
+    "onchain.check.L-D2.1": {
+      "en": "Price adapters, external fund managers and similar components: version, enabled state, error handling",
+      "source": "onchain/"
+    },
+    "onchain.check.LS-C1.1": {
+      "en": "Validator list, staking pool objects and LST token",
+      "source": "onchain/"
+    },
+    "onchain.check.LS-C2.1": {
+      "en": "R_stored and the inputs needed to compute R_backing",
+      "source": "onchain/"
+    },
+    "onchain.check.LS-C2.2": {
+      "en": "Reward commission rate and its cap",
+      "source": "onchain/"
+    },
+    "onchain.check.LS-C3.1": {
+      "en": "Redemption and claim switches",
+      "source": "onchain/"
+    },
+    "onchain.check.LS-F1.1": {
+      "en": "Matured, claimable redemptions; idle buffer",
+      "source": "onchain/"
+    },
+    "onchain.check.LS-F1.2": {
+      "en": "Distribution of stake across validators",
+      "source": "onchain/"
+    },
+    "onchain.check.LS-D2.1": {
+      "en": "Whether delegated validators are still active",
+      "source": "onchain/"
+    },
+    "onchain.check.LB-C1.1": {
+      "en": "Binding of receipts to original LP positions, pools, fee and reward tokens; compensation eligibility",
+      "source": "onchain/"
+    },
+    "onchain.check.LB-C2.1": {
+      "en": "Compensation plan: total, per-period amounts, precision and period rules",
+      "source": "onchain/"
+    },
+    "onchain.check.LB-C3.1": {
+      "en": "Switches and versions for fee, reward and compensation claims",
+      "source": "onchain/"
+    },
+    "onchain.check.LB-F1.1": {
+      "en": "Permanent LP lock: fees and rewards in the underlying pool owed to locked positions",
+      "source": "onchain/"
+    },
+    "onchain.check.LB-F1.2": {
+      "en": "Compensation plan: committed total, paid to date and dedicated same-token balance",
+      "source": "onchain/"
+    },
+    "onchain.check.LB-F2.1": {
+      "en": "Payment path from the underlying pool or compensation vault to claimants",
+      "source": "onchain/"
+    },
+    "onchain.check.LB-D1.1": {
+      "en": "Whether claims need new quotes, signatures, re-settlement or top-ups",
+      "source": "onchain/"
+    },
+    "onchain.check.M-C1.1": {
+      "en": "Binding of base assets, collateral, borrow reserves, positions, price objects and trading components",
+      "source": "onchain/"
+    },
+    "onchain.check.M-C2.1": {
+      "en": "Effective b, λ and β of the lending part",
+      "source": "onchain/"
+    },
+    "onchain.check.M-C2.2": {
+      "en": "Maximum price uncertainty allowed at opening: collateral side εc, debt side εd",
+      "source": "onchain/"
+    },
+    "onchain.check.M-C3.1": {
+      "en": "Effect of pause switches and restrictions on reducing, repaying, liquidating and withdrawing",
+      "source": "onchain/"
+    },
+    "onchain.check.M-F1.1": {
+      "en": "Assets held directly by the project vs user positions; matured fixed payables",
+      "source": "onchain/"
+    },
+    "onchain.check.M-F2.1": {
+      "en": "Each external lending reserve: available same-token cash, remaining outflow limit, waiting conditions",
+      "source": "onchain/"
+    },
+    "onchain.check.M-D1.1": {
+      "en": "Final price object, update time and confidence conditions",
+      "source": "onchain/"
+    },
+    "onchain.check.M-D2.1": {
+      "en": "Whether lending reserves and trading components support reducing, repaying and withdrawing",
+      "source": "onchain/"
+    },
+    "onchain.check.O-C1.1": {
+      "en": "Mapping of orders to owner, input token, output token and payment object",
+      "source": "onchain/"
+    },
+    "onchain.check.O-C2.1": {
+      "en": "Limit orders: committed price, quote direction, precision, filled amounts and partial-fill rounding",
+      "source": "onchain/"
+    },
+    "onchain.check.O-C2.2": {
+      "en": "DCA: minimum periods, interval, amount per period, fees, minimum net output, order expiry",
+      "source": "onchain/"
+    },
+    "onchain.check.O-C3.1": {
+      "en": "Effect of switches, versions, order state and expiry on execution, cancellation and withdrawal",
+      "source": "onchain/"
+    },
+    "onchain.check.O-F1.1": {
+      "en": "Actual order balances vs remaining input, accrued payables and refundable amounts on cancellation",
+      "source": "onchain/"
+    },
+    "onchain.check.O-D1.1": {
+      "en": "Quotes, executor authorization or temporary signatures needed to execute existing orders",
+      "source": "onchain/"
+    },
+    "onchain.check.O-D2.1": {
+      "en": "Current state of execution venues and refund entries",
+      "source": "onchain/"
+    },
+    "onchain.check.P-C1.1": {
+      "en": "Binding of markets, margin token, price and settlement components, precision and quote objects",
+      "source": "onchain/"
+    },
+    "onchain.check.P-C2.1": {
+      "en": "Shared margin requirements and liquidation parameters",
+      "source": "onchain/"
+    },
+    "onchain.check.P-C2.2": {
+      "en": "Open-interest cap for each market",
+      "source": "onchain/"
+    },
+    "onchain.check.P-C3.1": {
+      "en": "Switches for reducing, settling and withdrawing; settlement mode",
+      "source": "onchain/"
+    },
+    "onchain.check.P-F1.1": {
+      "en": "Settled withdrawable balances and matured payables vs same-token settlement cash",
+      "source": "onchain/"
+    },
+    "onchain.check.P-F2.1": {
+      "en": "Fund components used by the execution path and their effective limits",
+      "source": "onchain/"
+    },
+    "onchain.check.P-D1.1": {
+      "en": "Prices used for liquidation and settlement: source, validity conditions and use",
+      "source": "onchain/"
+    },
+    "onchain.check.P-D2.1": {
+      "en": "Pause, limit and fund-release state exposed by shared settlement or fund components",
+      "source": "onchain/"
+    },
+    "onchain.check.S-C1.1": {
+      "en": "Binding of receipts, underlying token, request version, payee and beneficiary; dividend records",
+      "source": "onchain/"
+    },
+    "onchain.check.S-C2.1": {
+      "en": "Lock period, discount, rate scale, rounding and deadline",
+      "source": "onchain/"
+    },
+    "onchain.check.S-C2.2": {
+      "en": "Dividend start time, period, allocation ratio and claim conditions",
+      "source": "onchain/"
+    },
+    "onchain.check.S-C3.1": {
+      "en": "Switches and versions for requests, cancellation, matured claims and dividend claims",
+      "source": "onchain/"
+    },
+    "onchain.check.S-F1.1": {
+      "en": "Principal vault and segregated funds for requested redemptions",
+      "source": "onchain/"
+    },
+    "onchain.check.S-F1.2": {
+      "en": "Dividend vault: registered, allocated and matured dividends vs income for the same period and token",
+      "source": "onchain/"
+    },
+    "onchain.check.S-D2.1": {
+      "en": "Automated processes, swap paths and execution rights that dividend settlement depends on",
+      "source": "onchain/"
+    },
+    "onchain.check.V-C1.1": {
+      "en": "Binding of share token, supply, vault assets, strategies and underlying positions",
+      "source": "onchain/"
+    },
+    "onchain.check.V-C2.1": {
+      "en": "Redemption fee, fee order and the user-signed minimum net output",
+      "source": "onchain/"
+    },
+    "onchain.check.V-C2.2": {
+      "en": "How shares are minted and burned",
+      "source": "onchain/"
+    },
+    "onchain.check.V-C2.3": {
+      "en": "Compounding and rebalancing budgets, slippage protection and leftover recipients",
+      "source": "onchain/"
+    },
+    "onchain.check.V-C3.1": {
+      "en": "Global and strategy pause switches; versions of redemption and claim entries",
+      "source": "onchain/"
+    },
+    "onchain.check.V-F1.1": {
+      "en": "Matured payables, idle payable funds and funds recoverable on schedule",
+      "source": "onchain/"
+    },
+    "onchain.check.V-F1.2": {
+      "en": "Dual-token vaults: token amounts the underlying positions currently represent",
+      "source": "onchain/"
+    },
+    "onchain.check.V-F2.1": {
+      "en": "Where assets sit in strategies, farms or wrappers; recallable amount and steps",
+      "source": "onchain/"
+    },
+    "onchain.check.V-D1.1": {
+      "en": "Prices, exchange rates or NAV used for settlement and their validity conditions",
+      "source": "onchain/"
+    },
+    "onchain.check.V-D2.1": {
+      "en": "Whether underlying protocols and keepers can currently support withdrawals and claims",
+      "source": "onchain/"
+    },
+    "business.coverage": {
+      "en": "Test coverage",
+      "zh_desc": "九类资产 × 六项安全服务的矩阵里，终审渗透报告覆盖了多少适用的格子，按资产权重汇总。",
+      "en_desc": "Share of applicable cells in the 9 asset types × 6 security services matrix covered by final penetration-test reports, weighted by asset.",
+      "source": "业务攻防/web3-business-security-rating-standard.md"
+    },
+    "business.gate": {
+      "en": "Critical checks",
+      "zh_desc": "项目最关键的验证项（例如钱包签名、交易提交）只要有一项明确未覆盖或部分覆盖，就限制业务攻防分。",
+      "en_desc": "If any of the project's most critical checks (e.g. wallet signing, transaction submission) is uncovered or only partly covered, the operation score is capped.",
+      "source": "业务攻防/web3-business-security-rating-standard.md"
+    },
+    "business.cap": {
+      "en": "Retained-risk cap",
+      "zh_desc": "终审报告里仍保留的发现，按最高严重程度给业务攻防分设上限；纯中心化问题不计，交给链上权限评价。",
+      "en_desc": "Findings still open in final reports cap the operation score by the highest severity; pure centralization issues are excluded and handled by on-chain permissions.",
+      "source": "业务攻防/web3-business-security-rating-standard.md"
+    },
+    "business.asset.api": {
+      "en": "API",
+      "en_desc": "REST, GraphQL, WebSocket and RPC interfaces.",
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+    },
+    "business.asset.sdk": {
+      "en": "SDK",
+      "en_desc": "The project's own protocol SDKs, transaction-building libraries and integration packages.",
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+    },
+    "business.asset.app": {
+      "en": "App",
+      "en_desc": "The project's own native mobile and desktop apps.",
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+    },
+    "business.asset.plugin": {
+      "en": "Plugins & connectors",
+      "en_desc": "Wallets, browser extensions, wallet connectors and agent plugins.",
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+    },
+    "business.asset.frontend": {
+      "en": "Frontend",
+      "en_desc": "Web dApps, single-page apps and code bundles served to the browser.",
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+    },
+    "business.asset.hardware": {
+      "en": "Hardware",
+      "en_desc": "Hardware wallets, HSMs and physical signing devices.",
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+    },
+    "business.asset.backend": {
+      "en": "Backend",
+      "en_desc": "Off-chain services, indexers, relayers, keepers and data stores.",
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+    },
+    "business.asset.ops": {
+      "en": "Operations & infrastructure",
+      "en_desc": "Production servers, KMS, CI/CD, DNS / CDN, and organization and repository permissions.",
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+    },
+    "business.asset.dependencies": {
+      "en": "Dependencies",
+      "en_desc": "Third-party libraries, external RPCs, oracle data sources and hosted services.",
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+    },
+    "business.service.auth": {
+      "en": "Authentication & account permissions",
+      "zh_desc": "登录、会话、账户权限和访问边界。",
+      "en_desc": "Login, sessions, account permissions and access boundaries.",
+      "source": "业务攻防/web3-business-security-rating-standard.md#3-计分矩阵六项安全服务"
+    },
+    "business.service.signing": {
+      "en": "Wallet connection, approval & signing",
+      "zh_desc": "钱包连接、授权请求和签名内容是否可信、可核对。",
+      "en_desc": "Whether wallet connections, approval requests and signed content are trustworthy and verifiable.",
+      "source": "业务攻防/web3-business-security-rating-standard.md#3-计分矩阵六项安全服务"
+    },
+    "business.service.transaction": {
+      "en": "Transaction building, submission & execution",
+      "zh_desc": "交易的构造、参数、提交和执行结果是否与用户意图一致。",
+      "en_desc": "Whether transaction building, parameters, submission and execution match user intent.",
+      "source": "业务攻防/web3-business-security-rating-standard.md#3-计分矩阵六项安全服务"
+    },
+    "business.service.business": {
+      "en": "Core business flows & rules",
+      "zh_desc": "核心业务流程和业务规则能否被绕过或滥用。",
+      "en_desc": "Whether core business flows and rules can be bypassed or abused.",
+      "source": "业务攻防/web3-business-security-rating-standard.md#3-计分矩阵六项安全服务"
+    },
+    "business.service.privileged": {
+      "en": "Privileged operations & release integrity",
+      "zh_desc": "管理后台、特权接口和生产发布流程的完整性。",
+      "en_desc": "Integrity of admin consoles, privileged endpoints and the production release process.",
+      "source": "业务攻防/web3-business-security-rating-standard.md#3-计分矩阵六项安全服务"
+    },
+    "business.service.resilience": {
+      "en": "Error handling, abuse & recovery",
+      "zh_desc": "异常处理、资源滥用防护和故障恢复。",
+      "en_desc": "Error handling, protection against resource abuse, and recovery from failures.",
+      "source": "业务攻防/web3-business-security-rating-standard.md#3-计分矩阵六项安全服务"
+    },
+    "intel.item.I1": {
+      "en": "Official website",
+      "en_desc": "Conforms when an accessible official website resolves and matches the project's identity.",
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.I2": {
+      "en": "Official Twitter / X",
+      "en_desc": "Conforms when the official account link or handle is clearly identified.",
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.I3": {
+      "en": "Community channels",
+      "en_desc": "Conforms when at least one official Telegram or Discord entry is clearly identified.",
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.S1": {
+      "en": "Public audit index",
+      "en_desc": "Conforms when at least one public audit record names the firm and links to a verifiable report.",
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.S2": {
+      "en": "Bug bounty / contest",
+      "en_desc": "Conforms when a live bounty or contest page exists on a major platform or the project's own channel.",
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.S3": {
+      "en": "Public incident index",
+      "en_desc": "Conforms when public hack databases and announcements have been searched by name and the result recorded (incidents listed, or no match).",
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.S4": {
+      "en": "Responsible entity / operators",
+      "en_desc": "Conforms when named operators or responsible roles can be publicly verified.",
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.S5": {
+      "en": "Investors",
+      "en_desc": "Conforms when at least one round names a verifiable investor.",
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.M1": {
+      "en": "TVL",
+      "en_desc": "Conforms when a credible protocol-level TVL is obtained (e.g. a matching DefiLlama slug).",
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.M2": {
+      "en": "Token price / market cap",
+      "en_desc": "Conforms when the price and, if it exists, market cap are verifiable.",
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.M3": {
+      "en": "Main DEX pools",
+      "en_desc": "Conforms when at least one major liquidity pool is verifiable.",
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.G1": {
+      "en": "Governance space",
+      "en_desc": "Conforms when a Snapshot / Tally (or equivalent) space is confirmed and links to proposals.",
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.A1": {
+      "en": "Domains / subdomains",
+      "en_desc": "Conforms when the main domain and valid subdomains are enumerated with source and time.",
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.A2": {
+      "en": "Open-source repository candidates",
+      "en_desc": "Conforms when the official org or repository is cross-confirmed.",
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    }
+  }
+}

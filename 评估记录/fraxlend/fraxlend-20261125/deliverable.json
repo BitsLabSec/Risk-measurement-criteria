@@ -1,11 +1,11 @@
 {
-  "schemaVersion": "3.1",
+  "schemaVersion": "3.2",
   "assessmentId": "fraxlend-20261125",
   "history": {
     "previousAssessmentId": null,
     "reason": "first"
   },
-  "generatedAt": "2026-12-01T02:43:37Z",
+  "generatedAt": "2026-12-01T07:58:36Z",
   "project": {
     "name": "Fraxlend",
     "chains": [
@@ -34,6 +34,11 @@
       "权限持有人或门限变更",
       "合约升级",
       "核心参数改动"
+    ],
+    "invalidatedByEn": [
+      "Permission holder or threshold changes",
+      "Contract upgrade",
+      "Core parameter change"
     ]
   },
   "tree": {
@@ -51,6 +56,12 @@
     },
     "summary": "总分待定：代码安全、链上安全 没有分数。",
     "refId": null,
+    "term": null,
+    "en": {
+      "label": null,
+      "rule": "0.3 × code security + 0.3 × operation security + 0.3 × on-chain security + 0.1 × off-chain intelligence; pending if any dimension has no score",
+      "summary": "Overall score pending: no score for code security, on-chain security."
+    },
     "data": {
       "overall": {
         "status": "pending",
@@ -85,6 +96,12 @@
         },
         "summary": "本轮未评估。",
         "refId": null,
+        "term": "dimension.code_security",
+        "en": {
+          "label": null,
+          "rule": "Not assessed in this round",
+          "summary": "Not assessed in this round."
+        },
         "data": {},
         "evidenceIds": [],
         "children": []
@@ -104,6 +121,12 @@
         },
         "summary": "本轮未评估。",
         "refId": null,
+        "term": "dimension.onchain",
+        "en": {
+          "label": null,
+          "rule": "Not assessed in this round",
+          "summary": "Not assessed in this round."
+        },
         "data": {},
         "evidenceIds": [],
         "children": []
@@ -123,6 +146,12 @@
         },
         "summary": "17.36 分：测试覆盖 17.36，关键验证项 59，保留风险封顶 100。",
         "refId": null,
+        "term": "dimension.business_security",
+        "en": {
+          "label": null,
+          "rule": "min(coverage 17.36, critical checks 59, cap 100)",
+          "summary": "17.36: test coverage 17.36, critical checks 59, retained-risk cap 100."
+        },
         "data": {
           "ruleVersion": "0.7",
           "reports": [
@@ -188,6 +217,12 @@
             },
             "summary": null,
             "refId": null,
+            "term": "business.coverage",
+            "en": {
+              "label": null,
+              "rule": "100 × Σ(asset weight × row coverage) ÷ Σ asset weights (only rows with applicable cells; unknown treated as N/A for now)",
+              "summary": null
+            },
             "data": {
               "counts": {
                 "covered": 0,
@@ -215,6 +250,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": "business.asset.api",
+                "en": {
+                  "label": null,
+                  "rule": "Equal-weight mean of applicable cells (2 applicable)",
+                  "summary": null
+                },
                 "data": {
                   "assetId": "api",
                   "assetWeight": 5,
@@ -239,6 +280,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.auth",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "auth",
                       "coverage": "na",
@@ -269,6 +316,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.signing",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "signing",
                       "coverage": "na",
@@ -299,6 +352,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.transaction",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "transaction",
                       "coverage": "na",
@@ -329,6 +388,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.business",
+                    "en": {
+                      "label": null,
+                      "rule": "Partly covered: not split into sub-items; counted as 0.5",
+                      "summary": null
+                    },
                     "data": {
                       "service": "business",
                       "coverage": "partial",
@@ -361,6 +426,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.privileged",
+                    "en": {
+                      "label": null,
+                      "rule": "Unknown (treated as N/A for now)",
+                      "summary": null
+                    },
                     "data": {
                       "service": "privileged",
                       "coverage": "unknown",
@@ -393,6 +464,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.resilience",
+                    "en": {
+                      "label": null,
+                      "rule": "Partly covered: not split into sub-items; counted as 0.5",
+                      "summary": null
+                    },
                     "data": {
                       "service": "resilience",
                       "coverage": "partial",
@@ -427,6 +504,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": "business.asset.sdk",
+                "en": {
+                  "label": null,
+                  "rule": "No applicable cells; excluded",
+                  "summary": null
+                },
                 "data": {
                   "assetId": "sdk",
                   "assetWeight": 3,
@@ -451,6 +534,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.auth",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "auth",
                       "coverage": "na",
@@ -481,6 +570,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.signing",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "signing",
                       "coverage": "na",
@@ -511,6 +606,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.transaction",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "transaction",
                       "coverage": "na",
@@ -541,6 +642,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.business",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "business",
                       "coverage": "na",
@@ -571,6 +678,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.privileged",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "privileged",
                       "coverage": "na",
@@ -601,6 +714,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.resilience",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "resilience",
                       "coverage": "na",
@@ -633,6 +752,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": "business.asset.app",
+                "en": {
+                  "label": null,
+                  "rule": "No applicable cells; excluded",
+                  "summary": null
+                },
                 "data": {
                   "assetId": "app",
                   "assetWeight": 5,
@@ -657,6 +782,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.auth",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "auth",
                       "coverage": "na",
@@ -687,6 +818,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.signing",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "signing",
                       "coverage": "na",
@@ -717,6 +854,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.transaction",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "transaction",
                       "coverage": "na",
@@ -747,6 +890,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.business",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "business",
                       "coverage": "na",
@@ -777,6 +926,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.privileged",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "privileged",
                       "coverage": "na",
@@ -807,6 +962,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.resilience",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "resilience",
                       "coverage": "na",
@@ -839,6 +1000,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": "business.asset.plugin",
+                "en": {
+                  "label": null,
+                  "rule": "Equal-weight mean of applicable cells (3 applicable)",
+                  "summary": null
+                },
                 "data": {
                   "assetId": "plugin",
                   "assetWeight": 5,
@@ -863,6 +1030,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.auth",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "auth",
                       "coverage": "na",
@@ -893,6 +1066,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.signing",
+                    "en": {
+                      "label": null,
+                      "rule": "Explicitly not covered",
+                      "summary": null
+                    },
                     "data": {
                       "service": "signing",
                       "coverage": "uncovered",
@@ -927,6 +1106,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.transaction",
+                    "en": {
+                      "label": null,
+                      "rule": "Explicitly not covered",
+                      "summary": null
+                    },
                     "data": {
                       "service": "transaction",
                       "coverage": "uncovered",
@@ -961,6 +1146,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.business",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "business",
                       "coverage": "na",
@@ -991,6 +1182,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.privileged",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "privileged",
                       "coverage": "na",
@@ -1021,6 +1218,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.resilience",
+                    "en": {
+                      "label": null,
+                      "rule": "Explicitly not covered",
+                      "summary": null
+                    },
                     "data": {
                       "service": "resilience",
                       "coverage": "uncovered",
@@ -1057,6 +1260,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": "business.asset.frontend",
+                "en": {
+                  "label": null,
+                  "rule": "Equal-weight mean of applicable cells (4 applicable)",
+                  "summary": null
+                },
                 "data": {
                   "assetId": "frontend",
                   "assetWeight": 5,
@@ -1081,6 +1290,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.auth",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "auth",
                       "coverage": "na",
@@ -1111,6 +1326,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.signing",
+                    "en": {
+                      "label": null,
+                      "rule": "Explicitly not covered",
+                      "summary": null
+                    },
                     "data": {
                       "service": "signing",
                       "coverage": "uncovered",
@@ -1145,6 +1366,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.transaction",
+                    "en": {
+                      "label": null,
+                      "rule": "Explicitly not covered",
+                      "summary": null
+                    },
                     "data": {
                       "service": "transaction",
                       "coverage": "uncovered",
@@ -1179,6 +1406,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.business",
+                    "en": {
+                      "label": null,
+                      "rule": "Partly covered: not split into sub-items; counted as 0.5",
+                      "summary": null
+                    },
                     "data": {
                       "service": "business",
                       "coverage": "partial",
@@ -1211,6 +1444,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.privileged",
+                    "en": {
+                      "label": null,
+                      "rule": "Unknown (treated as N/A for now)",
+                      "summary": null
+                    },
                     "data": {
                       "service": "privileged",
                       "coverage": "unknown",
@@ -1241,6 +1480,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.resilience",
+                    "en": {
+                      "label": null,
+                      "rule": "Explicitly not covered",
+                      "summary": null
+                    },
                     "data": {
                       "service": "resilience",
                       "coverage": "uncovered",
@@ -1277,6 +1522,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": "business.asset.hardware",
+                "en": {
+                  "label": null,
+                  "rule": "No applicable cells; excluded",
+                  "summary": null
+                },
                 "data": {
                   "assetId": "hardware",
                   "assetWeight": 5,
@@ -1301,6 +1552,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.auth",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "auth",
                       "coverage": "na",
@@ -1331,6 +1588,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.signing",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "signing",
                       "coverage": "na",
@@ -1361,6 +1624,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.transaction",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "transaction",
                       "coverage": "na",
@@ -1391,6 +1660,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.business",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "business",
                       "coverage": "na",
@@ -1421,6 +1696,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.privileged",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "privileged",
                       "coverage": "na",
@@ -1451,6 +1732,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.resilience",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "resilience",
                       "coverage": "na",
@@ -1483,6 +1770,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": "business.asset.backend",
+                "en": {
+                  "label": null,
+                  "rule": "No applicable cells; excluded",
+                  "summary": null
+                },
                 "data": {
                   "assetId": "backend",
                   "assetWeight": 5,
@@ -1507,6 +1800,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.auth",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "auth",
                       "coverage": "na",
@@ -1537,6 +1836,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.signing",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "signing",
                       "coverage": "na",
@@ -1567,6 +1872,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.transaction",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "transaction",
                       "coverage": "na",
@@ -1597,6 +1908,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.business",
+                    "en": {
+                      "label": null,
+                      "rule": "Unknown (treated as N/A for now)",
+                      "summary": null
+                    },
                     "data": {
                       "service": "business",
                       "coverage": "unknown",
@@ -1627,6 +1944,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.privileged",
+                    "en": {
+                      "label": null,
+                      "rule": "Unknown (treated as N/A for now)",
+                      "summary": null
+                    },
                     "data": {
                       "service": "privileged",
                       "coverage": "unknown",
@@ -1657,6 +1980,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.resilience",
+                    "en": {
+                      "label": null,
+                      "rule": "Unknown (treated as N/A for now)",
+                      "summary": null
+                    },
                     "data": {
                       "service": "resilience",
                       "coverage": "unknown",
@@ -1689,6 +2018,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": "business.asset.ops",
+                "en": {
+                  "label": null,
+                  "rule": "No applicable cells; excluded",
+                  "summary": null
+                },
                 "data": {
                   "assetId": "ops",
                   "assetWeight": 5,
@@ -1713,6 +2048,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.auth",
+                    "en": {
+                      "label": null,
+                      "rule": "Unknown (treated as N/A for now)",
+                      "summary": null
+                    },
                     "data": {
                       "service": "auth",
                       "coverage": "unknown",
@@ -1743,6 +2084,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.signing",
+                    "en": {
+                      "label": null,
+                      "rule": "Unknown (treated as N/A for now)",
+                      "summary": null
+                    },
                     "data": {
                       "service": "signing",
                       "coverage": "unknown",
@@ -1773,6 +2120,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.transaction",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "transaction",
                       "coverage": "na",
@@ -1803,6 +2156,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.business",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "business",
                       "coverage": "na",
@@ -1833,6 +2192,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.privileged",
+                    "en": {
+                      "label": null,
+                      "rule": "Unknown (treated as N/A for now)",
+                      "summary": null
+                    },
                     "data": {
                       "service": "privileged",
                       "coverage": "unknown",
@@ -1863,6 +2228,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.resilience",
+                    "en": {
+                      "label": null,
+                      "rule": "Unknown (treated as N/A for now)",
+                      "summary": null
+                    },
                     "data": {
                       "service": "resilience",
                       "coverage": "unknown",
@@ -1897,6 +2268,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": "business.asset.dependencies",
+                "en": {
+                  "label": null,
+                  "rule": "Equal-weight mean of applicable cells (2 applicable)",
+                  "summary": null
+                },
                 "data": {
                   "assetId": "dependencies",
                   "assetWeight": 3,
@@ -1921,6 +2298,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.auth",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "auth",
                       "coverage": "na",
@@ -1951,6 +2334,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.signing",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "signing",
                       "coverage": "na",
@@ -1981,6 +2370,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.transaction",
+                    "en": {
+                      "label": null,
+                      "rule": "Explicitly not covered",
+                      "summary": null
+                    },
                     "data": {
                       "service": "transaction",
                       "coverage": "uncovered",
@@ -2015,6 +2410,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.business",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "business",
                       "coverage": "na",
@@ -2045,6 +2446,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.privileged",
+                    "en": {
+                      "label": null,
+                      "rule": "Unknown (treated as N/A for now)",
+                      "summary": null
+                    },
                     "data": {
                       "service": "privileged",
                       "coverage": "unknown",
@@ -2075,6 +2482,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.resilience",
+                    "en": {
+                      "label": null,
+                      "rule": "Explicitly not covered",
+                      "summary": null
+                    },
                     "data": {
                       "service": "resilience",
                       "coverage": "uncovered",
@@ -2113,6 +2526,12 @@
             },
             "summary": null,
             "refId": null,
+            "term": "business.gate",
+            "en": {
+              "label": null,
+              "rule": "59 if any applicable critical check is explicitly uncovered or partly covered, otherwise 100 (unknown skipped for now)",
+              "summary": null
+            },
             "data": {
               "triggers": [
                 "wallet-intent",
@@ -2139,6 +2558,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": null,
+                "en": {
+                  "label": null,
+                  "rule": "Not applicable",
+                  "summary": null
+                },
                 "data": {
                   "checkId": "account-boundary",
                   "applicable": false,
@@ -2171,6 +2596,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": null,
+                "en": {
+                  "label": null,
+                  "rule": "Explicitly not covered, triggers G = 59",
+                  "summary": null
+                },
                 "data": {
                   "checkId": "wallet-intent",
                   "applicable": true,
@@ -2201,6 +2632,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": null,
+                "en": {
+                  "label": null,
+                  "rule": "Explicitly not covered, triggers G = 59",
+                  "summary": null
+                },
                 "data": {
                   "checkId": "submission-integrity",
                   "applicable": true,
@@ -2233,6 +2670,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": null,
+                "en": {
+                  "label": null,
+                  "rule": "Covered",
+                  "summary": null
+                },
                 "data": {
                   "checkId": "served-state",
                   "applicable": true,
@@ -2263,6 +2706,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": null,
+                "en": {
+                  "label": null,
+                  "rule": "Unknown (treated as N/A for now)",
+                  "summary": null
+                },
                 "data": {
                   "checkId": "production-control",
                   "applicable": true,
@@ -2295,6 +2744,12 @@
             },
             "summary": null,
             "refId": null,
+            "term": "business.cap",
+            "en": {
+              "label": null,
+              "rule": "Highest severity still open after final review: critical 0, high 49, medium 79, low 94; otherwise 100 (centralization issues excluded)",
+              "summary": null
+            },
             "data": {},
             "evidenceIds": [],
             "children": []
@@ -2316,6 +2771,12 @@
         },
         "summary": "96.43 分：14 个适用小项得 27／28。",
         "refId": null,
+        "term": "dimension.intelligence",
+        "en": {
+          "label": null,
+          "rule": "Points 27 ÷ (2 × 14 applicable items) × 100",
+          "summary": "96.43: 14 applicable items scored 27 / 28."
+        },
         "data": {
           "ruleVersion": "0.1",
           "counts": {
@@ -2350,6 +2811,12 @@
             },
             "summary": null,
             "refId": "I1",
+            "term": "intel.item.I1",
+            "en": {
+              "label": null,
+              "rule": "Conforms (2 points)",
+              "summary": null
+            },
             "data": {
               "itemId": "I1",
               "group": "identity",
@@ -2377,6 +2844,12 @@
             },
             "summary": null,
             "refId": "I2",
+            "term": "intel.item.I2",
+            "en": {
+              "label": null,
+              "rule": "Conforms (2 points)",
+              "summary": null
+            },
             "data": {
               "itemId": "I2",
               "group": "identity",
@@ -2404,6 +2877,12 @@
             },
             "summary": null,
             "refId": "I3",
+            "term": "intel.item.I3",
+            "en": {
+              "label": null,
+              "rule": "Conforms (2 points)",
+              "summary": null
+            },
             "data": {
               "itemId": "I3",
               "group": "identity",
@@ -2431,6 +2910,12 @@
             },
             "summary": null,
             "refId": "S1",
+            "term": "intel.item.S1",
+            "en": {
+              "label": null,
+              "rule": "Partly conforms (1 point)",
+              "summary": null
+            },
             "data": {
               "itemId": "S1",
               "group": "security_disclosure",
@@ -2458,6 +2943,12 @@
             },
             "summary": null,
             "refId": "S2",
+            "term": "intel.item.S2",
+            "en": {
+              "label": null,
+              "rule": "Conforms (2 points)",
+              "summary": null
+            },
             "data": {
               "itemId": "S2",
               "group": "security_disclosure",
@@ -2485,6 +2976,12 @@
             },
             "summary": null,
             "refId": "S3",
+            "term": "intel.item.S3",
+            "en": {
+              "label": null,
+              "rule": "Conforms (2 points)",
+              "summary": null
+            },
             "data": {
               "itemId": "S3",
               "group": "security_disclosure",
@@ -2512,6 +3009,12 @@
             },
             "summary": null,
             "refId": "S4",
+            "term": "intel.item.S4",
+            "en": {
+              "label": null,
+              "rule": "Conforms (2 points)",
+              "summary": null
+            },
             "data": {
               "itemId": "S4",
               "group": "security_disclosure",
@@ -2539,6 +3042,12 @@
             },
             "summary": null,
             "refId": "S5",
+            "term": "intel.item.S5",
+            "en": {
+              "label": null,
+              "rule": "Conforms (2 points)",
+              "summary": null
+            },
             "data": {
               "itemId": "S5",
               "group": "security_disclosure",
@@ -2566,6 +3075,12 @@
             },
             "summary": null,
             "refId": "M1",
+            "term": "intel.item.M1",
+            "en": {
+              "label": null,
+              "rule": "Conforms (2 points)",
+              "summary": null
+            },
             "data": {
               "itemId": "M1",
               "group": "market_context",
@@ -2593,6 +3108,12 @@
             },
             "summary": null,
             "refId": "M2",
+            "term": "intel.item.M2",
+            "en": {
+              "label": null,
+              "rule": "Conforms (2 points)",
+              "summary": null
+            },
             "data": {
               "itemId": "M2",
               "group": "market_context",
@@ -2620,6 +3141,12 @@
             },
             "summary": null,
             "refId": "M3",
+            "term": "intel.item.M3",
+            "en": {
+              "label": null,
+              "rule": "Conforms (2 points)",
+              "summary": null
+            },
             "data": {
               "itemId": "M3",
               "group": "market_context",
@@ -2647,6 +3174,12 @@
             },
             "summary": null,
             "refId": "G1",
+            "term": "intel.item.G1",
+            "en": {
+              "label": null,
+              "rule": "Conforms (2 points)",
+              "summary": null
+            },
             "data": {
               "itemId": "G1",
               "group": "governance",
@@ -2674,6 +3207,12 @@
             },
             "summary": null,
             "refId": "A1",
+            "term": "intel.item.A1",
+            "en": {
+              "label": null,
+              "rule": "Conforms (2 points)",
+              "summary": null
+            },
             "data": {
               "itemId": "A1",
               "group": "attack_surface",
@@ -2701,6 +3240,12 @@
             },
             "summary": null,
             "refId": "A2",
+            "term": "intel.item.A2",
+            "en": {
+              "label": null,
+              "rule": "Conforms (2 points)",
+              "summary": null
+            },
             "data": {
               "itemId": "A2",
               "group": "attack_surface",
@@ -2815,6 +3360,404 @@
       "kind": "file",
       "ref": "file:RISK_Report_Frontend/public/reports/fraxlend/sources/other#FRAX-INTEL-I1",
       "url": null
+    }
+  },
+  "glossary": {
+    "business.asset.api": {
+      "label": {
+        "zh": "API",
+        "en": "API"
+      },
+      "description": {
+        "zh": "REST、GraphQL、WebSocket 与 RPC 接口",
+        "en": "REST, GraphQL, WebSocket and RPC interfaces."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+    },
+    "business.asset.app": {
+      "label": {
+        "zh": "App",
+        "en": "App"
+      },
+      "description": {
+        "zh": "项目自有的移动端、桌面端原生应用",
+        "en": "The project's own native mobile and desktop apps."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+    },
+    "business.asset.backend": {
+      "label": {
+        "zh": "后端",
+        "en": "Backend"
+      },
+      "description": {
+        "zh": "链下服务、索引器、中继、keeper 和数据存储",
+        "en": "Off-chain services, indexers, relayers, keepers and data stores."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+    },
+    "business.asset.dependencies": {
+      "label": {
+        "zh": "依赖",
+        "en": "Dependencies"
+      },
+      "description": {
+        "zh": "第三方库、外部 RPC、预言机数据源和托管服务",
+        "en": "Third-party libraries, external RPCs, oracle data sources and hosted services."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+    },
+    "business.asset.frontend": {
+      "label": {
+        "zh": "前端",
+        "en": "Frontend"
+      },
+      "description": {
+        "zh": "Web dApp、单页应用和浏览器下发的代码包",
+        "en": "Web dApps, single-page apps and code bundles served to the browser."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+    },
+    "business.asset.hardware": {
+      "label": {
+        "zh": "硬件",
+        "en": "Hardware"
+      },
+      "description": {
+        "zh": "硬件钱包、HSM 和物理签名设备",
+        "en": "Hardware wallets, HSMs and physical signing devices."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+    },
+    "business.asset.ops": {
+      "label": {
+        "zh": "运维与基础设施",
+        "en": "Operations & infrastructure"
+      },
+      "description": {
+        "zh": "生产服务器、KMS、CI/CD、DNS／CDN、组织与代码仓库权限",
+        "en": "Production servers, KMS, CI/CD, DNS / CDN, and organization and repository permissions."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+    },
+    "business.asset.plugin": {
+      "label": {
+        "zh": "插件与连接器",
+        "en": "Plugins & connectors"
+      },
+      "description": {
+        "zh": "钱包、浏览器扩展、钱包连接器和 agent 插件",
+        "en": "Wallets, browser extensions, wallet connectors and agent plugins."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+    },
+    "business.asset.sdk": {
+      "label": {
+        "zh": "SDK",
+        "en": "SDK"
+      },
+      "description": {
+        "zh": "项目自有的协议 SDK、交易构造库和集成包",
+        "en": "The project's own protocol SDKs, transaction-building libraries and integration packages."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+    },
+    "business.cap": {
+      "label": {
+        "zh": "保留风险封顶",
+        "en": "Retained-risk cap"
+      },
+      "description": {
+        "zh": "终审报告里仍保留的发现，按最高严重程度给业务攻防分设上限；纯中心化问题不计，交给链上权限评价。",
+        "en": "Findings still open in final reports cap the operation score by the highest severity; pure centralization issues are excluded and handled by on-chain permissions."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md"
+    },
+    "business.coverage": {
+      "label": {
+        "zh": "测试覆盖",
+        "en": "Test coverage"
+      },
+      "description": {
+        "zh": "九类资产 × 六项安全服务的矩阵里，终审渗透报告覆盖了多少适用的格子，按资产权重汇总。",
+        "en": "Share of applicable cells in the 9 asset types × 6 security services matrix covered by final penetration-test reports, weighted by asset."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md"
+    },
+    "business.gate": {
+      "label": {
+        "zh": "关键验证项",
+        "en": "Critical checks"
+      },
+      "description": {
+        "zh": "项目最关键的验证项（例如钱包签名、交易提交）只要有一项明确未覆盖或部分覆盖，就限制业务攻防分。",
+        "en": "If any of the project's most critical checks (e.g. wallet signing, transaction submission) is uncovered or only partly covered, the operation score is capped."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md"
+    },
+    "business.service.auth": {
+      "label": {
+        "zh": "身份认证与账户权限",
+        "en": "Authentication & account permissions"
+      },
+      "description": {
+        "zh": "登录、会话、账户权限和访问边界。",
+        "en": "Login, sessions, account permissions and access boundaries."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#3-计分矩阵六项安全服务"
+    },
+    "business.service.business": {
+      "label": {
+        "zh": "核心业务流程与规则",
+        "en": "Core business flows & rules"
+      },
+      "description": {
+        "zh": "核心业务流程和业务规则能否被绕过或滥用。",
+        "en": "Whether core business flows and rules can be bypassed or abused."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#3-计分矩阵六项安全服务"
+    },
+    "business.service.privileged": {
+      "label": {
+        "zh": "特权操作与生产发布完整性",
+        "en": "Privileged operations & release integrity"
+      },
+      "description": {
+        "zh": "管理后台、特权接口和生产发布流程的完整性。",
+        "en": "Integrity of admin consoles, privileged endpoints and the production release process."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#3-计分矩阵六项安全服务"
+    },
+    "business.service.resilience": {
+      "label": {
+        "zh": "异常处理、资源滥用与恢复",
+        "en": "Error handling, abuse & recovery"
+      },
+      "description": {
+        "zh": "异常处理、资源滥用防护和故障恢复。",
+        "en": "Error handling, protection against resource abuse, and recovery from failures."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#3-计分矩阵六项安全服务"
+    },
+    "business.service.signing": {
+      "label": {
+        "zh": "钱包连接、授权与签名",
+        "en": "Wallet connection, approval & signing"
+      },
+      "description": {
+        "zh": "钱包连接、授权请求和签名内容是否可信、可核对。",
+        "en": "Whether wallet connections, approval requests and signed content are trustworthy and verifiable."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#3-计分矩阵六项安全服务"
+    },
+    "business.service.transaction": {
+      "label": {
+        "zh": "交易构造、提交与执行",
+        "en": "Transaction building, submission & execution"
+      },
+      "description": {
+        "zh": "交易的构造、参数、提交和执行结果是否与用户意图一致。",
+        "en": "Whether transaction building, parameters, submission and execution match user intent."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#3-计分矩阵六项安全服务"
+    },
+    "dimension.business_security": {
+      "label": {
+        "zh": "业务攻防",
+        "en": "Operation security"
+      },
+      "description": {
+        "zh": "终审渗透报告对项目各类资产（API、App、前端、后端等）和各项安全服务的测试覆盖，以及仍保留的风险。",
+        "en": "How well final penetration-test reports cover each asset type (API, app, frontend, backend, ...) across the security services, and which risks remain."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md"
+    },
+    "dimension.code_security": {
+      "label": {
+        "zh": "代码安全",
+        "en": "Code security"
+      },
+      "description": {
+        "zh": "生产环境实际运行的代码，有多少被审计或形式化验证覆盖，以及仍未修复的审计发现。",
+        "en": "How much of the code running in production is covered by audits or formal verification, and which audit findings remain unfixed."
+      },
+      "source": "code-security/code-security-rating-standard.md"
+    },
+    "dimension.intelligence": {
+      "label": {
+        "zh": "盘外情报",
+        "en": "Off-chain intelligence"
+      },
+      "description": {
+        "zh": "公开信息的完整度：身份、安全披露、市场背景、治理和攻击面共 14 个小项。",
+        "en": "Completeness of public information across 14 items: identity, security disclosure, market context, governance and attack surface."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md"
+    },
+    "dimension.onchain": {
+      "label": {
+        "zh": "链上安全",
+        "en": "On-chain security"
+      },
+      "description": {
+        "zh": "在快照时点读取链上状态：谁能动用户资产、参数配置是否安全、资金和外部依赖是否撑得住必要操作。",
+        "en": "On-chain state read at a snapshot: who can touch user assets, whether parameters are safe, and whether funds and external dependencies can support the essential user operations."
+      },
+      "source": "onchain/链上安全评估标准.md"
+    },
+    "intel.item.A1": {
+      "label": {
+        "zh": "域名／子域",
+        "en": "Domains / subdomains"
+      },
+      "description": {
+        "zh": "符合：主域 + 有效子域枚举（来源与时间齐全）",
+        "en": "Conforms when the main domain and valid subdomains are enumerated with source and time."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.A2": {
+      "label": {
+        "zh": "开源仓库候选",
+        "en": "Open-source repository candidates"
+      },
+      "description": {
+        "zh": "符合：官方 org／仓库经交叉确认",
+        "en": "Conforms when the official org or repository is cross-confirmed."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.G1": {
+      "label": {
+        "zh": "治理空间",
+        "en": "Governance space"
+      },
+      "description": {
+        "zh": "符合：Snapshot／Tally（或等价）空间确认且可链到提案入口",
+        "en": "Conforms when a Snapshot / Tally (or equivalent) space is confirmed and links to proposals."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.I1": {
+      "label": {
+        "zh": "官网",
+        "en": "Official website"
+      },
+      "description": {
+        "zh": "符合：解析到可访问官方网站，且与项目身份一致",
+        "en": "Conforms when an accessible official website resolves and matches the project's identity."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.I2": {
+      "label": {
+        "zh": "官方 Twitter／X",
+        "en": "Official Twitter / X"
+      },
+      "description": {
+        "zh": "符合：官方账号链接或 handle 明确",
+        "en": "Conforms when the official account link or handle is clearly identified."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.I3": {
+      "label": {
+        "zh": "社区入口",
+        "en": "Community channels"
+      },
+      "description": {
+        "zh": "符合：Telegram 或 Discord 至少一项官方入口明确",
+        "en": "Conforms when at least one official Telegram or Discord entry is clearly identified."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.M1": {
+      "label": {
+        "zh": "TVL",
+        "en": "TVL"
+      },
+      "description": {
+        "zh": "符合：取得可信协议级 TVL（如 DefiLlama slug 对齐）",
+        "en": "Conforms when a credible protocol-level TVL is obtained (e.g. a matching DefiLlama slug)."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.M2": {
+      "label": {
+        "zh": "代币价格／市值",
+        "en": "Token price / market cap"
+      },
+      "description": {
+        "zh": "符合：价格与（若存在）市值可核验",
+        "en": "Conforms when the price and, if it exists, market cap are verifiable."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.M3": {
+      "label": {
+        "zh": "主要 DEX pools",
+        "en": "Main DEX pools"
+      },
+      "description": {
+        "zh": "符合：至少一处主要流动性池可核验",
+        "en": "Conforms when at least one major liquidity pool is verifiable."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.S1": {
+      "label": {
+        "zh": "公开审计索引",
+        "en": "Public audit index"
+      },
+      "description": {
+        "zh": "符合：至少一条公开审计记录含厂商与可核验报告入口（URL 或等价）",
+        "en": "Conforms when at least one public audit record names the firm and links to a verifiable report."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.S2": {
+      "label": {
+        "zh": "Bug bounty／contest",
+        "en": "Bug bounty / contest"
+      },
+      "description": {
+        "zh": "符合：主要平台或自建渠道存在有效赏金／竞赛专页",
+        "en": "Conforms when a live bounty or contest page exists on a major platform or the project's own channel."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.S3": {
+      "label": {
+        "zh": "公开安全事件索引",
+        "en": "Public incident index"
+      },
+      "description": {
+        "zh": "符合：已按公开黑客库／公告完成名称匹配检索，并如实记录（有则列事件，无则记「公开库无匹配」）",
+        "en": "Conforms when public hack databases and announcements have been searched by name and the result recorded (incidents listed, or no match)."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.S4": {
+      "label": {
+        "zh": "责任主体／管理者",
+        "en": "Responsible entity / operators"
+      },
+      "description": {
+        "zh": "符合：具名管理者或责任角色可公开核验",
+        "en": "Conforms when named operators or responsible roles can be publicly verified."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.S5": {
+      "label": {
+        "zh": "投资方",
+        "en": "Investors"
+      },
+      "description": {
+        "zh": "符合：至少一轮公开投资机构可核验",
+        "en": "Conforms when at least one round names a verifiable investor."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
     }
   }
 }

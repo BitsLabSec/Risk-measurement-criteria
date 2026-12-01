@@ -56,7 +56,7 @@ python3 工作流/scripts/bitsscore.py history 评估记录/<项目>
 
 表中的命令都要加上前缀 `python3 工作流/scripts/bitsscore.py`。
 
-**最后一步：生成交付 JSON。** 所有要评的维度做完后运行 `export <目录>`，生成 `deliverable.json`。这是前端唯一的数据源，格式见[交付格式](./交付格式.md)。
+**最后一步：生成交付 JSON。** 所有要评的维度做完后运行 `export <目录>`，生成 `deliverable.json`。这是前端唯一的数据源，格式见[交付格式](./交付格式.md)。前端展示的固定条目（检查项、档位、资产类等）带中英文名称和说明，英文写在[术语表](./术语表.json)；用到的条目缺英文时 `export` 会报错，按提示补上即可。
 
 **源码检出。** P2 的 `local_path` 写 `cache`（或 `cache:<仓库内子目录>`）时，运行 `fetch-sources <目录>`，脚本按 `repo_url` 和 `commit` 把源码检出到 `工作流/.src-cache/`（不进 git）。换机器后重新运行这条命令即可，评估记录不用改。
 

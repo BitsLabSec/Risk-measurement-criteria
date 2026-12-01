@@ -1,11 +1,11 @@
 {
-  "schemaVersion": "3.1",
+  "schemaVersion": "3.2",
   "assessmentId": "cetus-20261126",
   "history": {
     "previousAssessmentId": null,
     "reason": "first"
   },
-  "generatedAt": "2026-12-01T02:43:36Z",
+  "generatedAt": "2026-12-01T07:58:36Z",
   "project": {
     "name": "Cetus Protocol",
     "chains": [
@@ -30,6 +30,7 @@
     {
       "dimension": "onchain",
       "purpose": "链上快照：权限、参数、资金都按这个时点读取",
+      "purposeEn": "On-chain snapshot: permissions, parameters and funds are all read at this point",
       "chainId": "sui:mainnet",
       "blockOrCheckpoint": "349316550",
       "hash": "GHyg51XmgbRCYzz2ty4o2TN3Gspa65ad4LCFVfPFktub",
@@ -41,6 +42,11 @@
       "权限持有人或门限变更",
       "合约升级",
       "核心参数改动"
+    ],
+    "invalidatedByEn": [
+      "Permission holder or threshold changes",
+      "Contract upgrade",
+      "Core parameter change"
     ]
   },
   "tree": {
@@ -58,6 +64,12 @@
     },
     "summary": "总分待定：代码安全 没有分数。",
     "refId": null,
+    "term": null,
+    "en": {
+      "label": null,
+      "rule": "0.3 × code security + 0.3 × operation security + 0.3 × on-chain security + 0.1 × off-chain intelligence; pending if any dimension has no score",
+      "summary": "Overall score pending: no score for code security."
+    },
     "data": {
       "overall": {
         "status": "pending",
@@ -91,6 +103,12 @@
         },
         "summary": "本轮未评估。",
         "refId": null,
+        "term": "dimension.code_security",
+        "en": {
+          "label": null,
+          "rule": "Not assessed in this round",
+          "summary": "Not assessed in this round."
+        },
         "data": {},
         "evidenceIds": [],
         "children": []
@@ -110,6 +128,12 @@
         },
         "summary": "92.00 分：1 个业务；权限 80.00、配置 100.00、资金与依赖 100.00（按业务权重加权，仅展示）。",
         "refId": null,
+        "term": "dimension.onchain",
+        "en": {
+          "label": null,
+          "rule": "Σ business score × business weight; business weight = max(TVL share, 5%) then normalized",
+          "summary": "92.00: 1 business(es); permissions 80.00, configuration 100.00, funds & dependencies 100.00 (weighted by business, display only)."
+        },
         "data": {
           "weighting": "tvl",
           "budget": {
@@ -141,6 +165,12 @@
             },
             "summary": null,
             "refId": "BZ01",
+            "term": null,
+            "en": {
+              "label": null,
+              "rule": "0.4 × permissions + 0.3 × configuration + 0.3 × funds & dependencies (aspects that are N/A or only references are dropped and the rest renormalized)",
+              "summary": null
+            },
             "data": {
               "specialty": "dex_amm",
               "specialtyVersion": "1.1",
@@ -175,6 +205,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": "onchain.aspect.permissions",
+                "en": {
+                  "label": null,
+                  "rule": "Lowest of H1, H2, H3",
+                  "summary": null
+                },
                 "data": {
                   "keyConcentration": {
                     "pathsConsidered": 8,
@@ -265,6 +301,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "onchain.consequence.H1",
+                    "en": {
+                      "label": null,
+                      "rule": "Lowest across paths",
+                      "summary": null
+                    },
                     "data": {},
                     "evidenceIds": [],
                     "children": [
@@ -283,6 +325,12 @@
                         },
                         "summary": null,
                         "refId": "PA01",
+                        "term": null,
+                        "en": {
+                          "label": null,
+                          "rule": "At least 2 keys, effective delay 0.0 h → 80",
+                          "summary": null
+                        },
                         "data": {
                           "description": "UpgradeCap 由多签 B（5/10 加权）持有，无时间锁，兼容升级可替换全部池和头寸的处理逻辑",
                           "declaredConsequence": "H1",
@@ -316,6 +364,12 @@
                             },
                             "summary": null,
                             "refId": "PR07",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": "Multisig, threshold 5 / total weight 10",
+                              "summary": null
+                            },
                             "data": {
                               "kind": "multisig",
                               "address": "0xdbfd0b17fa804c98f51d552b050fb7f850b85db96fa2a0d79e50119525814a47",
@@ -340,6 +394,12 @@
                                 },
                                 "summary": null,
                                 "refId": "RD017",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": null,
+                                  "summary": null
+                                },
                                 "data": {
                                   "object": "0xdbfd0b17fa804c98f51d552b050fb7f850b85db96fa2a0d79e50119525814a47",
                                   "field": "members_threshold",
@@ -370,6 +430,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR01",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0xda7e6003d390c35eb54aa3f67ec4dfe98a0f958e2cfec05e861cb15e80e6d113",
@@ -395,6 +461,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR02",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0x94718229b8b79c06e81ea7d32a9c226cd20c905ab493fabab28998ab4cd0ab9c",
@@ -420,6 +492,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR03",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0xd2029d6ded1bc3cf4b16b7bbc5b1f496966a0073e8b5275ecee42868a297f9b8",
@@ -445,6 +523,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR04",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0xf5c5735651726d57dab28f32d2e62c0821e5448ac4a597db94cc1adc92025f9f",
@@ -470,6 +554,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR05",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580",
@@ -495,6 +585,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR06",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee",
@@ -522,6 +618,12 @@
                             },
                             "summary": null,
                             "refId": "RD001",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0x4462a572640227717cb8c60b6dd337f022743de6bc13f1fe0b7adb182d1fa274",
                               "field": "owner",
@@ -552,6 +654,12 @@
                             },
                             "summary": null,
                             "refId": "RD004",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0x4462a572640227717cb8c60b6dd337f022743de6bc13f1fe0b7adb182d1fa274",
                               "field": "policy",
@@ -582,6 +690,12 @@
                             },
                             "summary": null,
                             "refId": "RD017",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xdbfd0b17fa804c98f51d552b050fb7f850b85db96fa2a0d79e50119525814a47",
                               "field": "members_threshold",
@@ -614,6 +728,12 @@
                         },
                         "summary": null,
                         "refId": "PA02",
+                        "term": null,
+                        "en": {
+                          "label": null,
+                          "rule": "At least 2 keys, effective delay 0.0 h → 80",
+                          "summary": null
+                        },
                         "data": {
                           "description": "AdminCap（多签 B）调用 emergent_withdraw 取走奖励金库中 LP 已累计的奖励；不涉及池中本金",
                           "declaredConsequence": "H1",
@@ -647,6 +767,12 @@
                             },
                             "summary": null,
                             "refId": "PR07",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": "Multisig, threshold 5 / total weight 10",
+                              "summary": null
+                            },
                             "data": {
                               "kind": "multisig",
                               "address": "0xdbfd0b17fa804c98f51d552b050fb7f850b85db96fa2a0d79e50119525814a47",
@@ -671,6 +797,12 @@
                                 },
                                 "summary": null,
                                 "refId": "RD017",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": null,
+                                  "summary": null
+                                },
                                 "data": {
                                   "object": "0xdbfd0b17fa804c98f51d552b050fb7f850b85db96fa2a0d79e50119525814a47",
                                   "field": "members_threshold",
@@ -701,6 +833,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR01",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0xda7e6003d390c35eb54aa3f67ec4dfe98a0f958e2cfec05e861cb15e80e6d113",
@@ -726,6 +864,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR02",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0x94718229b8b79c06e81ea7d32a9c226cd20c905ab493fabab28998ab4cd0ab9c",
@@ -751,6 +895,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR03",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0xd2029d6ded1bc3cf4b16b7bbc5b1f496966a0073e8b5275ecee42868a297f9b8",
@@ -776,6 +926,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR04",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0xf5c5735651726d57dab28f32d2e62c0821e5448ac4a597db94cc1adc92025f9f",
@@ -801,6 +957,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR05",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580",
@@ -826,6 +988,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR06",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee",
@@ -853,6 +1021,12 @@
                             },
                             "summary": null,
                             "refId": "RD005",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0x89c1a321291d15ddae5a086c9abc533dff697fde3d89e0ca836c41af73e36a75",
                               "field": "owner",
@@ -883,6 +1057,12 @@
                             },
                             "summary": null,
                             "refId": "RD061",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xce7bceef26d3ad1f6d9b6f13a953f053e6ed3ca77907516481ce99ae8e588f2b",
                               "field": "balances.size",
@@ -913,6 +1093,12 @@
                             },
                             "summary": null,
                             "refId": "RD017",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xdbfd0b17fa804c98f51d552b050fb7f850b85db96fa2a0d79e50119525814a47",
                               "field": "members_threshold",
@@ -947,6 +1133,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "onchain.consequence.H2",
+                    "en": {
+                      "label": null,
+                      "rule": "Lowest across paths",
+                      "summary": null
+                    },
                     "data": {},
                     "evidenceIds": [],
                     "children": [
@@ -965,6 +1157,12 @@
                         },
                         "summary": null,
                         "refId": "PA03",
+                        "term": null,
+                        "en": {
+                          "label": null,
+                          "rule": "At least 2 keys, effective delay 0.0 h → 80",
+                          "summary": null
+                        },
                         "data": {
                           "description": "池管理员（多签 A，2/3）调整已有池的手续费率，上限 20%",
                           "declaredConsequence": "H2",
@@ -998,6 +1196,12 @@
                             },
                             "summary": null,
                             "refId": "PR08",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": "Multisig, threshold 2 / total weight 3",
+                              "summary": null
+                            },
                             "data": {
                               "kind": "multisig",
                               "address": "0x2891c6b8dca29a075d263c1bb21c7b88adf3ff6baddae1b8743cc00b66bd2c47",
@@ -1022,6 +1226,12 @@
                                 },
                                 "summary": null,
                                 "refId": "RD018",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": null,
+                                  "summary": null
+                                },
                                 "data": {
                                   "object": "0x2891c6b8dca29a075d263c1bb21c7b88adf3ff6baddae1b8743cc00b66bd2c47",
                                   "field": "members_threshold",
@@ -1052,6 +1262,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR05",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580",
@@ -1077,6 +1293,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR06",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee",
@@ -1102,6 +1324,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR04",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0xf5c5735651726d57dab28f32d2e62c0821e5448ac4a597db94cc1adc92025f9f",
@@ -1129,6 +1357,12 @@
                             },
                             "summary": null,
                             "refId": "RD014",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xcf1897ae0793665f0e3f676d86450675bbf31842fde1aa02613b7b53f34b764c",
                               "field": "member[0x2891c6b8dca29a075d263c1bb21c7b88adf3ff6baddae1b8743cc00b66bd2c47]",
@@ -1159,6 +1393,12 @@
                             },
                             "summary": null,
                             "refId": "RD018",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0x2891c6b8dca29a075d263c1bb21c7b88adf3ff6baddae1b8743cc00b66bd2c47",
                               "field": "members_threshold",
@@ -1191,6 +1431,12 @@
                         },
                         "summary": null,
                         "refId": "PA04",
+                        "term": null,
+                        "en": {
+                          "label": null,
+                          "rule": "At least 2 keys, effective delay 0.0 h → 80",
+                          "summary": null
+                        },
                         "data": {
                           "description": "池管理员（多签 A）调整全部池的协议分成，上限 30%",
                           "declaredConsequence": "H2",
@@ -1224,6 +1470,12 @@
                             },
                             "summary": null,
                             "refId": "PR08",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": "Multisig, threshold 2 / total weight 3",
+                              "summary": null
+                            },
                             "data": {
                               "kind": "multisig",
                               "address": "0x2891c6b8dca29a075d263c1bb21c7b88adf3ff6baddae1b8743cc00b66bd2c47",
@@ -1248,6 +1500,12 @@
                                 },
                                 "summary": null,
                                 "refId": "RD018",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": null,
+                                  "summary": null
+                                },
                                 "data": {
                                   "object": "0x2891c6b8dca29a075d263c1bb21c7b88adf3ff6baddae1b8743cc00b66bd2c47",
                                   "field": "members_threshold",
@@ -1278,6 +1536,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR05",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580",
@@ -1303,6 +1567,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR06",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee",
@@ -1328,6 +1598,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR04",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0xf5c5735651726d57dab28f32d2e62c0821e5448ac4a597db94cc1adc92025f9f",
@@ -1355,6 +1631,12 @@
                             },
                             "summary": null,
                             "refId": "RD014",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xcf1897ae0793665f0e3f676d86450675bbf31842fde1aa02613b7b53f34b764c",
                               "field": "member[0x2891c6b8dca29a075d263c1bb21c7b88adf3ff6baddae1b8743cc00b66bd2c47]",
@@ -1385,6 +1667,12 @@
                             },
                             "summary": null,
                             "refId": "RD018",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0x2891c6b8dca29a075d263c1bb21c7b88adf3ff6baddae1b8743cc00b66bd2c47",
                               "field": "members_threshold",
@@ -1417,6 +1705,12 @@
                         },
                         "summary": null,
                         "refId": "PA05",
+                        "term": null,
+                        "en": {
+                          "label": null,
+                          "rule": "At least 2 keys, effective delay 0.0 h → 80",
+                          "summary": null
+                        },
                         "data": {
                           "description": "间接路径：AdminCap（多签 B）先给自己授予池管理员角色，再调整费率或协议分成",
                           "declaredConsequence": "H2",
@@ -1450,6 +1744,12 @@
                             },
                             "summary": null,
                             "refId": "PR07",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": "Multisig, threshold 5 / total weight 10",
+                              "summary": null
+                            },
                             "data": {
                               "kind": "multisig",
                               "address": "0xdbfd0b17fa804c98f51d552b050fb7f850b85db96fa2a0d79e50119525814a47",
@@ -1474,6 +1774,12 @@
                                 },
                                 "summary": null,
                                 "refId": "RD017",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": null,
+                                  "summary": null
+                                },
                                 "data": {
                                   "object": "0xdbfd0b17fa804c98f51d552b050fb7f850b85db96fa2a0d79e50119525814a47",
                                   "field": "members_threshold",
@@ -1504,6 +1810,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR01",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0xda7e6003d390c35eb54aa3f67ec4dfe98a0f958e2cfec05e861cb15e80e6d113",
@@ -1529,6 +1841,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR02",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0x94718229b8b79c06e81ea7d32a9c226cd20c905ab493fabab28998ab4cd0ab9c",
@@ -1554,6 +1872,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR03",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0xd2029d6ded1bc3cf4b16b7bbc5b1f496966a0073e8b5275ecee42868a297f9b8",
@@ -1579,6 +1903,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR04",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0xf5c5735651726d57dab28f32d2e62c0821e5448ac4a597db94cc1adc92025f9f",
@@ -1604,6 +1934,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR05",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580",
@@ -1629,6 +1965,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR06",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee",
@@ -1656,6 +1998,12 @@
                             },
                             "summary": null,
                             "refId": "RD005",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0x89c1a321291d15ddae5a086c9abc533dff697fde3d89e0ca836c41af73e36a75",
                               "field": "owner",
@@ -1686,6 +2034,12 @@
                             },
                             "summary": null,
                             "refId": "RD017",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xdbfd0b17fa804c98f51d552b050fb7f850b85db96fa2a0d79e50119525814a47",
                               "field": "members_threshold",
@@ -1720,6 +2074,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "onchain.consequence.H3",
+                    "en": {
+                      "label": null,
+                      "rule": "Lowest across paths",
+                      "summary": null
+                    },
                     "data": {},
                     "evidenceIds": [],
                     "children": [
@@ -1738,6 +2098,12 @@
                         },
                         "summary": null,
                         "refId": "PA06",
+                        "term": null,
+                        "en": {
+                          "label": null,
+                          "rule": "At least 2 keys, effective delay 0.0 h → 80",
+                          "summary": null
+                        },
                         "data": {
                           "description": "池管理员（多签 A）可关闭撤资和领费开关，没有到期时间；多签 B 能用 AdminCap 撤掉 A 的角色并给自己授权恢复，所以阻断能否持续取决于 B",
                           "declaredConsequence": "H3",
@@ -1773,6 +2139,12 @@
                             },
                             "summary": null,
                             "refId": "PR07",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": "Multisig, threshold 5 / total weight 10",
+                              "summary": null
+                            },
                             "data": {
                               "kind": "multisig",
                               "address": "0xdbfd0b17fa804c98f51d552b050fb7f850b85db96fa2a0d79e50119525814a47",
@@ -1797,6 +2169,12 @@
                                 },
                                 "summary": null,
                                 "refId": "RD017",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": null,
+                                  "summary": null
+                                },
                                 "data": {
                                   "object": "0xdbfd0b17fa804c98f51d552b050fb7f850b85db96fa2a0d79e50119525814a47",
                                   "field": "members_threshold",
@@ -1827,6 +2205,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR01",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0xda7e6003d390c35eb54aa3f67ec4dfe98a0f958e2cfec05e861cb15e80e6d113",
@@ -1852,6 +2236,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR02",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0x94718229b8b79c06e81ea7d32a9c226cd20c905ab493fabab28998ab4cd0ab9c",
@@ -1877,6 +2267,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR03",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0xd2029d6ded1bc3cf4b16b7bbc5b1f496966a0073e8b5275ecee42868a297f9b8",
@@ -1902,6 +2298,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR04",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0xf5c5735651726d57dab28f32d2e62c0821e5448ac4a597db94cc1adc92025f9f",
@@ -1927,6 +2329,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR05",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580",
@@ -1952,6 +2360,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR06",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee",
@@ -1979,6 +2393,12 @@
                             },
                             "summary": null,
                             "refId": "RD014",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xcf1897ae0793665f0e3f676d86450675bbf31842fde1aa02613b7b53f34b764c",
                               "field": "member[0x2891c6b8dca29a075d263c1bb21c7b88adf3ff6baddae1b8743cc00b66bd2c47]",
@@ -2009,6 +2429,12 @@
                             },
                             "summary": null,
                             "refId": "RD005",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0x89c1a321291d15ddae5a086c9abc533dff697fde3d89e0ca836c41af73e36a75",
                               "field": "owner",
@@ -2039,6 +2465,12 @@
                             },
                             "summary": null,
                             "refId": "RD017",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xdbfd0b17fa804c98f51d552b050fb7f850b85db96fa2a0d79e50119525814a47",
                               "field": "members_threshold",
@@ -2071,6 +2503,12 @@
                         },
                         "summary": null,
                         "refId": "PA07",
+                        "term": null,
+                        "en": {
+                          "label": null,
+                          "rule": "At least 2 keys, effective delay 0.0 h → 80",
+                          "summary": null
+                        },
                         "data": {
                           "description": "4 个单签地址都能紧急暂停全部池；只有多签 B 能解除（角色位 5），并能用 AdminCap 撤掉暂停者的角色，所以阻断能否持续取决于 B",
                           "declaredConsequence": "H3",
@@ -2109,6 +2547,12 @@
                             },
                             "summary": null,
                             "refId": "PR07",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": "Multisig, threshold 5 / total weight 10",
+                              "summary": null
+                            },
                             "data": {
                               "kind": "multisig",
                               "address": "0xdbfd0b17fa804c98f51d552b050fb7f850b85db96fa2a0d79e50119525814a47",
@@ -2133,6 +2577,12 @@
                                 },
                                 "summary": null,
                                 "refId": "RD017",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": null,
+                                  "summary": null
+                                },
                                 "data": {
                                   "object": "0xdbfd0b17fa804c98f51d552b050fb7f850b85db96fa2a0d79e50119525814a47",
                                   "field": "members_threshold",
@@ -2163,6 +2613,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR01",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0xda7e6003d390c35eb54aa3f67ec4dfe98a0f958e2cfec05e861cb15e80e6d113",
@@ -2188,6 +2644,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR02",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0x94718229b8b79c06e81ea7d32a9c226cd20c905ab493fabab28998ab4cd0ab9c",
@@ -2213,6 +2675,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR03",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0xd2029d6ded1bc3cf4b16b7bbc5b1f496966a0073e8b5275ecee42868a297f9b8",
@@ -2238,6 +2706,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR04",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0xf5c5735651726d57dab28f32d2e62c0821e5448ac4a597db94cc1adc92025f9f",
@@ -2263,6 +2737,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR05",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580",
@@ -2288,6 +2768,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR06",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee",
@@ -2315,6 +2801,12 @@
                             },
                             "summary": null,
                             "refId": "RD010",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xcf1897ae0793665f0e3f676d86450675bbf31842fde1aa02613b7b53f34b764c",
                               "field": "member[0xdbfd0b17fa804c98f51d552b050fb7f850b85db96fa2a0d79e50119525814a47]",
@@ -2345,6 +2837,12 @@
                             },
                             "summary": null,
                             "refId": "RD011",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xcf1897ae0793665f0e3f676d86450675bbf31842fde1aa02613b7b53f34b764c",
                               "field": "member[0x94718229b8b79c06e81ea7d32a9c226cd20c905ab493fabab28998ab4cd0ab9c]",
@@ -2375,6 +2873,12 @@
                             },
                             "summary": null,
                             "refId": "RD012",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xcf1897ae0793665f0e3f676d86450675bbf31842fde1aa02613b7b53f34b764c",
                               "field": "member[0xf5c5735651726d57dab28f32d2e62c0821e5448ac4a597db94cc1adc92025f9f]",
@@ -2405,6 +2909,12 @@
                             },
                             "summary": null,
                             "refId": "RD013",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xcf1897ae0793665f0e3f676d86450675bbf31842fde1aa02613b7b53f34b764c",
                               "field": "member[0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580]",
@@ -2435,6 +2945,12 @@
                             },
                             "summary": null,
                             "refId": "RD014",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xcf1897ae0793665f0e3f676d86450675bbf31842fde1aa02613b7b53f34b764c",
                               "field": "member[0x2891c6b8dca29a075d263c1bb21c7b88adf3ff6baddae1b8743cc00b66bd2c47]",
@@ -2465,6 +2981,12 @@
                             },
                             "summary": null,
                             "refId": "RD015",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xcf1897ae0793665f0e3f676d86450675bbf31842fde1aa02613b7b53f34b764c",
                               "field": "member[0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee]",
@@ -2495,6 +3017,12 @@
                             },
                             "summary": null,
                             "refId": "RD016",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xcf1897ae0793665f0e3f676d86450675bbf31842fde1aa02613b7b53f34b764c",
                               "field": "member[0x2713eff5875e0c59ce5ee5b561df3d8c8cbe5d086033e0a59be14efeb5e39c81]",
@@ -2525,6 +3053,12 @@
                             },
                             "summary": null,
                             "refId": "RD017",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xdbfd0b17fa804c98f51d552b050fb7f850b85db96fa2a0d79e50119525814a47",
                               "field": "members_threshold",
@@ -2557,6 +3091,12 @@
                         },
                         "summary": null,
                         "refId": "PA08",
+                        "term": null,
+                        "en": {
+                          "label": null,
+                          "rule": "At least 2 keys, effective delay 0.0 h → 80",
+                          "summary": null
+                        },
                         "data": {
                           "description": "AdminCap（多签 B）把 package_version 调到代码版本之上，全部入口失效，只能靠升级恢复",
                           "declaredConsequence": "H3",
@@ -2589,6 +3129,12 @@
                             },
                             "summary": null,
                             "refId": "PR07",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": "Multisig, threshold 5 / total weight 10",
+                              "summary": null
+                            },
                             "data": {
                               "kind": "multisig",
                               "address": "0xdbfd0b17fa804c98f51d552b050fb7f850b85db96fa2a0d79e50119525814a47",
@@ -2613,6 +3159,12 @@
                                 },
                                 "summary": null,
                                 "refId": "RD017",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": null,
+                                  "summary": null
+                                },
                                 "data": {
                                   "object": "0xdbfd0b17fa804c98f51d552b050fb7f850b85db96fa2a0d79e50119525814a47",
                                   "field": "members_threshold",
@@ -2643,6 +3195,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR01",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0xda7e6003d390c35eb54aa3f67ec4dfe98a0f958e2cfec05e861cb15e80e6d113",
@@ -2668,6 +3226,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR02",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0x94718229b8b79c06e81ea7d32a9c226cd20c905ab493fabab28998ab4cd0ab9c",
@@ -2693,6 +3257,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR03",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0xd2029d6ded1bc3cf4b16b7bbc5b1f496966a0073e8b5275ecee42868a297f9b8",
@@ -2718,6 +3288,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR04",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0xf5c5735651726d57dab28f32d2e62c0821e5448ac4a597db94cc1adc92025f9f",
@@ -2743,6 +3319,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR05",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580",
@@ -2768,6 +3350,12 @@
                                 },
                                 "summary": null,
                                 "refId": "PR06",
+                                "term": null,
+                                "en": {
+                                  "label": null,
+                                  "rule": "Single key",
+                                  "summary": null
+                                },
                                 "data": {
                                   "kind": "eoa",
                                   "address": "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee",
@@ -2795,6 +3383,12 @@
                             },
                             "summary": null,
                             "refId": "RD005",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0x89c1a321291d15ddae5a086c9abc533dff697fde3d89e0ca836c41af73e36a75",
                               "field": "owner",
@@ -2825,6 +3419,12 @@
                             },
                             "summary": null,
                             "refId": "RD006",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xdaa46292632c3c4d8f31f23ea0f9b36a28ff3677e9684980e4438403a67a3d8f",
                               "field": "package_version",
@@ -2855,6 +3455,12 @@
                             },
                             "summary": null,
                             "refId": "RD017",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xdbfd0b17fa804c98f51d552b050fb7f850b85db96fa2a0d79e50119525814a47",
                               "field": "members_threshold",
@@ -2891,6 +3497,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": "onchain.aspect.configuration",
+                "en": {
+                  "label": null,
+                  "rule": "Markets weighted by TVL",
+                  "summary": null
+                },
                 "data": {},
                 "evidenceIds": [],
                 "children": [
@@ -2909,6 +3521,12 @@
                     },
                     "summary": null,
                     "refId": "MK01",
+                    "term": null,
+                    "en": {
+                      "label": null,
+                      "rule": "Lowest across checks (N/A, disclosure-only and references excluded)",
+                      "summary": null
+                    },
                     "data": {
                       "object": "0x871d8a227114f375170f149f7e9d45be822dd003eba225e83c05ac80828596bc",
                       "tvlUsd": 2258252.79,
@@ -2934,6 +3552,12 @@
                         },
                         "summary": null,
                         "refId": "CK01",
+                        "term": "onchain.check.DX-C1.1",
+                        "en": {
+                          "label": null,
+                          "rule": "None triggered",
+                          "summary": null
+                        },
                         "data": {
                           "checkId": "DX-C1.1",
                           "marketId": "MK01",
@@ -2959,6 +3583,12 @@
                             },
                             "summary": null,
                             "refId": "RD019",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0x871d8a227114f375170f149f7e9d45be822dd003eba225e83c05ac80828596bc",
                               "field": "type",
@@ -2989,6 +3619,12 @@
                             },
                             "summary": null,
                             "refId": "RD020",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0x871d8a227114f375170f149f7e9d45be822dd003eba225e83c05ac80828596bc",
                               "field": "tick_spacing",
@@ -3019,6 +3655,12 @@
                             },
                             "summary": null,
                             "refId": "RD021",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0x871d8a227114f375170f149f7e9d45be822dd003eba225e83c05ac80828596bc",
                               "field": "fee_rate",
@@ -3051,6 +3693,12 @@
                         },
                         "summary": null,
                         "refId": "CK02",
+                        "term": "onchain.check.DX-C2.1",
+                        "en": {
+                          "label": null,
+                          "rule": "None triggered",
+                          "summary": null
+                        },
                         "data": {
                           "checkId": "DX-C2.1",
                           "marketId": "MK01",
@@ -3076,6 +3724,12 @@
                             },
                             "summary": null,
                             "refId": "RD021",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0x871d8a227114f375170f149f7e9d45be822dd003eba225e83c05ac80828596bc",
                               "field": "fee_rate",
@@ -3106,6 +3760,12 @@
                             },
                             "summary": null,
                             "refId": "RD007",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xdaa46292632c3c4d8f31f23ea0f9b36a28ff3677e9684980e4438403a67a3d8f",
                               "field": "protocol_fee_rate",
@@ -3138,6 +3798,12 @@
                         },
                         "summary": null,
                         "refId": "CK07",
+                        "term": "onchain.check.DX-C3.1",
+                        "en": {
+                          "label": null,
+                          "rule": "None triggered",
+                          "summary": null
+                        },
                         "data": {
                           "checkId": "DX-C3.1",
                           "marketId": "MK01",
@@ -3165,6 +3831,12 @@
                             },
                             "summary": null,
                             "refId": "RD006",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xdaa46292632c3c4d8f31f23ea0f9b36a28ff3677e9684980e4438403a67a3d8f",
                               "field": "package_version",
@@ -3195,6 +3867,12 @@
                             },
                             "summary": null,
                             "refId": "RD009",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xdaa46292632c3c4d8f31f23ea0f9b36a28ff3677e9684980e4438403a67a3d8f",
                               "field": "dynamic_fields",
@@ -3225,6 +3903,12 @@
                             },
                             "summary": null,
                             "refId": "RD028",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0x871d8a227114f375170f149f7e9d45be822dd003eba225e83c05ac80828596bc",
                               "field": "is_pause",
@@ -3255,6 +3939,12 @@
                             },
                             "summary": null,
                             "refId": "RD030",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0x871d8a227114f375170f149f7e9d45be822dd003eba225e83c05ac80828596bc",
                               "field": "dynamic_fields",
@@ -3289,6 +3979,12 @@
                     },
                     "summary": null,
                     "refId": "MK02",
+                    "term": null,
+                    "en": {
+                      "label": null,
+                      "rule": "Lowest across checks (N/A, disclosure-only and references excluded)",
+                      "summary": null
+                    },
                     "data": {
                       "object": "0xdcd762ad374686fa890fc4f3b9bbfe2a244e713d7bffbfbd1b9221cb290da2ed",
                       "tvlUsd": 2019832.58,
@@ -3314,6 +4010,12 @@
                         },
                         "summary": null,
                         "refId": "CK03",
+                        "term": "onchain.check.DX-C1.1",
+                        "en": {
+                          "label": null,
+                          "rule": "None triggered",
+                          "summary": null
+                        },
                         "data": {
                           "checkId": "DX-C1.1",
                           "marketId": "MK02",
@@ -3339,6 +4041,12 @@
                             },
                             "summary": null,
                             "refId": "RD033",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xdcd762ad374686fa890fc4f3b9bbfe2a244e713d7bffbfbd1b9221cb290da2ed",
                               "field": "type",
@@ -3369,6 +4077,12 @@
                             },
                             "summary": null,
                             "refId": "RD034",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xdcd762ad374686fa890fc4f3b9bbfe2a244e713d7bffbfbd1b9221cb290da2ed",
                               "field": "tick_spacing",
@@ -3399,6 +4113,12 @@
                             },
                             "summary": null,
                             "refId": "RD035",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xdcd762ad374686fa890fc4f3b9bbfe2a244e713d7bffbfbd1b9221cb290da2ed",
                               "field": "fee_rate",
@@ -3431,6 +4151,12 @@
                         },
                         "summary": null,
                         "refId": "CK04",
+                        "term": "onchain.check.DX-C2.1",
+                        "en": {
+                          "label": null,
+                          "rule": "None triggered",
+                          "summary": null
+                        },
                         "data": {
                           "checkId": "DX-C2.1",
                           "marketId": "MK02",
@@ -3456,6 +4182,12 @@
                             },
                             "summary": null,
                             "refId": "RD035",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xdcd762ad374686fa890fc4f3b9bbfe2a244e713d7bffbfbd1b9221cb290da2ed",
                               "field": "fee_rate",
@@ -3486,6 +4218,12 @@
                             },
                             "summary": null,
                             "refId": "RD007",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xdaa46292632c3c4d8f31f23ea0f9b36a28ff3677e9684980e4438403a67a3d8f",
                               "field": "protocol_fee_rate",
@@ -3518,6 +4256,12 @@
                         },
                         "summary": null,
                         "refId": "CK08",
+                        "term": "onchain.check.DX-C3.1",
+                        "en": {
+                          "label": null,
+                          "rule": "None triggered",
+                          "summary": null
+                        },
                         "data": {
                           "checkId": "DX-C3.1",
                           "marketId": "MK02",
@@ -3545,6 +4289,12 @@
                             },
                             "summary": null,
                             "refId": "RD006",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xdaa46292632c3c4d8f31f23ea0f9b36a28ff3677e9684980e4438403a67a3d8f",
                               "field": "package_version",
@@ -3575,6 +4325,12 @@
                             },
                             "summary": null,
                             "refId": "RD009",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xdaa46292632c3c4d8f31f23ea0f9b36a28ff3677e9684980e4438403a67a3d8f",
                               "field": "dynamic_fields",
@@ -3605,6 +4361,12 @@
                             },
                             "summary": null,
                             "refId": "RD042",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xdcd762ad374686fa890fc4f3b9bbfe2a244e713d7bffbfbd1b9221cb290da2ed",
                               "field": "is_pause",
@@ -3635,6 +4397,12 @@
                             },
                             "summary": null,
                             "refId": "RD044",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xdcd762ad374686fa890fc4f3b9bbfe2a244e713d7bffbfbd1b9221cb290da2ed",
                               "field": "dynamic_fields",
@@ -3669,6 +4437,12 @@
                     },
                     "summary": null,
                     "refId": "MK03",
+                    "term": null,
+                    "en": {
+                      "label": null,
+                      "rule": "Lowest across checks (N/A, disclosure-only and references excluded)",
+                      "summary": null
+                    },
                     "data": {
                       "object": "0xb8d7d9e66a60c239e7a60110efcf8de6c705580ed924d0dde141f4a0e2c90105",
                       "tvlUsd": 1905208.8,
@@ -3694,6 +4468,12 @@
                         },
                         "summary": null,
                         "refId": "CK05",
+                        "term": "onchain.check.DX-C1.1",
+                        "en": {
+                          "label": null,
+                          "rule": "None triggered",
+                          "summary": null
+                        },
                         "data": {
                           "checkId": "DX-C1.1",
                           "marketId": "MK03",
@@ -3719,6 +4499,12 @@
                             },
                             "summary": null,
                             "refId": "RD047",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xb8d7d9e66a60c239e7a60110efcf8de6c705580ed924d0dde141f4a0e2c90105",
                               "field": "type",
@@ -3749,6 +4535,12 @@
                             },
                             "summary": null,
                             "refId": "RD048",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xb8d7d9e66a60c239e7a60110efcf8de6c705580ed924d0dde141f4a0e2c90105",
                               "field": "tick_spacing",
@@ -3779,6 +4571,12 @@
                             },
                             "summary": null,
                             "refId": "RD049",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xb8d7d9e66a60c239e7a60110efcf8de6c705580ed924d0dde141f4a0e2c90105",
                               "field": "fee_rate",
@@ -3811,6 +4609,12 @@
                         },
                         "summary": null,
                         "refId": "CK06",
+                        "term": "onchain.check.DX-C2.1",
+                        "en": {
+                          "label": null,
+                          "rule": "None triggered",
+                          "summary": null
+                        },
                         "data": {
                           "checkId": "DX-C2.1",
                           "marketId": "MK03",
@@ -3836,6 +4640,12 @@
                             },
                             "summary": null,
                             "refId": "RD049",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xb8d7d9e66a60c239e7a60110efcf8de6c705580ed924d0dde141f4a0e2c90105",
                               "field": "fee_rate",
@@ -3866,6 +4676,12 @@
                             },
                             "summary": null,
                             "refId": "RD007",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xdaa46292632c3c4d8f31f23ea0f9b36a28ff3677e9684980e4438403a67a3d8f",
                               "field": "protocol_fee_rate",
@@ -3898,6 +4714,12 @@
                         },
                         "summary": null,
                         "refId": "CK09",
+                        "term": "onchain.check.DX-C3.1",
+                        "en": {
+                          "label": null,
+                          "rule": "None triggered",
+                          "summary": null
+                        },
                         "data": {
                           "checkId": "DX-C3.1",
                           "marketId": "MK03",
@@ -3925,6 +4747,12 @@
                             },
                             "summary": null,
                             "refId": "RD006",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xdaa46292632c3c4d8f31f23ea0f9b36a28ff3677e9684980e4438403a67a3d8f",
                               "field": "package_version",
@@ -3955,6 +4783,12 @@
                             },
                             "summary": null,
                             "refId": "RD009",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xdaa46292632c3c4d8f31f23ea0f9b36a28ff3677e9684980e4438403a67a3d8f",
                               "field": "dynamic_fields",
@@ -3985,6 +4819,12 @@
                             },
                             "summary": null,
                             "refId": "RD056",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xb8d7d9e66a60c239e7a60110efcf8de6c705580ed924d0dde141f4a0e2c90105",
                               "field": "is_pause",
@@ -4015,6 +4855,12 @@
                             },
                             "summary": null,
                             "refId": "RD058",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xb8d7d9e66a60c239e7a60110efcf8de6c705580ed924d0dde141f4a0e2c90105",
                               "field": "dynamic_fields",
@@ -4051,6 +4897,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": "onchain.aspect.funds_dependencies",
+                "en": {
+                  "label": null,
+                  "rule": "Markets weighted by TVL",
+                  "summary": null
+                },
                 "data": {},
                 "evidenceIds": [],
                 "children": [
@@ -4069,6 +4921,12 @@
                     },
                     "summary": null,
                     "refId": "MK01",
+                    "term": null,
+                    "en": {
+                      "label": null,
+                      "rule": "Lowest across checks (N/A, disclosure-only and references excluded)",
+                      "summary": null
+                    },
                     "data": {
                       "object": "0x871d8a227114f375170f149f7e9d45be822dd003eba225e83c05ac80828596bc",
                       "tvlUsd": 2258252.79,
@@ -4094,6 +4952,12 @@
                         },
                         "summary": null,
                         "refId": "CK10",
+                        "term": "onchain.check.DX-F1.1",
+                        "en": {
+                          "label": null,
+                          "rule": "amm_cover: available[coin_a]=1948695157738405; surplus[coin_a]=191075501555; 结果[coin_a]=通过; available[coin_b]=1255720573483040; surplus[coin_b]=14323344935; 结果[coin_b]=通过",
+                          "summary": null
+                        },
                         "data": {
                           "checkId": "DX-F1.1",
                           "marketId": "MK01",
@@ -4119,6 +4983,12 @@
                             },
                             "summary": null,
                             "refId": "RD031",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0x826f09b95ea134f30364d58c807fef95d9bc9d9ba13c4ca0acd7b57d8a80fe09",
                               "field": "due_a",
@@ -4153,6 +5023,12 @@
                             },
                             "summary": null,
                             "refId": "RD022",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0x871d8a227114f375170f149f7e9d45be822dd003eba225e83c05ac80828596bc",
                               "field": "coin_a",
@@ -4187,6 +5063,12 @@
                             },
                             "summary": null,
                             "refId": "RD024",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0x871d8a227114f375170f149f7e9d45be822dd003eba225e83c05ac80828596bc",
                               "field": "fee_protocol_coin_a",
@@ -4221,6 +5103,12 @@
                             },
                             "summary": null,
                             "refId": "RD032",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0x826f09b95ea134f30364d58c807fef95d9bc9d9ba13c4ca0acd7b57d8a80fe09",
                               "field": "due_b",
@@ -4255,6 +5143,12 @@
                             },
                             "summary": null,
                             "refId": "RD023",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0x871d8a227114f375170f149f7e9d45be822dd003eba225e83c05ac80828596bc",
                               "field": "coin_b",
@@ -4289,6 +5183,12 @@
                             },
                             "summary": null,
                             "refId": "RD025",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0x871d8a227114f375170f149f7e9d45be822dd003eba225e83c05ac80828596bc",
                               "field": "fee_protocol_coin_b",
@@ -4325,6 +5225,12 @@
                         },
                         "summary": null,
                         "refId": "CK13",
+                        "term": "onchain.check.DX-F2.1",
+                        "en": {
+                          "label": null,
+                          "rule": "Mechanism does not exist",
+                          "summary": null
+                        },
                         "data": {
                           "checkId": "DX-F2.1",
                           "marketId": "ALL",
@@ -4350,6 +5256,12 @@
                         },
                         "summary": null,
                         "refId": "CK14",
+                        "term": "onchain.check.DX-D1.1",
+                        "en": {
+                          "label": null,
+                          "rule": "Mechanism does not exist",
+                          "summary": null
+                        },
                         "data": {
                           "checkId": "DX-D1.1",
                           "marketId": "ALL",
@@ -4375,6 +5287,12 @@
                         },
                         "summary": null,
                         "refId": "CK15",
+                        "term": "onchain.check.DX-D2.2",
+                        "en": {
+                          "label": null,
+                          "rule": "Mechanism does not exist",
+                          "summary": null
+                        },
                         "data": {
                           "checkId": "DX-D2.2",
                           "marketId": "ALL",
@@ -4402,6 +5320,12 @@
                     },
                     "summary": null,
                     "refId": "MK02",
+                    "term": null,
+                    "en": {
+                      "label": null,
+                      "rule": "Lowest across checks (N/A, disclosure-only and references excluded)",
+                      "summary": null
+                    },
                     "data": {
                       "object": "0xdcd762ad374686fa890fc4f3b9bbfe2a244e713d7bffbfbd1b9221cb290da2ed",
                       "tvlUsd": 2019832.58,
@@ -4427,6 +5351,12 @@
                         },
                         "summary": null,
                         "refId": "CK11",
+                        "term": "onchain.check.DX-F1.1",
+                        "en": {
+                          "label": null,
+                          "rule": "amm_cover: available[coin_a]=1076865859728; surplus[coin_a]=13773263; 结果[coin_a]=通过; available[coin_b]=817597959182; surplus[coin_b]=17624572; 结果[coin_b]=通过",
+                          "summary": null
+                        },
                         "data": {
                           "checkId": "DX-F1.1",
                           "marketId": "MK02",
@@ -4452,6 +5382,12 @@
                             },
                             "summary": null,
                             "refId": "RD045",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0x84cd5d3e0239992ee7c859cc82f852feb4871960e37db4b1535fc1a08127a853",
                               "field": "due_a",
@@ -4486,6 +5422,12 @@
                             },
                             "summary": null,
                             "refId": "RD036",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xdcd762ad374686fa890fc4f3b9bbfe2a244e713d7bffbfbd1b9221cb290da2ed",
                               "field": "coin_a",
@@ -4520,6 +5462,12 @@
                             },
                             "summary": null,
                             "refId": "RD038",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xdcd762ad374686fa890fc4f3b9bbfe2a244e713d7bffbfbd1b9221cb290da2ed",
                               "field": "fee_protocol_coin_a",
@@ -4554,6 +5502,12 @@
                             },
                             "summary": null,
                             "refId": "RD046",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0x84cd5d3e0239992ee7c859cc82f852feb4871960e37db4b1535fc1a08127a853",
                               "field": "due_b",
@@ -4588,6 +5542,12 @@
                             },
                             "summary": null,
                             "refId": "RD037",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xdcd762ad374686fa890fc4f3b9bbfe2a244e713d7bffbfbd1b9221cb290da2ed",
                               "field": "coin_b",
@@ -4622,6 +5582,12 @@
                             },
                             "summary": null,
                             "refId": "RD039",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xdcd762ad374686fa890fc4f3b9bbfe2a244e713d7bffbfbd1b9221cb290da2ed",
                               "field": "fee_protocol_coin_b",
@@ -4658,6 +5624,12 @@
                         },
                         "summary": null,
                         "refId": "CK13",
+                        "term": "onchain.check.DX-F2.1",
+                        "en": {
+                          "label": null,
+                          "rule": "Mechanism does not exist",
+                          "summary": null
+                        },
                         "data": {
                           "checkId": "DX-F2.1",
                           "marketId": "ALL",
@@ -4683,6 +5655,12 @@
                         },
                         "summary": null,
                         "refId": "CK14",
+                        "term": "onchain.check.DX-D1.1",
+                        "en": {
+                          "label": null,
+                          "rule": "Mechanism does not exist",
+                          "summary": null
+                        },
                         "data": {
                           "checkId": "DX-D1.1",
                           "marketId": "ALL",
@@ -4708,6 +5686,12 @@
                         },
                         "summary": null,
                         "refId": "CK15",
+                        "term": "onchain.check.DX-D2.2",
+                        "en": {
+                          "label": null,
+                          "rule": "Mechanism does not exist",
+                          "summary": null
+                        },
                         "data": {
                           "checkId": "DX-D2.2",
                           "marketId": "ALL",
@@ -4735,6 +5719,12 @@
                     },
                     "summary": null,
                     "refId": "MK03",
+                    "term": null,
+                    "en": {
+                      "label": null,
+                      "rule": "Lowest across checks (N/A, disclosure-only and references excluded)",
+                      "summary": null
+                    },
                     "data": {
                       "object": "0xb8d7d9e66a60c239e7a60110efcf8de6c705580ed924d0dde141f4a0e2c90105",
                       "tvlUsd": 1905208.8,
@@ -4760,6 +5750,12 @@
                         },
                         "summary": null,
                         "refId": "CK12",
+                        "term": "onchain.check.DX-F1.1",
+                        "en": {
+                          "label": null,
+                          "rule": "amm_cover: available[coin_a]=693562386869; surplus[coin_a]=40768551798; 结果[coin_a]=通过; available[coin_b]=2562478007377020; surplus[coin_b]=27475408315618; 结果[coin_b]=通过",
+                          "summary": null
+                        },
                         "data": {
                           "checkId": "DX-F1.1",
                           "marketId": "MK03",
@@ -4785,6 +5781,12 @@
                             },
                             "summary": null,
                             "refId": "RD059",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xfdc565e10a59ac7beae3d5c6f22fbdbea89bfcaf91c5b254cbd3d1f72bb10b14",
                               "field": "due_a",
@@ -4819,6 +5821,12 @@
                             },
                             "summary": null,
                             "refId": "RD050",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xb8d7d9e66a60c239e7a60110efcf8de6c705580ed924d0dde141f4a0e2c90105",
                               "field": "coin_a",
@@ -4853,6 +5861,12 @@
                             },
                             "summary": null,
                             "refId": "RD052",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xb8d7d9e66a60c239e7a60110efcf8de6c705580ed924d0dde141f4a0e2c90105",
                               "field": "fee_protocol_coin_a",
@@ -4887,6 +5901,12 @@
                             },
                             "summary": null,
                             "refId": "RD060",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xfdc565e10a59ac7beae3d5c6f22fbdbea89bfcaf91c5b254cbd3d1f72bb10b14",
                               "field": "due_b",
@@ -4921,6 +5941,12 @@
                             },
                             "summary": null,
                             "refId": "RD051",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xb8d7d9e66a60c239e7a60110efcf8de6c705580ed924d0dde141f4a0e2c90105",
                               "field": "coin_b",
@@ -4955,6 +5981,12 @@
                             },
                             "summary": null,
                             "refId": "RD053",
+                            "term": null,
+                            "en": {
+                              "label": null,
+                              "rule": null,
+                              "summary": null
+                            },
                             "data": {
                               "object": "0xb8d7d9e66a60c239e7a60110efcf8de6c705580ed924d0dde141f4a0e2c90105",
                               "field": "fee_protocol_coin_b",
@@ -4991,6 +6023,12 @@
                         },
                         "summary": null,
                         "refId": "CK13",
+                        "term": "onchain.check.DX-F2.1",
+                        "en": {
+                          "label": null,
+                          "rule": "Mechanism does not exist",
+                          "summary": null
+                        },
                         "data": {
                           "checkId": "DX-F2.1",
                           "marketId": "ALL",
@@ -5016,6 +6054,12 @@
                         },
                         "summary": null,
                         "refId": "CK14",
+                        "term": "onchain.check.DX-D1.1",
+                        "en": {
+                          "label": null,
+                          "rule": "Mechanism does not exist",
+                          "summary": null
+                        },
                         "data": {
                           "checkId": "DX-D1.1",
                           "marketId": "ALL",
@@ -5041,6 +6085,12 @@
                         },
                         "summary": null,
                         "refId": "CK15",
+                        "term": "onchain.check.DX-D2.2",
+                        "en": {
+                          "label": null,
+                          "rule": "Mechanism does not exist",
+                          "summary": null
+                        },
                         "data": {
                           "checkId": "DX-D2.2",
                           "marketId": "ALL",
@@ -5074,6 +6124,12 @@
         },
         "summary": "18.45 分：测试覆盖 18.45，关键验证项 59，保留风险封顶 100。",
         "refId": null,
+        "term": "dimension.business_security",
+        "en": {
+          "label": null,
+          "rule": "min(coverage 18.45, critical checks 59, cap 100)",
+          "summary": "18.45: test coverage 18.45, critical checks 59, retained-risk cap 100."
+        },
         "data": {
           "ruleVersion": "0.7",
           "reports": [
@@ -5115,6 +6171,12 @@
             },
             "summary": null,
             "refId": null,
+            "term": "business.coverage",
+            "en": {
+              "label": null,
+              "rule": "100 × Σ(asset weight × row coverage) ÷ Σ asset weights (only rows with applicable cells; unknown treated as N/A for now)",
+              "summary": null
+            },
             "data": {
               "counts": {
                 "covered": 0,
@@ -5142,6 +6204,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": "business.asset.api",
+                "en": {
+                  "label": null,
+                  "rule": "Equal-weight mean of applicable cells (5 applicable)",
+                  "summary": null
+                },
                 "data": {
                   "assetId": "api",
                   "assetWeight": 5,
@@ -5166,6 +6234,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.auth",
+                    "en": {
+                      "label": null,
+                      "rule": "Partly covered: not split into sub-items; counted as 0.5",
+                      "summary": null
+                    },
                     "data": {
                       "service": "auth",
                       "coverage": "partial",
@@ -5198,6 +6272,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.signing",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "signing",
                       "coverage": "na",
@@ -5228,6 +6308,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.transaction",
+                    "en": {
+                      "label": null,
+                      "rule": "Explicitly not covered",
+                      "summary": null
+                    },
                     "data": {
                       "service": "transaction",
                       "coverage": "uncovered",
@@ -5258,6 +6344,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.business",
+                    "en": {
+                      "label": null,
+                      "rule": "Partly covered: not split into sub-items; counted as 0.5",
+                      "summary": null
+                    },
                     "data": {
                       "service": "business",
                       "coverage": "partial",
@@ -5290,6 +6382,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.privileged",
+                    "en": {
+                      "label": null,
+                      "rule": "Partly covered: not split into sub-items; counted as 0.5",
+                      "summary": null
+                    },
                     "data": {
                       "service": "privileged",
                       "coverage": "partial",
@@ -5322,6 +6420,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.resilience",
+                    "en": {
+                      "label": null,
+                      "rule": "Partly covered: not split into sub-items; counted as 0.5",
+                      "summary": null
+                    },
                     "data": {
                       "service": "resilience",
                       "coverage": "partial",
@@ -5356,6 +6460,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": "business.asset.sdk",
+                "en": {
+                  "label": null,
+                  "rule": "Equal-weight mean of applicable cells (4 applicable)",
+                  "summary": null
+                },
                 "data": {
                   "assetId": "sdk",
                   "assetWeight": 3,
@@ -5380,6 +6490,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.auth",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "auth",
                       "coverage": "na",
@@ -5410,6 +6526,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.signing",
+                    "en": {
+                      "label": null,
+                      "rule": "Explicitly not covered",
+                      "summary": null
+                    },
                     "data": {
                       "service": "signing",
                       "coverage": "uncovered",
@@ -5440,6 +6562,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.transaction",
+                    "en": {
+                      "label": null,
+                      "rule": "Explicitly not covered",
+                      "summary": null
+                    },
                     "data": {
                       "service": "transaction",
                       "coverage": "uncovered",
@@ -5470,6 +6598,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.business",
+                    "en": {
+                      "label": null,
+                      "rule": "Partly covered: not split into sub-items; counted as 0.5",
+                      "summary": null
+                    },
                     "data": {
                       "service": "business",
                       "coverage": "partial",
@@ -5502,6 +6636,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.privileged",
+                    "en": {
+                      "label": null,
+                      "rule": "Unknown (treated as N/A for now)",
+                      "summary": null
+                    },
                     "data": {
                       "service": "privileged",
                       "coverage": "unknown",
@@ -5532,6 +6672,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.resilience",
+                    "en": {
+                      "label": null,
+                      "rule": "Explicitly not covered",
+                      "summary": null
+                    },
                     "data": {
                       "service": "resilience",
                       "coverage": "uncovered",
@@ -5564,6 +6710,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": "business.asset.app",
+                "en": {
+                  "label": null,
+                  "rule": "No applicable cells; excluded",
+                  "summary": null
+                },
                 "data": {
                   "assetId": "app",
                   "assetWeight": 5,
@@ -5588,6 +6740,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.auth",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "auth",
                       "coverage": "na",
@@ -5618,6 +6776,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.signing",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "signing",
                       "coverage": "na",
@@ -5648,6 +6812,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.transaction",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "transaction",
                       "coverage": "na",
@@ -5678,6 +6848,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.business",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "business",
                       "coverage": "na",
@@ -5708,6 +6884,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.privileged",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "privileged",
                       "coverage": "na",
@@ -5738,6 +6920,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.resilience",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "resilience",
                       "coverage": "na",
@@ -5770,6 +6958,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": "business.asset.plugin",
+                "en": {
+                  "label": null,
+                  "rule": "Equal-weight mean of applicable cells (3 applicable)",
+                  "summary": null
+                },
                 "data": {
                   "assetId": "plugin",
                   "assetWeight": 5,
@@ -5794,6 +6988,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.auth",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "auth",
                       "coverage": "na",
@@ -5824,6 +7024,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.signing",
+                    "en": {
+                      "label": null,
+                      "rule": "Explicitly not covered",
+                      "summary": null
+                    },
                     "data": {
                       "service": "signing",
                       "coverage": "uncovered",
@@ -5854,6 +7060,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.transaction",
+                    "en": {
+                      "label": null,
+                      "rule": "Explicitly not covered",
+                      "summary": null
+                    },
                     "data": {
                       "service": "transaction",
                       "coverage": "uncovered",
@@ -5884,6 +7096,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.business",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "business",
                       "coverage": "na",
@@ -5914,6 +7132,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.privileged",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "privileged",
                       "coverage": "na",
@@ -5944,6 +7168,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.resilience",
+                    "en": {
+                      "label": null,
+                      "rule": "Explicitly not covered",
+                      "summary": null
+                    },
                     "data": {
                       "service": "resilience",
                       "coverage": "uncovered",
@@ -5976,6 +7206,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": "business.asset.frontend",
+                "en": {
+                  "label": null,
+                  "rule": "Equal-weight mean of applicable cells (5 applicable)",
+                  "summary": null
+                },
                 "data": {
                   "assetId": "frontend",
                   "assetWeight": 5,
@@ -6000,6 +7236,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.auth",
+                    "en": {
+                      "label": null,
+                      "rule": "Unknown (treated as N/A for now)",
+                      "summary": null
+                    },
                     "data": {
                       "service": "auth",
                       "coverage": "unknown",
@@ -6030,6 +7272,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.signing",
+                    "en": {
+                      "label": null,
+                      "rule": "Explicitly not covered",
+                      "summary": null
+                    },
                     "data": {
                       "service": "signing",
                       "coverage": "uncovered",
@@ -6060,6 +7308,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.transaction",
+                    "en": {
+                      "label": null,
+                      "rule": "Explicitly not covered",
+                      "summary": null
+                    },
                     "data": {
                       "service": "transaction",
                       "coverage": "uncovered",
@@ -6090,6 +7344,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.business",
+                    "en": {
+                      "label": null,
+                      "rule": "Partly covered: not split into sub-items; counted as 0.5",
+                      "summary": null
+                    },
                     "data": {
                       "service": "business",
                       "coverage": "partial",
@@ -6122,6 +7382,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.privileged",
+                    "en": {
+                      "label": null,
+                      "rule": "Partly covered: not split into sub-items; counted as 0.5",
+                      "summary": null
+                    },
                     "data": {
                       "service": "privileged",
                       "coverage": "partial",
@@ -6154,6 +7420,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.resilience",
+                    "en": {
+                      "label": null,
+                      "rule": "Partly covered: not split into sub-items; counted as 0.5",
+                      "summary": null
+                    },
                     "data": {
                       "service": "resilience",
                       "coverage": "partial",
@@ -6188,6 +7460,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": "business.asset.hardware",
+                "en": {
+                  "label": null,
+                  "rule": "No applicable cells; excluded",
+                  "summary": null
+                },
                 "data": {
                   "assetId": "hardware",
                   "assetWeight": 5,
@@ -6212,6 +7490,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.auth",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "auth",
                       "coverage": "na",
@@ -6242,6 +7526,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.signing",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "signing",
                       "coverage": "na",
@@ -6272,6 +7562,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.transaction",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "transaction",
                       "coverage": "na",
@@ -6302,6 +7598,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.business",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "business",
                       "coverage": "na",
@@ -6332,6 +7634,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.privileged",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "privileged",
                       "coverage": "na",
@@ -6362,6 +7670,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.resilience",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "resilience",
                       "coverage": "na",
@@ -6394,6 +7708,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": "business.asset.backend",
+                "en": {
+                  "label": null,
+                  "rule": "No applicable cells; excluded",
+                  "summary": null
+                },
                 "data": {
                   "assetId": "backend",
                   "assetWeight": 5,
@@ -6418,6 +7738,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.auth",
+                    "en": {
+                      "label": null,
+                      "rule": "Unknown (treated as N/A for now)",
+                      "summary": null
+                    },
                     "data": {
                       "service": "auth",
                       "coverage": "unknown",
@@ -6448,6 +7774,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.signing",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "signing",
                       "coverage": "na",
@@ -6478,6 +7810,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.transaction",
+                    "en": {
+                      "label": null,
+                      "rule": "Unknown (treated as N/A for now)",
+                      "summary": null
+                    },
                     "data": {
                       "service": "transaction",
                       "coverage": "unknown",
@@ -6508,6 +7846,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.business",
+                    "en": {
+                      "label": null,
+                      "rule": "Unknown (treated as N/A for now)",
+                      "summary": null
+                    },
                     "data": {
                       "service": "business",
                       "coverage": "unknown",
@@ -6538,6 +7882,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.privileged",
+                    "en": {
+                      "label": null,
+                      "rule": "Unknown (treated as N/A for now)",
+                      "summary": null
+                    },
                     "data": {
                       "service": "privileged",
                       "coverage": "unknown",
@@ -6568,6 +7918,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.resilience",
+                    "en": {
+                      "label": null,
+                      "rule": "Unknown (treated as N/A for now)",
+                      "summary": null
+                    },
                     "data": {
                       "service": "resilience",
                       "coverage": "unknown",
@@ -6600,6 +7956,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": "business.asset.ops",
+                "en": {
+                  "label": null,
+                  "rule": "No applicable cells; excluded",
+                  "summary": null
+                },
                 "data": {
                   "assetId": "ops",
                   "assetWeight": 5,
@@ -6624,6 +7986,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.auth",
+                    "en": {
+                      "label": null,
+                      "rule": "Unknown (treated as N/A for now)",
+                      "summary": null
+                    },
                     "data": {
                       "service": "auth",
                       "coverage": "unknown",
@@ -6654,6 +8022,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.signing",
+                    "en": {
+                      "label": null,
+                      "rule": "Unknown (treated as N/A for now)",
+                      "summary": null
+                    },
                     "data": {
                       "service": "signing",
                       "coverage": "unknown",
@@ -6684,6 +8058,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.transaction",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "transaction",
                       "coverage": "na",
@@ -6714,6 +8094,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.business",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "business",
                       "coverage": "na",
@@ -6744,6 +8130,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.privileged",
+                    "en": {
+                      "label": null,
+                      "rule": "Unknown (treated as N/A for now)",
+                      "summary": null
+                    },
                     "data": {
                       "service": "privileged",
                       "coverage": "unknown",
@@ -6776,6 +8168,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.resilience",
+                    "en": {
+                      "label": null,
+                      "rule": "Unknown (treated as N/A for now)",
+                      "summary": null
+                    },
                     "data": {
                       "service": "resilience",
                       "coverage": "unknown",
@@ -6808,6 +8206,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": "business.asset.dependencies",
+                "en": {
+                  "label": null,
+                  "rule": "Equal-weight mean of applicable cells (2 applicable)",
+                  "summary": null
+                },
                 "data": {
                   "assetId": "dependencies",
                   "assetWeight": 3,
@@ -6832,6 +8236,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.auth",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "auth",
                       "coverage": "na",
@@ -6862,6 +8272,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.signing",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "signing",
                       "coverage": "na",
@@ -6892,6 +8308,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.transaction",
+                    "en": {
+                      "label": null,
+                      "rule": "Explicitly not covered",
+                      "summary": null
+                    },
                     "data": {
                       "service": "transaction",
                       "coverage": "uncovered",
@@ -6923,6 +8345,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.business",
+                    "en": {
+                      "label": null,
+                      "rule": "Not applicable",
+                      "summary": null
+                    },
                     "data": {
                       "service": "business",
                       "coverage": "na",
@@ -6953,6 +8381,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.privileged",
+                    "en": {
+                      "label": null,
+                      "rule": "Unknown (treated as N/A for now)",
+                      "summary": null
+                    },
                     "data": {
                       "service": "privileged",
                       "coverage": "unknown",
@@ -6983,6 +8417,12 @@
                     },
                     "summary": null,
                     "refId": null,
+                    "term": "business.service.resilience",
+                    "en": {
+                      "label": null,
+                      "rule": "Explicitly not covered",
+                      "summary": null
+                    },
                     "data": {
                       "service": "resilience",
                       "coverage": "uncovered",
@@ -7018,6 +8458,12 @@
             },
             "summary": null,
             "refId": null,
+            "term": "business.gate",
+            "en": {
+              "label": null,
+              "rule": "59 if any applicable critical check is explicitly uncovered or partly covered, otherwise 100 (unknown skipped for now)",
+              "summary": null
+            },
             "data": {
               "triggers": [
                 "account-auth",
@@ -7044,6 +8490,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": null,
+                "en": {
+                  "label": null,
+                  "rule": "Partly covered, triggers G = 59",
+                  "summary": null
+                },
                 "data": {
                   "checkId": "account-auth",
                   "applicable": true,
@@ -7076,6 +8528,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": null,
+                "en": {
+                  "label": null,
+                  "rule": "Covered",
+                  "summary": null
+                },
                 "data": {
                   "checkId": "served-state",
                   "applicable": true,
@@ -7108,6 +8566,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": null,
+                "en": {
+                  "label": null,
+                  "rule": "Explicitly not covered, triggers G = 59",
+                  "summary": null
+                },
                 "data": {
                   "checkId": "wallet-submit",
                   "applicable": true,
@@ -7140,6 +8604,12 @@
                 },
                 "summary": null,
                 "refId": null,
+                "term": null,
+                "en": {
+                  "label": null,
+                  "rule": "Unknown (treated as N/A for now)",
+                  "summary": null
+                },
                 "data": {
                   "checkId": "privileged-ops",
                   "applicable": true,
@@ -7174,6 +8644,12 @@
             },
             "summary": null,
             "refId": null,
+            "term": "business.cap",
+            "en": {
+              "label": null,
+              "rule": "Highest severity still open after final review: critical 0, high 49, medium 79, low 94; otherwise 100 (centralization issues excluded)",
+              "summary": null
+            },
             "data": {},
             "evidenceIds": [],
             "children": []
@@ -7195,6 +8671,12 @@
         },
         "summary": "92.86 分：14 个适用小项得 26／28。",
         "refId": null,
+        "term": "dimension.intelligence",
+        "en": {
+          "label": null,
+          "rule": "Points 26 ÷ (2 × 14 applicable items) × 100",
+          "summary": "92.86: 14 applicable items scored 26 / 28."
+        },
         "data": {
           "ruleVersion": "0.1",
           "counts": {
@@ -7229,6 +8711,12 @@
             },
             "summary": null,
             "refId": "I1",
+            "term": "intel.item.I1",
+            "en": {
+              "label": null,
+              "rule": "Conforms (2 points)",
+              "summary": null
+            },
             "data": {
               "itemId": "I1",
               "group": "identity",
@@ -7258,6 +8746,12 @@
             },
             "summary": null,
             "refId": "I2",
+            "term": "intel.item.I2",
+            "en": {
+              "label": null,
+              "rule": "Conforms (2 points)",
+              "summary": null
+            },
             "data": {
               "itemId": "I2",
               "group": "identity",
@@ -7287,6 +8781,12 @@
             },
             "summary": null,
             "refId": "I3",
+            "term": "intel.item.I3",
+            "en": {
+              "label": null,
+              "rule": "Conforms (2 points)",
+              "summary": null
+            },
             "data": {
               "itemId": "I3",
               "group": "identity",
@@ -7317,6 +8817,12 @@
             },
             "summary": null,
             "refId": "S1",
+            "term": "intel.item.S1",
+            "en": {
+              "label": null,
+              "rule": "Conforms (2 points)",
+              "summary": null
+            },
             "data": {
               "itemId": "S1",
               "group": "security_disclosure",
@@ -7346,6 +8852,12 @@
             },
             "summary": null,
             "refId": "S2",
+            "term": "intel.item.S2",
+            "en": {
+              "label": null,
+              "rule": "Conforms (2 points)",
+              "summary": null
+            },
             "data": {
               "itemId": "S2",
               "group": "security_disclosure",
@@ -7374,6 +8886,12 @@
             },
             "summary": null,
             "refId": "S3",
+            "term": "intel.item.S3",
+            "en": {
+              "label": null,
+              "rule": "Conforms (2 points)",
+              "summary": null
+            },
             "data": {
               "itemId": "S3",
               "group": "security_disclosure",
@@ -7403,6 +8921,12 @@
             },
             "summary": null,
             "refId": "S4",
+            "term": "intel.item.S4",
+            "en": {
+              "label": null,
+              "rule": "Conforms (2 points)",
+              "summary": null
+            },
             "data": {
               "itemId": "S4",
               "group": "security_disclosure",
@@ -7432,6 +8956,12 @@
             },
             "summary": null,
             "refId": "S5",
+            "term": "intel.item.S5",
+            "en": {
+              "label": null,
+              "rule": "Conforms (2 points)",
+              "summary": null
+            },
             "data": {
               "itemId": "S5",
               "group": "security_disclosure",
@@ -7460,6 +8990,12 @@
             },
             "summary": null,
             "refId": "M1",
+            "term": "intel.item.M1",
+            "en": {
+              "label": null,
+              "rule": "Conforms (2 points)",
+              "summary": null
+            },
             "data": {
               "itemId": "M1",
               "group": "market_context",
@@ -7488,6 +9024,12 @@
             },
             "summary": null,
             "refId": "M2",
+            "term": "intel.item.M2",
+            "en": {
+              "label": null,
+              "rule": "Conforms (2 points)",
+              "summary": null
+            },
             "data": {
               "itemId": "M2",
               "group": "market_context",
@@ -7516,6 +9058,12 @@
             },
             "summary": null,
             "refId": "M3",
+            "term": "intel.item.M3",
+            "en": {
+              "label": null,
+              "rule": "Conforms (2 points)",
+              "summary": null
+            },
             "data": {
               "itemId": "M3",
               "group": "market_context",
@@ -7545,6 +9093,12 @@
             },
             "summary": null,
             "refId": "G1",
+            "term": "intel.item.G1",
+            "en": {
+              "label": null,
+              "rule": "Does not conform (0 points)",
+              "summary": null
+            },
             "data": {
               "itemId": "G1",
               "group": "governance",
@@ -7575,6 +9129,12 @@
             },
             "summary": null,
             "refId": "A1",
+            "term": "intel.item.A1",
+            "en": {
+              "label": null,
+              "rule": "Conforms (2 points)",
+              "summary": null
+            },
             "data": {
               "itemId": "A1",
               "group": "attack_surface",
@@ -7604,6 +9164,12 @@
             },
             "summary": null,
             "refId": "A2",
+            "term": "intel.item.A2",
+            "en": {
+              "label": null,
+              "rule": "Conforms (2 points)",
+              "summary": null
+            },
             "data": {
               "itemId": "A2",
               "group": "attack_surface",
@@ -8985,6 +10551,547 @@
       "kind": "file",
       "ref": "file:证据/raw/due-hasui-sui.json",
       "url": null
+    }
+  },
+  "glossary": {
+    "business.asset.api": {
+      "label": {
+        "zh": "API",
+        "en": "API"
+      },
+      "description": {
+        "zh": "REST、GraphQL、WebSocket 与 RPC 接口",
+        "en": "REST, GraphQL, WebSocket and RPC interfaces."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+    },
+    "business.asset.app": {
+      "label": {
+        "zh": "App",
+        "en": "App"
+      },
+      "description": {
+        "zh": "项目自有的移动端、桌面端原生应用",
+        "en": "The project's own native mobile and desktop apps."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+    },
+    "business.asset.backend": {
+      "label": {
+        "zh": "后端",
+        "en": "Backend"
+      },
+      "description": {
+        "zh": "链下服务、索引器、中继、keeper 和数据存储",
+        "en": "Off-chain services, indexers, relayers, keepers and data stores."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+    },
+    "business.asset.dependencies": {
+      "label": {
+        "zh": "依赖",
+        "en": "Dependencies"
+      },
+      "description": {
+        "zh": "第三方库、外部 RPC、预言机数据源和托管服务",
+        "en": "Third-party libraries, external RPCs, oracle data sources and hosted services."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+    },
+    "business.asset.frontend": {
+      "label": {
+        "zh": "前端",
+        "en": "Frontend"
+      },
+      "description": {
+        "zh": "Web dApp、单页应用和浏览器下发的代码包",
+        "en": "Web dApps, single-page apps and code bundles served to the browser."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+    },
+    "business.asset.hardware": {
+      "label": {
+        "zh": "硬件",
+        "en": "Hardware"
+      },
+      "description": {
+        "zh": "硬件钱包、HSM 和物理签名设备",
+        "en": "Hardware wallets, HSMs and physical signing devices."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+    },
+    "business.asset.ops": {
+      "label": {
+        "zh": "运维与基础设施",
+        "en": "Operations & infrastructure"
+      },
+      "description": {
+        "zh": "生产服务器、KMS、CI/CD、DNS／CDN、组织与代码仓库权限",
+        "en": "Production servers, KMS, CI/CD, DNS / CDN, and organization and repository permissions."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+    },
+    "business.asset.plugin": {
+      "label": {
+        "zh": "插件与连接器",
+        "en": "Plugins & connectors"
+      },
+      "description": {
+        "zh": "钱包、浏览器扩展、钱包连接器和 agent 插件",
+        "en": "Wallets, browser extensions, wallet connectors and agent plugins."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+    },
+    "business.asset.sdk": {
+      "label": {
+        "zh": "SDK",
+        "en": "SDK"
+      },
+      "description": {
+        "zh": "项目自有的协议 SDK、交易构造库和集成包",
+        "en": "The project's own protocol SDKs, transaction-building libraries and integration packages."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+    },
+    "business.cap": {
+      "label": {
+        "zh": "保留风险封顶",
+        "en": "Retained-risk cap"
+      },
+      "description": {
+        "zh": "终审报告里仍保留的发现，按最高严重程度给业务攻防分设上限；纯中心化问题不计，交给链上权限评价。",
+        "en": "Findings still open in final reports cap the operation score by the highest severity; pure centralization issues are excluded and handled by on-chain permissions."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md"
+    },
+    "business.coverage": {
+      "label": {
+        "zh": "测试覆盖",
+        "en": "Test coverage"
+      },
+      "description": {
+        "zh": "九类资产 × 六项安全服务的矩阵里，终审渗透报告覆盖了多少适用的格子，按资产权重汇总。",
+        "en": "Share of applicable cells in the 9 asset types × 6 security services matrix covered by final penetration-test reports, weighted by asset."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md"
+    },
+    "business.gate": {
+      "label": {
+        "zh": "关键验证项",
+        "en": "Critical checks"
+      },
+      "description": {
+        "zh": "项目最关键的验证项（例如钱包签名、交易提交）只要有一项明确未覆盖或部分覆盖，就限制业务攻防分。",
+        "en": "If any of the project's most critical checks (e.g. wallet signing, transaction submission) is uncovered or only partly covered, the operation score is capped."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md"
+    },
+    "business.service.auth": {
+      "label": {
+        "zh": "身份认证与账户权限",
+        "en": "Authentication & account permissions"
+      },
+      "description": {
+        "zh": "登录、会话、账户权限和访问边界。",
+        "en": "Login, sessions, account permissions and access boundaries."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#3-计分矩阵六项安全服务"
+    },
+    "business.service.business": {
+      "label": {
+        "zh": "核心业务流程与规则",
+        "en": "Core business flows & rules"
+      },
+      "description": {
+        "zh": "核心业务流程和业务规则能否被绕过或滥用。",
+        "en": "Whether core business flows and rules can be bypassed or abused."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#3-计分矩阵六项安全服务"
+    },
+    "business.service.privileged": {
+      "label": {
+        "zh": "特权操作与生产发布完整性",
+        "en": "Privileged operations & release integrity"
+      },
+      "description": {
+        "zh": "管理后台、特权接口和生产发布流程的完整性。",
+        "en": "Integrity of admin consoles, privileged endpoints and the production release process."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#3-计分矩阵六项安全服务"
+    },
+    "business.service.resilience": {
+      "label": {
+        "zh": "异常处理、资源滥用与恢复",
+        "en": "Error handling, abuse & recovery"
+      },
+      "description": {
+        "zh": "异常处理、资源滥用防护和故障恢复。",
+        "en": "Error handling, protection against resource abuse, and recovery from failures."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#3-计分矩阵六项安全服务"
+    },
+    "business.service.signing": {
+      "label": {
+        "zh": "钱包连接、授权与签名",
+        "en": "Wallet connection, approval & signing"
+      },
+      "description": {
+        "zh": "钱包连接、授权请求和签名内容是否可信、可核对。",
+        "en": "Whether wallet connections, approval requests and signed content are trustworthy and verifiable."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#3-计分矩阵六项安全服务"
+    },
+    "business.service.transaction": {
+      "label": {
+        "zh": "交易构造、提交与执行",
+        "en": "Transaction building, submission & execution"
+      },
+      "description": {
+        "zh": "交易的构造、参数、提交和执行结果是否与用户意图一致。",
+        "en": "Whether transaction building, parameters, submission and execution match user intent."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md#3-计分矩阵六项安全服务"
+    },
+    "dimension.business_security": {
+      "label": {
+        "zh": "业务攻防",
+        "en": "Operation security"
+      },
+      "description": {
+        "zh": "终审渗透报告对项目各类资产（API、App、前端、后端等）和各项安全服务的测试覆盖，以及仍保留的风险。",
+        "en": "How well final penetration-test reports cover each asset type (API, app, frontend, backend, ...) across the security services, and which risks remain."
+      },
+      "source": "业务攻防/web3-business-security-rating-standard.md"
+    },
+    "dimension.code_security": {
+      "label": {
+        "zh": "代码安全",
+        "en": "Code security"
+      },
+      "description": {
+        "zh": "生产环境实际运行的代码，有多少被审计或形式化验证覆盖，以及仍未修复的审计发现。",
+        "en": "How much of the code running in production is covered by audits or formal verification, and which audit findings remain unfixed."
+      },
+      "source": "code-security/code-security-rating-standard.md"
+    },
+    "dimension.intelligence": {
+      "label": {
+        "zh": "盘外情报",
+        "en": "Off-chain intelligence"
+      },
+      "description": {
+        "zh": "公开信息的完整度：身份、安全披露、市场背景、治理和攻击面共 14 个小项。",
+        "en": "Completeness of public information across 14 items: identity, security disclosure, market context, governance and attack surface."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md"
+    },
+    "dimension.onchain": {
+      "label": {
+        "zh": "链上安全",
+        "en": "On-chain security"
+      },
+      "description": {
+        "zh": "在快照时点读取链上状态：谁能动用户资产、参数配置是否安全、资金和外部依赖是否撑得住必要操作。",
+        "en": "On-chain state read at a snapshot: who can touch user assets, whether parameters are safe, and whether funds and external dependencies can support the essential user operations."
+      },
+      "source": "onchain/链上安全评估标准.md"
+    },
+    "intel.item.A1": {
+      "label": {
+        "zh": "域名／子域",
+        "en": "Domains / subdomains"
+      },
+      "description": {
+        "zh": "符合：主域 + 有效子域枚举（来源与时间齐全）",
+        "en": "Conforms when the main domain and valid subdomains are enumerated with source and time."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.A2": {
+      "label": {
+        "zh": "开源仓库候选",
+        "en": "Open-source repository candidates"
+      },
+      "description": {
+        "zh": "符合：官方 org／仓库经交叉确认",
+        "en": "Conforms when the official org or repository is cross-confirmed."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.G1": {
+      "label": {
+        "zh": "治理空间",
+        "en": "Governance space"
+      },
+      "description": {
+        "zh": "符合：Snapshot／Tally（或等价）空间确认且可链到提案入口",
+        "en": "Conforms when a Snapshot / Tally (or equivalent) space is confirmed and links to proposals."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.I1": {
+      "label": {
+        "zh": "官网",
+        "en": "Official website"
+      },
+      "description": {
+        "zh": "符合：解析到可访问官方网站，且与项目身份一致",
+        "en": "Conforms when an accessible official website resolves and matches the project's identity."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.I2": {
+      "label": {
+        "zh": "官方 Twitter／X",
+        "en": "Official Twitter / X"
+      },
+      "description": {
+        "zh": "符合：官方账号链接或 handle 明确",
+        "en": "Conforms when the official account link or handle is clearly identified."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.I3": {
+      "label": {
+        "zh": "社区入口",
+        "en": "Community channels"
+      },
+      "description": {
+        "zh": "符合：Telegram 或 Discord 至少一项官方入口明确",
+        "en": "Conforms when at least one official Telegram or Discord entry is clearly identified."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.M1": {
+      "label": {
+        "zh": "TVL",
+        "en": "TVL"
+      },
+      "description": {
+        "zh": "符合：取得可信协议级 TVL（如 DefiLlama slug 对齐）",
+        "en": "Conforms when a credible protocol-level TVL is obtained (e.g. a matching DefiLlama slug)."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.M2": {
+      "label": {
+        "zh": "代币价格／市值",
+        "en": "Token price / market cap"
+      },
+      "description": {
+        "zh": "符合：价格与（若存在）市值可核验",
+        "en": "Conforms when the price and, if it exists, market cap are verifiable."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.M3": {
+      "label": {
+        "zh": "主要 DEX pools",
+        "en": "Main DEX pools"
+      },
+      "description": {
+        "zh": "符合：至少一处主要流动性池可核验",
+        "en": "Conforms when at least one major liquidity pool is verifiable."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.S1": {
+      "label": {
+        "zh": "公开审计索引",
+        "en": "Public audit index"
+      },
+      "description": {
+        "zh": "符合：至少一条公开审计记录含厂商与可核验报告入口（URL 或等价）",
+        "en": "Conforms when at least one public audit record names the firm and links to a verifiable report."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.S2": {
+      "label": {
+        "zh": "Bug bounty／contest",
+        "en": "Bug bounty / contest"
+      },
+      "description": {
+        "zh": "符合：主要平台或自建渠道存在有效赏金／竞赛专页",
+        "en": "Conforms when a live bounty or contest page exists on a major platform or the project's own channel."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.S3": {
+      "label": {
+        "zh": "公开安全事件索引",
+        "en": "Public incident index"
+      },
+      "description": {
+        "zh": "符合：已按公开黑客库／公告完成名称匹配检索，并如实记录（有则列事件，无则记「公开库无匹配」）",
+        "en": "Conforms when public hack databases and announcements have been searched by name and the result recorded (incidents listed, or no match)."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.S4": {
+      "label": {
+        "zh": "责任主体／管理者",
+        "en": "Responsible entity / operators"
+      },
+      "description": {
+        "zh": "符合：具名管理者或责任角色可公开核验",
+        "en": "Conforms when named operators or responsible roles can be publicly verified."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.item.S5": {
+      "label": {
+        "zh": "投资方",
+        "en": "Investors"
+      },
+      "description": {
+        "zh": "符合：至少一轮公开投资机构可核验",
+        "en": "Conforms when at least one round names a verifiable investor."
+      },
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "onchain.aspect.configuration": {
+      "label": {
+        "zh": "参数配置",
+        "en": "Configuration"
+      },
+      "description": {
+        "zh": "关键对象是否绑定正确、当前生效的参数组合是否违反硬约束或触发警戒、开关对必要操作的实际作用。",
+        "en": "Whether key objects are bound correctly, whether live parameter combinations break hard limits or trigger warnings, and how switches actually affect essential operations."
+      },
+      "source": "onchain/链上安全评估标准.md#4-参数配置"
+    },
+    "onchain.aspect.funds_dependencies": {
+      "label": {
+        "zh": "资金与外部依赖",
+        "en": "Funds & dependencies"
+      },
+      "description": {
+        "zh": "欠用户的是否有同币种的可用资金、资金能否调回，以及价格等必要输入和外部组件当前是否有效。",
+        "en": "Whether obligations to users are backed by available funds in the same asset, whether funds can be recalled, and whether prices and other external inputs and components are currently valid."
+      },
+      "source": "onchain/链上安全评估标准.md#5-资金与外部依赖"
+    },
+    "onchain.aspect.permissions": {
+      "label": {
+        "zh": "权限管理",
+        "en": "Permissions"
+      },
+      "description": {
+        "zh": "谁能处分用户资产、改变存量用户的条件、或阻断必要操作；按最弱的控制路径（最少几把密钥、多长延时）评分。",
+        "en": "Who can dispose of user assets, change terms for existing users, or block essential operations; scored by the weakest control path (fewest keys, shortest delay)."
+      },
+      "source": "onchain/链上安全评估标准.md#3-权限管理"
+    },
+    "onchain.check.DX-C1.1": {
+      "label": {
+        "zh": "原生池：资产顺序、费率档、手续费接收方、头寸管理器版本",
+        "en": "Native pools: asset order, fee tier, fee recipient, position-manager version"
+      },
+      "description": {
+        "zh": "C1 关键对象绑定：资产、池或市场、收款方、价格源、策略、结算组件是否绑定正确，单位和精度是否一致。",
+        "en": "C1 Key object bindings: Whether assets, pools or markets, recipients, price feeds, strategies and settlement components are bound correctly, with consistent units and decimals."
+      },
+      "source": "onchain/dex-onchain-security-rating-standard.md"
+    },
+    "onchain.check.DX-C2.1": {
+      "label": {
+        "zh": "原生池实际生效的费率：基础费、动态费参数、上限，以及协议分成",
+        "en": "Native pools: effective fees (base, dynamic parameters, caps) and protocol share"
+      },
+      "description": {
+        "zh": "C2 参数及组合：当前生效的费率、限额、风险参数，按代码中实际的使用方式联合计算，检查是否违反硬约束、是否触发警戒阈值。",
+        "en": "C2 Parameters and combinations: Live fees, limits and risk parameters, computed together as the code uses them, checked against hard limits and warning thresholds."
+      },
+      "source": "onchain/dex-onchain-security-rating-standard.md"
+    },
+    "onchain.check.DX-C3.1": {
+      "label": {
+        "zh": "全局开关和池级开关对交易、撤资、领费、库存取回的实际作用",
+        "en": "Effect of global and pool switches on swaps, withdrawals, fee claims and inventory recall"
+      },
+      "description": {
+        "zh": "C3 必要操作状态：暂停、冻结、白名单、限额等开关，对必要操作的实际作用。",
+        "en": "C3 Essential-operation switches: What pause, freeze, allow-list and limit switches actually do to essential operations."
+      },
+      "source": "onchain/dex-onchain-security-rating-standard.md"
+    },
+    "onchain.check.DX-D1.1": {
+      "label": {
+        "zh": "原生 AMM：撤资和领费是否需要外部报价",
+        "en": "Native AMM: whether withdrawals and fee claims need external quotes"
+      },
+      "description": {
+        "zh": "D1 必要输入：必要操作实际使用的报价、价格、签名、兑换率等输入当前是否有效。",
+        "en": "D1 Essential inputs: Whether quotes, prices, signatures, exchange rates and other inputs used by essential operations are currently valid."
+      },
+      "source": "onchain/dex-onchain-security-rating-standard.md"
+    },
+    "onchain.check.DX-D2.2": {
+      "label": {
+        "zh": "原生 AMM：Hook、资产管理器等必需的外部组件",
+        "en": "Native AMM: hooks, asset managers and other required external components"
+      },
+      "description": {
+        "zh": "D2 依赖路径与替代：执行、结算和退出各自依赖的外部组件当前是否可用；有备用的，检查备用能否真正接上。资金存放在其他协议中时，按下面的「依赖协议的评分」处理。",
+        "en": "D2 Dependency paths and fallbacks: Whether external components needed for execution, settlement and exit are available, and whether fallbacks can actually take over."
+      },
+      "source": "onchain/dex-onchain-security-rating-standard.md"
+    },
+    "onchain.check.DX-F1.1": {
+      "label": {
+        "zh": "原生池：各币种的真实余额、不属于 LP 的余额（协议费等），与全部头寸的本金应得对比",
+        "en": "Native pools: real balances and non-LP balances vs principal owed to all positions"
+      },
+      "description": {
+        "zh": "F1 资金义务与可用资产：先确定欠用户什么（币种、数量或份额、期限、资格条件），再核对同币种的可用资金。",
+        "en": "F1 Obligations and available funds: What is owed to users (asset, amount or share, term, eligibility), checked against available funds in the same asset."
+      },
+      "source": "onchain/dex-onchain-security-rating-standard.md"
+    },
+    "onchain.check.DX-F2.1": {
+      "label": {
+        "zh": "原生池：如果资产存放在外部资金组件中，查可调回的额度和所需步骤",
+        "en": "Native pools: recallable amount and steps when assets sit in external fund components"
+      },
+      "description": {
+        "zh": "F2 资金调回：从付款或退出入口，追到资金实际在哪里、能调回多少、需要多久、有什么限制。",
+        "en": "F2 Fund recall: Where funds actually sit from the payout or exit entry, how much can be recalled, how long it takes and under what limits."
+      },
+      "source": "onchain/dex-onchain-security-rating-standard.md"
+    },
+    "onchain.consequence.H1": {
+      "label": {
+        "zh": "H1 · 任意处分用户资产，或重写用户权益",
+        "en": "H1 · Dispose of user assets or rewrite user entitlements"
+      },
+      "description": {
+        "zh": "例如：转走池内资产；升级合约后替换记账逻辑；直接修改用户余额或债务",
+        "en": "For example: moving assets out of a pool; replacing accounting logic through an upgrade; directly changing user balances or debt."
+      },
+      "source": "onchain/链上安全评估标准.md#31-三类后果"
+    },
+    "onchain.consequence.H2": {
+      "label": {
+        "zh": "H2 · 在约束范围内改变存量用户的条件",
+        "en": "H2 · Change terms for existing users within limits"
+      },
+      "description": {
+        "zh": "例如：调整清算线、费率或抵押率，且调整会作用到已有仓位",
+        "en": "For example: changing liquidation thresholds, fees or collateral ratios in a way that applies to existing positions."
+      },
+      "source": "onchain/链上安全评估标准.md#31-三类后果"
+    },
+    "onchain.consequence.H3": {
+      "label": {
+        "zh": "H3 · 无限期阻断必要操作",
+        "en": "H3 · Block essential operations indefinitely"
+      },
+      "description": {
+        "zh": "例如：暂停还款、提款或撤资，并且没有自动到期，也没有独立的恢复路径",
+        "en": "For example: pausing repayment, withdrawal or exit with no automatic expiry and no independent recovery path."
+      },
+      "source": "onchain/链上安全评估标准.md#31-三类后果"
     }
   }
 }

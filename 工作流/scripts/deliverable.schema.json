@@ -18,11 +18,12 @@
     "roleGraph",
     "reports",
     "gaps",
-    "evidence"
+    "evidence",
+    "glossary"
   ],
   "properties": {
     "schemaVersion": {
-      "const": "3.1"
+      "const": "3.2"
     },
     "assessmentId": {
       "type": "string",
@@ -140,6 +141,7 @@
         "required": [
           "dimension",
           "purpose",
+          "purposeEn",
           "chainId",
           "blockOrCheckpoint",
           "hash",
@@ -168,6 +170,10 @@
           },
           "purpose": {
             "type": "string"
+          },
+          "purposeEn": {
+            "type": "string",
+            "minLength": 1
           }
         }
       }
@@ -176,10 +182,17 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "invalidatedBy"
+        "invalidatedBy",
+        "invalidatedByEn"
       ],
       "properties": {
         "invalidatedBy": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "invalidatedByEn": {
           "type": "array",
           "items": {
             "type": "string"
@@ -369,6 +382,40 @@
           ]
         }
       }
+    },
+    "glossary": {
+      "type": "object",
+      "description": "前端展示的固定条目的中英文名称和说明，键是节点的 term。来源见 工作流/术语表.json 和 glossary.py。",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "description",
+          "source"
+        ],
+        "properties": {
+          "label": {
+            "$ref": "#/$defs/bilingual"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/bilingual"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
     }
   },
   "$defs": {
@@ -468,6 +515,8 @@
         "rule",
         "summary",
         "refId",
+        "term",
+        "en",
         "data",
         "evidenceIds",
         "children"
@@ -596,6 +645,44 @@
             "string",
             "null"
           ]
+        },
+        "term": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-z_]+\\.[A-Za-z0-9_.\\-]+$",
+          "description": "glossary 里的条目；没有固定条目的节点为 null"
+        },
+        "en": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "label",
+            "rule",
+            "summary"
+          ],
+          "description": "脚本生成文字的英文；评估人写的事实保持原文，对应项为 null",
+          "properties": {
+            "label": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rule": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "summary": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
         },
         "data": {
           "type": "object"
@@ -1916,6 +2003,24 @@
             "integer",
             "null"
           ]
+        }
+      }
+    },
+    "bilingual": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "zh",
+        "en"
+      ],
+      "properties": {
+        "zh": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
         }
       }
     }
