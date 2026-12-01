@@ -609,6 +609,1314 @@
             "$ref": "#/$defs/node"
           }
         }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "root"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_root"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "dimension"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_dimension"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "business"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_business"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "aspect"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_aspect"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "consequence"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_consequence"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "path"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_path"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "controller"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_controller"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "market"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_market"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "check"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_check"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "reading"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_reading"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "constant"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_constant"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "absent"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_absent"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "fatal"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_fatal"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "coverage"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_coverage"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "tier"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_tier"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "responsibility"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_responsibility"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "code_range"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_code_range"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "overall"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_overall"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "adjustment"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_adjustment"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "observation"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_observation"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "cap"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_cap"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "finding"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_finding"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "op_coverage"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_op_coverage"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "asset"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_asset"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "op_cell"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_op_cell"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "gate"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_gate"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "critical_check"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_critical_check"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "intel_item"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/data_intel_item"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "data_root": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "overall",
+        "weights"
+      ],
+      "properties": {
+        "overall": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "missingDimensions",
+            "grade",
+            "band"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "rated",
+                "pending"
+              ]
+            },
+            "missingDimensions": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "code_security",
+                  "onchain",
+                  "business_security",
+                  "intelligence"
+                ]
+              }
+            },
+            "grade": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "band": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "code_security",
+            "onchain",
+            "business_security",
+            "intelligence"
+          ],
+          "properties": {
+            "code_security": {
+              "type": "number"
+            },
+            "onchain": {
+              "type": "number"
+            },
+            "business_security": {
+              "type": "number"
+            },
+            "intelligence": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "data_dimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "ruleVersion": {
+          "type": "string"
+        },
+        "blockers": {
+          "type": "array"
+        },
+        "weighting": {
+          "type": "string"
+        },
+        "budget": {
+          "type": "object"
+        },
+        "dimensionView": {
+          "type": "object"
+        },
+        "blockingGapIds": {
+          "type": "array"
+        },
+        "reports": {
+          "type": "array"
+        },
+        "temporaryRules": {
+          "type": "array"
+        },
+        "counts": {
+          "type": "object"
+        },
+        "earned": {
+          "type": "integer"
+        },
+        "max": {
+          "type": "integer"
+        },
+        "operatorFlags": {
+          "type": "array"
+        }
+      }
+    },
+    "data_coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max"
+      ],
+      "properties": {
+        "max": {
+          "type": "number"
+        }
+      }
+    },
+    "data_tier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tier"
+      ],
+      "properties": {
+        "tier": {
+          "enum": [
+            5,
+            3,
+            1
+          ]
+        },
+        "lines": {
+          "type": "integer"
+        },
+        "covered": {
+          "type": "integer"
+        },
+        "coveredDirect": {
+          "type": "integer"
+        },
+        "coveredCarried": {
+          "type": "integer"
+        },
+        "uncoveredByReason": {
+          "type": "object"
+        },
+        "maxPoints": {
+          "type": "number"
+        },
+        "points": {
+          "type": "number"
+        },
+        "pointsExact": {
+          "type": "string",
+          "pattern": "^-?\\d+(/\\d+)?$"
+        }
+      }
+    },
+    "data_responsibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "covered",
+        "lines",
+        "q1",
+        "q1Evidence",
+        "q2",
+        "q2Evidence"
+      ],
+      "properties": {
+        "lines": {
+          "type": "integer"
+        },
+        "covered": {
+          "type": "integer"
+        },
+        "q1": {
+          "type": "string"
+        },
+        "q1Evidence": {
+          "type": "string"
+        },
+        "q2": {
+          "type": "string"
+        },
+        "q2Evidence": {
+          "type": "string"
+        }
+      }
+    },
+    "data_code_range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "carriedFrom",
+        "coverage",
+        "effectiveLines",
+        "end",
+        "file",
+        "reportIds",
+        "sourceId",
+        "start",
+        "uncoveredReason"
+      ],
+      "properties": {
+        "sourceId": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string"
+        },
+        "start": {
+          "type": "integer"
+        },
+        "end": {
+          "type": "integer"
+        },
+        "effectiveLines": {
+          "type": "integer"
+        },
+        "coverage": {
+          "type": "string"
+        },
+        "uncoveredReason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reportIds": {
+          "type": "array"
+        },
+        "carriedFrom": {
+          "type": "array"
+        }
+      }
+    },
+    "data_overall": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max"
+      ],
+      "properties": {
+        "max": {
+          "type": "number"
+        }
+      }
+    },
+    "data_adjustment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "points"
+      ],
+      "properties": {
+        "points": {
+          "type": "number"
+        },
+        "code": {
+          "type": "string"
+        },
+        "fact": {
+          "type": "string"
+        },
+        "reportIds": {
+          "type": "array"
+        }
+      }
+    },
+    "data_observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "location",
+        "signal"
+      ],
+      "properties": {
+        "signal": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "data_cap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {}
+    },
+    "data_finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "capping",
+        "findingId",
+        "reportId",
+        "severity"
+      ],
+      "properties": {
+        "reportId": {
+          "type": "string"
+        },
+        "findingId": {
+          "type": "string"
+        },
+        "severity": {
+          "type": "string"
+        },
+        "capping": {
+          "type": "boolean"
+        },
+        "fixStatus": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "productionApplicable": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "applicability": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fix": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "retained": {
+          "type": "boolean"
+        }
+      }
+    },
+    "data_business": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "incompleteReasons",
+        "marketCoverage",
+        "notes",
+        "specialty",
+        "specialtyVersion",
+        "tvlUsd",
+        "zeroMarkets"
+      ],
+      "properties": {
+        "specialty": {
+          "type": "string"
+        },
+        "specialtyVersion": {
+          "type": "string"
+        },
+        "tvlUsd": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": "array"
+        },
+        "incompleteReasons": {
+          "type": "array"
+        },
+        "zeroMarkets": {
+          "type": "array"
+        },
+        "marketCoverage": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "data_aspect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "keyConcentration": {
+          "type": "object"
+        },
+        "temporaryBlock": {
+          "type": "object"
+        }
+      }
+    },
+    "data_consequence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {}
+    },
+    "data_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "declaredConsequence",
+        "delayBypass",
+        "delayPublic",
+        "delaySeconds",
+        "description",
+        "effectiveDelaySeconds",
+        "exitClosableInDelay",
+        "initiatorIds",
+        "initiatorMinKeys",
+        "minKeys",
+        "note"
+      ],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "declaredConsequence": {
+          "type": "string"
+        },
+        "minKeys": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "effectiveDelaySeconds": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "delaySeconds": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "delayPublic": {
+          "type": "string"
+        },
+        "delayBypass": {
+          "type": "string"
+        },
+        "exitClosableInDelay": {
+          "type": "string"
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "initiatorIds": {
+          "type": "array"
+        },
+        "initiatorMinKeys": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "data_controller": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "address",
+        "chainId",
+        "kind",
+        "memberWeight",
+        "threshold"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        },
+        "chainId": {
+          "type": "string"
+        },
+        "threshold": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "memberWeight": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "data_absent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "verified"
+      ],
+      "properties": {
+        "verified": {
+          "type": "boolean"
+        }
+      }
+    },
+    "data_market": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "discoveredBy",
+        "key",
+        "object",
+        "tvlUsd"
+      ],
+      "properties": {
+        "object": {
+          "type": "string"
+        },
+        "tvlUsd": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "discoveredBy": {
+          "type": "string"
+        },
+        "key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "data_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "checkId",
+        "marketId",
+        "reason"
+      ],
+      "properties": {
+        "checkId": {
+          "type": "string"
+        },
+        "marketId": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "data_reading": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "atSnapshot",
+        "chainId",
+        "field",
+        "method",
+        "methodDetail",
+        "object",
+        "unit",
+        "value"
+      ],
+      "properties": {
+        "object": {
+          "type": "string"
+        },
+        "field": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "methodDetail": {
+          "type": "string"
+        },
+        "atSnapshot": {
+          "type": "string"
+        },
+        "chainId": {
+          "type": "string"
+        },
+        "input": {
+          "type": "string"
+        },
+        "divideBy": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string"
+        },
+        "group": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "data_constant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "group",
+        "input",
+        "value"
+      ],
+      "properties": {
+        "input": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "group": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "data_fatal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "fact",
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "confirmed",
+            "rejected",
+            "pending"
+          ]
+        },
+        "fact": {
+          "type": "string"
+        }
+      }
+    },
+    "data_op_coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "counts",
+        "totalWeight"
+      ],
+      "properties": {
+        "counts": {
+          "type": "object"
+        },
+        "totalWeight": {
+          "type": "number"
+        }
+      }
+    },
+    "data_asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "applicableCells",
+        "assetId",
+        "assetWeight",
+        "scope",
+        "weightBasis"
+      ],
+      "properties": {
+        "assetId": {
+          "type": "string"
+        },
+        "assetWeight": {
+          "type": "number"
+        },
+        "weightBasis": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "applicableCells": {
+          "type": "integer"
+        }
+      }
+    },
+    "data_op_cell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coverage",
+        "reason",
+        "reportIds",
+        "service",
+        "subCovered",
+        "subTotal"
+      ],
+      "properties": {
+        "service": {
+          "type": "string"
+        },
+        "coverage": {
+          "enum": [
+            "covered",
+            "partial",
+            "uncovered",
+            "unknown",
+            "na"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "subCovered": {
+          "type": "integer"
+        },
+        "subTotal": {
+          "type": "integer"
+        },
+        "reportIds": {
+          "type": "array"
+        }
+      }
+    },
+    "data_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "skippedUnknown",
+        "triggers"
+      ],
+      "properties": {
+        "triggers": {
+          "type": "array"
+        },
+        "skippedUnknown": {
+          "type": "array"
+        }
+      }
+    },
+    "data_critical_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "applicable",
+        "checkId",
+        "coverage",
+        "reason",
+        "reportIds",
+        "triggers"
+      ],
+      "properties": {
+        "checkId": {
+          "type": "string"
+        },
+        "applicable": {
+          "type": "boolean"
+        },
+        "coverage": {
+          "enum": [
+            "covered",
+            "partial",
+            "uncovered",
+            "unknown",
+            "na"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "triggers": {
+          "type": "boolean"
+        },
+        "reportIds": {
+          "type": "array"
+        }
+      }
+    },
+    "data_intel_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "conformance",
+        "group",
+        "itemId",
+        "points",
+        "reason"
+      ],
+      "properties": {
+        "itemId": {
+          "type": "string"
+        },
+        "group": {
+          "type": "string"
+        },
+        "conformance": {
+          "enum": [
+            "conform",
+            "partial",
+            "nonconform",
+            "not_applicable"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "points": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
       }
     }
   }

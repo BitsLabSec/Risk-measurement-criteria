@@ -252,7 +252,10 @@ def build_code_tree(c6, data, code_lines, cov, ev):
                                    t["covered"], t["lines"], t["covered_direct"], t["covered_carried"]),
                                data={"tier": t["tier"], "lines": t["lines"], "covered": t["covered"],
                                      "coveredDirect": t["covered_direct"], "coveredCarried": t["covered_carried"],
-                                     "uncoveredByReason": t["uncovered_by_reason"]},
+                                     "uncoveredByReason": t["uncovered_by_reason"],
+                                     "maxPoints": float(half_up(Fraction(t["full"]).limit_denominator())),
+                                     "points": float(half_up(Fraction(t["score_exact"]))),
+                                     "pointsExact": str(Fraction(t["score_exact"]))},
                                children=resp_nodes))
     coverage = node("code/coverage", "coverage", "审计覆盖", "rated", score=c6["coverage_score"],
                     exact=c6.get("coverage_score_exact"),
@@ -649,7 +652,8 @@ def build_intel_tree(i2, i1, ev):
                           score=None if na else Fraction(100 * operation.INTEL_POINTS[x["status"]], 2),
                           weight=None if na else 1 / n, text=INTEL_CN[x["status"]],
                           data={"itemId": x["item_id"], "group": operation.INTEL_GROUP[x["item_id"]],
-                                "conformance": x["status"], "reason": x["reason"]},
+                                "conformance": x["status"], "reason": x["reason"],
+                                "points": None if na else operation.INTEL_POINTS[x["status"]]},
                           evidence_ids=ev.ids(x["evidence"]), ref=x["item_id"]))
     status = i2["status"]
     summary = ("%s 分：%d 个适用小项得 %d／%d。" % (half_up(i2["final"]), n, i2["earned"], i2["max"])
@@ -658,6 +662,7 @@ def build_intel_tree(i2, i1, ev):
                 weight=float(OVERALL_WEIGHTS["intelligence"]), method="weighted_mean",
                 text="得分 %d ÷ (2 × 适用项 %d) × 100" % (i2["earned"], n), summary=summary,
                 data={"ruleVersion": VERSIONS["intelligence"], "counts": i2["counts"],
+                      "earned": i2["earned"], "max": i2["max"],
                       "operatorFlags": i1.get("operator_flags", [])},
                 children=items)
 
@@ -747,6 +752,11 @@ def check_schema(value, schema, root, path="$", errs=None):
                 return errs
         errs.append("%s：不符合任何一种允许的形式" % path)
         return errs
+    for sub in schema.get("allOf", []):
+        check_schema(value, sub, root, path, errs)
+    if "if" in schema and not check_schema(value, schema["if"], root, path, []):
+        if "then" in schema:
+            check_schema(value, schema["then"], root, path, errs)
     if "const" in schema and value != schema["const"]:
         errs.append("%s：应为 %r" % (path, schema["const"]))
     if "enum" in schema and value not in schema["enum"]:

@@ -5,7 +5,7 @@
     "previousAssessmentId": null,
     "reason": "first"
   },
-  "generatedAt": "2026-11-30T06:35:05Z",
+  "generatedAt": "2026-12-01T02:43:36Z",
   "project": {
     "name": "Cetus Protocol",
     "chains": [
@@ -7203,6 +7203,8 @@
             "nonconform": 1,
             "not_applicable": 0
           },
+          "earned": 26,
+          "max": 28,
           "operatorFlags": [
             {
               "code": "ATTACK_HISTORY",
@@ -7231,7 +7233,8 @@
               "itemId": "I1",
               "group": "identity",
               "conformance": "conform",
-              "reason": "Official homepage verified with docs, app, and CetusProtocol GitHub org."
+              "reason": "Official homepage verified with docs, app, and CetusProtocol GitHub org.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-cc90f9caf8",
@@ -7259,7 +7262,8 @@
               "itemId": "I2",
               "group": "identity",
               "conformance": "conform",
-              "reason": "@CetusProtocol cross-linked from website and official docs."
+              "reason": "@CetusProtocol cross-linked from website and official docs.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-af528f2d24",
@@ -7287,7 +7291,8 @@
               "itemId": "I3",
               "group": "identity",
               "conformance": "conform",
-              "reason": "Official Discord and developer Telegram confirmed."
+              "reason": "Official Discord and developer Telegram confirmed.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-5177f26f3a",
@@ -7316,7 +7321,8 @@
               "itemId": "S1",
               "group": "security_disclosure",
               "conformance": "conform",
-              "reason": "Official audit archive includes Oct 2026 CLMM & DLMM audits within 540-day window."
+              "reason": "Official audit archive includes Oct 2026 CLMM & DLMM audits within 540-day window.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-479bf80255",
@@ -7344,7 +7350,8 @@
               "itemId": "S2",
               "group": "security_disclosure",
               "conformance": "conform",
-              "reason": "Active HackenProof contract and web bug bounty pages."
+              "reason": "Active HackenProof contract and web bug bounty pages.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-e0a3147983",
@@ -7371,7 +7378,8 @@
               "itemId": "S3",
               "group": "security_disclosure",
               "conformance": "conform",
-              "reason": "Public incident index lookup completed; May 2025 CLMM incident and Sui Foundation recovery documented."
+              "reason": "Public incident index lookup completed; May 2025 CLMM incident and Sui Foundation recovery documented.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-a8b3d0c815",
@@ -7399,7 +7407,8 @@
               "itemId": "S4",
               "group": "security_disclosure",
               "conformance": "conform",
-              "reason": "Cetus Technology Limited and co-founder Henry Du publicly corroborated."
+              "reason": "Cetus Technology Limited and co-founder Henry Du publicly corroborated.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-bc9b8345ef",
@@ -7427,7 +7436,8 @@
               "itemId": "S5",
               "group": "security_disclosure",
               "conformance": "conform",
-              "reason": "2023 seed round co-led by OKX Ventures and KuCoin Ventures corroborated."
+              "reason": "2023 seed round co-led by OKX Ventures and KuCoin Ventures corroborated.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-a932362299",
@@ -7454,7 +7464,8 @@
               "itemId": "M1",
               "group": "market_context",
               "conformance": "conform",
-              "reason": "DefiLlama Cetus parent protocol Sui TVL $18,133,536."
+              "reason": "DefiLlama Cetus parent protocol Sui TVL $18,133,536.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-2ec1f667d9",
@@ -7481,7 +7492,8 @@
               "itemId": "M2",
               "group": "market_context",
               "conformance": "conform",
-              "reason": "CoinGecko CETUS $0.01651331 and MC $16,082,569 verified by Sui CoinType."
+              "reason": "CoinGecko CETUS $0.01651331 and MC $16,082,569 verified by Sui CoinType.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-1f4943489a",
@@ -7508,7 +7520,8 @@
               "itemId": "M3",
               "group": "market_context",
               "conformance": "conform",
-              "reason": "Cetus CETUS/SUI pool ~$579,862 liquidity verified."
+              "reason": "Cetus CETUS/SUI pool ~$579,862 liquidity verified.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-a22fbe6758",
@@ -7536,7 +7549,8 @@
               "itemId": "G1",
               "group": "governance",
               "conformance": "nonconform",
-              "reason": "xCETUS docs describe governance utility, but no verifiable proposal space was located on Snapshot or Tally."
+              "reason": "xCETUS docs describe governance utility, but no verifiable proposal space was located on Snapshot or Tally.",
+              "points": 0
             },
             "evidenceIds": [
               "EV-c547be6c43",
@@ -7565,7 +7579,8 @@
               "itemId": "A1",
               "group": "attack_surface",
               "conformance": "conform",
-              "reason": "Website, app, Terminal, and API subdomains corroborated via certificate transparency."
+              "reason": "Website, app, Terminal, and API subdomains corroborated via certificate transparency.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-cc90f9caf8",
@@ -7593,7 +7608,8 @@
               "itemId": "A2",
               "group": "attack_surface",
               "conformance": "conform",
-              "reason": "CetusProtocol GitHub org, CLMM source, DLMM interface, and Aggregator repos confirmed."
+              "reason": "CetusProtocol GitHub org, CLMM source, DLMM interface, and Aggregator repos confirmed.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-55f1b394bb",

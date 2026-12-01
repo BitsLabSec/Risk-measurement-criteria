@@ -5,7 +5,7 @@
     "previousAssessmentId": null,
     "reason": "first"
   },
-  "generatedAt": "2026-12-01T02:01:59Z",
+  "generatedAt": "2026-12-01T02:43:38Z",
   "project": {
     "name": "NAVI Protocol",
     "chains": [
@@ -149,7 +149,10 @@
                     "changed": 1762,
                     "no-report": 486,
                     "no-diff": 268
-                  }
+                  },
+                  "maxPoints": 90.0,
+                  "points": 59.09,
+                  "pointsExact": "261720/4429"
                 },
                 "evidenceIds": [],
                 "children": [
@@ -90783,6 +90786,8 @@
             "nonconform": 1,
             "not_applicable": 0
           },
+          "earned": 26,
+          "max": 28,
           "operatorFlags": [
             {
               "code": "ATTACK_HISTORY",
@@ -90811,7 +90816,8 @@
               "itemId": "I1",
               "group": "identity",
               "conformance": "conform",
-              "reason": "Official homepage resolved and cross-linked with docs."
+              "reason": "Official homepage resolved and cross-linked with docs.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-b67e116063"
@@ -90837,7 +90843,8 @@
               "itemId": "I2",
               "group": "identity",
               "conformance": "conform",
-              "reason": "@navi_protocol confirmed via docs and GitHub."
+              "reason": "@navi_protocol confirmed via docs and GitHub.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-af020f3f3f"
@@ -90863,7 +90870,8 @@
               "itemId": "I3",
               "group": "identity",
               "conformance": "conform",
-              "reason": "Telegram and Discord confirmed via docs and GitHub."
+              "reason": "Telegram and Discord confirmed via docs and GitHub.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-442954be1b"
@@ -90889,7 +90897,8 @@
               "itemId": "S1",
               "group": "security_disclosure",
               "conformance": "conform",
-              "reason": "11 code audits + 1 formal verification report published."
+              "reason": "11 code audits + 1 formal verification report published.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-248ffa88a8"
@@ -90915,7 +90924,8 @@
               "itemId": "S2",
               "group": "security_disclosure",
               "conformance": "conform",
-              "reason": "HackenProof smart-contract and web programs active."
+              "reason": "HackenProof smart-contract and web programs active.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-d32928c8f8"
@@ -90941,7 +90951,8 @@
               "itemId": "S3",
               "group": "security_disclosure",
               "conformance": "conform",
-              "reason": "Public lookup completed; Apr 2026 Volo vault precautionary pause recorded."
+              "reason": "Public lookup completed; Apr 2026 Volo vault precautionary pause recorded.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-0f6e2c5d70"
@@ -90967,7 +90978,8 @@
               "itemId": "S4",
               "group": "security_disclosure",
               "conformance": "conform",
-              "reason": "Co-founder Elliscope Fang publicly confirmed."
+              "reason": "Co-founder Elliscope Fang publicly confirmed.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-479701d57b"
@@ -90993,7 +91005,8 @@
               "itemId": "S5",
               "group": "security_disclosure",
               "conformance": "conform",
-              "reason": "OKX Ventures co-lead publicly confirmed."
+              "reason": "OKX Ventures co-lead publicly confirmed.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-c018af603a"
@@ -91019,7 +91032,8 @@
               "itemId": "M1",
               "group": "market_context",
               "conformance": "conform",
-              "reason": "DefiLlama $91,809,475 at 2026-11-18T06:07:59Z."
+              "reason": "DefiLlama $91,809,475 at 2026-11-18T06:07:59Z.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-228dd96d96"
@@ -91045,7 +91059,8 @@
               "itemId": "M2",
               "group": "market_context",
               "conformance": "conform",
-              "reason": "CoinGecko $0.00798026 / MC $6,514,780."
+              "reason": "CoinGecko $0.00798026 / MC $6,514,780.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-261925106e"
@@ -91071,7 +91086,8 @@
               "itemId": "M3",
               "group": "market_context",
               "conformance": "conform",
-              "reason": "Cetus NAVX/SUI $154,110.48 liquidity."
+              "reason": "Cetus NAVX/SUI $154,110.48 liquidity.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-ba286c4065"
@@ -91097,7 +91113,8 @@
               "itemId": "G1",
               "group": "governance",
               "conformance": "nonconform",
-              "reason": "NAVI documents NAVX voting utility, but no verifiable proposal space was located on Snapshot or Tally."
+              "reason": "NAVI documents NAVX voting utility, but no verifiable proposal space was located on Snapshot or Tally.",
+              "points": 0
             },
             "evidenceIds": [
               "EV-32c262f059"
@@ -91123,7 +91140,8 @@
               "itemId": "A1",
               "group": "attack_surface",
               "conformance": "conform",
-              "reason": "naviprotocol.io + app/open-api/sdk subdomains corroborated via CT."
+              "reason": "naviprotocol.io + app/open-api/sdk subdomains corroborated via CT.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-767799ce65"
@@ -91149,7 +91167,8 @@
               "itemId": "A2",
               "group": "attack_surface",
               "conformance": "conform",
-              "reason": "naviprotocol GitHub organization confirmed."
+              "reason": "naviprotocol GitHub organization confirmed.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-52e9cac288"

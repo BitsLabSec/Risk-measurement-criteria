@@ -5,7 +5,7 @@
     "previousAssessmentId": null,
     "reason": "first"
   },
-  "generatedAt": "2026-11-30T04:42:50Z",
+  "generatedAt": "2026-12-01T02:43:36Z",
   "project": {
     "name": "Aave V3",
     "chains": [
@@ -2272,6 +2272,8 @@
             "nonconform": 0,
             "not_applicable": 0
           },
+          "earned": 28,
+          "max": 28,
           "operatorFlags": [
             {
               "code": "ATTACK_HISTORY",
@@ -2300,7 +2302,8 @@
               "itemId": "I1",
               "group": "identity",
               "conformance": "conform",
-              "reason": "https://aave.com resolves cleanly and cross-links official app, security page, docs, and GitHub."
+              "reason": "https://aave.com resolves cleanly and cross-links official app, security page, docs, and GitHub.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-c0f508fd5f"
@@ -2326,7 +2329,8 @@
               "itemId": "I2",
               "group": "identity",
               "conformance": "conform",
-              "reason": "Official homepage, DefiLlama, and CoinGecko corroborate @aave."
+              "reason": "Official homepage, DefiLlama, and CoinGecko corroborate @aave.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-1c4ddf8f10"
@@ -2352,7 +2356,8 @@
               "itemId": "I3",
               "group": "identity",
               "conformance": "conform",
-              "reason": "Official channels confirmed: Telegram (https://t.me/Aavesome) and Discord (https://aave.com/discord)."
+              "reason": "Official channels confirmed: Telegram (https://t.me/Aavesome) and Discord (https://aave.com/discord).",
+              "points": 2
             },
             "evidenceIds": [
               "EV-f20353cffd"
@@ -2378,7 +2383,8 @@
               "itemId": "S1",
               "group": "security_disclosure",
               "conformance": "conform",
-              "reason": "aave-dao/aave-v3-origin/tree/main/audits publishes 49 audit reports through 2026-03-31 (Aave v3.7 audits by MixBytes, Sherlock, Pashov, Certora, Savant, Enigma — within 540 days of 2026-11-24); https://aave.com/security active."
+              "reason": "aave-dao/aave-v3-origin/tree/main/audits publishes 49 audit reports through 2026-03-31 (Aave v3.7 audits by MixBytes, Sherlock, Pashov, Certora, Savant, Enigma — within 540 days of 2026-11-24); https://aave.com/security active.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-88cb21c1b5"
@@ -2404,7 +2410,8 @@
               "itemId": "S2",
               "group": "security_disclosure",
               "conformance": "conform",
-              "reason": "Active bug bounty programs live-verified via https://aave.com/security: Immunefi (https://immunefi.com/bug-bounty/aave/, max reward $1,000,000+) and Sherlock (https://audits.sherlock.xyz/bug-bounties/300)."
+              "reason": "Active bug bounty programs live-verified via https://aave.com/security: Immunefi (https://immunefi.com/bug-bounty/aave/, max reward $1,000,000+) and Sherlock (https://audits.sherlock.xyz/bug-bounties/300).",
+              "points": 2
             },
             "evidenceIds": [
               "EV-1a66c6b951"
@@ -2430,7 +2437,8 @@
               "itemId": "S3",
               "group": "security_disclosure",
               "conformance": "conform",
-              "reason": "DefiLlama Hacks lookup completed on 2026-11-24: recorded 2026-03-12 Aave V3 Oracle Misconfiguration ($862k) and 2024-08-28 Aave Arbitrary External Call ($56k). Disclosed via ATTACK_HISTORY flag."
+              "reason": "DefiLlama Hacks lookup completed on 2026-11-24: recorded 2026-03-12 Aave V3 Oracle Misconfiguration ($862k) and 2024-08-28 Aave Arbitrary External Call ($56k). Disclosed via ATTACK_HISTORY flag.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-9062b2a4c2"
@@ -2456,7 +2464,8 @@
               "itemId": "S4",
               "group": "security_disclosure",
               "conformance": "conform",
-              "reason": "Stani Kulechov (Founder & CEO of Aave Labs / original creator of ETHLend & Aave) publicly corroborated via https://aave.com, Wikipedia, CoinMarketCap, and Decrypt."
+              "reason": "Stani Kulechov (Founder & CEO of Aave Labs / original creator of ETHLend & Aave) publicly corroborated via https://aave.com, Wikipedia, CoinMarketCap, and Decrypt.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-fe4eb3249e"
@@ -2482,7 +2491,8 @@
               "itemId": "S5",
               "group": "security_disclosure",
               "conformance": "conform",
-              "reason": "Institutional backers Framework Ventures & ParaFi Capital (co-led 2020 Series A) plus Blockchain Capital & Standard Crypto (2020 Series B) publicly corroborated across CryptoRank, Tracxn, and Decrypt."
+              "reason": "Institutional backers Framework Ventures & ParaFi Capital (co-led 2020 Series A) plus Blockchain Capital & Standard Crypto (2020 Series B) publicly corroborated across CryptoRank, Tracxn, and Decrypt.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-88547fbead"
@@ -2508,7 +2518,8 @@
               "itemId": "M1",
               "group": "market_context",
               "conformance": "conform",
-              "reason": "DefiLlama aave-v3 TVL = $15,194,571,671 (2026-11-24T04:32:23Z); umbrella Aave protocol total TVL = $39,377,096,695."
+              "reason": "DefiLlama aave-v3 TVL = $15,194,571,671 (2026-11-24T04:32:23Z); umbrella Aave protocol total TVL = $39,377,096,695.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-0780368f4e"
@@ -2534,7 +2545,8 @@
               "itemId": "M2",
               "group": "market_context",
               "conformance": "conform",
-              "reason": "CoinGecko AAVE price $97.51 and market cap $1,505,677,372 as of 2026-11-24T05:17:14Z."
+              "reason": "CoinGecko AAVE price $97.51 and market cap $1,505,677,372 as of 2026-11-24T05:17:14Z.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-9fe0aec276"
@@ -2560,7 +2572,8 @@
               "itemId": "M3",
               "group": "market_context",
               "conformance": "conform",
-              "reason": "DexScreener Ethereum mainnet Uniswap V3 AAVE/WETH (0x5aB53EE1d50eeF2C1DD3d5402789cd27bB52c1bB) liquidity $5,208,960.17, 24h volume $1,624,613.15."
+              "reason": "DexScreener Ethereum mainnet Uniswap V3 AAVE/WETH (0x5aB53EE1d50eeF2C1DD3d5402789cd27bB52c1bB) liquidity $5,208,960.17, 24h volume $1,624,613.15.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-fcefc70139"
@@ -2586,7 +2599,8 @@
               "itemId": "G1",
               "group": "governance",
               "conformance": "conform",
-              "reason": "Verified Snapshot space aavedao.eth (Aave DAO, 998 proposals; latest '[ARFC] Expand Coinbase Tokenized Equities on Base')."
+              "reason": "Verified Snapshot space aavedao.eth (Aave DAO, 998 proposals; latest '[ARFC] Expand Coinbase Tokenized Equities on Base').",
+              "points": 2
             },
             "evidenceIds": [
               "EV-fe0c5476c2"
@@ -2612,7 +2626,8 @@
               "itemId": "A1",
               "group": "attack_surface",
               "conformance": "conform",
-              "reason": "300 public hosts under aave.com corroborated via Certificate Transparency / passive DNS on 2026-11-24."
+              "reason": "300 public hosts under aave.com corroborated via Certificate Transparency / passive DNS on 2026-11-24.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-354df22967"
@@ -2638,7 +2653,8 @@
               "itemId": "A2",
               "group": "attack_surface",
               "conformance": "conform",
-              "reason": "Official repositories verified: github.com/aave-dao/aave-v3-origin, github.com/aave/aave-v3-core (1,121 stars), and github.com/aave-dao/aave-address-book."
+              "reason": "Official repositories verified: github.com/aave-dao/aave-v3-origin, github.com/aave/aave-v3-core (1,121 stars), and github.com/aave-dao/aave-address-book.",
+              "points": 2
             },
             "evidenceIds": [
               "EV-f7c23a86b0"
