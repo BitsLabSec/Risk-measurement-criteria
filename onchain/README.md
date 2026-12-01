@@ -7,7 +7,7 @@
 
 机器可读的汇总规则和结果模板：[project-onchain-rollup-v3.json](./project-onchain-rollup-v3.json)
 
-上述规则的上位依据是[评分骨架 v1.1](../评分骨架.md)。
+上述规则的上位依据是[评分骨架 v1.2](../评分骨架.md)。
 
 ## 类型专项
 

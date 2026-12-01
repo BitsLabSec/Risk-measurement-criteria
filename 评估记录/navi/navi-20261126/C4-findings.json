@@ -12,8 +12,8 @@
       "applicability_refs": [
         "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Full_Audit_OtterSec_2025.pdf"
       ],
-      "fix_status": "fixed_and_reviewed",
-      "fix_evidence": "报告标 Resolved，修复提交 bf485b5（私有仓库），由 OtterSec 复核",
+      "fix_status": "claimed_fixed",
+      "fix_evidence": "报告标 Resolved，修复提交 bf485b5（私有仓库）；修复提交不在公开仓库，无法核对是否部署",
       "fix_refs": [
         "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Full_Audit_OtterSec_2025.pdf"
       ],
@@ -32,8 +32,8 @@
       "applicability_refs": [
         "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Full_Audit_OtterSec_2025.pdf"
       ],
-      "fix_status": "fixed_and_reviewed",
-      "fix_evidence": "报告标 Resolved，修复提交 044f386、6af978f、7d0182f（私有仓库），由 OtterSec 复核",
+      "fix_status": "claimed_fixed",
+      "fix_evidence": "报告标 Resolved，修复提交 044f386、6af978f、7d0182f（私有仓库）；修复提交不在公开仓库，无法核对是否部署",
       "fix_refs": [
         "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Full_Audit_OtterSec_2025.pdf"
       ],
@@ -52,8 +52,8 @@
       "applicability_refs": [
         "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Full_Audit_OtterSec_2025.pdf"
       ],
-      "fix_status": "fixed_and_reviewed",
-      "fix_evidence": "报告标 Resolved，修复提交 ee8c0b2（私有仓库），由 OtterSec 复核",
+      "fix_status": "claimed_fixed",
+      "fix_evidence": "报告标 Resolved，修复提交 ee8c0b2（私有仓库）；修复提交不在公开仓库，无法核对是否部署",
       "fix_refs": [
         "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Full_Audit_OtterSec_2025.pdf"
       ],
@@ -72,8 +72,8 @@
       "applicability_refs": [
         "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Full_Audit_OtterSec_2025.pdf"
       ],
-      "fix_status": "fixed_and_reviewed",
-      "fix_evidence": "报告标 Resolved，修复提交 d6a6ad7（私有仓库），由 OtterSec 复核",
+      "fix_status": "claimed_fixed",
+      "fix_evidence": "报告标 Resolved，修复提交 d6a6ad7（私有仓库）；修复提交不在公开仓库，无法核对是否部署",
       "fix_refs": [
         "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Full_Audit_OtterSec_2025.pdf"
       ],
@@ -146,8 +146,8 @@
       "applicability_refs": [
         "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Incentive_Increment_Audit_Movebit_2025.pdf"
       ],
-      "fix_status": "fixed_and_reviewed",
-      "fix_evidence": "报告标 Fixed（MoveBit 复核）",
+      "fix_status": "claimed_fixed",
+      "fix_evidence": "报告标 Fixed；修复提交不在公开仓库，无法核对是否部署",
       "fix_refs": [
         "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Incentive_Increment_Audit_Movebit_2025.pdf"
       ],
@@ -184,8 +184,8 @@
       "applicability_refs": [
         "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Incentive_Increment_Audit_Movebit_2025.pdf"
       ],
-      "fix_status": "fixed_and_reviewed",
-      "fix_evidence": "报告标 Fixed（MoveBit 复核）",
+      "fix_status": "claimed_fixed",
+      "fix_evidence": "报告标 Fixed；修复提交不在公开仓库，无法核对是否部署",
       "fix_refs": [
         "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Incentive_Increment_Audit_Movebit_2025.pdf"
       ],
@@ -222,8 +222,8 @@
       "applicability_refs": [
         "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_EMode_Increment_Audit_MoveBit_2026.pdf"
       ],
-      "fix_status": "fixed_and_reviewed",
-      "fix_evidence": "报告标 Fixed（MoveBit 复核，修复复审到 61d4292）",
+      "fix_status": "claimed_fixed",
+      "fix_evidence": "报告标 Fixed（修复复审到 61d4292）；修复提交不在公开仓库，无法核对是否部署",
       "fix_refs": [
         "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_EMode_Increment_Audit_MoveBit_2026.pdf"
       ],
@@ -242,8 +242,8 @@
       "applicability_refs": [
         "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_EMode_Increment_Audit_MoveBit_2026.pdf"
       ],
-      "fix_status": "fixed_and_reviewed",
-      "fix_evidence": "报告标 Fixed（MoveBit 复核）",
+      "fix_status": "claimed_fixed",
+      "fix_evidence": "报告标 Fixed；修复提交不在公开仓库，无法核对是否部署",
       "fix_refs": [
         "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_EMode_Increment_Audit_MoveBit_2026.pdf"
       ],
@@ -280,8 +280,8 @@
       "applicability_refs": [
         "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_EMode_Increment_Audit_MoveBit_2026.pdf"
       ],
-      "fix_status": "fixed_and_reviewed",
-      "fix_evidence": "报告标 Fixed（MoveBit 复核，修复复审到 61d4292）",
+      "fix_status": "claimed_fixed",
+      "fix_evidence": "报告标 Fixed（修复复审到 61d4292）；修复提交不在公开仓库，无法核对是否部署",
       "fix_refs": [
         "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_EMode_Increment_Audit_MoveBit_2026.pdf"
       ],

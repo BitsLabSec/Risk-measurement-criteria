@@ -8,7 +8,7 @@
 4. 往哪个文件的哪个字段填；
 5. 怎么检查自己做完了。
 
-**你只负责填事实。** 定档、算分、出结果都由脚本完成，你不需要也不应该自己算分。规则的来源是[评分骨架](../评分骨架.md)、[代码安全评分标准](../code-security/code-security-rating-standard.md)和[链上安全评估标准](../onchain/链上安全评估标准.md)，具体计算写在 [scripts/bitsscore.py](./scripts/bitsscore.py) 和 [scripts/onchain.py](./scripts/onchain.py) 里。
+**你只负责填事实。** 定档、算分、出结果都由脚本完成，你不需要也不应该自己算分。规则的来源是[评分骨架](../评分骨架.md)、[代码安全评分标准](../code-security/code-security-rating-standard.md)、[链上安全评估标准](../onchain/链上安全评估标准.md)、[业务攻防评级标准](../业务攻防/web3-business-security-rating-standard.md)和[盘外情报评级标准](../盘外情报/offchain-intelligence-rating-standard.md)。具体计算写在 [scripts/bitsscore.py](./scripts/bitsscore.py)（代码安全）、[scripts/onchain.py](./scripts/onchain.py)（链上）、[scripts/operation.py](./scripts/operation.py)（业务攻防、盘外情报）里，总分和交付 JSON 由 [scripts/export.py](./scripts/export.py) 生成。
 
 ## 开始
 

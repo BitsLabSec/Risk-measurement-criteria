@@ -2,6 +2,8 @@
 """由 schema.py 生成《交付物字段表》，保证文档和校验用的是同一份定义。"""
 from schema import FILES
 
+NUM = "一二三四五六七八九十"
+
 PHASES = [
     ("前期准备", ["T0-task.json", "P1-baseline.json", "P2-sources.json", "P3-business-modules.json",
               "P4-responsibilities.json", "P5-roles-controls.json", "gaps.json"]),
@@ -102,7 +104,7 @@ def render():
     out.append("")
     sec = 3
     for phase, names in PHASES:
-        out += ["## %s、%s" % ("一二三四五六七八"[sec - 1], phase), ""]
+        out += ["## %s、%s" % (NUM[sec - 1], phase), ""]
         sec += 1
         for n in names:
             f = FILES[n]
@@ -112,7 +114,7 @@ def render():
                 out.append("| `%s` | %s | %s | %s |" % (name, t, esc(vals), esc(desc)))
             out.append("")
     import onchain
-    out += ["## 六、由脚本计算的公式", "",
+    out += ["## %s、由脚本计算的公式" % NUM[sec - 1], "",
             "下表列出的检查项，`q_hard` 和 `q_warn` 填 `by_formula`，在 `inputs` 里按「输入」的名字逐个填写，定档由脚本完成。其余检查项回答是非题。", "",
             "- **直接填协议的原始参数，不要自己推算。** 有多种写法的公式，选和协议存储方式一致的那种，例如清算奖励直接填 `bonus`，不要自己算 1 + 奖励。",
             "- **同一检查项有多个组合时**（例如 L-C2.1／L-C2.3 的多个「抵押 × 借款 × 模式」组合），每个组合一组输入，用 `group` 区分，脚本逐组计算、取最差的结果。不要自己挑最差的那组。", ""]
@@ -124,7 +126,7 @@ def render():
                 "| 输入 | 含义 |", "| --- | --- |"]
         out += ["| `%s` | %s |" % (k, esc(v)) for k, v in ins.items()]
         out.append("")
-    out += ["## 七、通用格式", "",
+    out += ["## %s、通用格式" % NUM[sec], "",
             "| 内容 | 格式 |", "| --- | --- |",
             "| 链 | `sui:mainnet`、`evm:<chainId>` |",
             "| 地址 | 小写；Sui 写完整 `0x` 加 64 位，EVM 写 `0x` 加 40 位 |",

@@ -5,7 +5,7 @@
     "previousAssessmentId": null,
     "reason": "first"
   },
-  "generatedAt": "2026-11-30T06:40:31Z",
+  "generatedAt": "2026-12-01T02:01:59Z",
   "project": {
     "name": "NAVI Protocol",
     "chains": [
@@ -52926,11 +52926,11 @@
                   "reportId": "AR01",
                   "findingId": "OS-NVP-ADV-00",
                   "severity": "high",
-                  "fixStatus": "fixed_and_reviewed",
+                  "fixStatus": "claimed_fixed",
                   "capping": false,
                   "productionApplicable": "unknown",
                   "applicability": "未逐行核对生产代码；修复提交在私有仓库，无法对照（不参与封顶，单独列出）",
-                  "fix": "报告标 Resolved，修复提交 bf485b5（私有仓库），由 OtterSec 复核"
+                  "fix": "报告标 Resolved，修复提交 bf485b5（私有仓库）；修复提交不在公开仓库，无法核对是否部署"
                 },
                 "evidenceIds": [
                   "EV-b8bff6fab8"
@@ -52956,11 +52956,11 @@
                   "reportId": "AR01",
                   "findingId": "OS-NVP-ADV-01",
                   "severity": "high",
-                  "fixStatus": "fixed_and_reviewed",
+                  "fixStatus": "claimed_fixed",
                   "capping": false,
                   "productionApplicable": "unknown",
                   "applicability": "未逐行核对生产代码；修复提交在私有仓库，无法对照（不参与封顶，单独列出）",
-                  "fix": "报告标 Resolved，修复提交 044f386、6af978f、7d0182f（私有仓库），由 OtterSec 复核"
+                  "fix": "报告标 Resolved，修复提交 044f386、6af978f、7d0182f（私有仓库）；修复提交不在公开仓库，无法核对是否部署"
                 },
                 "evidenceIds": [
                   "EV-b8bff6fab8"
@@ -52986,11 +52986,11 @@
                   "reportId": "AR01",
                   "findingId": "OS-NVP-ADV-02",
                   "severity": "low",
-                  "fixStatus": "fixed_and_reviewed",
+                  "fixStatus": "claimed_fixed",
                   "capping": false,
                   "productionApplicable": "unknown",
                   "applicability": "未逐行核对生产代码；修复提交在私有仓库，无法对照（不参与封顶，单独列出）",
-                  "fix": "报告标 Resolved，修复提交 ee8c0b2（私有仓库），由 OtterSec 复核"
+                  "fix": "报告标 Resolved，修复提交 ee8c0b2（私有仓库）；修复提交不在公开仓库，无法核对是否部署"
                 },
                 "evidenceIds": [
                   "EV-b8bff6fab8"
@@ -53016,11 +53016,11 @@
                   "reportId": "AR01",
                   "findingId": "OS-NVP-ADV-03",
                   "severity": "low",
-                  "fixStatus": "fixed_and_reviewed",
+                  "fixStatus": "claimed_fixed",
                   "capping": false,
                   "productionApplicable": "unknown",
                   "applicability": "未逐行核对生产代码；修复提交在私有仓库，无法对照（不参与封顶，单独列出）",
-                  "fix": "报告标 Resolved，修复提交 d6a6ad7（私有仓库），由 OtterSec 复核"
+                  "fix": "报告标 Resolved，修复提交 d6a6ad7（私有仓库）；修复提交不在公开仓库，无法核对是否部署"
                 },
                 "evidenceIds": [
                   "EV-b8bff6fab8"
@@ -53166,11 +53166,11 @@
                   "reportId": "AR02",
                   "findingId": "IV3-3",
                   "severity": "informational",
-                  "fixStatus": "fixed_and_reviewed",
+                  "fixStatus": "claimed_fixed",
                   "capping": false,
                   "productionApplicable": "unknown",
                   "applicability": "未逐行核对生产代码；修复提交在私有仓库，无法对照（不参与封顶，单独列出）",
-                  "fix": "报告标 Fixed（MoveBit 复核）"
+                  "fix": "报告标 Fixed；修复提交不在公开仓库，无法核对是否部署"
                 },
                 "evidenceIds": [
                   "EV-e5b7ea8b00"
@@ -53226,11 +53226,11 @@
                   "reportId": "AR03",
                   "findingId": "LOG-3",
                   "severity": "low",
-                  "fixStatus": "fixed_and_reviewed",
+                  "fixStatus": "claimed_fixed",
                   "capping": false,
                   "productionApplicable": "unknown",
                   "applicability": "未逐行核对生产代码；修复提交在私有仓库，无法对照（不参与封顶，单独列出）",
-                  "fix": "报告标 Fixed（MoveBit 复核，修复复审到 61d4292）"
+                  "fix": "报告标 Fixed（修复复审到 61d4292）；修复提交不在公开仓库，无法核对是否部署"
                 },
                 "evidenceIds": [
                   "EV-6e6377d89c"
@@ -53256,11 +53256,11 @@
                   "reportId": "AR03",
                   "findingId": "STO-1",
                   "severity": "informational",
-                  "fixStatus": "fixed_and_reviewed",
+                  "fixStatus": "claimed_fixed",
                   "capping": false,
                   "productionApplicable": "unknown",
                   "applicability": "未逐行核对生产代码；修复提交在私有仓库，无法对照（不参与封顶，单独列出）",
-                  "fix": "报告标 Fixed（MoveBit 复核）"
+                  "fix": "报告标 Fixed；修复提交不在公开仓库，无法核对是否部署"
                 },
                 "evidenceIds": [
                   "EV-6e6377d89c"
@@ -53316,11 +53316,11 @@
                   "reportId": "AR03",
                   "findingId": "STO-6",
                   "severity": "medium",
-                  "fixStatus": "fixed_and_reviewed",
+                  "fixStatus": "claimed_fixed",
                   "capping": false,
                   "productionApplicable": "unknown",
                   "applicability": "未逐行核对生产代码；修复提交在私有仓库，无法对照（不参与封顶，单独列出）",
-                  "fix": "报告标 Fixed（MoveBit 复核，修复复审到 61d4292）"
+                  "fix": "报告标 Fixed（修复复审到 61d4292）；修复提交不在公开仓库，无法核对是否部署"
                 },
                 "evidenceIds": [
                   "EV-6e6377d89c"
