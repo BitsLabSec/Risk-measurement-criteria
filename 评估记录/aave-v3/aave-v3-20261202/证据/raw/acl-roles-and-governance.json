@@ -1,0 +1,46 @@
+{
+  "roles": {
+    "POOL_ADMIN_ROLE()": {
+      "role_hash": "0x12ad05bde78c5ab75238ce885307f96ecd482bb402ef831f99e7018a0f169b7b",
+      "member_count": 0,
+      "members": []
+    },
+    "EMERGENCY_ADMIN_ROLE()": {
+      "role_hash": "0x5c91514091af31f62f596a314af7d5be40146b2f2355969392f055e12e0982fb",
+      "member_count": 0,
+      "members": []
+    },
+    "RISK_ADMIN_ROLE()": {
+      "role_hash": "0x8aa855a911518ecfbe5bc3088c8f3dda7badf130faaf8ace33fdc33828e18167",
+      "member_count": 0,
+      "members": []
+    },
+    "ASSET_LISTING_ADMIN_ROLE()": {
+      "role_hash": "0x19c860a63258efbd0ecb7d55c626237bf5c2044c26c073390b74f0c13c857433",
+      "member_count": 0,
+      "members": []
+    },
+    "FLASH_BORROWER_ROLE()": {
+      "role_hash": "0x939b8dfb57ecef2aea54a93a15e86768b9d4089f1ba61c245e6ec980695f4ca4",
+      "member_count": 0,
+      "members": []
+    },
+    "BRIDGE_ROLE()": {
+      "role_hash": "0x08fb31c3e81624356c3314088aa971b73bcc82d22bc3e3b184b4593077ae3278",
+      "member_count": 0,
+      "members": []
+    },
+    "DEFAULT_ADMIN_ROLE()": {
+      "role_hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "member_count": 0,
+      "members": []
+    }
+  },
+  "contracts": {
+    "0x5300a1a15135ea4dc7ad5a167152c01efc9b192a": {
+      "address": "0x5300a1a15135ea4dc7ad5a167152c01efc9b192a",
+      "is_contract": true,
+      "owner": "0xdabad81af85554e9ae636395611c58f7ec1aaec5"
+    }
+  }
+}

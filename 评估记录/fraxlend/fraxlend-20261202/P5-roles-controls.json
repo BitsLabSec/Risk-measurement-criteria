@@ -1,0 +1,68 @@
+{
+  "roles": [
+    {
+      "id": "R01",
+      "credential": "FraxlendPair.timelockAddress()",
+      "check_locations": [
+        "FraxlendPairAccessControl.sol:87-91",
+        "FraxlendPair.sol:314-440"
+      ],
+      "how_obtained": "构造时固定写入（Pair #58/#68/#59 为 3/5 Safe Comptroller 0xb174...；Pair #1/#16 为 48h Frax Timelock 0x8412...），仅原 timelock 经 Timelock2Step 可改写",
+      "granted_by_role_ids": [
+        "R01"
+      ]
+    },
+    {
+      "id": "R02",
+      "credential": "FraxlendPair.circuitBreakerAddress()",
+      "check_locations": [
+        "FraxlendPairAccessControl.sol:76-85",
+        "FraxlendPair.sol:497-635"
+      ],
+      "how_obtained": "构造时设为 0xfd30...（1/5 Safe），仅 timelockAddress 可通过 setCircuitBreaker 替换并解除暂停",
+      "granted_by_role_ids": [
+        "R01"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "K01",
+      "role_ids": [
+        "R01"
+      ],
+      "entry": "FraxlendPair::setMaxLTV / setLiquidationFees / setOracle / setRateContract / changeFee",
+      "conditions": "_requireTimelock()：V3 多签直接或经 48h 时间锁修改风控/清算/费率参数",
+      "what_changes": "Pair maxLTV、clean/dirtyLiquidationFee、oracle、rateContract 及协议手续费",
+      "effect_locations": [
+        "FraxlendPair.sol:314-445"
+      ],
+      "affected_responsibility_ids": [
+        "D01",
+        "D02",
+        "D03"
+      ],
+      "consequence": "H2",
+      "reachability": "config_dependent"
+    },
+    {
+      "id": "K02",
+      "role_ids": [
+        "R02"
+      ],
+      "entry": "FraxlendPair::pause / pauseRepay / pauseWithdraw / pauseLiquidate",
+      "conditions": "_requireProtocolOrOwner()：CircuitBreaker 1/5 Safe 可即时暂停；Timelock (3/5 Safe) 可调用 setCircuitBreaker 撤销并恢复",
+      "what_changes": "Pair 存款、借款、还款、提款与清算暂停标志位",
+      "effect_locations": [
+        "FraxlendPair.sol:497-635",
+        "FraxlendPairAccessControl.sol:140-217"
+      ],
+      "affected_responsibility_ids": [
+        "D01",
+        "D03"
+      ],
+      "consequence": "H3",
+      "reachability": "config_dependent"
+    }
+  ]
+}

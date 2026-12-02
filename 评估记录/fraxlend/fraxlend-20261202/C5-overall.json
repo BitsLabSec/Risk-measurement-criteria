@@ -1,0 +1,19 @@
+{
+  "a1_multi_firm": "yes",
+  "a1_evidence": "Fraxlend 核心代码分别经 Code4rena（AR01）与 Trail of Bits（AR02）两家独立机构审查",
+  "a1_report_ids": [
+    "AR01",
+    "AR02"
+  ],
+  "a2_incremental_review": "no",
+  "a2_evidence": "生产主体为 V3 重构代码（引入 FraxlendPairAccessControl / DualOracle high-low 汇率），公开审计文档未列示专门针对 Fraxlend V3 的增量审计报告",
+  "a2_report_ids": [],
+  "a3_formal_verification": "no",
+  "a3_evidence": "未发布公开形式化验证报告",
+  "a3_report_ids": [],
+  "b1_observations": [],
+  "b1_human_decision": "not_applicable",
+  "b1_human_reviewer": "无",
+  "b3_unaudited_cross_module": "no",
+  "b3_evidence": "无"
+}

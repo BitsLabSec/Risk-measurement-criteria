@@ -1,0 +1,324 @@
+{
+  "responsibilities": [
+    {
+      "id": "D01",
+      "result": "存款、提款、借款、还款、清算与闪电贷的核心记账及资金划转",
+      "business_ids": [
+        "BZ01"
+      ],
+      "module_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M13",
+        "M15",
+        "M17",
+        "M18",
+        "M20",
+        "M21",
+        "M22",
+        "M24"
+      ],
+      "ranges": [
+        {
+          "source_id": "S01",
+          "file": "protocol/pool/Pool.sol",
+          "start": 1,
+          "end": 960
+        },
+        {
+          "source_id": "S01",
+          "file": "instances/PoolInstance.sol",
+          "start": 1,
+          "end": 36
+        },
+        {
+          "source_id": "S01",
+          "file": "protocol/pool/PoolStorage.sol",
+          "start": 1,
+          "end": 57
+        },
+        {
+          "source_id": "S01",
+          "file": "protocol/libraries/logic/PoolLogic.sol",
+          "start": 1,
+          "end": 194
+        },
+        {
+          "source_id": "S01",
+          "file": "protocol/libraries/logic/SupplyLogic.sol",
+          "start": 1,
+          "end": 337
+        },
+        {
+          "source_id": "S01",
+          "file": "protocol/libraries/logic/BorrowLogic.sol",
+          "start": 1,
+          "end": 224
+        },
+        {
+          "source_id": "S01",
+          "file": "protocol/libraries/logic/LiquidationLogic.sol",
+          "start": 1,
+          "end": 679
+        },
+        {
+          "source_id": "S01",
+          "file": "protocol/libraries/logic/GenericLogic.sol",
+          "start": 1,
+          "end": 258
+        },
+        {
+          "source_id": "S01",
+          "file": "protocol/libraries/logic/ValidationLogic.sol",
+          "start": 1,
+          "end": 550
+        },
+        {
+          "source_id": "S01",
+          "file": "protocol/libraries/logic/FlashLoanLogic.sol",
+          "start": 1,
+          "end": 253
+        },
+        {
+          "source_id": "S01",
+          "file": "protocol/libraries/configuration/EModeConfiguration.sol",
+          "start": 1,
+          "end": 53
+        },
+        {
+          "source_id": "S01",
+          "file": "protocol/libraries/configuration/UserConfiguration.sol",
+          "start": 1,
+          "end": 258
+        },
+        {
+          "source_id": "S01",
+          "file": "protocol/libraries/helpers/TokenMath.sol",
+          "start": 1,
+          "end": 114
+        },
+        {
+          "source_id": "S01",
+          "file": "protocol/libraries/math/PercentageMath.sol",
+          "start": 1,
+          "end": 120
+        },
+        {
+          "source_id": "S01",
+          "file": "protocol/libraries/math/WadRayMath.sol",
+          "start": 1,
+          "end": 126
+        },
+        {
+          "source_id": "S01",
+          "file": "protocol/libraries/types/DataTypes.sol",
+          "start": 1,
+          "end": 331
+        },
+        {
+          "source_id": "S01",
+          "file": "protocol/libraries/helpers/Errors.sol",
+          "start": 1,
+          "end": 99
+        }
+      ],
+      "q1_assets_or_authority": "yes",
+      "q1_evidence": "Pool 通过 SupplyLogic / BorrowLogic / LiquidationLogic 托管全部 aToken 底层资金并增减 aToken/variableDebtToken 余额",
+      "q1_locations": [
+        "protocol/pool/Pool.sol:133-385",
+        "protocol/libraries/logic/SupplyLogic.sol:1-120"
+      ],
+      "q2_preconditions_or_availability": "yes",
+      "q2_evidence": "ValidationLogic 强制校验储备 paused/frozen 状态、供借上限及健康因子，无旁路入口",
+      "q2_locations": [
+        "protocol/libraries/logic/ValidationLogic.sol:1-200"
+      ],
+      "impact_object": "全局储备资金与全部借贷头寸",
+      "failure_consequence": "H1"
+    },
+    {
+      "id": "D02",
+      "result": "依利用率实时计算并更新储备存借利率与复利指数",
+      "business_ids": [
+        "BZ01"
+      ],
+      "module_ids": [
+        "M12",
+        "M19",
+        "M28"
+      ],
+      "ranges": [
+        {
+          "source_id": "S01",
+          "file": "misc/DefaultReserveInterestRateStrategyV2.sol",
+          "start": 1,
+          "end": 241
+        },
+        {
+          "source_id": "S01",
+          "file": "protocol/libraries/logic/ReserveLogic.sol",
+          "start": 1,
+          "end": 275
+        },
+        {
+          "source_id": "S01",
+          "file": "protocol/libraries/math/MathUtils.sol",
+          "start": 1,
+          "end": 116
+        }
+      ],
+      "q1_assets_or_authority": "yes",
+      "q1_evidence": "DefaultReserveInterestRateStrategyV2 计算当前流动性和借款利率并更新 ReserveLogic 索引",
+      "q1_locations": [
+        "misc/DefaultReserveInterestRateStrategyV2.sol:125-220"
+      ],
+      "q2_preconditions_or_availability": "yes",
+      "q2_evidence": "仅 onlyPoolConfigurator 可更新利率策略参数且模型对利用率保持单调非负",
+      "q2_locations": [
+        "misc/DefaultReserveInterestRateStrategyV2.sol:67-85"
+      ],
+      "impact_object": "存借款利息累积速率",
+      "failure_consequence": "H2"
+    },
+    {
+      "id": "D03",
+      "result": "为借贷与清算校验提供各资产 USD/ETH 基准估值",
+      "business_ids": [
+        "BZ01"
+      ],
+      "module_ids": [
+        "M27"
+      ],
+      "ranges": [
+        {
+          "source_id": "S01",
+          "file": "misc/AaveOracle.sol",
+          "start": 1,
+          "end": 152
+        }
+      ],
+      "q1_assets_or_authority": "yes",
+      "q1_evidence": "AaveOracle.getAssetPrice 为 Borrow/Withdraw/Liquidation 计算抵押品与债务资产总价值",
+      "q1_locations": [
+        "misc/AaveOracle.sol:104-125"
+      ],
+      "q2_preconditions_or_availability": "yes",
+      "q2_evidence": "仅 AaveOracle owner 可修改喂价源映射，<=0 价格回退或拒付",
+      "q2_locations": [
+        "misc/AaveOracle.sol:56-85"
+      ],
+      "impact_object": "借贷估值与清算判定",
+      "failure_consequence": "H1"
+    },
+    {
+      "id": "D04",
+      "result": "储备抵押系数、供借上限、只读数据查询及全池/单池紧急暂停控制",
+      "business_ids": [
+        "BZ01"
+      ],
+      "module_ids": [
+        "M04",
+        "M05",
+        "M14",
+        "M16",
+        "M23",
+        "M29"
+      ],
+      "ranges": [
+        {
+          "source_id": "S01",
+          "file": "protocol/pool/PoolConfigurator.sol",
+          "start": 1,
+          "end": 622
+        },
+        {
+          "source_id": "S01",
+          "file": "instances/PoolConfiguratorInstance.sol",
+          "start": 1,
+          "end": 23
+        },
+        {
+          "source_id": "S01",
+          "file": "protocol/libraries/logic/ConfiguratorLogic.sol",
+          "start": 1,
+          "end": 191
+        },
+        {
+          "source_id": "S01",
+          "file": "protocol/libraries/configuration/ReserveConfiguration.sol",
+          "start": 1,
+          "end": 543
+        },
+        {
+          "source_id": "S01",
+          "file": "protocol/libraries/types/ConfiguratorInputTypes.sol",
+          "start": 1,
+          "end": 32
+        },
+        {
+          "source_id": "S01",
+          "file": "helpers/AaveProtocolDataProvider.sol",
+          "start": 1,
+          "end": 288
+        }
+      ],
+      "q1_assets_or_authority": "yes",
+      "q1_evidence": "PoolConfigurator 修改 ReserveConfiguration 位图（LTV/LT/LB/Cap/Paused）从而控制全部储备参数",
+      "q1_locations": [
+        "protocol/pool/PoolConfigurator.sol:118-135",
+        "protocol/pool/PoolConfigurator.sol:474-490"
+      ],
+      "q2_preconditions_or_availability": "yes",
+      "q2_evidence": "入口受 onlyPoolAdmin、onlyRiskOrPoolAdmins、onlyEmergencyAdmin 修饰器保护",
+      "q2_locations": [
+        "protocol/pool/PoolConfigurator.sol:38-75"
+      ],
+      "impact_object": "储备风控参数与市场可操作性",
+      "failure_consequence": "H2"
+    },
+    {
+      "id": "D05",
+      "result": "核心合约实现升级与 ACL 权限角色管理",
+      "business_ids": [
+        "BZ01"
+      ],
+      "module_ids": [
+        "M25",
+        "M26"
+      ],
+      "ranges": [
+        {
+          "source_id": "S01",
+          "file": "protocol/configuration/PoolAddressesProvider.sol",
+          "start": 1,
+          "end": 210
+        },
+        {
+          "source_id": "S01",
+          "file": "protocol/configuration/ACLManager.sol",
+          "start": 1,
+          "end": 134
+        }
+      ],
+      "q1_assets_or_authority": "yes",
+      "q1_evidence": "PoolAddressesProvider 可替换 Pool/Configurator/Oracle 实现地址；ACLManager 控制角色授予与撤销",
+      "q1_locations": [
+        "protocol/configuration/PoolAddressesProvider.sol:81-125"
+      ],
+      "q2_preconditions_or_availability": "yes",
+      "q2_evidence": "仅 PoolAddressesProvider.owner（Aave DAO Executor_lvl1）可执行升级与修改 ACL_ADMIN",
+      "q2_locations": [
+        "protocol/configuration/ACLManager.sol:46-85"
+      ],
+      "impact_object": "全部主网核心合约逻辑与权限树",
+      "failure_consequence": "H1"
+    }
+  ]
+}

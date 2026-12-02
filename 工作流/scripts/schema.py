@@ -28,6 +28,7 @@ ID_PATTERNS = {
     "check": r"^CK\d{2,}$",
     "fatal": r"^XF\d{2,}$",
     "pentest_report": r"^PT\d{2,}$",
+    "bounty_program": r"^BB\d{2,}$",
 }
 
 
@@ -73,12 +74,12 @@ def O(desc, fields, **kw):
     return d
 
 
-def REF(kind, desc):
-    return S(desc, ref=kind)
+def REF(kind, desc, **kw):
+    return S(desc, ref=kind, **kw)
 
 
-def REFS(kind, desc, min_items=0):
-    return L(desc, S("ID", ref=kind), min_items=min_items)
+def REFS(kind, desc, min_items=0, **kw):
+    return L(desc, S("ID", ref=kind), min_items=min_items, **kw)
 
 
 LOC = S("源码位置，格式 路径:起始行-结束行，例如 sources/lending.move:120-168")
@@ -466,7 +467,7 @@ FILES.update({
                 "id": S("控制者 ID，格式 PR01", id="principal"),
                 "chain_id": CHAIN,
                 "address": S("地址（Sui 多签的成员写成员公钥对应的地址）"),
-                "kind": E("eoa：单个密钥；multisig：多签；timelock：时间锁合约；other：治理合约、无法确认的合约等（会使相关路径记评估未完成，交人处理）", ["eoa", "multisig", "timelock", "other"]),
+                "kind": E("eoa：单个密钥；multisig：多签；timelock：时间锁合约；dao_governance：开放代币投票治理合约（按多方提案≥2密钥计）；other：无法确认的合约（会使相关路径记评估未完成，交人处理）", ["eoa", "multisig", "timelock", "dao_governance", "other"]),
                 "threshold": I("多签门限（按权重计时写权重门限）；时间锁写需要几个提议者同意（通常 1）；eoa 和 other 写 0", min=0),
                 "members": L("多签的成员，或时间锁的提议者；eoa 和 other 留空 []", O("成员", {
                     "principal_id": REF("principal", "成员的控制者 ID（成员是多签时写那个多签的 ID）"),
@@ -582,6 +583,10 @@ OPERATION_SERVICES = [
 ]
 CELL_STATUS = ["covered", "partial", "uncovered", "unknown", "na"]
 SEVERITY = ["critical", "high", "medium", "low", "informational"]
+REPORT_KINDS = ["internal_pentest", "external_pentest", "external_web_audit"]
+BOUNTY_SCOPE_KINDS = [
+    "web_app", "api", "sdk", "mobile_app", "plugin", "full_stack", "smart_contract_only",
+]
 INTEL_ITEMS = [
     ("I1", "identity", "官网"), ("I2", "identity", "官方 Twitter／X"), ("I3", "identity", "社区入口"),
     ("S1", "security_disclosure", "公开审计索引"), ("S2", "security_disclosure", "Bug bounty／contest"),
@@ -594,15 +599,31 @@ OTHER_ORDER = ["B1", "I1"]
 
 FILES["B1-operation.json"] = {
     "step": "B1",
-    "root": O("业务攻防：终审渗透报告映射到资产 × 服务矩阵", {
-        "reports": L("本轮采信的终审渗透报告", O("报告", {
+    "root": O("业务攻防：终审渗透报告与核验赏金／外部审计映射到资产 × 服务矩阵", {
+        "reports": L("本轮采信的终审渗透报告或外部 Web／应用安全审计报告", O("报告", {
             "id": S("报告 ID，格式 PT01", id="pentest_report"),
             "title": S("报告标题"),
             "firm": S("出具方"),
             "date": S("终审日期 YYYY-MM-DD", pattern=r"^\d{4}-\d{2}-\d{2}$"),
             "url": S("报告链接；不公开写 无"),
             "environment": S("测试环境和版本，例如 生产 cetus.zone 2026-11-23；镜像环境写明差异"),
+            "report_kind": E("报告类型（默认 internal_pentest）", REPORT_KINDS, optional=True),
         }), min_items=1),
+        "bounties": L("活跃且范围经核验的 Bug Bounty 计划（仅覆盖对应资产／URL 且非纯合约赏金时可作为覆盖依据）", O("赏金计划", {
+            "id": S("赏金 ID，格式 BB01", id="bounty_program"),
+            "platform": S("托管平台，例如 HackenProof、Sherlock、Immunefi、Official"),
+            "title": S("赏金计划名称"),
+            "url": S("赏金范围页面链接"),
+            "active": B("当前是否处于活跃状态"),
+            "scope_kind": E("赏金覆盖范围类型；smart_contract_only 不可用于前端／API／后端／运维等业务资产覆盖", BOUNTY_SCOPE_KINDS),
+            "max_reward_usd": F("最高赏金（美元），未知填 0", min=0),
+            "in_scope_targets": L("明确列出的范围内目标（URL、域名、仓库或应用）", S("目标"), min_items=1),
+            "out_of_scope": L("明确排除的范围说明", S("排除项")),
+            "covered_asset_ids": L("该赏金实际覆盖的九类资产 ID", E("资产类型", [a for a, _, _ in OPERATION_ASSETS])),
+            "covered_services": L("该赏金实际覆盖的六项安全服务 ID", E("安全服务", [x for x, _ in OPERATION_SERVICES])),
+            "verified_date": S("核验日期 YYYY-MM-DD", pattern=r"^\d{4}-\d{2}-\d{2}$"),
+            "evidence": L("范围核验证据（URL 或原始抓取文件）", EV, min_items=1),
+        }), optional=True),
         "assets": L("九类资产，必须按固定顺序列全：%s" % "、".join(a for a, _, _ in OPERATION_ASSETS), O("一类资产", {
             "asset_id": E("资产类型", [a for a, _, _ in OPERATION_ASSETS]),
             "weight": E("权重：默认 API／App／插件／前端／硬件／后端／运维 5，SDK／依赖 3；改了要写依据", [5, 3, 1]),
@@ -613,9 +634,10 @@ FILES["B1-operation.json"] = {
                 "status": E("covered 已覆盖；partial 部分覆盖；uncovered 明确未覆盖；unknown 无法确认（暂按 N/A 计）；na 不适用", CELL_STATUS),
                 "sub_covered": I("部分覆盖时已测的子项数；不拆子项填 0（按 0.5 计）", min=0),
                 "sub_total": I("部分覆盖时的子项总数；不拆子项填 0", min=0),
-                "reason": S("依据：报告怎么写的，为什么落在这个状态"),
+                "reason": S("依据：报告或赏金范围怎么写的，为什么落在这个状态"),
                 "report_ids": REFS("pentest_report", "依据的报告 ID"),
-                "evidence": L("证据：报告章节、页面或文件", EV),
+                "bounty_ids": REFS("bounty_program", "依据的活跃赏金 ID（范围必须覆盖当前资产与服务）", optional=True),
+                "evidence": L("证据：报告章节、页面、赏金范围链接或文件", EV),
             }), min_items=6),
         }), min_items=9),
         "critical_checks": L("关键验证项（按项目确定）", O("关键验证项", {
@@ -625,6 +647,7 @@ FILES["B1-operation.json"] = {
             "status": E("覆盖状态", CELL_STATUS),
             "reason": S("依据"),
             "report_ids": REFS("pentest_report", "依据的报告 ID"),
+            "bounty_ids": REFS("bounty_program", "依据的活跃赏金 ID", optional=True),
             "evidence": L("证据", EV),
         }), min_items=1),
         "findings": L("终审报告里的发现（只列仍保留的和中心化问题；已关闭的不列）", O("发现", {

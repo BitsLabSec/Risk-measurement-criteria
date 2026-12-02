@@ -640,9 +640,14 @@ LOWEST_EN = "Lowest across checks (N/A, disclosure-only and references excluded)
 
 def build_operation_tree(b2, b1, ev):
     rep_url = {r["id"]: r["url"] for r in b1["reports"]}
+    bounty_url = {b["id"]: b["url"] for b in (b1.get("bounties") or [])}
+    report_map = {r["id"]: r for r in b1["reports"]}
 
     def evs(x):
-        return ev.ids([rep_url[r] for r in x.get("report_ids", []) if rep_url.get(r, "无") != "无"] + x.get("evidence", []))
+        refs = ([rep_url[r] for r in x.get("report_ids", []) if rep_url.get(r, "无") != "无"]
+                + [bounty_url[b] for b in (x.get("bounty_ids") or []) if bounty_url.get(b, "无") != "无"]
+                + x.get("evidence", []))
+        return ev.ids(refs)
     rows = []
     for r in b2["rows"]:
         nid = "business_security/coverage/%s" % r["asset_id"]
@@ -654,14 +659,19 @@ def build_operation_tree(b2, b1, ev):
                 text += "：%s" % ("%d／%d 子项" % (c["sub_covered"], c["sub_total"]) if c["sub_total"] else "不拆子项，按 0.5 计")
                 text_en += ": %s" % ("%d / %d sub-items" % (c["sub_covered"], c["sub_total"]) if c["sub_total"]
                                      else "not split into sub-items; counted as 0.5")
+            cell_data = {"service": c["service"], "coverage": c["status"], "reason": c["reason"],
+                         "subCovered": c["sub_covered"], "subTotal": c["sub_total"],
+                         "reportIds": c["report_ids"]}
+            if c.get("bounty_ids"):
+                cell_data["bountyIds"] = list(c["bounty_ids"])
+            if c.get("coverage_sources"):
+                cell_data["coverageSources"] = list(c["coverage_sources"])
             cells.append(node("%s/%s" % (nid, c["service"]), "op_cell", operation.SERVICE_LABEL[c["service"]],
                               CELL_NODE_STATUS[c["status"]], score=None if v is None else 100 * v,
                               weight=None if v is None else 1 / r["applicable"], method="none", text=text,
                               term_key=term("business.service." + c["service"], operation.SERVICE_LABEL[c["service"]]),
                               en_text=en(rule=text_en),
-                              data={"service": c["service"], "coverage": c["status"], "reason": c["reason"],
-                                    "subCovered": c["sub_covered"], "subTotal": c["sub_total"],
-                                    "reportIds": c["report_ids"]},
+                              data=cell_data,
                               evidence_ids=evs(c)))
         ok = r["rate"] is not None
         rows.append(node(nid, "asset", operation.ASSET_LABEL[r["asset_id"]], "rated" if ok else "not_applicable",
@@ -684,13 +694,19 @@ def build_operation_tree(b2, b1, ev):
                                     "(only rows with applicable cells; unknown treated as N/A for now)"))
     checks = []
     for k in b1["critical_checks"]:
+        kdata = {"checkId": k["id"], "applicable": k["applicable"], "coverage": k["status"],
+                 "reason": k["reason"], "triggers": k["id"] in b2["gate_triggers"],
+                 "reportIds": k["report_ids"]}
+        if k.get("bounty_ids"):
+            kdata["bountyIds"] = list(k["bounty_ids"])
+        ksources = operation.cell_coverage_sources(k, report_map)
+        if ksources:
+            kdata["coverageSources"] = ksources
         checks.append(node("business_security/gate/%s" % k["id"], "critical_check", k["label"],
                            "info" if k["applicable"] else "not_applicable",
                            text="%s%s" % (CELL_CN[k["status"]], "，触发 G = 59" if k["id"] in b2["gate_triggers"] else ""),
                            en_text=en(rule="%s%s" % (CELL_EN[k["status"]], ", triggers G = 59" if k["id"] in b2["gate_triggers"] else "")),
-                           data={"checkId": k["id"], "applicable": k["applicable"], "coverage": k["status"],
-                                 "reason": k["reason"], "triggers": k["id"] in b2["gate_triggers"],
-                                 "reportIds": k["report_ids"]},
+                           data=kdata,
                            evidence_ids=evs(k)))
     gate = node("business_security/gate", "gate", "关键验证项", "rated", score=b2["gate"], method="lookup",
                 text="适用的关键验证项有明确未覆盖或部分覆盖时 59，否则 100（unknown 暂时跳过）",
@@ -725,12 +741,16 @@ def build_operation_tree(b2, b1, ev):
     else:
         summary, text = "评估未完成：没有任何适用格子。", "min(C, G, R)"
         summary_en, text_en = "Incomplete: no applicable cells.", "min(C, G, R)"
+    dim_data = {"ruleVersion": VERSIONS["businessSecurity"],
+                "reports": [dict(r) for r in b1["reports"]],
+                "temporaryRules": ["unknown 格子暂按 N/A 计，不计入分母；未知的关键验证项暂时跳过（标准第 5.3 节）"]}
+    if b1.get("bounties"):
+        dim_data["bounties"] = [dict(b) for b in b1["bounties"]]
+        ev.ids([b["url"] for b in b1["bounties"] if b.get("url")] + [e for b in b1["bounties"] for e in (b.get("evidence") or [])])
     return node("business_security", "dimension", "业务攻防", status, score=b2["final"],
                 weight=float(OVERALL_WEIGHTS["business_security"]), method="min", text=text, summary=summary,
                 term_key=term("dimension.business_security", "业务攻防"), en_text=en(rule=text_en, summary=summary_en),
-                data={"ruleVersion": VERSIONS["businessSecurity"],
-                      "reports": [dict(r) for r in b1["reports"]],
-                      "temporaryRules": ["unknown 格子暂按 N/A 计，不计入分母；未知的关键验证项暂时跳过（标准第 5.3 节）"]},
+                data=dim_data,
                 children=[coverage, gate, cap])
 
 

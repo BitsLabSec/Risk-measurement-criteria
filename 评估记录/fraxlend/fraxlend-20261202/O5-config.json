@@ -1,0 +1,755 @@
+{
+  "checks": [
+    {
+      "id": "CK001",
+      "business_id": "BZ01",
+      "market_id": "ALL",
+      "check_id": "L-C1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "FraxlendPairRegistry 共登记 71 个独立 Pair 合约，Top-5 Pair 各自独立绑定 asset/collateral/rate/oracle 无混淆",
+      "evidence": [
+        "file:证据/raw/registry-pairs-summary.json"
+      ]
+    },
+    {
+      "id": "CK002",
+      "business_id": "BZ01",
+      "market_id": "ALL",
+      "check_id": "L-C3.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "Top-5 Pair 当前还款、提款与清算入口均未全局阻断，VaultAccount 正常可取",
+      "evidence": [
+        "file:证据/raw/fraxlend-top5-and-gov.json"
+      ]
+    },
+    {
+      "id": "CK003",
+      "business_id": "BZ01",
+      "market_id": "MK01",
+      "check_id": "L-C2.1",
+      "inputs": [
+        {
+          "name": "b",
+          "reading_id": "无",
+          "constant": "none",
+          "divide_by": 1,
+          "note": "Fraxlend 单一 maxLTV 机制",
+          "group": "无"
+        },
+        {
+          "name": "lambda",
+          "reading_id": "RD007",
+          "constant": "无",
+          "divide_by": 100000,
+          "note": "LTV_PRECISION = 1e5",
+          "group": "无"
+        },
+        {
+          "name": "bonus",
+          "reading_id": "RD008",
+          "constant": "无",
+          "divide_by": 100000,
+          "note": "LIQ_PRECISION = 1e5",
+          "group": "无"
+        },
+        {
+          "name": "same_underlying",
+          "reading_id": "无",
+          "constant": "no",
+          "divide_by": 1,
+          "note": "跨资产/生息封装资产组合",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD007",
+        "RD008"
+      ],
+      "reason": "sfrxETH / frxUSD（Pair #58） 单一清算缓冲检验（maxLTV=75.0%, cleanLiquidationFee=10.00%）",
+      "evidence": [
+        "file:证据/raw/fraxlend-top5-and-gov.json"
+      ]
+    },
+    {
+      "id": "CK004",
+      "business_id": "BZ01",
+      "market_id": "MK01",
+      "check_id": "L-C2.2",
+      "inputs": [
+        {
+          "name": "r0",
+          "reading_id": "无",
+          "constant": "0.0336",
+          "divide_by": 1,
+          "note": "ZERO_UTIL_RATE 年化折算",
+          "group": "无"
+        },
+        {
+          "name": "u_kink",
+          "reading_id": "无",
+          "constant": "0.875",
+          "divide_by": 1,
+          "note": "VERTEX_UTILIZATION",
+          "group": "无"
+        },
+        {
+          "name": "r_kink",
+          "reading_id": "无",
+          "constant": "0.1",
+          "divide_by": 1,
+          "note": "拐点年化利率",
+          "group": "无"
+        },
+        {
+          "name": "r1",
+          "reading_id": "无",
+          "constant": "1.0",
+          "divide_by": 1,
+          "note": "满利用率年化利率",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "sfrxETH / frxUSD（Pair #58） VariableInterestRate 双段拐点单调正斜率曲线",
+      "evidence": [
+        "file:证据/raw/fraxlend-extra-rates-oracles.json"
+      ]
+    },
+    {
+      "id": "CK005",
+      "business_id": "BZ01",
+      "market_id": "MK01",
+      "check_id": "L-C2.3",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "sfrxETH / frxUSD（Pair #58） 为单一参数孤立对，无多档 E-mode",
+      "evidence": [
+        "FraxlendPairCore.sol:1-80"
+      ]
+    },
+    {
+      "id": "CK006",
+      "business_id": "BZ01",
+      "market_id": "MK01",
+      "check_id": "L-C2.4",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD011"
+      ],
+      "reason": "sfrxETH / frxUSD（Pair #58） 孤立 Pair 风险边界限定于单池托管资产与 borrowLimit/depositLimit 控制",
+      "evidence": [
+        "FraxlendPairAccessControl.sol:38-45"
+      ]
+    },
+    {
+      "id": "CK007",
+      "business_id": "BZ01",
+      "market_id": "MK02",
+      "check_id": "L-C2.1",
+      "inputs": [
+        {
+          "name": "b",
+          "reading_id": "无",
+          "constant": "none",
+          "divide_by": 1,
+          "note": "Fraxlend 单一 maxLTV 机制",
+          "group": "无"
+        },
+        {
+          "name": "lambda",
+          "reading_id": "RD013",
+          "constant": "无",
+          "divide_by": 100000,
+          "note": "LTV_PRECISION = 1e5",
+          "group": "无"
+        },
+        {
+          "name": "bonus",
+          "reading_id": "RD014",
+          "constant": "无",
+          "divide_by": 100000,
+          "note": "LIQ_PRECISION = 1e5",
+          "group": "无"
+        },
+        {
+          "name": "same_underlying",
+          "reading_id": "无",
+          "constant": "no",
+          "divide_by": 1,
+          "note": "跨资产/生息封装资产组合",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD013",
+        "RD014"
+      ],
+      "reason": "WBTC / FRAX（Pair #1 V1） 单一清算缓冲检验（maxLTV=75.0%, cleanLiquidationFee=10.00%）",
+      "evidence": [
+        "file:证据/raw/fraxlend-top5-and-gov.json"
+      ]
+    },
+    {
+      "id": "CK008",
+      "business_id": "BZ01",
+      "market_id": "MK02",
+      "check_id": "L-C2.2",
+      "inputs": [
+        {
+          "name": "r0",
+          "reading_id": "无",
+          "constant": "0.0025",
+          "divide_by": 1,
+          "note": "ZERO_UTIL_RATE 年化折算",
+          "group": "无"
+        },
+        {
+          "name": "u_kink",
+          "reading_id": "无",
+          "constant": "0.85",
+          "divide_by": 1,
+          "note": "VERTEX_UTILIZATION",
+          "group": "无"
+        },
+        {
+          "name": "r_kink",
+          "reading_id": "无",
+          "constant": "0.0382",
+          "divide_by": 1,
+          "note": "拐点年化利率",
+          "group": "无"
+        },
+        {
+          "name": "r1",
+          "reading_id": "无",
+          "constant": "0.382",
+          "divide_by": 1,
+          "note": "满利用率年化利率",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "WBTC / FRAX（Pair #1 V1） VariableInterestRate 双段拐点单调正斜率曲线",
+      "evidence": [
+        "file:证据/raw/fraxlend-extra-rates-oracles.json"
+      ]
+    },
+    {
+      "id": "CK009",
+      "business_id": "BZ01",
+      "market_id": "MK02",
+      "check_id": "L-C2.3",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "WBTC / FRAX（Pair #1 V1） 为单一参数孤立对，无多档 E-mode",
+      "evidence": [
+        "FraxlendPairCore.sol:1-80"
+      ]
+    },
+    {
+      "id": "CK010",
+      "business_id": "BZ01",
+      "market_id": "MK02",
+      "check_id": "L-C2.4",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD017"
+      ],
+      "reason": "WBTC / FRAX（Pair #1 V1） 孤立 Pair 风险边界限定于单池托管资产与 borrowLimit/depositLimit 控制",
+      "evidence": [
+        "FraxlendPairAccessControl.sol:38-45"
+      ]
+    },
+    {
+      "id": "CK011",
+      "business_id": "BZ01",
+      "market_id": "MK03",
+      "check_id": "L-C2.1",
+      "inputs": [
+        {
+          "name": "b",
+          "reading_id": "无",
+          "constant": "none",
+          "divide_by": 1,
+          "note": "Fraxlend 单一 maxLTV 机制",
+          "group": "无"
+        },
+        {
+          "name": "lambda",
+          "reading_id": "RD019",
+          "constant": "无",
+          "divide_by": 100000,
+          "note": "LTV_PRECISION = 1e5",
+          "group": "无"
+        },
+        {
+          "name": "bonus",
+          "reading_id": "RD020",
+          "constant": "无",
+          "divide_by": 100000,
+          "note": "LIQ_PRECISION = 1e5",
+          "group": "无"
+        },
+        {
+          "name": "same_underlying",
+          "reading_id": "无",
+          "constant": "no",
+          "divide_by": 1,
+          "note": "跨资产/生息封装资产组合",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD019",
+        "RD020"
+      ],
+      "reason": "sfrxETH / FRAX（Pair #16） 单一清算缓冲检验（maxLTV=75.0%, cleanLiquidationFee=10.00%）",
+      "evidence": [
+        "file:证据/raw/fraxlend-top5-and-gov.json"
+      ]
+    },
+    {
+      "id": "CK012",
+      "business_id": "BZ01",
+      "market_id": "MK03",
+      "check_id": "L-C2.2",
+      "inputs": [
+        {
+          "name": "r0",
+          "reading_id": "无",
+          "constant": "0.005",
+          "divide_by": 1,
+          "note": "ZERO_UTIL_RATE 年化折算",
+          "group": "无"
+        },
+        {
+          "name": "u_kink",
+          "reading_id": "无",
+          "constant": "0.875",
+          "divide_by": 1,
+          "note": "VERTEX_UTILIZATION",
+          "group": "无"
+        },
+        {
+          "name": "r_kink",
+          "reading_id": "无",
+          "constant": "0.3866",
+          "divide_by": 1,
+          "note": "拐点年化利率",
+          "group": "无"
+        },
+        {
+          "name": "r1",
+          "reading_id": "无",
+          "constant": "1.933",
+          "divide_by": 1,
+          "note": "满利用率年化利率",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "sfrxETH / FRAX（Pair #16） VariableInterestRate 双段拐点单调正斜率曲线",
+      "evidence": [
+        "file:证据/raw/fraxlend-extra-rates-oracles.json"
+      ]
+    },
+    {
+      "id": "CK013",
+      "business_id": "BZ01",
+      "market_id": "MK03",
+      "check_id": "L-C2.3",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "sfrxETH / FRAX（Pair #16） 为单一参数孤立对，无多档 E-mode",
+      "evidence": [
+        "FraxlendPairCore.sol:1-80"
+      ]
+    },
+    {
+      "id": "CK014",
+      "business_id": "BZ01",
+      "market_id": "MK03",
+      "check_id": "L-C2.4",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD023"
+      ],
+      "reason": "sfrxETH / FRAX（Pair #16） 孤立 Pair 风险边界限定于单池托管资产与 borrowLimit/depositLimit 控制",
+      "evidence": [
+        "FraxlendPairAccessControl.sol:38-45"
+      ]
+    },
+    {
+      "id": "CK015",
+      "business_id": "BZ01",
+      "market_id": "MK04",
+      "check_id": "L-C2.1",
+      "inputs": [
+        {
+          "name": "b",
+          "reading_id": "无",
+          "constant": "none",
+          "divide_by": 1,
+          "note": "Fraxlend 单一 maxLTV 机制",
+          "group": "无"
+        },
+        {
+          "name": "lambda",
+          "reading_id": "RD025",
+          "constant": "无",
+          "divide_by": 100000,
+          "note": "LTV_PRECISION = 1e5",
+          "group": "无"
+        },
+        {
+          "name": "bonus",
+          "reading_id": "RD026",
+          "constant": "无",
+          "divide_by": 100000,
+          "note": "LIQ_PRECISION = 1e5",
+          "group": "无"
+        },
+        {
+          "name": "same_underlying",
+          "reading_id": "无",
+          "constant": "no",
+          "divide_by": 1,
+          "note": "跨资产/生息封装资产组合",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD025",
+        "RD026"
+      ],
+      "reason": "wFRAX / frxUSD（Pair #68） 单一清算缓冲检验（maxLTV=75.0%, cleanLiquidationFee=10.00%）",
+      "evidence": [
+        "file:证据/raw/fraxlend-top5-and-gov.json"
+      ]
+    },
+    {
+      "id": "CK016",
+      "business_id": "BZ01",
+      "market_id": "MK04",
+      "check_id": "L-C2.2",
+      "inputs": [
+        {
+          "name": "r0",
+          "reading_id": "无",
+          "constant": "0.0336",
+          "divide_by": 1,
+          "note": "ZERO_UTIL_RATE 年化折算",
+          "group": "无"
+        },
+        {
+          "name": "u_kink",
+          "reading_id": "无",
+          "constant": "0.875",
+          "divide_by": 1,
+          "note": "VERTEX_UTILIZATION",
+          "group": "无"
+        },
+        {
+          "name": "r_kink",
+          "reading_id": "无",
+          "constant": "0.0402",
+          "divide_by": 1,
+          "note": "拐点年化利率",
+          "group": "无"
+        },
+        {
+          "name": "r1",
+          "reading_id": "无",
+          "constant": "0.402",
+          "divide_by": 1,
+          "note": "满利用率年化利率",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "wFRAX / frxUSD（Pair #68） VariableInterestRate 双段拐点单调正斜率曲线",
+      "evidence": [
+        "file:证据/raw/fraxlend-extra-rates-oracles.json"
+      ]
+    },
+    {
+      "id": "CK017",
+      "business_id": "BZ01",
+      "market_id": "MK04",
+      "check_id": "L-C2.3",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "wFRAX / frxUSD（Pair #68） 为单一参数孤立对，无多档 E-mode",
+      "evidence": [
+        "FraxlendPairCore.sol:1-80"
+      ]
+    },
+    {
+      "id": "CK018",
+      "business_id": "BZ01",
+      "market_id": "MK04",
+      "check_id": "L-C2.4",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD029"
+      ],
+      "reason": "wFRAX / frxUSD（Pair #68） 孤立 Pair 风险边界限定于单池托管资产与 borrowLimit/depositLimit 控制",
+      "evidence": [
+        "FraxlendPairAccessControl.sol:38-45"
+      ]
+    },
+    {
+      "id": "CK019",
+      "business_id": "BZ01",
+      "market_id": "MK05",
+      "check_id": "L-C2.1",
+      "inputs": [
+        {
+          "name": "b",
+          "reading_id": "无",
+          "constant": "none",
+          "divide_by": 1,
+          "note": "Fraxlend 单一 maxLTV 机制",
+          "group": "无"
+        },
+        {
+          "name": "lambda",
+          "reading_id": "RD031",
+          "constant": "无",
+          "divide_by": 100000,
+          "note": "LTV_PRECISION = 1e5",
+          "group": "无"
+        },
+        {
+          "name": "bonus",
+          "reading_id": "RD032",
+          "constant": "无",
+          "divide_by": 100000,
+          "note": "LIQ_PRECISION = 1e5",
+          "group": "无"
+        },
+        {
+          "name": "same_underlying",
+          "reading_id": "无",
+          "constant": "no",
+          "divide_by": 1,
+          "note": "跨资产/生息封装资产组合",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD031",
+        "RD032"
+      ],
+      "reason": "sUSDe / frxUSD（Pair #59） 单一清算缓冲检验（maxLTV=95.0%, cleanLiquidationFee=4.50%）",
+      "evidence": [
+        "file:证据/raw/fraxlend-top5-and-gov.json"
+      ]
+    },
+    {
+      "id": "CK020",
+      "business_id": "BZ01",
+      "market_id": "MK05",
+      "check_id": "L-C2.2",
+      "inputs": [
+        {
+          "name": "r0",
+          "reading_id": "无",
+          "constant": "0.0336",
+          "divide_by": 1,
+          "note": "ZERO_UTIL_RATE 年化折算",
+          "group": "无"
+        },
+        {
+          "name": "u_kink",
+          "reading_id": "无",
+          "constant": "0.875",
+          "divide_by": 1,
+          "note": "VERTEX_UTILIZATION",
+          "group": "无"
+        },
+        {
+          "name": "r_kink",
+          "reading_id": "无",
+          "constant": "0.0336",
+          "divide_by": 1,
+          "note": "拐点年化利率",
+          "group": "无"
+        },
+        {
+          "name": "r1",
+          "reading_id": "无",
+          "constant": "0.3365",
+          "divide_by": 1,
+          "note": "满利用率年化利率",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "sUSDe / frxUSD（Pair #59） VariableInterestRate 双段拐点单调正斜率曲线",
+      "evidence": [
+        "file:证据/raw/fraxlend-extra-rates-oracles.json"
+      ]
+    },
+    {
+      "id": "CK021",
+      "business_id": "BZ01",
+      "market_id": "MK05",
+      "check_id": "L-C2.3",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "sUSDe / frxUSD（Pair #59） 为单一参数孤立对，无多档 E-mode",
+      "evidence": [
+        "FraxlendPairCore.sol:1-80"
+      ]
+    },
+    {
+      "id": "CK022",
+      "business_id": "BZ01",
+      "market_id": "MK05",
+      "check_id": "L-C2.4",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD035"
+      ],
+      "reason": "sUSDe / frxUSD（Pair #59） 孤立 Pair 风险边界限定于单池托管资产与 borrowLimit/depositLimit 控制",
+      "evidence": [
+        "FraxlendPairAccessControl.sol:38-45"
+      ]
+    }
+  ]
+}

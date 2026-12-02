@@ -1,0 +1,74 @@
+{
+  "pap": {
+    "address": "0x2f39d218133afab8f2b819b1066c7e434ad94e9e",
+    "match": "exact_match",
+    "creationMatch": "exact_match",
+    "runtimeMatch": "exact_match",
+    "txHash": "0x75fb6e6be55226712f896ae81bbfc86005b2521adb7555d28ce6fe8ab495ef73",
+    "files_count": 10
+  },
+  "pool_proxy": {
+    "address": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+    "match": "exact_match",
+    "creationMatch": "exact_match",
+    "runtimeMatch": "exact_match",
+    "txHash": "0xf2089a3c2a24f512214691c5a51dd57d1a5545758486360f3a1e24547723525d",
+    "files_count": 6
+  },
+  "pool_impl": {
+    "address": "0x4295fe69b3e978eb511e4558b4407ad871612fcb",
+    "match": "match",
+    "creationMatch": "match",
+    "runtimeMatch": "match",
+    "txHash": "0xc802f1479fcf09c573e9c571048b7c661766e34a3134bb2d8b356d2afdfc15f8",
+    "files_count": 44
+  },
+  "configurator_impl": {
+    "address": "0xff42ce30054dce7dc7c1282a9a497aa58eabce99",
+    "match": "match",
+    "creationMatch": "match",
+    "runtimeMatch": "match",
+    "txHash": "0x94114aa2a45a6613308bfe0f28e62c975c32a7847325ebaac320f63c1d21bb87",
+    "files_count": 27
+  },
+  "aclManager": {
+    "address": "0xc2aacf6553d20d1e9d78e365aaba8032af9c85b0",
+    "match": "exact_match",
+    "creationMatch": "exact_match",
+    "runtimeMatch": "exact_match",
+    "txHash": "0x1039621cd43af29c690b1b689c395a63c0eeb9de88dbd1c482d57c9c0b0bd014",
+    "files_count": 10
+  },
+  "oracle": {
+    "address": "0x54586be62e3c3580375ae3723c145253060ca0c2",
+    "match": "exact_match",
+    "creationMatch": "exact_match",
+    "runtimeMatch": "exact_match",
+    "txHash": "0x0178e8e8915ab4d028da6c79dac291e6c6541514f3eb46078e4c03739e3f1546",
+    "files_count": 7
+  },
+  "dataProvider": {
+    "address": "0x0a16f2fcc0d44fae41cc54e079281d84a363becd",
+    "match": "match",
+    "creationMatch": "match",
+    "runtimeMatch": "match",
+    "txHash": "0xfc2e39981d8800142e2e4d26337fe4324429c6d43e18765659f56d53480bb665",
+    "files_count": 30
+  },
+  "aclAdmin": {
+    "address": "0x5300a1a15135ea4dc7ad5a167152c01efc9b192a",
+    "match": "match",
+    "creationMatch": "match",
+    "runtimeMatch": "match",
+    "txHash": "0x786b178e5c0d600864a3657c77a23d177aa9628566a4170485d655a62f1f4b18",
+    "files_count": 5
+  },
+  "ir_weth": {
+    "address": "0x9ec6f08190dea04a54f8afc53db96134e5e3fdfb",
+    "match": "exact_match",
+    "creationMatch": "exact_match",
+    "runtimeMatch": "exact_match",
+    "txHash": "0xefcf3c57b91d919da3f2e7e8d6af041d9cb5c1a4b58e913ebc9aaeba238947eb",
+    "files_count": 9
+  }
+}

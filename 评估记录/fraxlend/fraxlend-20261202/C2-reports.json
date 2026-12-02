@@ -1,0 +1,136 @@
+{
+  "reports": [
+    {
+      "id": "AR01",
+      "firm": "Code4rena",
+      "type": "audit",
+      "date": "2022-09-22",
+      "url": "https://code4rena.com/reports/2022-09-frax",
+      "audited_source": {
+        "kind": "git",
+        "repo_path": "工作流/.src-cache/_repo_fraxlend-audit",
+        "commit": "76c537d429ea4ac9bed2b13fc2cca90cccb2791a",
+        "dir_path": "无"
+      },
+      "scope_evidence": "Code4rena 2022-09 Fraxlend Audit Contest（覆盖 Fraxlend V1 Pair、Core、VaultAccount、VariableInterestRate；未覆盖 V3 增量改造）",
+      "scope": [
+        {
+          "audited_path": "src/contracts/FraxlendPair.sol",
+          "production_source_id": "S01",
+          "production_path": "FraxlendPair.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/FraxlendPairCore.sol",
+          "production_source_id": "S01",
+          "production_path": "FraxlendPairCore.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/FraxlendPairConstants.sol",
+          "production_source_id": "S01",
+          "production_path": "FraxlendPairConstants.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/VariableInterestRate.sol",
+          "production_source_id": "S01",
+          "production_path": "VariableInterestRate.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/libraries/VaultAccount.sol",
+          "production_source_id": "S01",
+          "production_path": "libraries/VaultAccount.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/libraries/SafeERC20.sol",
+          "production_source_id": "S01",
+          "production_path": "libraries/SafeERC20.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        }
+      ]
+    },
+    {
+      "id": "AR02",
+      "firm": "Trail of Bits",
+      "type": "audit",
+      "date": "2022-11-22",
+      "url": "https://github.com/trailofbits/publications/blob/master/reviews/2022-10-fraxfinance-fraxlend-fraxferry-securityreview.pdf",
+      "audited_source": {
+        "kind": "git",
+        "repo_path": "工作流/.src-cache/_repo_fraxlend",
+        "commit": "6a69b17",
+        "dir_path": "无"
+      },
+      "scope_evidence": "Trail of Bits Fraxlend & Fraxferry Security Assessment (Nov 22, 2022; Fraxlend V1 终稿提交 6a69b17，未见公开 V3 专项增量审计 PDF)",
+      "scope": [
+        {
+          "audited_path": "src/contracts/FraxlendPair.sol",
+          "production_source_id": "S01",
+          "production_path": "FraxlendPair.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/FraxlendPairCore.sol",
+          "production_source_id": "S01",
+          "production_path": "FraxlendPairCore.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/FraxlendPairConstants.sol",
+          "production_source_id": "S01",
+          "production_path": "FraxlendPairConstants.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/VariableInterestRate.sol",
+          "production_source_id": "S01",
+          "production_path": "VariableInterestRate.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/libraries/VaultAccount.sol",
+          "production_source_id": "S01",
+          "production_path": "libraries/VaultAccount.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/libraries/SafeERC20.sol",
+          "production_source_id": "S01",
+          "production_path": "libraries/SafeERC20.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        }
+      ]
+    }
+  ],
+  "search_log": [
+    {
+      "target": "Fraxlend Ethereum Core (V3 & V1 Pairs + VariableInterestRate)",
+      "channels": [
+        "https://docs.frax.finance/other/audits",
+        "https://github.com/FraxFinance/fraxlend",
+        "https://code4rena.com/reports/2022-09-frax",
+        "https://github.com/trailofbits/publications/blob/master/reviews/2022-10-fraxfinance-fraxlend-fraxferry-securityreview.pdf"
+      ],
+      "date": "2026-12-02",
+      "found_report_ids": [
+        "AR01",
+        "AR02"
+      ]
+    }
+  ]
+}

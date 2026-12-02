@@ -1,0 +1,123 @@
+{
+  "snapshots": [
+    {
+      "chain_id": "evm:1",
+      "block_or_checkpoint": "26542742",
+      "block_hash_or_digest": "0x44d3a182429ffb1ed3289a9ae887ff65a0954465def7ceda494feb3f606b25b4",
+      "time_utc": "2026-12-02T13:29:59Z",
+      "evidence": "file:证据/raw/snapshot.json"
+    }
+  ],
+  "baseline_check": [
+    {
+      "deployment_id": "I01",
+      "unchanged": "yes",
+      "evidence": "file:证据/raw/fraxlend-top5-and-gov.json"
+    },
+    {
+      "deployment_id": "I02",
+      "unchanged": "yes",
+      "evidence": "file:证据/raw/fraxlend-top5-and-gov.json"
+    },
+    {
+      "deployment_id": "I03",
+      "unchanged": "yes",
+      "evidence": "file:证据/raw/fraxlend-top5-and-gov.json"
+    },
+    {
+      "deployment_id": "I04",
+      "unchanged": "yes",
+      "evidence": "file:证据/raw/fraxlend-top5-and-gov.json"
+    },
+    {
+      "deployment_id": "I05",
+      "unchanged": "yes",
+      "evidence": "file:证据/raw/fraxlend-top5-and-gov.json"
+    },
+    {
+      "deployment_id": "I06",
+      "unchanged": "yes",
+      "evidence": "file:证据/raw/fraxlend-top5-and-gov.json"
+    }
+  ],
+  "businesses": [
+    {
+      "business_id": "BZ01",
+      "necessary_ops": [
+        {
+          "op": "还款",
+          "entry": "FraxlendPairCore::repayAsset"
+        },
+        {
+          "op": "提款",
+          "entry": "FraxlendPairCore::redeem"
+        },
+        {
+          "op": "清算",
+          "entry": "FraxlendPairCore::liquidate"
+        }
+      ],
+      "markets": [
+        {
+          "id": "MK01",
+          "name": "sfrxETH / frxUSD（Pair #58）",
+          "object": "0xab3cb84c310186b2fa4b4503624a5d90b5dcb22d",
+          "key": "Pair58_sfrxETH_frxUSD",
+          "discovered_by": "onchain_registry",
+          "discovery_evidence": "file:证据/raw/registry-pairs-summary.json"
+        },
+        {
+          "id": "MK02",
+          "name": "WBTC / FRAX（Pair #1 V1）",
+          "object": "0x32467a5fc2d72d21e8dce990906547a2b012f382",
+          "key": "Pair1_WBTC_FRAX",
+          "discovered_by": "onchain_registry",
+          "discovery_evidence": "file:证据/raw/registry-pairs-summary.json"
+        },
+        {
+          "id": "MK03",
+          "name": "sfrxETH / FRAX（Pair #16）",
+          "object": "0x78bb3aec3d855431bd9289fd98da13f9ebb7ef15",
+          "key": "Pair16_sfrxETH_FRAX",
+          "discovered_by": "onchain_registry",
+          "discovery_evidence": "file:证据/raw/registry-pairs-summary.json"
+        },
+        {
+          "id": "MK04",
+          "name": "wFRAX / frxUSD（Pair #68）",
+          "object": "0x470c677af6cce089ac38245332bfa03b22b4caed",
+          "key": "Pair68_wFRAX_frxUSD",
+          "discovered_by": "onchain_registry",
+          "discovery_evidence": "file:证据/raw/registry-pairs-summary.json"
+        },
+        {
+          "id": "MK05",
+          "name": "sUSDe / frxUSD（Pair #59）",
+          "object": "0x28cdf6ce79702aaefbf217cf98cbd11f5639b9f1",
+          "key": "Pair59_sUSDe_frxUSD",
+          "discovered_by": "onchain_registry",
+          "discovery_evidence": "file:证据/raw/registry-pairs-summary.json"
+        }
+      ]
+    }
+  ],
+  "module_objects": [
+    {
+      "module_id": "M01",
+      "chain_id": "evm:1",
+      "object": "0xab3cb84c310186b2fa4b4503624a5d90b5dcb22d",
+      "object_kind": "contract",
+      "evidence": "file:证据/raw/fraxlend-top5-and-gov.json"
+    },
+    {
+      "module_id": "M07",
+      "chain_id": "evm:1",
+      "object": "0x987a96c6637cf7e7b369ba7c1110d5fb69fb2d17",
+      "object_kind": "global_config",
+      "evidence": "file:证据/raw/fraxlend-top5-and-gov.json"
+    }
+  ],
+  "out_of_scope": [
+    "其余 66 个长尾或低余额主网 Fraxlend Pair（已覆盖前 5 大活跃资产池，合计超 770 万美元可贷供给）"
+  ]
+}

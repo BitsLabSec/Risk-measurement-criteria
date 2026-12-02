@@ -1,0 +1,380 @@
+"""测试 B1 v0.8 赏金/外部审计规则、Layer 0 Collectors 与 Layer 2 Adapters。"""
+from __future__ import annotations
+
+import copy
+from fractions import Fraction
+import importlib
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "工作流" / "scripts"))
+
+code = importlib.import_module("bitsscore")
+delivery = importlib.import_module("export")
+operation = importlib.import_module("operation")
+
+from collectors.audit_reports import parse_audit_entry, parse_github_tree_html  # noqa: E402
+from collectors.bounty_scope import parse_bounty_document  # noqa: E402
+from adapters.to_b1 import build_b1_operation  # noqa: E402
+from adapters.to_c2 import convert_audits_to_c2  # noqa: E402
+from adapters.to_i1 import convert_intel_to_i1  # noqa: E402
+from adapters.to_onchain import convert_onchain_raw  # noqa: E402
+
+
+def _load_cetus_b1() -> dict:
+    return json.loads((ROOT / "评估记录" / "cetus" / "cetus-20261126" / "B1-operation.json").read_text(encoding="utf-8"))
+
+
+def _write_minimal_case(tmp_dir: Path, b1: dict, i1: dict | None = None) -> Path:
+    case = tmp_dir / "cetus-20261202"
+    case.mkdir(parents=True, exist_ok=True)
+    t0 = {
+        "project": "Cetus Protocol",
+        "assessment_id": "cetus-20261202",
+        "previous_assessment_id": "无",
+        "reason": "first",
+        "dimensions": ["business_security", "intelligence"] if i1 else ["business_security"],
+        "chains": [{"chain_id": "sui:mainnet", "name": "Sui Mainnet"}],
+        "scope_statement": "测试边界校验",
+        "known_entries": [],
+        "known_repos": ["https://github.com/CetusProtocol/cetus-contracts"],
+        "out_of_scope": [],
+        "assessor": "UnitTest",
+        "date": "2026-12-02",
+    }
+    (case / "T0-task.json").write_text(json.dumps(t0, ensure_ascii=False, indent=2), encoding="utf-8")
+    (case / "B1-operation.json").write_text(json.dumps(b1, ensure_ascii=False, indent=2), encoding="utf-8")
+    if i1 is not None:
+        (case / "I1-intelligence.json").write_text(json.dumps(i1, ensure_ascii=False, indent=2), encoding="utf-8")
+    (case / "gaps.json").write_text(json.dumps({"gaps": []}, ensure_ascii=False), encoding="utf-8")
+    return case
+
+
+class B1V08EngineTests(unittest.TestCase):
+    """验证 B1 v0.8 对活跃 Web Bounty 与外部 Web 审计的确定性支持及安全拦截。"""
+
+    def test_web_app_bounty_raises_score_and_exports_valid_deliverable(self):
+        base = _load_cetus_b1()
+        old_score = operation.score_operation(base)["final"]
+        web_bounty = {
+            "platform": "HackenProof",
+            "title": "Cetus Web App Program",
+            "url": "https://hackenproof.com/programs/cetus-web",
+            "active": True,
+            "scope_kind": "web_app",
+            "max_reward_usd": 10000.0,
+            "in_scope_targets": ["https://app.cetus.zone", "*.cetus.zone"],
+            "out_of_scope": [],
+            "covered_asset_ids": ["frontend", "api"],
+            "covered_services": ["auth", "signing", "transaction", "business", "resilience"],
+            "verified_date": "2026-12-02",
+            "evidence": ["https://hackenproof.com/programs/cetus-web"],
+        }
+        upgraded = build_b1_operation(base_b1=base, bounties=[web_bounty], verified_date="2026-12-02")
+        new_res = operation.score_operation(upgraded)
+        self.assertGreater(new_res["final"], old_score)
+        self.assertEqual(new_res["gate"], 100)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            case = _write_minimal_case(Path(tmp), upgraded)
+            errs, _ = code.validate(str(case), quiet=True)
+            self.assertEqual(errs, [])
+            b1 = upgraded
+            data = {
+                "T0-task.json": json.loads((case / "T0-task.json").read_text(encoding="utf-8")),
+                "B1-operation.json": b1,
+                "I1-intelligence.json": {},
+                "gaps.json": {"gaps": []},
+            }
+            doc = delivery.build(data, None, None, b2=new_res, i2=None)
+            self.assertEqual(delivery.self_check(doc), [])
+            biz_dim = next(d for d in doc["tree"]["children"] if d["id"] == "business_security")
+            self.assertEqual(biz_dim["data"]["ruleVersion"], "0.8")
+            self.assertEqual(len(biz_dim["data"]["bounties"]), 1)
+            fe_sign = next(
+                c for r in biz_dim["children"][0]["children"] if r["id"].endswith("/frontend")
+                for c in r["children"] if c["data"]["service"] == "signing"
+            )
+            self.assertEqual(fe_sign["data"]["bountyIds"], ["BB01"])
+            self.assertIn("bug_bounty", fe_sign["data"]["coverageSources"])
+
+    def test_smart_contract_only_bounty_rejected_for_non_contract_assets(self):
+        base = _load_cetus_b1()
+        bad = copy.deepcopy(base)
+        bad["bounties"] = [
+            {
+                "id": "BB01",
+                "platform": "Immunefi",
+                "title": "Smart Contract Only Bounty",
+                "url": "https://immunefi.com/bug-bounty/example/",
+                "active": True,
+                "scope_kind": "smart_contract_only",
+                "max_reward_usd": 1000000.0,
+                "in_scope_targets": ["https://github.com/example/core"],
+                "out_of_scope": ["Websites and frontend excluded"],
+                "covered_asset_ids": ["frontend"],
+                "covered_services": ["signing"],
+                "verified_date": "2026-12-02",
+                "evidence": ["https://immunefi.com/bug-bounty/example/"],
+            }
+        ]
+        bad["assets"][4]["cells"][1]["status"] = "covered"
+        bad["assets"][4]["cells"][1]["bounty_ids"] = ["BB01"]
+        with tempfile.TemporaryDirectory() as tmp:
+            case = _write_minimal_case(Path(tmp), bad)
+            errs, _ = code.validate(str(case), quiet=True)
+            self.assertTrue(any("smart_contract_only" in e for e in errs), errs)
+
+    def test_inactive_bounty_rejected_by_validate(self):
+        base = _load_cetus_b1()
+        bad = copy.deepcopy(base)
+        bad["bounties"] = [
+            {
+                "id": "BB01",
+                "platform": "HackenProof",
+                "title": "Paused Web Bounty",
+                "url": "https://hackenproof.com/programs/paused",
+                "active": False,
+                "scope_kind": "web_app",
+                "max_reward_usd": 5000.0,
+                "in_scope_targets": ["https://app.example.com"],
+                "out_of_scope": [],
+                "covered_asset_ids": ["frontend"],
+                "covered_services": ["signing"],
+                "verified_date": "2026-12-02",
+                "evidence": ["https://hackenproof.com/programs/paused"],
+            }
+        ]
+        bad["assets"][4]["cells"][1]["status"] = "covered"
+        bad["assets"][4]["cells"][1]["bounty_ids"] = ["BB01"]
+        with tempfile.TemporaryDirectory() as tmp:
+            case = _write_minimal_case(Path(tmp), bad)
+            errs, _ = code.validate(str(case), quiet=True)
+            self.assertTrue(any("非活跃状态" in e for e in errs), errs)
+
+    def test_external_web_audit_maps_to_external_audit_source(self):
+        base = _load_cetus_b1()
+        ext_audit = {
+            "title": "Aave Accounts & App Security Assessment",
+            "firm": "Zellic",
+            "date": "2026-09-15",
+            "type": "external_web_audit",
+            "target_domain": "web_app",
+            "url": "https://aave.com/security",
+            "covered_asset_ids": ["frontend"],
+            "covered_services": ["signing"],
+        }
+        upgraded = build_b1_operation(base_b1=base, external_audits=[ext_audit], verified_date="2026-12-02")
+        res = operation.score_operation(upgraded)
+        fe_row = next(r for r in res["rows"] if r["asset_id"] == "frontend")
+        sign_cell = next(c for c in fe_row["cells"] if c["service"] == "signing")
+        self.assertEqual(sign_cell["status"], "covered")
+        self.assertIn("external_audit", sign_cell["coverage_sources"])
+
+
+class CollectorsAndAdaptersTests(unittest.TestCase):
+    """验证 Layer 0 解析器与 Layer 2 转换器的确定性行为与端到端校验。"""
+
+    def test_bounty_parsers_distinguish_contract_only_vs_web_app(self):
+        immunefi_html = """
+        <html><head><title>Aave Bug Bounties | Immunefi</title></head>
+        <body>
+          <h1>Maximum Bounty $5,000,000</h1>
+          <div>Assets in Scope: github.com/aave-dao/aave-v3-origin Smart Contracts</div>
+          <div>Out of Scope: Websites and applications, DNS, servers of websites are excluded.</div>
+        </body></html>
+        """
+        aave_b = parse_bounty_document("Immunefi", "https://immunefi.com/bug-bounty/aave/", immunefi_html, verified_date="2026-12-02")
+        self.assertEqual(aave_b["scope_kind"], "smart_contract_only")
+        self.assertEqual(aave_b["covered_asset_ids"], [])
+        self.assertTrue(aave_b["out_of_scope"])
+
+        hp_html = """
+        <html><head><title>Cetus Web | HackenProof</title></head>
+        <body>
+          <div>Web Application Bug Bounty Program Rewards up to $10,000</div>
+          <div>In Scope: https://app.cetus.zone *.cetus.zone XSS CSRF API authentication</div>
+        </body></html>
+        """
+        cetus_b = parse_bounty_document("HackenProof", "https://hackenproof.com/programs/cetus-web", hp_html, verified_date="2026-12-02")
+        self.assertIn(cetus_b["scope_kind"], ("web_app", "full_stack"))
+        self.assertIn("frontend", cetus_b["covered_asset_ids"])
+        self.assertIn("https://app.cetus.zone", cetus_b["in_scope_urls"])
+
+        frax_html = """
+        <html><head><title>Frax Bug Bounty | Frax Docs</title></head>
+        <body>
+          <div>Max reward $10,000,000 Smart contracts Fraxlend in scope.</div>
+          <div>Frontend UI bugs and server-side backend code are out of scope.</div>
+        </body></html>
+        """
+        frax_b = parse_bounty_document("Official", "https://docs.frax.finance/smart-contracts/bug-bounty", frax_html, verified_date="2026-12-02")
+        self.assertEqual(frax_b["scope_kind"], "smart_contract_only")
+        self.assertEqual(frax_b["covered_asset_ids"], [])
+
+    def test_audit_report_parser_extracts_firm_date_and_commit(self):
+        sha = "4e6147ed5584" + "a" * 28
+        e1 = parse_audit_entry(
+            "OtterSec_NAVI_Audit_2024-03-15.pdf",
+            "https://github.com/naviprotocol/navi-smart-contracts/blob/main/audits/OtterSec_NAVI_Audit_2024-03-15.pdf",
+            f"Target commit: {sha}",
+        )
+        self.assertEqual(e1["firm"], "OtterSec")
+        self.assertEqual(e1["date"], "2024-03-15")
+        self.assertEqual(e1["commit_candidates"], [sha])
+        self.assertEqual(e1["target_domain"], "smart_contract")
+
+        e2 = parse_audit_entry("Zellic Aave Accounts Frontend Review Nov 2025", "https://aave.com/security")
+        self.assertEqual(e2["firm"], "Zellic")
+        self.assertEqual(e2["date"], "2025-11-01")
+        self.assertEqual(e2["type"], "external_web_audit")
+
+    def test_to_i1_converts_both_collector_and_intel_puller_inputs(self):
+        collector_intel = {
+            "query": "DemoProtocol",
+            "fetchedAt": "2026-12-02T00:00:00Z",
+            "identity": {
+                "website": "https://demo.fi",
+                "twitter": "https://x.com/demofi",
+                "discord": "https://discord.gg/demo",
+            },
+            "tvl": {"usd": 1234567.89},
+            "token": {"priceUsd": 1.25, "marketCapUsd": 50000000},
+            "dexPools": [{"pair": "DEMO/USDC", "dex": "uniswap", "chain": "ethereum", "url": "https://dexscreener.com/eth/1"}],
+            "audits": [{"firm": "OtterSec", "date": "2024-01-01", "reportUrl": "https://demo.fi/audit.pdf"}],
+            "bounties": [{"platform": "Immunefi", "url": "https://immunefi.com/bug-bounty/demo/"}],
+            "incidents": [{"date": "2025-05-01", "title": "Flash Hack", "url": "https://defillama.com/hacks"}],
+            "opensource": {"repos": [{"url": "https://github.com/demo/core"}]},
+            "governance": {"snapshotSpace": "demo.eth"},
+            "domains": [{"host": "app.demo.fi", "source": "crtsh"}],
+            "sources": [
+                {"id": "defillama", "ok": True, "url": "https://defillama.com/protocol/demo"},
+                {"id": "coingecko", "ok": True, "url": "https://www.coingecko.com/en/coins/demo"},
+                {"id": "dexscreener", "ok": True, "url": "https://dexscreener.com/eth/1"},
+                {"id": "hacks", "ok": True, "url": "https://defillama.com/hacks"},
+                {"id": "governance", "ok": True, "url": "https://snapshot.org/#/demo.eth"},
+                {"id": "crtsh", "ok": True, "url": "https://crt.sh/?q=%25.demo.fi"},
+            ],
+        }
+        i1 = convert_intel_to_i1(collector_intel)
+        self.assertEqual(len(i1["items"]), 14)
+        self.assertTrue(any(f["code"] == "STALE_AUDIT" for f in i1["operator_flags"]))
+        self.assertTrue(any(f["code"] == "ATTACK_HISTORY" for f in i1["operator_flags"]))
+        with tempfile.TemporaryDirectory() as tmp:
+            case = _write_minimal_case(Path(tmp), _load_cetus_b1(), i1=i1)
+            errs, _ = code.validate(str(case), quiet=True)
+            self.assertEqual(errs, [])
+
+    def test_to_c2_and_to_onchain_generate_structured_outputs(self):
+        audits = {
+            "reports": [
+                {"title": "V1 Audit", "firm": "Trail of Bits", "date": "2023-01-10", "type": "audit", "target_domain": "smart_contract", "url": "https://example.com/v1.pdf", "commit_candidates": []},
+                {"title": "Web Security", "firm": "Zellic", "date": "2025-08-01", "type": "external_web_audit", "target_domain": "web_app", "url": "https://example.com/web.pdf", "commit_candidates": []},
+            ]
+        }
+        c2, gaps = convert_audits_to_c2(audits, p2_sources={"sources": [{"id": "S01", "local_path": "cache"}]})
+        self.assertEqual(len(c2["reports"]), 1)
+        self.assertEqual(c2["reports"][0]["id"], "AR01")
+        self.assertEqual(len(gaps), 1)
+        self.assertEqual(gaps[0]["step"], "C2")
+
+        p1 = {"deployments": [{"id": "I01", "actual_code": "0x1111111111111111111111111111111111111111", "status": "confirmed"}]}
+        p3 = {"businesses": [{"id": "BZ01", "name": "Lending", "user_entries": ["Pool::supply"]}], "modules": [{"id": "M01", "is_external": False}]}
+        raw_sum = {
+            "chain_id": "evm:1",
+            "snapshot": {"block_number": 26482961, "block_hash": "0xabc", "time_utc": "2026-11-24T05:36:23Z"},
+            "safes": [{"address": "0x2222222222222222222222222222222222222222", "threshold": 4, "owners": ["0x3333333333333333333333333333333333333333"], "raw_file": "证据/raw/safe-0x2222.json"}],
+            "proxies": [],
+        }
+        o1, o2, o3 = convert_onchain_raw(raw_sum, p1_baseline=p1, p3_modules=p3)
+        self.assertEqual(o1["snapshots"][0]["block_or_checkpoint"], "26482961")
+        self.assertEqual(len(o2["targets"]), 1)
+        self.assertEqual(o3["readings"][0]["evidence"], "file:证据/raw/safe-0x2222.json")
+
+        # 验证 smart_contract_only 赏金不会被 to_b1 提升到 frontend
+        contract_bounty = {
+            "platform": "Frax Docs",
+            "title": "Frax Contract Bounty",
+            "url": "https://docs.frax.finance/smart-contracts/bug-bounty",
+            "active": True,
+            "scope_kind": "smart_contract_only",
+            "max_reward_usd": 10000000.0,
+            "in_scope_targets": ["https://github.com/FraxFinance/fraxlend"],
+            "out_of_scope": ["Frontend UI excluded"],
+            "covered_asset_ids": ["frontend"],
+            "covered_services": ["signing"],
+            "verified_date": "2026-12-02",
+            "evidence": ["https://docs.frax.finance/smart-contracts/bug-bounty"],
+        }
+        base = _load_cetus_b1()
+        merged = build_b1_operation(base_b1=base, bounties=[contract_bounty])
+        self.assertEqual(operation.score_operation(merged)["final"], operation.score_operation(base)["final"])
+
+    def test_hackenproof_chrome_filtered_and_github_tree_html_parsed(self):
+        sc_html = """
+        <html><head><title>Cetus Smart Contracts: Program Info | HackenProof</title></head>
+        <body>
+          <header><a href="https://www.forbes.com/sites/press/">Forbes</a></header>
+          <section>In scope Target Type Severity https://github.com/hackenproof-public/cetus-contract-bounty Smart Contract Critical
+          Focus Area OUT OF SCOPE VULNERABILITIES: Smart Contracts Theoretical bugs</section>
+          <footer><a href="https://www.facebook.com/hackenproof">FB</a></footer>
+        </body></html>
+        """
+        sc = parse_bounty_document("HackenProof", "https://hackenproof.com/programs/cetus-smart-contracts", sc_html, verified_date="2026-12-02")
+        self.assertEqual(sc["scope_kind"], "smart_contract_only")
+        self.assertEqual(sc["covered_asset_ids"], [])
+        self.assertEqual(sc["in_scope_urls"], [])
+
+        web_html = """
+        <html><head><title>Cetus Web: Program Info | HackenProof</title></head>
+        <body>
+          <header><a href="https://www.forbes.com/sites/press/">Forbes</a></header>
+          <section>In scope Target Type Severity https://app.cetus.zone Web Critical *.cetus.zone Web Medium
+          Focus Area IN SCOPE VULNERABILITIES: WEB, MOBILE XSS</section>
+          <footer><a href="https://www.facebook.com/hackenproof">FB</a></footer>
+        </body></html>
+        """
+        web = parse_bounty_document("HackenProof", "https://hackenproof.com/programs/cetus-web", web_html, verified_date="2026-12-02")
+        self.assertIn("frontend", web["covered_asset_ids"])
+        self.assertEqual(web["in_scope_urls"], ["https://app.cetus.zone"])
+        self.assertIn("*.cetus.zone", web["in_scope_domains"])
+
+        gh_html = """
+        <div>
+          <a href="/CetusProtocol/Audit/blob/main/OtterSec_Cetus_CLMM_2023-05-01.pdf">pdf</a>
+          <a href="/OtherOrg/Other/blob/main/ignore.pdf">ignore</a>
+        </div>
+        """
+        entries = parse_github_tree_html(gh_html, "CetusProtocol", "Audit", "main")
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0]["firm"], "OtterSec")
+        self.assertEqual(entries[0]["date"], "2023-05-01")
+
+    def test_dao_governance_principal_behind_timelock_scores_deterministically(self):
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "工作流" / "scripts"))
+        import onchain
+
+        o4 = {
+            "principals": [
+                {"id": "PR05", "chain_id": "evm:1", "address": "0xdabad81af85554e9ae636395611c58f7ec1aaec5", "kind": "dao_governance", "threshold": 0, "members": [], "reading_ids": [], "delay_seconds": 0},
+                {"id": "PR01", "chain_id": "evm:1", "address": "0x5300a1a15135ea4dc7ad5a167152c01efc9b192a", "kind": "timelock", "threshold": 1, "members": [{"principal_id": "PR05", "weight": 1}], "reading_ids": [], "delay_seconds": 86400},
+            ],
+            "paths": [
+                {"id": "PA01", "business_ids": ["BZ01"], "consequence": "H1", "control_ids": ["K01"], "description": "DAO + 24h Timelock", "approver_ids": ["PR01"], "initiator_ids": [], "delay_seconds": 86400, "delay_public": "yes", "delay_bypass": "no", "exit_closable_in_delay": "no", "h1_rate_limited": "no", "h1_covers_all_assets": "yes", "h3_auto_expire": "na", "reading_ids": [], "evidence": []},
+            ],
+            "absent": [],
+        }
+        res = onchain.evaluate_paths(o4)
+        self.assertEqual(res[0]["keys"], 2)
+        self.assertEqual(res[0]["effective_delay_s"], 86400)
+        self.assertEqual(res[0]["score"], 85)
+
+
+if __name__ == "__main__":
+    unittest.main()

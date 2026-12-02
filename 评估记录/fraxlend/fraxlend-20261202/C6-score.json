@@ -1,0 +1,93 @@
+{
+  "rule_version": "code-security-v1.1 / skeleton-v1.2 / workflow-v1.0",
+  "assessment_id": "fraxlend-20261202",
+  "project": "Fraxlend",
+  "baseline_id": "B01",
+  "status": "已评分",
+  "blockers": [],
+  "tiers": [
+    {
+      "tier": 5,
+      "name": "核心",
+      "status": "适用",
+      "lines": 1385,
+      "covered": 323,
+      "covered_direct": 23,
+      "covered_carried": 300,
+      "uncovered_by_reason": {
+        "changed": 602,
+        "dependency-changed": 281,
+        "no-report": 179
+      },
+      "rate": 0.2332129963898917,
+      "full": 90.0,
+      "score": 20.989169675090253,
+      "score_exact": "5814/277"
+    },
+    {
+      "tier": 3,
+      "name": "重要",
+      "status": "不适用"
+    },
+    {
+      "tier": 1,
+      "name": "辅助",
+      "status": "不适用"
+    }
+  ],
+  "coverage_score": 20.989169675090253,
+  "coverage_score_exact": "5814/277",
+  "overall_score": 6,
+  "overall_items": [
+    {
+      "code": "A1",
+      "points": 1,
+      "fact": "Fraxlend 核心代码分别经 Code4rena（AR01）与 Trail of Bits（AR02）两家独立机构审查"
+    }
+  ],
+  "a4_failed_because": [
+    "核心档有未覆盖行的原因不是改动：['no-report']",
+    "CH-43b375a160 FraxlendPair.sol 第 111-116 行：新增了受审版本中没有的函数或结构体",
+    "CH-74b3367f15 FraxlendPair.sol 第 125-141 行：新增了受审版本中没有的函数或结构体",
+    "CH-d007db1e1b FraxlendPair.sol 第 160-440 行：单处改动超过 20 行",
+    "CH-d007db1e1b FraxlendPair.sol 第 160-440 行：新增了受审版本中没有的函数或结构体",
+    "CH-3206efd0e5 FraxlendPair.sol 第 525-528 行：新增了受审版本中没有的函数或结构体",
+    "CH-f9946c50d9 FraxlendPair.sol 第 533-536 行：新增了受审版本中没有的函数或结构体",
+    "CH-8800e971ec FraxlendPair.sol 第 541-630 行：单处改动超过 20 行",
+    "CH-8800e971ec FraxlendPair.sol 第 541-630 行：新增了受审版本中没有的函数或结构体",
+    "CH-5d991bc651 FraxlendPair.sol 第 637-639 行：新增了受审版本中没有的函数或结构体",
+    "CH-ab00f2af0a FraxlendPairCore.sol 第 48-52 行：新增了受审版本中没有的函数或结构体",
+    "CH-f20214dc63 FraxlendPairCore.sol 第 196-209 行：新增了受审版本中没有的函数或结构体",
+    "CH-4e3acfe8c3 FraxlendPairCore.sol 第 291-404 行：单处改动超过 20 行",
+    "CH-4e3acfe8c3 FraxlendPairCore.sol 第 291-404 行：新增了受审版本中没有的函数或结构体",
+    "CH-997cdb7600 FraxlendPairCore.sol 第 467-483 行：新增了受审版本中没有的函数或结构体",
+    "CH-75f24a6809 FraxlendPairCore.sol 第 537-545 行：新增了受审版本中没有的函数或结构体",
+    "CH-7ec5d1b7ed FraxlendPairCore.sol 第 559-570 行：新增了受审版本中没有的函数或结构体",
+    "CH-9459010172 FraxlendPairCore.sol 第 588-594 行：新增了受审版本中没有的函数或结构体",
+    "CH-1914c5179d FraxlendPairCore.sol 第 618-624 行：新增了受审版本中没有的函数或结构体",
+    "CH-f3d753428a FraxlendPairCore.sol 第 666-669 行：新增了受审版本中没有的函数或结构体",
+    "CH-851e7c6937 FraxlendPairCore.sol 第 702-705 行：新增了受审版本中没有的函数或结构体",
+    "CH-7ff6cac44f FraxlendPair.sol 第 196-440 行：单处改动超过 20 行",
+    "CH-7ff6cac44f FraxlendPair.sol 第 196-440 行：新增了受审版本中没有的函数或结构体",
+    "CH-f8bd5e8820 FraxlendPair.sol 第 525-528 行：新增了受审版本中没有的函数或结构体",
+    "CH-a821ab8f49 FraxlendPair.sol 第 533-536 行：新增了受审版本中没有的函数或结构体",
+    "CH-9811394c35 FraxlendPair.sol 第 541-630 行：单处改动超过 20 行",
+    "CH-9811394c35 FraxlendPair.sol 第 541-630 行：新增了受审版本中没有的函数或结构体",
+    "CH-d79cb2f69e FraxlendPair.sol 第 637-639 行：新增了受审版本中没有的函数或结构体",
+    "CH-b99cbef885 FraxlendPairCore.sol 第 48-52 行：新增了受审版本中没有的函数或结构体",
+    "CH-c34e58c2f4 FraxlendPairCore.sol 第 196-209 行：新增了受审版本中没有的函数或结构体",
+    "CH-9a178b97e2 FraxlendPairCore.sol 第 291-404 行：单处改动超过 20 行",
+    "CH-9a178b97e2 FraxlendPairCore.sol 第 291-404 行：新增了受审版本中没有的函数或结构体",
+    "CH-b5f71b331b FraxlendPairCore.sol 第 467-483 行：新增了受审版本中没有的函数或结构体",
+    "CH-9b6c8f87c8 FraxlendPairCore.sol 第 559-570 行：新增了受审版本中没有的函数或结构体",
+    "CH-d47cb2a22b FraxlendPairCore.sol 第 586-609 行：新增了受审版本中没有的函数或结构体",
+    "CH-c38f03d49e FraxlendPairCore.sol 第 666-669 行：新增了受审版本中没有的函数或结构体",
+    "CH-b6e0369f8b FraxlendPairCore.sol 第 697-732 行：新增了受审版本中没有的函数或结构体"
+  ],
+  "b1_observations": [],
+  "cap": 100,
+  "capping_findings": [],
+  "applicability_unknown_findings": [],
+  "final_score": 26.989169675090253,
+  "final_score_exact": "7476/277"
+}

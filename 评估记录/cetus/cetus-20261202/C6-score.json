@@ -1,0 +1,75 @@
+{
+  "rule_version": "code-security-v1.1 / skeleton-v1.2 / workflow-v1.0",
+  "assessment_id": "cetus-20261202",
+  "project": "Cetus Protocol",
+  "baseline_id": "B01",
+  "status": "已评分",
+  "blockers": [],
+  "tiers": [
+    {
+      "tier": 5,
+      "name": "核心",
+      "status": "适用",
+      "lines": 5866,
+      "covered": 5866,
+      "covered_direct": 5866,
+      "covered_carried": 0,
+      "uncovered_by_reason": {},
+      "rate": 1.0,
+      "full": 75.0,
+      "score": 75.0,
+      "score_exact": "75"
+    },
+    {
+      "tier": 3,
+      "name": "重要",
+      "status": "不适用"
+    },
+    {
+      "tier": 1,
+      "name": "辅助",
+      "status": "适用",
+      "lines": 868,
+      "covered": 868,
+      "covered_direct": 868,
+      "covered_carried": 0,
+      "uncovered_by_reason": {},
+      "rate": 1.0,
+      "full": 15.0,
+      "score": 15.0,
+      "score_exact": "15"
+    }
+  ],
+  "coverage_score": 90.0,
+  "coverage_score_exact": "90",
+  "overall_score": 10,
+  "overall_items": [
+    {
+      "code": "A1",
+      "points": 1,
+      "fact": "CLMM 核心合约分别经过 CertiK（AR01）、MoveBit（AR02）与 Asymptotic（AR03）多家独立机构审计"
+    },
+    {
+      "code": "A2",
+      "points": 1,
+      "fact": "v15 版本升级经过 MoveBit 针对 PR#61 config.move 的增量审计（AR02）与 CertiK 复核（AR01）"
+    },
+    {
+      "code": "A3",
+      "points": 1,
+      "fact": "Asymptotic 完成 CLMM v14 升级不变量与算术/中止边界形式化验证（AR04）"
+    },
+    {
+      "code": "A4",
+      "points": 2,
+      "fact": "核心档未覆盖的行全部来自审计后的小改动（脚本判定）"
+    }
+  ],
+  "a4_failed_because": [],
+  "b1_observations": [],
+  "cap": 100,
+  "capping_findings": [],
+  "applicability_unknown_findings": [],
+  "final_score": 100.0,
+  "final_score_exact": "100"
+}

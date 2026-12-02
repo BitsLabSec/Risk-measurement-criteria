@@ -1,0 +1,380 @@
+{
+  "checks": [
+    {
+      "id": "CK023",
+      "business_id": "BZ01",
+      "market_id": "ALL",
+      "check_id": "L-F1.1",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD011",
+        "RD009",
+        "RD010"
+      ],
+      "reason": "孤立借贷对无固定到期负债；Top-5 实测空闲现金 + 未偿借款严格等于 totalAsset 账面权益（如 #58: 890,311 + 3,745,084 = 4,635,395）",
+      "evidence": [
+        "file:证据/raw/fraxlend-top5-and-gov.json"
+      ]
+    },
+    {
+      "id": "CK024",
+      "business_id": "BZ01",
+      "market_id": "ALL",
+      "check_id": "L-F1.2",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "协议未对外承诺固定最低空闲现金比",
+      "evidence": [
+        "https://docs.frax.finance/smart-contracts/bug-bounty"
+      ]
+    },
+    {
+      "id": "CK025",
+      "business_id": "BZ01",
+      "market_id": "ALL",
+      "check_id": "L-F2.1",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "FraxlendPair 直接托管出借资产与抵押品，无外部策略生息再质押路径",
+      "evidence": [
+        "FraxlendPairCore.sol:1-120"
+      ]
+    },
+    {
+      "id": "CK026",
+      "business_id": "BZ01",
+      "market_id": "ALL",
+      "check_id": "L-D1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD012",
+        "RD018"
+      ],
+      "reason": "DualOracle / Chainlink 主喂价均在心跳间隔内正常返回估值",
+      "evidence": [
+        "file:证据/raw/fraxlend-extra-verified.json"
+      ]
+    },
+    {
+      "id": "CK027",
+      "business_id": "BZ01",
+      "market_id": "ALL",
+      "check_id": "L-D2.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "V3 DualOracle 强制比较 lowExchangeRate/highExchangeRate 并内置 maximumOracleDelay=86700s 及偏差告警，不接受静默归零",
+      "evidence": [
+        "file:证据/raw/fraxlend-extra-rates-oracles.json"
+      ]
+    },
+    {
+      "id": "CK028",
+      "business_id": "BZ01",
+      "market_id": "ALL",
+      "check_id": "OR-1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "V3 DualOracle 组合 Chainlink/Redstone/Curve EMA/TWAP 双数据源并设上下偏差界（V1 使用 Chainlink ETH/BTC 喂价）",
+      "evidence": [
+        "file:证据/raw/fraxlend-top5-and-gov.json"
+      ]
+    },
+    {
+      "id": "CK029",
+      "business_id": "BZ01",
+      "market_id": "ALL",
+      "check_id": "OR-3",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "DualOracle 对 low/high 双价设定 maxOracleDeviation 保护及陈旧拒绝",
+      "evidence": [
+        "FraxlendPairCore.sol:310-370"
+      ]
+    },
+    {
+      "id": "CK030",
+      "business_id": "BZ01",
+      "market_id": "ALL",
+      "check_id": "OR-4",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "Chainlink<=0 或超时直接回退或触发坏数据标志",
+      "evidence": [
+        "FraxlendPairCore.sol:310-370"
+      ]
+    },
+    {
+      "id": "CK031",
+      "business_id": "BZ01",
+      "market_id": "MK01",
+      "check_id": "OR-2",
+      "inputs": [
+        {
+          "name": "oracle_type",
+          "reading_id": "无",
+          "constant": "push",
+          "divide_by": 1,
+          "note": "Chainlink 推送主源",
+          "group": "无"
+        },
+        {
+          "name": "max_age_s",
+          "reading_id": "RD012",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "实测时间戳差",
+          "group": "无"
+        },
+        {
+          "name": "heartbeat_s",
+          "reading_id": "无",
+          "constant": "3600",
+          "divide_by": 1,
+          "note": "Chainlink 喂价心跳",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD012"
+      ],
+      "reason": "sfrxETH / frxUSD（Pair #58）：ETH/USD Chainlink 0x5f4ec3df (age 984s / hb 3600s)，处于 2 × heartbeat 安全阈内",
+      "evidence": [
+        "file:证据/raw/fraxlend-extra-verified.json"
+      ]
+    },
+    {
+      "id": "CK032",
+      "business_id": "BZ01",
+      "market_id": "MK02",
+      "check_id": "OR-2",
+      "inputs": [
+        {
+          "name": "oracle_type",
+          "reading_id": "无",
+          "constant": "push",
+          "divide_by": 1,
+          "note": "Chainlink 推送主源",
+          "group": "无"
+        },
+        {
+          "name": "max_age_s",
+          "reading_id": "RD018",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "实测时间戳差",
+          "group": "无"
+        },
+        {
+          "name": "heartbeat_s",
+          "reading_id": "无",
+          "constant": "3600",
+          "divide_by": 1,
+          "note": "Chainlink 喂价心跳",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD018"
+      ],
+      "reason": "WBTC / FRAX（Pair #1 V1）：BTC/USD Chainlink 0xf4030086 (age 1440s / hb 3600s)，处于 2 × heartbeat 安全阈内",
+      "evidence": [
+        "file:证据/raw/fraxlend-extra-verified.json"
+      ]
+    },
+    {
+      "id": "CK033",
+      "business_id": "BZ01",
+      "market_id": "MK03",
+      "check_id": "OR-2",
+      "inputs": [
+        {
+          "name": "oracle_type",
+          "reading_id": "无",
+          "constant": "push",
+          "divide_by": 1,
+          "note": "Chainlink 推送主源",
+          "group": "无"
+        },
+        {
+          "name": "max_age_s",
+          "reading_id": "RD024",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "实测时间戳差",
+          "group": "无"
+        },
+        {
+          "name": "heartbeat_s",
+          "reading_id": "无",
+          "constant": "3600",
+          "divide_by": 1,
+          "note": "Chainlink 喂价心跳",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD024"
+      ],
+      "reason": "sfrxETH / FRAX（Pair #16）：ETH/USD Chainlink 0x5f4ec3df (age 984s / hb 3600s)，处于 2 × heartbeat 安全阈内",
+      "evidence": [
+        "file:证据/raw/fraxlend-extra-verified.json"
+      ]
+    },
+    {
+      "id": "CK034",
+      "business_id": "BZ01",
+      "market_id": "MK04",
+      "check_id": "OR-2",
+      "inputs": [
+        {
+          "name": "oracle_type",
+          "reading_id": "无",
+          "constant": "push",
+          "divide_by": 1,
+          "note": "Chainlink 推送主源",
+          "group": "无"
+        },
+        {
+          "name": "max_age_s",
+          "reading_id": "RD030",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "实测时间戳差",
+          "group": "无"
+        },
+        {
+          "name": "heartbeat_s",
+          "reading_id": "无",
+          "constant": "86400",
+          "divide_by": 1,
+          "note": "Chainlink 喂价心跳",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD030"
+      ],
+      "reason": "wFRAX / frxUSD（Pair #68）：FXS/USD Chainlink 0x6ebc52c8 (age 53460s / hb 86400s)，处于 2 × heartbeat 安全阈内",
+      "evidence": [
+        "file:证据/raw/fraxlend-extra-verified.json"
+      ]
+    },
+    {
+      "id": "CK035",
+      "business_id": "BZ01",
+      "market_id": "MK05",
+      "check_id": "OR-2",
+      "inputs": [
+        {
+          "name": "oracle_type",
+          "reading_id": "无",
+          "constant": "push",
+          "divide_by": 1,
+          "note": "Chainlink 推送主源",
+          "group": "无"
+        },
+        {
+          "name": "max_age_s",
+          "reading_id": "RD036",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "实测时间戳差",
+          "group": "无"
+        },
+        {
+          "name": "heartbeat_s",
+          "reading_id": "无",
+          "constant": "86400",
+          "divide_by": 1,
+          "note": "Chainlink 喂价心跳",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD036"
+      ],
+      "reason": "sUSDe / frxUSD（Pair #59）：sUSDe/USD Chainlink 0xff3bc18ccbd5999ce63e788a1c250a88626ad099 (age 37668s / hb 86400s)，处于 2 × heartbeat 安全阈内",
+      "evidence": [
+        "file:证据/raw/fraxlend-extra-verified.json"
+      ]
+    }
+  ]
+}

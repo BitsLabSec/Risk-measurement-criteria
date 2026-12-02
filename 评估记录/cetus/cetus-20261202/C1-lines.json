@@ -1,0 +1,24 @@
+{
+  "rule_version": "code-security-v1.1 / skeleton-v1.2 / workflow-v1.0",
+  "suspicious_tier1_lines": [
+    {
+      "source_id": "S01",
+      "file": "sources/factory.move",
+      "ranges": [
+        [
+          966,
+          967
+        ]
+      ]
+    }
+  ],
+  "total_effective_lines": 6734,
+  "lines_by_tier": {
+    "5": 5866,
+    "3": 0,
+    "1": 868
+  },
+  "unassigned_lines": 0,
+  "unassigned_detail": [],
+  "ranges_outside_scope": []
+}

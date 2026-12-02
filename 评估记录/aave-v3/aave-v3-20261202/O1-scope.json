@@ -1,0 +1,149 @@
+{
+  "snapshots": [
+    {
+      "chain_id": "evm:1",
+      "block_or_checkpoint": "26542551",
+      "block_hash_or_digest": "0xa004f11814d8361115fc472ebf4325e3a3ec6cf0696ddcb14ec73aa946367f6a",
+      "time_utc": "2026-12-02T12:51:35Z",
+      "evidence": "file:证据/raw/snapshot.json"
+    }
+  ],
+  "baseline_check": [
+    {
+      "deployment_id": "I01",
+      "unchanged": "yes",
+      "evidence": "file:证据/raw/core-addresses-and-proxies.json"
+    },
+    {
+      "deployment_id": "I02",
+      "unchanged": "yes",
+      "evidence": "file:证据/raw/core-addresses-and-proxies.json"
+    },
+    {
+      "deployment_id": "I03",
+      "unchanged": "yes",
+      "evidence": "file:证据/raw/core-addresses-and-proxies.json"
+    },
+    {
+      "deployment_id": "I04",
+      "unchanged": "yes",
+      "evidence": "file:证据/raw/core-addresses-and-proxies.json"
+    },
+    {
+      "deployment_id": "I05",
+      "unchanged": "yes",
+      "evidence": "file:证据/raw/core-addresses-and-proxies.json"
+    },
+    {
+      "deployment_id": "I06",
+      "unchanged": "yes",
+      "evidence": "file:证据/raw/core-addresses-and-proxies.json"
+    },
+    {
+      "deployment_id": "I07",
+      "unchanged": "yes",
+      "evidence": "file:证据/raw/core-addresses-and-proxies.json"
+    }
+  ],
+  "businesses": [
+    {
+      "business_id": "BZ01",
+      "necessary_ops": [
+        {
+          "op": "还款",
+          "entry": "Pool::repay"
+        },
+        {
+          "op": "提款",
+          "entry": "Pool::withdraw"
+        },
+        {
+          "op": "清算",
+          "entry": "Pool::liquidationCall"
+        }
+      ],
+      "markets": [
+        {
+          "id": "MK01",
+          "name": "WETH（核心储备）",
+          "object": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "key": "WETH",
+          "discovered_by": "onchain_registry",
+          "discovery_evidence": "file:证据/raw/reserves-and-oracles.json"
+        },
+        {
+          "id": "MK02",
+          "name": "wstETH（LST 抵押储备）",
+          "object": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+          "key": "wstETH",
+          "discovered_by": "onchain_registry",
+          "discovery_evidence": "file:证据/raw/reserves-and-oracles.json"
+        },
+        {
+          "id": "MK03",
+          "name": "WBTC（包装 BTC 储备）",
+          "object": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+          "key": "WBTC",
+          "discovered_by": "onchain_registry",
+          "discovery_evidence": "file:证据/raw/reserves-and-oracles.json"
+        },
+        {
+          "id": "MK04",
+          "name": "USDC（主要稳定币储备）",
+          "object": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "key": "USDC",
+          "discovered_by": "onchain_registry",
+          "discovery_evidence": "file:证据/raw/reserves-and-oracles.json"
+        },
+        {
+          "id": "MK05",
+          "name": "USDT（主要稳定币储备）",
+          "object": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "key": "USDT",
+          "discovered_by": "onchain_registry",
+          "discovery_evidence": "file:证据/raw/reserves-and-oracles.json"
+        }
+      ]
+    }
+  ],
+  "module_objects": [
+    {
+      "module_id": "M01",
+      "chain_id": "evm:1",
+      "object": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+      "object_kind": "global_config",
+      "evidence": "file:证据/raw/core-addresses-and-proxies.json"
+    },
+    {
+      "module_id": "M04",
+      "chain_id": "evm:1",
+      "object": "0x64b761d848206f447fe2dd461b0c635ec39ebb27",
+      "object_kind": "global_config",
+      "evidence": "file:证据/raw/core-addresses-and-proxies.json"
+    },
+    {
+      "module_id": "M25",
+      "chain_id": "evm:1",
+      "object": "0xc2aacf6553d20d1e9d78e365aaba8032af9c85b0",
+      "object_kind": "global_config",
+      "evidence": "file:证据/raw/core-addresses-and-proxies.json"
+    },
+    {
+      "module_id": "M26",
+      "chain_id": "evm:1",
+      "object": "0x2f39d218133afab8f2b819b1066c7e434ad94e9e",
+      "object_kind": "registry",
+      "evidence": "file:证据/raw/core-addresses-and-proxies.json"
+    },
+    {
+      "module_id": "M27",
+      "chain_id": "evm:1",
+      "object": "0x54586be62e3c3580375ae3723c145253060ca0c2",
+      "object_kind": "global_config",
+      "evidence": "file:证据/raw/core-addresses-and-proxies.json"
+    }
+  ],
+  "out_of_scope": [
+    "其余 63 个长尾与隔离稳定币/RWA 储备（总计 68 个储备中已覆盖 Top-5 核心高 TVL 池）"
+  ]
+}

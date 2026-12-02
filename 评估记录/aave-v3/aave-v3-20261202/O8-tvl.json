@@ -1,0 +1,86 @@
+{
+  "tvl_available": "yes",
+  "tvl_source": "onchain_balances",
+  "market_tvl_source": "onchain_balances",
+  "price_source": "AaveOracle 链上即时报价",
+  "tvl_time_utc": "2026-12-02T12:51:35Z",
+  "businesses": [
+    {
+      "business_id": "BZ01",
+      "tvl_usd": 14512944944.5,
+      "basis": "Ethereum 主网 Top-5 核心储备（WETH/wstETH/WBTC/USDC/USDT）aToken 总供给市值之和",
+      "reading_ids": [
+        "RD019",
+        "RD034",
+        "RD049",
+        "RD064",
+        "RD079"
+      ],
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    }
+  ],
+  "markets": [
+    {
+      "market_id": "MK01",
+      "tvl_usd": 3758287243.1,
+      "basis": "WETH aToken totalSupply ÷ 10^18 × AaveOracle USD 价（1680.99）",
+      "reading_ids": [
+        "RD019",
+        "RD021"
+      ],
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "market_id": "MK02",
+      "tvl_usd": 2097201583.89,
+      "basis": "wstETH aToken totalSupply ÷ 10^18 × AaveOracle USD 价（2102.37）",
+      "reading_ids": [
+        "RD034",
+        "RD036"
+      ],
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "market_id": "MK03",
+      "tvl_usd": 2234203849.58,
+      "basis": "WBTC aToken totalSupply ÷ 10^8 × AaveOracle USD 价（60093.40）",
+      "reading_ids": [
+        "RD049",
+        "RD051"
+      ],
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "market_id": "MK04",
+      "tvl_usd": 3655445679.2,
+      "basis": "USDC aToken totalSupply ÷ 10^6 × AaveOracle USD 价（1.00）",
+      "reading_ids": [
+        "RD064",
+        "RD066"
+      ],
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "market_id": "MK05",
+      "tvl_usd": 2767806588.73,
+      "basis": "USDT aToken totalSupply ÷ 10^6 × AaveOracle USD 价（1.00）",
+      "reading_ids": [
+        "RD079",
+        "RD081"
+      ],
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    }
+  ]
+}

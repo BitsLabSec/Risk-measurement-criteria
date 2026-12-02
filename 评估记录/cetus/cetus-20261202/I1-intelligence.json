@@ -1,0 +1,150 @@
+{
+  "items": [
+    {
+      "item_id": "I1",
+      "status": "conform",
+      "reason": "Official homepage verified with docs, app, and CetusProtocol GitHub org.",
+      "evidence": [
+        "https://www.cetus.zone/",
+        "https://cetus-1.gitbook.io/cetus-docs/overview/contact",
+        "https://github.com/CetusProtocol"
+      ]
+    },
+    {
+      "item_id": "I2",
+      "status": "conform",
+      "reason": "@CetusProtocol cross-linked from website and official docs.",
+      "evidence": [
+        "https://x.com/CetusProtocol",
+        "https://cetus-1.gitbook.io/cetus-docs/overview/contact",
+        "https://www.cetus.zone/"
+      ]
+    },
+    {
+      "item_id": "I3",
+      "status": "conform",
+      "reason": "Official Discord and developer Telegram confirmed.",
+      "evidence": [
+        "https://discord.gg/cetusprotocol",
+        "https://cetus-1.gitbook.io/cetus-docs/overview/contact",
+        "https://t.me/CetusDevNews",
+        "https://github.com/CetusProtocol/cetus-skills/blob/main/skills/cetus-clmm/SKILL.md"
+      ]
+    },
+    {
+      "item_id": "S1",
+      "status": "conform",
+      "reason": "Official audit archive includes Oct 2026 CLMM & DLMM audits within 540-day window.",
+      "evidence": [
+        "https://github.com/CetusProtocol/Audit/tree/e6cde26e7505281af6c7a3167fc4b18c54b85f6c",
+        "https://github.com/CetusProtocol/Audit/blob/e6cde26e7505281af6c7a3167fc4b18c54b85f6c/01-clmm/README.md",
+        "https://github.com/CetusProtocol/Audit/blob/e6cde26e7505281af6c7a3167fc4b18c54b85f6c/02-dlmm/README.md"
+      ]
+    },
+    {
+      "item_id": "S2",
+      "status": "conform",
+      "reason": "Active HackenProof contract and web bug bounty pages.",
+      "evidence": [
+        "https://hackenproof.com/programs/cetus-smart-contracts",
+        "https://hackenproof.com/programs/cetus-web"
+      ]
+    },
+    {
+      "item_id": "S3",
+      "status": "conform",
+      "reason": "Public incident index lookup completed; May 2025 CLMM incident and Sui Foundation recovery documented.",
+      "evidence": [
+        "https://defillama.com/protocol/cetus-clmm",
+        "https://cetusprotocol.notion.site/Cetus-Incident-Report-May-22-2025-Attack-Disclosure-1ff1dbf3ac8680d7a98de6158597d416",
+        "https://www.sui.io/blog/cetus-incident-response-onchain-community-vote"
+      ]
+    },
+    {
+      "item_id": "S4",
+      "status": "conform",
+      "reason": "Cetus Technology Limited and co-founder Henry Du publicly corroborated.",
+      "evidence": [
+        "https://www.cetus.zone/terms",
+        "https://www.coinbase.com/developer-platform/discover/customer-stories/cetus",
+        "https://okxventures.medium.com/okx-ventures-announces-investment-in-cetus-protocol-71c3911863a3"
+      ]
+    },
+    {
+      "item_id": "S5",
+      "status": "conform",
+      "reason": "2023 seed round co-led by OKX Ventures and KuCoin Ventures corroborated.",
+      "evidence": [
+        "https://medium.com/@CetusProtocol/cetus-completed-its-seed-round-fundraising-with-okx-ventures-and-kucoin-ventures-as-lead-investors-5a751184dcc4",
+        "https://okxventures.medium.com/okx-ventures-announces-investment-in-cetus-protocol-71c3911863a3"
+      ]
+    },
+    {
+      "item_id": "M1",
+      "status": "conform",
+      "reason": "DefiLlama Cetus parent protocol Sui TVL $18,133,536.",
+      "evidence": [
+        "https://api.llama.fi/protocol/cetus",
+        "https://api.llama.fi/protocol/cetus-clmm"
+      ]
+    },
+    {
+      "item_id": "M2",
+      "status": "conform",
+      "reason": "CoinGecko CETUS $0.01651331 and MC $16,082,569 verified by Sui CoinType.",
+      "evidence": [
+        "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=cetus-protocol",
+        "https://cetus-1.gitbook.io/cetus-docs/tokenomics/cetus"
+      ]
+    },
+    {
+      "item_id": "M3",
+      "status": "conform",
+      "reason": "Cetus CETUS/SUI pool ~$579,862 liquidity verified.",
+      "evidence": [
+        "https://dexscreener.com/sui/0x2e041f3fd93646dcc877f783c1f2b7fa62d30271bdef1f21ef002cebf857bded",
+        "https://api.dexscreener.com/latest/dex/pairs/sui/0x2e041f3fd93646dcc877f783c1f2b7fa62d30271bdef1f21ef002cebf857bded",
+        "https://cetus-1.gitbook.io/cetus-docs/tokenomics/cetus"
+      ]
+    },
+    {
+      "item_id": "G1",
+      "status": "nonconform",
+      "reason": "xCETUS docs describe governance utility, but no verifiable proposal space was located on Snapshot or Tally.",
+      "evidence": [
+        "https://cetus-1.gitbook.io/cetus-docs/tokenomics/xcetus",
+        "https://hub.snapshot.org/graphql",
+        "https://www.tally.xyz/",
+        "https://www.sui.io/blog/cetus-incident-response-onchain-community-vote"
+      ]
+    },
+    {
+      "item_id": "A1",
+      "status": "conform",
+      "reason": "Website, app, Terminal, and API subdomains corroborated via certificate transparency.",
+      "evidence": [
+        "https://www.cetus.zone/",
+        "https://cetus-1.gitbook.io/cetus-developer-docs/developer/cetus-aggregator/getting-started.md",
+        "https://api.certspotter.com/v1/issuances?domain=cetus.zone&include_subdomains=true&expand=dns_names"
+      ]
+    },
+    {
+      "item_id": "A2",
+      "status": "conform",
+      "reason": "CetusProtocol GitHub org, CLMM source, DLMM interface, and Aggregator repos confirmed.",
+      "evidence": [
+        "https://github.com/CetusProtocol",
+        "https://github.com/CetusProtocol/cetus-contracts/tree/clmm-v15",
+        "https://cetus-1.gitbook.io/cetus-developer-docs/developer/via-dlmm-contract.md",
+        "https://github.com/CetusProtocol/aggregator/tree/ae5bc1e7fe710d96a60ca5dbcc2591966d29de9c",
+        "https://www.cetus.zone/"
+      ]
+    }
+  ],
+  "operator_flags": [
+    {
+      "code": "ATTACK_HISTORY",
+      "detail": "2025-05-22 Sui CLMM incident documented with Sui Foundation recovery."
+    }
+  ]
+}

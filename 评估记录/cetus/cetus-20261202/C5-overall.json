@@ -1,0 +1,25 @@
+{
+  "a1_multi_firm": "yes",
+  "a1_evidence": "CLMM 核心合约分别经过 CertiK（AR01）、MoveBit（AR02）与 Asymptotic（AR03）多家独立机构审计",
+  "a1_report_ids": [
+    "AR01",
+    "AR02",
+    "AR03"
+  ],
+  "a2_incremental_review": "yes",
+  "a2_evidence": "v15 版本升级经过 MoveBit 针对 PR#61 config.move 的增量审计（AR02）与 CertiK 复核（AR01）",
+  "a2_report_ids": [
+    "AR02",
+    "AR01"
+  ],
+  "a3_formal_verification": "yes",
+  "a3_evidence": "Asymptotic 完成 CLMM v14 升级不变量与算术/中止边界形式化验证（AR04）",
+  "a3_report_ids": [
+    "AR04"
+  ],
+  "b1_observations": [],
+  "b1_human_decision": "not_applicable",
+  "b1_human_reviewer": "无",
+  "b3_unaudited_cross_module": "no",
+  "b3_evidence": "无"
+}

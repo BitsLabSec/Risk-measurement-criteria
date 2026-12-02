@@ -1,0 +1,28 @@
+{
+  "a1_multi_firm": "yes",
+  "a1_evidence": "Aave V3.7 与核心组件经 MixBytes（AR01）、Pashov（AR02）、Certora（AR03）、Blackthorn（AR04）与 Sherlock（AR05）等多家独立机构审计与复核",
+  "a1_report_ids": [
+    "AR01",
+    "AR02",
+    "AR03",
+    "AR04",
+    "AR05"
+  ],
+  "a2_incremental_review": "yes",
+  "a2_evidence": "v3.7 升级变更经过 MixBytes、Pashov、Certora 等联合增量审计（AR01–AR03）",
+  "a2_report_ids": [
+    "AR01",
+    "AR02",
+    "AR03"
+  ],
+  "a3_formal_verification": "yes",
+  "a3_evidence": "Certora 完成 Aave V3.7（2026-03）及此前形式化验证报告（AR03）",
+  "a3_report_ids": [
+    "AR03"
+  ],
+  "b1_observations": [],
+  "b1_human_decision": "not_applicable",
+  "b1_human_reviewer": "无",
+  "b3_unaudited_cross_module": "no",
+  "b3_evidence": "无"
+}

@@ -1,0 +1,3929 @@
+{
+  "changes": [
+    {
+      "change_id": "CH-f78ea27222",
+      "report_id": "AR01",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "2-2",
+      "production_lines": "2-2",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- pragma solidity ^0.8.15; / + pragma solidity ^0.8.18;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅编译器 pragma 版本声明从 0.8.15/0.8.16 调整至 0.8.16/0.8.18，未改变运行时逻辑"
+    },
+    {
+      "change_id": "CH-951b357cf5",
+      "report_id": "AR01",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "31-31",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- import \"@chainlink/contracts/src/v0.8/interfaces/AggregatorV3Interface.sol\";",
+      "semantic_change": "yes",
+      "identifiers": [
+        "chainlink",
+        "contracts",
+        "src",
+        "interfaces",
+        "AggregatorV3Interface",
+        "sol"
+      ],
+      "reason": "Fraxlend V1 到 V3 依赖模块重组：移除 Chainlink 直连与白名单接口，引入 FraxlendPairAccessControl 与 IDualOracle"
+    },
+    {
+      "change_id": "CH-4f58f66141",
+      "report_id": "AR01",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "35-38",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- import \"./libraries/SafeERC20.sol\"; / - import \"./interfaces/IERC4626.sol\"; / - import \"./interfaces/IFraxlendWhitelist.sol\"; / - import \"./interfaces/IRateCalculator.sol\";",
+      "semantic_change": "yes",
+      "identifiers": [
+        "libraries",
+        "SafeERC20",
+        "sol",
+        "interfaces",
+        "IERC4626",
+        "IFraxlendWhitelist"
+      ],
+      "reason": "Fraxlend V1 到 V3 依赖模块重组：移除 Chainlink 直连与白名单接口，引入 FraxlendPairAccessControl 与 IDualOracle"
+    },
+    {
+      "change_id": "CH-49b3c42f9c",
+      "report_id": "AR01",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "41-41",
+      "production_lines": "39-39",
+      "enclosing_symbol": "contract FraxlendPair",
+      "diff_preview": "- contract FraxlendPair is FraxlendPairCore { / + contract FraxlendPair is IERC20Metadata, FraxlendPairCore {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "FraxlendPair",
+        "FraxlendPairCore",
+        "IERC20Metadata"
+      ],
+      "reason": "Fraxlend V3 重构改动（contract FraxlendPair）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-2436bce8d8",
+      "report_id": "AR01",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "42-42",
+      "enclosing_symbol": "contract FraxlendPair",
+      "diff_preview": "+ using SafeCast for uint256;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "FraxlendPair",
+        "SafeCast"
+      ],
+      "reason": "Fraxlend V3 重构改动（contract FraxlendPair）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-2f7d35c118",
+      "report_id": "AR01",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "48-68",
+      "production_lines": "50-51",
+      "enclosing_symbol": "contract FraxlendPair",
+      "diff_preview": "- uint256 _maxLTV, / - uint256 _liquidationFee, / - uint256 _maturityDate, / - uint256 _penaltyRate, / + bytes memory _customConfigData / + ) FraxlendPairCore(_configData, _immutables, _customConfigData) {}",
+      "semantic_change": "yes",
+      "identifiers": [
+        "FraxlendPair",
+        "_maxLTV",
+        "_liquidationFee",
+        "_maturityDate",
+        "_penaltyRate",
+        "_customConfigData"
+      ],
+      "reason": "Fraxlend V3 重构改动（contract FraxlendPair）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-52fc4c58ff",
+      "report_id": "AR01",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "81-81",
+      "production_lines": "62-62",
+      "enclosing_symbol": "function symbol",
+      "diff_preview": "- return string(abi.encodePacked(\"FraxlendV1 - \", collateralContract.safeSymbol(), \"/\", assetContract.safeSymbol())); / + return symbolOfContract;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "symbol",
+        "abi",
+        "encodePacked",
+        "FraxlendV1",
+        "collateralContract",
+        "safeSymbol"
+      ],
+      "reason": "Fraxlend V3 重构改动（function symbol）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-453e1338b9",
+      "report_id": "AR01",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "84-85",
+      "production_lines": "65-66",
+      "enclosing_symbol": "function decimals",
+      "diff_preview": "- function decimals() public pure override(ERC20, IERC20Metadata) returns (uint8) { / - return 18; / + function decimals() public view override(ERC20, IERC20Metadata) returns (uint8) { / + return decimalsOfContract;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "decimals",
+        "ERC20",
+        "IERC20Metadata",
+        "decimalsOfContract"
+      ],
+      "reason": "Fraxlend V3 重构改动（function decimals）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-9bd499644b",
+      "report_id": "AR01",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "98-149",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function asset",
+      "diff_preview": "- } / - function totalAssets() public view virtual returns (uint256) { / - return totalAsset.amount; / - }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "asset",
+        "totalAssets",
+        "totalAsset",
+        "amount"
+      ],
+      "reason": "Fraxlend V3 重构改动（function asset）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-d348050dd6",
+      "report_id": "AR01",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "165-166",
+      "production_lines": "91-92",
+      "enclosing_symbol": "function getConstants",
+      "diff_preview": "- uint64 _DEFAULT_INT, / - uint16 _DEFAULT_PROTOCOL_FEE, / + uint256 _DEVIATION_PRECISION, / + uint256 _RATE_PRECISION,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "getConstants",
+        "_DEFAULT_INT",
+        "uint16",
+        "_DEFAULT_PROTOCOL_FEE",
+        "_DEVIATION_PRECISION",
+        "_RATE_PRECISION"
+      ],
+      "reason": "Fraxlend V3 重构改动（function getConstants）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-573163c011",
+      "report_id": "AR01",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "175-176",
+      "production_lines": "101-102",
+      "enclosing_symbol": "function getConstants",
+      "diff_preview": "- _DEFAULT_INT = DEFAULT_INT; / - _DEFAULT_PROTOCOL_FEE = DEFAULT_PROTOCOL_FEE; / + _DEVIATION_PRECISION = DEVIATION_PRECISION; / + _RATE_PRECISION = RATE_PRECISION;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "getConstants",
+        "_DEFAULT_INT",
+        "DEFAULT_INT",
+        "_DEFAULT_PROTOCOL_FEE",
+        "DEFAULT_PROTOCOL_FEE",
+        "_DEVIATION_PRECISION"
+      ],
+      "reason": "Fraxlend V3 重构改动（function getConstants）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-43b375a160",
+      "report_id": "AR01",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "183-184",
+      "production_lines": "111-116",
+      "enclosing_symbol": "function getUserSnapshot",
+      "diff_preview": "- function toBorrowShares(uint256 _amount, bool _roundUp) external view returns (uint256) { / - return totalBorrow.toShares(_amount, _roundUp); / + function getUserSnapshot( / + address _address / + ) external view returns (uint256 _userAssetShares, uint256 _userBorrowShares, uint256 _userCollateralBalance) { / + _userAssetShares = balanceOf(_address);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "getUserSnapshot",
+        "toBorrowShares",
+        "_amount",
+        "_roundUp",
+        "totalBorrow",
+        "toShares"
+      ],
+      "reason": "Fraxlend V3 重构改动（function getUserSnapshot）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-74b3367f15",
+      "report_id": "AR01",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "190-191",
+      "production_lines": "125-141",
+      "enclosing_symbol": "function getPairAccounting",
+      "diff_preview": "- function toBorrowAmount(uint256 _shares, bool _roundUp) external view returns (uint256) { / - return totalBorrow.toAmount(_shares, _roundUp); / + function getPairAccounting() / + external / + view / + returns (",
+      "semantic_change": "yes",
+      "identifiers": [
+        "getPairAccounting",
+        "toBorrowAmount",
+        "_shares",
+        "_roundUp",
+        "totalBorrow",
+        "toAmount"
+      ],
+      "reason": "Fraxlend V3 重构改动（function getPairAccounting）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-d2a0020a0e",
+      "report_id": "AR01",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "200-206",
+      "production_lines": "149-158",
+      "enclosing_symbol": "function toBorrowShares",
+      "diff_preview": "- event SetTimeLock(address _oldAddress, address _newAddress); / - function setTimeLock(address _newAddress) external onlyOwner { / - emit SetTimeLock(TIME_LOCK_ADDRESS, _newAddress); / - TIME_LOCK_ADDRESS = _newAddress; / + function toBorrowShares( / + uint256 _amount, / + bool _roundUp, / + bool _previewInterest",
+      "semantic_change": "yes",
+      "identifiers": [
+        "toBorrowShares",
+        "SetTimeLock",
+        "_oldAddress",
+        "_newAddress",
+        "setTimeLock",
+        "onlyOwner"
+      ],
+      "reason": "Fraxlend V3 重构改动（function toBorrowShares）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-d007db1e1b",
+      "report_id": "AR01",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "211-216",
+      "production_lines": "160-440",
+      "enclosing_symbol": "function toBorrowShares",
+      "diff_preview": "- event ChangeFee(uint32 _newFee); / - function changeFee(uint32 _newFee) external whenNotPaused { / - if (msg.sender != TIME_LOCK_ADDRESS) revert OnlyTimeLock(); / + } / + function toBorrowAmount( / + uint256 _shares, / + bool _roundUp,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "toBorrowShares",
+        "ChangeFee",
+        "_newFee",
+        "changeFee",
+        "whenNotPaused",
+        "TIME_LOCK_ADDRESS"
+      ],
+      "reason": "Fraxlend V3 重构改动（function toBorrowShares）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-80848c0bd4",
+      "report_id": "AR01",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "444-444",
+      "enclosing_symbol": "function changeFee",
+      "diff_preview": "+ _addInterest();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "changeFee",
+        "_addInterest"
+      ],
+      "reason": "Fraxlend V3 重构改动（function changeFee）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-5834bb1d7d",
+      "report_id": "AR01",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "228-228",
+      "production_lines": "453-453",
+      "enclosing_symbol": "event WithdrawFees",
+      "diff_preview": "- event WithdrawFees(uint128 _shares, address _recipient, uint256 _amountToTransfer); / + event WithdrawFees(uint128 shares, address recipient, uint256 amountToTransfer, uint256 collateralAmount);",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅事件声明参数名或字段格式微调，不改变状态转换与资金路径逻辑"
+    },
+    {
+      "change_id": "CH-edd9b1372d",
+      "report_id": "AR01",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "460-460",
+      "enclosing_symbol": "function withdrawFees",
+      "diff_preview": "+ if (_recipient == address(0)) revert InvalidReceiver();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdrawFees",
+        "_recipient",
+        "InvalidReceiver"
+      ],
+      "reason": "Fraxlend V3 重构改动（function withdrawFees）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-d0c81c77d6",
+      "report_id": "AR01",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "237-237",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function withdrawFees",
+      "diff_preview": "- VaultAccount memory _totalBorrow = totalBorrow;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdrawFees",
+        "VaultAccount",
+        "_totalBorrow",
+        "totalBorrow"
+      ],
+      "reason": "Fraxlend V3 重构改动（function withdrawFees）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-2447ea6616",
+      "report_id": "AR01",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "246-248",
+      "production_lines": "471-475",
+      "enclosing_symbol": "function withdrawFees",
+      "diff_preview": "- uint256 _assetsAvailable = _totalAssetAvailable(_totalAsset, _totalBorrow); / - if (_assetsAvailable < _amountToTransfer) { / - revert InsufficientAssetsInContract(_assetsAvailable, _amountToTransfer); / + _approve(address(this), msg.sender, _shares); / + _redeem(_totalAsset, _amountToTransfer.toUint128(), _shares, _recipient, address(this)); / + uint256 _collateralAmount = userCollateralBalance[address(this)]; / + _removeCollateral(_collateralAmount, _recipient, address(this));",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdrawFees",
+        "_assetsAvailable",
+        "_totalAssetAvailable",
+        "_totalAsset",
+        "_totalBorrow",
+        "_amountToTransfer"
+      ],
+      "reason": "Fraxlend V3 重构改动（function withdrawFees）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-45a748e936",
+      "report_id": "AR01",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "252-268",
+      "production_lines": "481-481",
+      "enclosing_symbol": "event SetSwapper",
+      "diff_preview": "- _totalAsset.amount -= uint128(_amountToTransfer); / - _totalAsset.shares -= _shares; / - _burn(address(this), _shares); / - totalAsset = _totalAsset; / + event SetSwapper(address swapper, bool approval);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "SetSwapper",
+        "_totalAsset",
+        "amount",
+        "_amountToTransfer",
+        "shares",
+        "_shares"
+      ],
+      "reason": "Fraxlend V3 重构改动（event SetSwapper）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-126c246b72",
+      "report_id": "AR01",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "282-293",
+      "production_lines": "497-506",
+      "enclosing_symbol": "function pause",
+      "diff_preview": "- event SetApprovedLender(address indexed _address, bool _approval); / - function setApprovedLenders(address[] calldata _lenders, bool _approval) external approvedLender(msg.sender) { / - for (uint256 i = 0; i < _lenders.length; i++) { / - if (_approval || _lenders[i] != msg.sender) { / + function pause() external { / + _requireProtocolOrOwner(); / + if (!isBorrowAccessControlRevoked) _setBorrowLimit(0); / + if (!isDepositAccessControlRevoked) _setDepositLimit(0);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "pause",
+        "SetApprovedLender",
+        "_address",
+        "_approval",
+        "setApprovedLenders",
+        "_lenders"
+      ],
+      "reason": "Fraxlend V3 用 FraxlendPairAccessControl 粒度化限额/开关/撤销机制替代 V1 整池 pause 与白名单"
+    },
+    {
+      "change_id": "CH-0e5596af64",
+      "report_id": "AR01",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "296-312",
+      "production_lines": "511-520",
+      "enclosing_symbol": "function unpause",
+      "diff_preview": "- } / - event SetApprovedBorrower(address indexed _address, bool _approval); / - function setApprovedBorrowers(address[] calldata _borrowers, bool _approval) external approvedBorrower { / - for (uint256 i = 0; i < _borrowers.length; i++) { / + function unpause() external { / + _requireTimelockOrOwner(); / + if (!isBorrowAccessControlRevoked) _setBorrowLimit(type(uint256).max); / + if (!isDepositAccessControlRevoked) _setDepositLimit(type(uint256).max);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "unpause",
+        "SetApprovedBorrower",
+        "_address",
+        "_approval",
+        "setApprovedBorrowers",
+        "_borrowers"
+      ],
+      "reason": "Fraxlend V3 用 FraxlendPairAccessControl 粒度化限额/开关/撤销机制替代 V1 整池 pause 与白名单"
+    },
+    {
+      "change_id": "CH-3206efd0e5",
+      "report_id": "AR01",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "525-528",
+      "enclosing_symbol": "function pauseBorrow",
+      "diff_preview": "+ function pauseBorrow() external { / + _requireProtocolOrOwner(); / + if (isBorrowAccessControlRevoked) revert AccessControlRevoked(); / + _setBorrowLimit(0);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "pauseBorrow",
+        "_requireProtocolOrOwner",
+        "isBorrowAccessControlRevoked",
+        "AccessControlRevoked",
+        "_setBorrowLimit"
+      ],
+      "reason": "Fraxlend V3 用 FraxlendPairAccessControl 粒度化限额/开关/撤销机制替代 V1 整池 pause 与白名单"
+    },
+    {
+      "change_id": "CH-f9946c50d9",
+      "report_id": "AR01",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "317-324",
+      "production_lines": "533-536",
+      "enclosing_symbol": "function setBorrowLimit",
+      "diff_preview": "- function pause() external { / - if ( / - msg.sender != CIRCUIT_BREAKER_ADDRESS && / - msg.sender != COMPTROLLER_ADDRESS && / + function setBorrowLimit(uint256 _limit) external { / + _requireTimelockOrOwner(); / + if (isBorrowAccessControlRevoked) revert AccessControlRevoked(); / + _setBorrowLimit(_limit);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "setBorrowLimit",
+        "pause",
+        "CIRCUIT_BREAKER_ADDRESS",
+        "COMPTROLLER_ADDRESS",
+        "_limit",
+        "_requireTimelockOrOwner"
+      ],
+      "reason": "Fraxlend V3 用 FraxlendPairAccessControl 粒度化限额/开关/撤销机制替代 V1 整池 pause 与白名单"
+    },
+    {
+      "change_id": "CH-8800e971ec",
+      "report_id": "AR01",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "541-630",
+      "enclosing_symbol": "function revokeBorrowLimitAccessControl",
+      "diff_preview": "+ function revokeBorrowLimitAccessControl(uint256 _borrowLimit) external { / + _requireTimelock(); / + _revokeBorrowAccessControl(_borrowLimit); / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "revokeBorrowLimitAccessControl",
+        "_borrowLimit",
+        "_requireTimelock",
+        "_revokeBorrowAccessControl"
+      ],
+      "reason": "Fraxlend V3 用 FraxlendPairAccessControl 粒度化限额/开关/撤销机制替代 V1 整池 pause 与白名单"
+    },
+    {
+      "change_id": "CH-c773a7f94b",
+      "report_id": "AR01",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "327-327",
+      "production_lines": "633-633",
+      "enclosing_symbol": "function pauseInterest",
+      "diff_preview": "- _pause(); / + _pauseInterest(_isPaused);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "pauseInterest",
+        "_pause",
+        "_pauseInterest",
+        "_isPaused"
+      ],
+      "reason": "Fraxlend V3 重构改动（function pauseInterest）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-5d991bc651",
+      "report_id": "AR01",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "330-336",
+      "production_lines": "637-639",
+      "enclosing_symbol": "function revokeInterestAccessControl",
+      "diff_preview": "- function unpause() external { / - if (msg.sender != COMPTROLLER_ADDRESS && msg.sender != owner()) { / - revert ProtocolOrOwnerOnly(); / - } / + function revokeInterestAccessControl() external { / + _requireTimelock(); / + _revokeInterestAccessControl();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "revokeInterestAccessControl",
+        "unpause",
+        "COMPTROLLER_ADDRESS",
+        "owner",
+        "ProtocolOrOwnerOnly",
+        "_requireTimelock"
+      ],
+      "reason": "Fraxlend V3 用 FraxlendPairAccessControl 粒度化限额/开关/撤销机制替代 V1 整池 pause 与白名单"
+    },
+    {
+      "change_id": "CH-763d4730fa",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "2-2",
+      "production_lines": "2-2",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- pragma solidity ^0.8.15; / + pragma solidity ^0.8.18;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅编译器 pragma 版本声明从 0.8.15/0.8.16 调整至 0.8.16/0.8.18，未改变运行时逻辑"
+    },
+    {
+      "change_id": "CH-9fa1196687",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "31-32",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- import \"@openzeppelin/contracts/security/Pausable.sol\"; / - import \"@openzeppelin/contracts/access/Ownable.sol\";",
+      "semantic_change": "yes",
+      "identifiers": [
+        "openzeppelin",
+        "contracts",
+        "security",
+        "Pausable",
+        "sol",
+        "access"
+      ],
+      "reason": "Fraxlend V1 到 V3 依赖模块重组：移除 Chainlink 直连与白名单接口，引入 FraxlendPairAccessControl 与 IDualOracle"
+    },
+    {
+      "change_id": "CH-e6a6b904e7",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "34-34",
+      "production_lines": "32-32",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- import \"@chainlink/contracts/src/v0.8/interfaces/AggregatorV3Interface.sol\"; / + import \"./FraxlendPairAccessControl.sol\";",
+      "semantic_change": "yes",
+      "identifiers": [
+        "chainlink",
+        "contracts",
+        "src",
+        "interfaces",
+        "AggregatorV3Interface",
+        "sol"
+      ],
+      "reason": "Fraxlend V3 用 FraxlendPairAccessControl 粒度化限额/开关/撤销机制替代 V1 整池 pause 与白名单"
+    },
+    {
+      "change_id": "CH-43425cde37",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "38-40",
+      "production_lines": "36-37",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- import \"./interfaces/IERC4626.sol\"; / - import \"./interfaces/IFraxlendWhitelist.sol\"; / - import \"./interfaces/IRateCalculator.sol\"; / + import \"./interfaces/IDualOracle.sol\"; / + import \"./interfaces/IRateCalculatorV2.sol\";",
+      "semantic_change": "yes",
+      "identifiers": [
+        "interfaces",
+        "IERC4626",
+        "sol",
+        "IFraxlendWhitelist",
+        "IRateCalculator",
+        "IDualOracle"
+      ],
+      "reason": "Fraxlend V3 迁移至 IDualOracle 双预言机高低价与最大偏差检查（isSolvent/borrow/removeCollateral 等引入偏差熔断）"
+    },
+    {
+      "change_id": "CH-d4e48e85e9",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "46-46",
+      "production_lines": "43-43",
+      "enclosing_symbol": "contract FraxlendPairCore",
+      "diff_preview": "- abstract contract FraxlendPairCore is FraxlendPairConstants, IERC4626, ERC20, Ownable, Pausable, ReentrancyGuard { / + abstract contract FraxlendPairCore is FraxlendPairAccessControl, FraxlendPairConstants, ERC20, ReentrancyGuard {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "FraxlendPairCore",
+        "FraxlendPairConstants",
+        "IERC4626",
+        "ERC20",
+        "Ownable",
+        "Pausable"
+      ],
+      "reason": "Fraxlend V3 用 FraxlendPairAccessControl 粒度化限额/开关/撤销机制替代 V1 整池 pause 与白名单"
+    },
+    {
+      "change_id": "CH-ab00f2af0a",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "51-51",
+      "production_lines": "48-52",
+      "enclosing_symbol": "function version",
+      "diff_preview": "- string public version = \"1.0.0\"; / + function version() external pure returns (uint256 _major, uint256 _minor, uint256 _patch) { / + _major = 3; / + _minor = 0; / + _patch = 0;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "version",
+        "_major",
+        "_minor",
+        "_patch"
+      ],
+      "reason": "Fraxlend V3 重构改动（function version）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-d402e13c68",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "62-75",
+      "production_lines": "65-79",
+      "enclosing_symbol": "function version",
+      "diff_preview": "- address public immutable oracleMultiply; / - address public immutable oracleDivide; / - uint256 public immutable oracleNormalization; / - uint256 public immutable maxLTV; / + uint256 public maxLTV; / + uint256 public cleanLiquidationFee; / + uint256 public dirtyLiquidationFee; / + uint256 public protocolLiquidationFee;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "version",
+        "oracleMultiply",
+        "oracleDivide",
+        "oracleNormalization",
+        "maxLTV",
+        "cleanLiquidationFee"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-ae84cb4a4c",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "81-89",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function to",
+      "diff_preview": "- address public immutable DEPLOYER_ADDRESS; / - address public immutable CIRCUIT_BREAKER_ADDRESS; / - address public immutable COMPTROLLER_ADDRESS; / - address public TIME_LOCK_ADDRESS;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "DEPLOYER_ADDRESS",
+        "CIRCUIT_BREAKER_ADDRESS",
+        "COMPTROLLER_ADDRESS",
+        "TIME_LOCK_ADDRESS"
+      ],
+      "reason": "Fraxlend V3 重构改动（function to）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-63dddb6ffa",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "95-96",
+      "production_lines": "86-87",
+      "enclosing_symbol": "function version",
+      "diff_preview": "- uint256 public immutable maturityDate; / - uint256 public immutable penaltyRate; / + string internal symbolOfContract; / + uint8 internal immutable decimalsOfContract;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "version",
+        "maturityDate",
+        "penaltyRate",
+        "symbolOfContract",
+        "decimalsOfContract"
+      ],
+      "reason": "Fraxlend V3 重构改动（function version）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-30f96aca6b",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "106-107",
+      "production_lines": "97-98",
+      "enclosing_symbol": "struct CurrentRateInfo",
+      "diff_preview": "- uint64 lastBlock; / - uint64 feeToProtocolRate; // Fee amount 1e5 precision / + uint32 lastBlock; / + uint32 feeToProtocolRate; // Fee amount 1e5 precision",
+      "semantic_change": "yes",
+      "identifiers": [
+        "CurrentRateInfo",
+        "lastBlock",
+        "feeToProtocolRate",
+        "Fee",
+        "amount",
+        "precision"
+      ],
+      "reason": "Fraxlend V3 重构改动（struct CurrentRateInfo）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-00dd38f9de",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "101-101",
+      "enclosing_symbol": "struct CurrentRateInfo",
+      "diff_preview": "+ uint64 fullUtilizationRate;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "CurrentRateInfo",
+        "fullUtilizationRate"
+      ],
+      "reason": "Fraxlend V3 重构改动（struct CurrentRateInfo）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-2547460dfe",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "116-117",
+      "production_lines": "108-112",
+      "enclosing_symbol": "struct ExchangeRateInfo",
+      "diff_preview": "- uint32 lastTimestamp; / - uint224 exchangeRate; // collateral:asset ratio. i.e. how much collateral to buy 1e18 asset / + address oracle; / + uint32 maxOracleDeviation; // % of larger number, 1e5 precision / + uint184 lastTimestamp; / + uint256 lowExchangeRate;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "ExchangeRateInfo",
+        "lastTimestamp",
+        "uint224",
+        "exchangeRate",
+        "collateral",
+        "asset"
+      ],
+      "reason": "Fraxlend V3 迁移至 IDualOracle 双预言机高低价与最大偏差检查（isSolvent/borrow/removeCollateral 等引入偏差熔断）"
+    },
+    {
+      "change_id": "CH-0c74d0a51a",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "133-137",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "struct ExchangeRateInfo",
+      "diff_preview": "- bool public immutable borrowerWhitelistActive; / - mapping(address => bool) public approvedBorrowers; / - bool public immutable lenderWhitelistActive; / - mapping(address => bool) public approvedLenders;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "ExchangeRateInfo",
+        "borrowerWhitelistActive",
+        "mapping",
+        "approvedBorrowers",
+        "lenderWhitelistActive",
+        "approvedLenders"
+      ],
+      "reason": "Fraxlend V3 重构改动（struct ExchangeRateInfo）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-d2552198c1",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "154-176",
+      "production_lines": "139-140",
+      "enclosing_symbol": "function is",
+      "diff_preview": "- uint256 _maxLTV, / - uint256 _liquidationFee, / - uint256 _maturityDate, / - uint256 _penaltyRate, / + bytes memory _customConfigData / + ) FraxlendPairAccessControl(_immutables) ERC20(\"\", \"\") {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_maxLTV",
+        "_liquidationFee",
+        "_maturityDate",
+        "_penaltyRate",
+        "_customConfigData",
+        "FraxlendPairAccessControl"
+      ],
+      "reason": "Fraxlend V3 用 FraxlendPairAccessControl 粒度化限额/开关/撤销机制替代 V1 整池 pause 与白名单"
+    },
+    {
+      "change_id": "CH-aa25cb2470",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "182-184",
+      "production_lines": "145-146",
+      "enclosing_symbol": "function is",
+      "diff_preview": "- address _oracleMultiply, / - address _oracleDivide, / - uint256 _oracleNormalization, / + address _oracle, / + uint32 _maxOracleDeviation,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_oracleMultiply",
+        "_oracleDivide",
+        "_oracleNormalization",
+        "_oracle",
+        "_maxOracleDeviation"
+      ],
+      "reason": "Fraxlend V3 迁移至 IDualOracle 双预言机高低价与最大偏差检查（isSolvent/borrow/removeCollateral 等引入偏差熔断）"
+    },
+    {
+      "change_id": "CH-0a9a350300",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "187-187",
+      "production_lines": "148-155",
+      "enclosing_symbol": "function is",
+      "diff_preview": "- ) = abi.decode(_configData, (address, address, address, address, uint256, address, bytes)); / + uint64 _fullUtilizationRate, / + uint256 _maxLTV, / + uint256 _liquidationFee, / + uint256 _protocolLiquidationFee",
+      "semantic_change": "yes",
+      "identifiers": [
+        "abi",
+        "decode",
+        "_configData",
+        "_fullUtilizationRate",
+        "_maxLTV",
+        "_liquidationFee"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-9099a3c6e2",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "192-192",
+      "production_lines": "161-169",
+      "enclosing_symbol": "function is",
+      "diff_preview": "- currentRateInfo.feeToProtocolRate = DEFAULT_PROTOCOL_FEE; / + currentRateInfo.feeToProtocolRate = 0; / + currentRateInfo.fullUtilizationRate = _fullUtilizationRate; / + currentRateInfo.lastTimestamp = uint64(block.timestamp - 1); / + currentRateInfo.lastBlock = uint32(block.number - 1);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "currentRateInfo",
+        "feeToProtocolRate",
+        "DEFAULT_PROTOCOL_FEE",
+        "fullUtilizationRate",
+        "_fullUtilizationRate",
+        "lastTimestamp"
+      ],
+      "reason": "Fraxlend V3 重构改动（function is）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-4213973bd0",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "194-196",
+      "production_lines": "173-174",
+      "enclosing_symbol": "function is",
+      "diff_preview": "- dirtyLiquidationFee = (_liquidationFee * 9000) / LIQ_PRECISION; // 90% of clean fee / - if (_maxLTV >= LTV_PRECISION && !_isBorrowerWhitelistActive) revert BorrowerWhitelistRequired(); / + dirtyLiquidationFee = (_liquidationFee * 90_000) / LIQ_PRECISION; // 90% of clean fee / + protocolLiquidationFee = _protocolLiquidationFee;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "dirtyLiquidationFee",
+        "_liquidationFee",
+        "LIQ_PRECISION",
+        "clean",
+        "fee",
+        "_maxLTV"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-a73bac24b1",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "200-200",
+      "production_lines": "178-178",
+      "enclosing_symbol": "function is",
+      "diff_preview": "- swappers[FRAXSWAP_ROUTER_ADDRESS] = true; / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "swappers",
+        "FRAXSWAP_ROUTER_ADDRESS"
+      ],
+      "reason": "Fraxlend V3 重构改动（function is）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-d093c6be6a",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "204-278",
+      "production_lines": "181-189",
+      "enclosing_symbol": "function is",
+      "diff_preview": "- IFraxlendWhitelist _fraxlendWhitelist = IFraxlendWhitelist(FRAXLEND_WHITELIST_ADDRESS); / - if (_oracleMultiply != address(0) && !_fraxlendWhitelist.oracleContractWhitelist(_oracleMultiply)) { / - revert NotOnWhitelist(_oracleMultiply); / - } / + (string memory _nameOfContract, string memory _symbolOfContract, uint8 _decimalsOfContract) = abi.decode( / + _customConfigData, / + (string, string, uint8) / + );",
+      "semantic_change": "yes",
+      "identifiers": [
+        "IFraxlendWhitelist",
+        "_fraxlendWhitelist",
+        "FRAXLEND_WHITELIST_ADDRESS",
+        "_oracleMultiply",
+        "oracleContractWhitelist",
+        "NotOnWhitelist"
+      ],
+      "reason": "Fraxlend V3 重构改动（function is）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-f20214dc63",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "295-299",
+      "production_lines": "196-209",
+      "enclosing_symbol": "function is",
+      "diff_preview": "- function _totalAssetAvailable(VaultAccount memory _totalAsset, VaultAccount memory _totalBorrow) / - internal / - pure / - returns (uint256) / + } / + function _totalAssetAvailable( / + VaultAccount memory _totalAsset, / + VaultAccount memory _totalBorrow",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_totalAssetAvailable",
+        "VaultAccount",
+        "_totalAsset",
+        "_totalBorrow"
+      ],
+      "reason": "Fraxlend V3 重构改动（function is）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-407a313ae7",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "320-322",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function _isPastMaturity",
+      "diff_preview": "- function _isPastMaturity() internal view returns (bool) { / - return maturityDate != 0 && block.timestamp > maturityDate; / - }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_isPastMaturity",
+        "maturityDate"
+      ],
+      "reason": "Fraxlend V3 重构改动（function _isPastMaturity）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-6daf04aeee",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "332-332",
+      "production_lines": "236-238",
+      "enclosing_symbol": "modifier isSolvent",
+      "diff_preview": "- if (!_isSolvent(_borrower, exchangeRateInfo.exchangeRate)) { / + ExchangeRateInfo memory _exchangeRateInfo = exchangeRateInfo; / + if (!_isSolvent(_borrower, exchangeRateInfo.highExchangeRate)) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "isSolvent",
+        "_isSolvent",
+        "_borrower",
+        "exchangeRateInfo",
+        "exchangeRate",
+        "ExchangeRateInfo"
+      ],
+      "reason": "Fraxlend V3 迁移至 IDualOracle 双预言机高低价与最大偏差检查（isSolvent/borrow/removeCollateral 等引入偏差熔断）"
+    },
+    {
+      "change_id": "CH-f87a0ba146",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "336-336",
+      "production_lines": "242-242",
+      "enclosing_symbol": "modifier isSolvent",
+      "diff_preview": "- exchangeRateInfo.exchangeRate / + exchangeRateInfo.highExchangeRate",
+      "semantic_change": "yes",
+      "identifiers": [
+        "isSolvent",
+        "exchangeRateInfo",
+        "exchangeRate",
+        "highExchangeRate"
+      ],
+      "reason": "Fraxlend V3 迁移至 IDualOracle 双预言机高低价与最大偏差检查（isSolvent/borrow/removeCollateral 等引入偏差熔断）"
+    },
+    {
+      "change_id": "CH-c1bc2434f6",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "342-381",
+      "production_lines": "256-267",
+      "enclosing_symbol": "event AddInterest",
+      "diff_preview": "- modifier approvedBorrower() { / - if (borrowerWhitelistActive && !approvedBorrowers[msg.sender]) { / - revert OnlyApprovedBorrowers(); / - } / + event AddInterest(uint256 interestEarned, uint256 rate, uint256 feesAmount, uint256 feesShare); / + event UpdateRate( / + uint256 oldRatePerSec, / + uint256 oldFullUtilizationRate,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "AddInterest",
+        "approvedBorrower",
+        "borrowerWhitelistActive",
+        "approvedBorrowers",
+        "OnlyApprovedBorrowers",
+        "interestEarned"
+      ],
+      "reason": "Fraxlend V3 重构改动（event AddInterest）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-89a372b8d6",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "389-393",
+      "production_lines": "277-279",
+      "enclosing_symbol": "function addInterest",
+      "diff_preview": "- event UpdateRate(uint256 _ratePerSec, uint256 _deltaTime, uint256 _utilizationRate, uint256 _newRatePerSec); / - function addInterest() / + function addInterest( / + bool _returnAccounting / + )",
+      "semantic_change": "yes",
+      "identifiers": [
+        "addInterest",
+        "UpdateRate",
+        "_ratePerSec",
+        "_deltaTime",
+        "_utilizationRate",
+        "_newRatePerSec"
+      ],
+      "reason": "Fraxlend V3 重构改动（function addInterest）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-c31b97f2a5",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "400-400",
+      "production_lines": "286-288",
+      "enclosing_symbol": "function addInterest",
+      "diff_preview": "- uint64 _newRate / + CurrentRateInfo memory _currentRateInfo, / + VaultAccount memory _totalAsset, / + VaultAccount memory _totalBorrow",
+      "semantic_change": "yes",
+      "identifiers": [
+        "addInterest",
+        "_newRate",
+        "CurrentRateInfo",
+        "_currentRateInfo",
+        "VaultAccount",
+        "_totalAsset"
+      ],
+      "reason": "Fraxlend V3 重构改动（function addInterest）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-4e3acfe8c3",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "403-403",
+      "production_lines": "291-404",
+      "enclosing_symbol": "function addInterest",
+      "diff_preview": "- return _addInterest(); / + (, _interestEarned, _feesAmount, _feesShare, _currentRateInfo) = _addInterest(); / + if (_returnAccounting) { / + _totalAsset = totalAsset; / + _totalBorrow = totalBorrow;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "addInterest",
+        "_addInterest",
+        "_interestEarned",
+        "_feesAmount",
+        "_feesShare",
+        "_currentRateInfo"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-ce060a0c0e",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "417-417",
+      "enclosing_symbol": "function _addInterest",
+      "diff_preview": "+ bool _isInterestUpdated,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_addInterest",
+        "_isInterestUpdated"
+      ],
+      "reason": "Fraxlend V3 重构改动（function _addInterest）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-d720c7e116",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "415-415",
+      "production_lines": "421-421",
+      "enclosing_symbol": "function _addInterest",
+      "diff_preview": "- uint64 _newRate / + CurrentRateInfo memory _currentRateInfo",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_addInterest",
+        "_newRate",
+        "CurrentRateInfo",
+        "_currentRateInfo"
+      ],
+      "reason": "Fraxlend V3 重构改动（function _addInterest）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-921752eab0",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "419-433",
+      "production_lines": "425-448",
+      "enclosing_symbol": "function _addInterest",
+      "diff_preview": "- CurrentRateInfo memory _currentRateInfo = currentRateInfo; / - if (_currentRateInfo.lastTimestamp == block.timestamp) { / - _newRate = _currentRateInfo.ratePerSec; / - return (_interestEarned, _feesAmount, _feesShare, _newRate); / + _currentRateInfo = currentRateInfo; / + InterestCalculationResults memory _results = _calculateInterest(_currentRateInfo); / + if (_results.isInterestUpdated) { / + _isInterestUpdated = _results.isInterestUpdated;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_addInterest",
+        "CurrentRateInfo",
+        "_currentRateInfo",
+        "currentRateInfo",
+        "lastTimestamp",
+        "_newRate"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-730847b005",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "435-435",
+      "production_lines": "450-450",
+      "enclosing_symbol": "function _addInterest",
+      "diff_preview": "- _currentRateInfo.lastBlock = uint64(block.number); / + _currentRateInfo.lastBlock = uint32(block.number);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_addInterest",
+        "_currentRateInfo",
+        "lastBlock"
+      ],
+      "reason": "Fraxlend V3 重构改动（function _addInterest）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-29831bcea9",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "439-495",
+      "production_lines": "454-456",
+      "enclosing_symbol": "function _addInterest",
+      "diff_preview": "- } else { / - uint256 _deltaTime = block.timestamp - _currentRateInfo.lastTimestamp; / - uint256 _utilizationRate = (UTIL_PREC * _totalBorrow.amount) / _totalAsset.amount; / - if (_isPastMaturity()) { / + totalAsset = _results.totalAsset; / + totalBorrow = _results.totalBorrow; / + if (_feesShare > 0) _mint(address(this), _feesShare);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_addInterest",
+        "_deltaTime",
+        "_currentRateInfo",
+        "lastTimestamp",
+        "_utilizationRate",
+        "UTIL_PREC"
+      ],
+      "reason": "Fraxlend V3 重构改动（function _addInterest）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-997cdb7600",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "504-510",
+      "production_lines": "467-483",
+      "enclosing_symbol": "event UpdateExchangeRate",
+      "diff_preview": "- event UpdateExchangeRate(uint256 _rate); / - function updateExchangeRate() external nonReentrant returns (uint256 _exchangeRate) { / - _exchangeRate = _updateExchangeRate(); / + event UpdateExchangeRate(uint256 lowExchangeRate, uint256 highExchangeRate); / + event WarnOracleData(address oracle); / + function updateExchangeRate() / + external",
+      "semantic_change": "yes",
+      "identifiers": [
+        "UpdateExchangeRate",
+        "_rate",
+        "updateExchangeRate",
+        "nonReentrant",
+        "_exchangeRate",
+        "_updateExchangeRate"
+      ],
+      "reason": "Fraxlend V3 迁移至 IDualOracle 双预言机高低价与最大偏差检查（isSolvent/borrow/removeCollateral 等引入偏差熔断）"
+    },
+    {
+      "change_id": "CH-71b7cb3e9f",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "516-516",
+      "production_lines": "492-495",
+      "enclosing_symbol": "function _updateExchangeRate",
+      "diff_preview": "- function _updateExchangeRate() internal returns (uint256 _exchangeRate) { / + function _updateExchangeRate() / + internal / + returns (bool _isBorrowAllowed, uint256 _lowExchangeRate, uint256 _highExchangeRate) / + {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_updateExchangeRate",
+        "_exchangeRate",
+        "_isBorrowAllowed",
+        "_lowExchangeRate",
+        "_highExchangeRate"
+      ],
+      "reason": "Fraxlend V3 迁移至 IDualOracle 双预言机高低价与最大偏差检查（isSolvent/borrow/removeCollateral 等引入偏差熔断）"
+    },
+    {
+      "change_id": "CH-5f7eff824f",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "518-519",
+      "production_lines": "500-517",
+      "enclosing_symbol": "function _updateExchangeRate",
+      "diff_preview": "- if (_exchangeRateInfo.lastTimestamp == block.timestamp) { / - return _exchangeRate = _exchangeRateInfo.exchangeRate; / + if (_exchangeRateInfo.lastTimestamp != block.timestamp) { / + bool _oneOracleBad; / + (_oneOracleBad, _lowExchangeRate, _highExchangeRate) = IDualOracle(_exchangeRateInfo.oracle).getPrices(); / + if (_oneOracleBad) emit WarnOracleData(_exchangeRateInfo.oracle);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_updateExchangeRate",
+        "_exchangeRateInfo",
+        "lastTimestamp",
+        "_exchangeRate",
+        "exchangeRate",
+        "_oneOracleBad"
+      ],
+      "reason": "Fraxlend V3 迁移至 IDualOracle 双预言机高低价与最大偏差检查（isSolvent/borrow/removeCollateral 等引入偏差熔断）"
+    },
+    {
+      "change_id": "CH-0edd0ae6a8",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "522-526",
+      "production_lines": "520-524",
+      "enclosing_symbol": "event for",
+      "diff_preview": "- uint256 _price = uint256(1e36); / - if (oracleMultiply != address(0)) { / - (, int256 _answer, , , ) = AggregatorV3Interface(oracleMultiply).latestRoundData(); / - if (_answer <= 0) { / + uint256 _deviation = (DEVIATION_PRECISION * / + (_exchangeRateInfo.highExchangeRate - _exchangeRateInfo.lowExchangeRate)) / / + _exchangeRateInfo.highExchangeRate; / + if (_deviation <= _exchangeRateInfo.maxOracleDeviation) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_price",
+        "oracleMultiply",
+        "_answer",
+        "AggregatorV3Interface",
+        "latestRoundData",
+        "_deviation"
+      ],
+      "reason": "Fraxlend V3 迁移至 IDualOracle 双预言机高低价与最大偏差检查（isSolvent/borrow/removeCollateral 等引入偏差熔断）"
+    },
+    {
+      "change_id": "CH-34f45975a3",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "528-528",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function _updateExchangeRate",
+      "diff_preview": "- _price = _price * uint256(_answer);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_updateExchangeRate",
+        "_price",
+        "_answer"
+      ],
+      "reason": "Fraxlend V3 重构改动（function _updateExchangeRate）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-75f24a6809",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "531-564",
+      "production_lines": "537-545",
+      "enclosing_symbol": "event Deposit",
+      "diff_preview": "- if (oracleDivide != address(0)) { / - (, int256 _answer, , , ) = AggregatorV3Interface(oracleDivide).latestRoundData(); / - if (_answer <= 0) { / - revert OracleLTEZero(oracleDivide); / + event Deposit(address indexed caller, address indexed owner, uint256 assets, uint256 shares); / + function _deposit(VaultAccount memory _totalAsset, uint128 _amount, uint128 _shares, address _receiver) internal {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "Deposit",
+        "oracleDivide",
+        "_answer",
+        "AggregatorV3Interface",
+        "latestRoundData",
+        "OracleLTEZero"
+      ],
+      "reason": "Fraxlend V3 重构改动（event Deposit）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-7ec5d1b7ed",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "583-590",
+      "production_lines": "559-570",
+      "enclosing_symbol": "function previewDeposit",
+      "diff_preview": "- function deposit(uint256 _amount, address _receiver) / - external / - nonReentrant / - isNotPastMaturity / + function previewDeposit(uint256 _assets) external view returns (uint256 _sharesReceived) { / + (, , , , VaultAccount memory _totalAsset, ) = previewAddInterest(); / + _sharesReceived = _totalAsset.toShares(_assets, false); / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "previewDeposit",
+        "deposit",
+        "_amount",
+        "_receiver",
+        "nonReentrant",
+        "isNotPastMaturity"
+      ],
+      "reason": "Fraxlend V3 补全 ERC4626 preview 视图并新增 depositLimit / borrowLimit 上限检查与零地址校验"
+    },
+    {
+      "change_id": "CH-f44d95d4ad",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "579-579",
+      "enclosing_symbol": "function deposit",
+      "diff_preview": "+ if (depositLimit < _totalAsset.amount + _amount) revert ExceedsDepositLimit();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "deposit",
+        "depositLimit",
+        "_totalAsset",
+        "amount",
+        "_amount",
+        "ExceedsDepositLimit"
+      ],
+      "reason": "Fraxlend V3 补全 ERC4626 preview 视图并新增 depositLimit / borrowLimit 上限检查与零地址校验"
+    },
+    {
+      "change_id": "CH-9459010172",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "602-609",
+      "production_lines": "588-594",
+      "enclosing_symbol": "function previewMint",
+      "diff_preview": "- function mint(uint256 _shares, address _receiver) / - external / - nonReentrant / - isNotPastMaturity / + function previewMint(uint256 _shares) external view returns (uint256 _amount) { / + (, , , , VaultAccount memory _totalAsset, ) = previewAddInterest(); / + _amount = _totalAsset.toAmount(_shares, false); / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "previewMint",
+        "mint",
+        "_shares",
+        "_receiver",
+        "nonReentrant",
+        "isNotPastMaturity"
+      ],
+      "reason": "Fraxlend V3 补全 ERC4626 preview 视图并新增 depositLimit / borrowLimit 上限检查与零地址校验"
+    },
+    {
+      "change_id": "CH-70060ba9db",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "612-613",
+      "production_lines": "603-609",
+      "enclosing_symbol": "function mint",
+      "diff_preview": "- _amountReceived = _totalAsset.toAmount(_shares, true); / - _deposit(_totalAsset, _amountReceived.toUint128(), _shares.toUint128(), _receiver); / + _amount = _totalAsset.toAmount(_shares, false); / + if (depositLimit < _totalAsset.amount + _amount) revert ExceedsDepositLimit(); / + _deposit(_totalAsset, _amount.toUint128(), _shares.toUint128(), _receiver);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "mint",
+        "_amountReceived",
+        "_totalAsset",
+        "toAmount",
+        "_shares",
+        "_deposit"
+      ],
+      "reason": "Fraxlend V3 补全 ERC4626 preview 视图并新增 depositLimit / borrowLimit 上限检查与零地址校验"
+    },
+    {
+      "change_id": "CH-1914c5179d",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "618-624",
+      "enclosing_symbol": "event Withdraw",
+      "diff_preview": "+ event Withdraw( / + address indexed caller, / + address indexed receiver, / + address indexed owner,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "Withdraw",
+        "caller",
+        "receiver",
+        "owner"
+      ],
+      "reason": "Fraxlend V3 重构改动（event Withdraw）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-f3d753428a",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "666-669",
+      "enclosing_symbol": "function previewRedeem",
+      "diff_preview": "+ function previewRedeem(uint256 _shares) external view returns (uint256 _assets) { / + (, , , , VaultAccount memory _totalAsset, ) = previewAddInterest(); / + _assets = _totalAsset.toAmount(_shares, false); / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "previewRedeem",
+        "_shares",
+        "_assets",
+        "VaultAccount",
+        "_totalAsset",
+        "previewAddInterest"
+      ],
+      "reason": "Fraxlend V3 补全 ERC4626 preview 视图并新增 depositLimit / borrowLimit 上限检查与零地址校验"
+    },
+    {
+      "change_id": "CH-c6c3304b42",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "681-684",
+      "enclosing_symbol": "function redeem",
+      "diff_preview": "+ if (_receiver == address(0)) revert InvalidReceiver(); / + if (isWithdrawPaused) revert WithdrawPaused();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "redeem",
+        "_receiver",
+        "InvalidReceiver",
+        "isWithdrawPaused",
+        "WithdrawPaused"
+      ],
+      "reason": "Fraxlend V3 重构改动（function redeem）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-851e7c6937",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "702-705",
+      "enclosing_symbol": "function previewWithdraw",
+      "diff_preview": "+ function previewWithdraw(uint256 _amount) external view returns (uint256 _sharesToBurn) { / + (, , , , VaultAccount memory _totalAsset, ) = previewAddInterest(); / + _sharesToBurn = _totalAsset.toShares(_amount, true); / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "previewWithdraw",
+        "_amount",
+        "_sharesToBurn",
+        "VaultAccount",
+        "_totalAsset",
+        "previewAddInterest"
+      ],
+      "reason": "Fraxlend V3 补全 ERC4626 preview 视图并新增 depositLimit / borrowLimit 上限检查与零地址校验"
+    },
+    {
+      "change_id": "CH-1f57824e78",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "680-680",
+      "production_lines": "716-720",
+      "enclosing_symbol": "function withdraw",
+      "diff_preview": "- ) external nonReentrant returns (uint256 _shares) { / + ) external nonReentrant returns (uint256 _sharesToBurn) { / + if (_receiver == address(0)) revert InvalidReceiver(); / + if (isWithdrawPaused) revert WithdrawPaused();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw",
+        "nonReentrant",
+        "_shares",
+        "_sharesToBurn",
+        "_receiver",
+        "InvalidReceiver"
+      ],
+      "reason": "Fraxlend V3 重构改动（function withdraw）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-caea4ac25d",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "683-684",
+      "production_lines": "729-732",
+      "enclosing_symbol": "function withdraw",
+      "diff_preview": "- _shares = _totalAsset.toShares(_amount, true); / - _redeem(_totalAsset, _amount.toUint128(), _shares.toUint128(), _receiver, _owner); / + _sharesToBurn = _totalAsset.toShares(_amount, true); / + _redeem(_totalAsset, _amount.toUint128(), _sharesToBurn.toUint128(), _receiver, _owner);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw",
+        "_shares",
+        "_totalAsset",
+        "toShares",
+        "_amount",
+        "_redeem"
+      ],
+      "reason": "Fraxlend V3 重构改动（function withdraw）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-d6d2486d25",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "743-751",
+      "production_lines": "794-795",
+      "enclosing_symbol": "function borrowAsset",
+      "diff_preview": "- ) / - external / - isNotPastMaturity / - whenNotPaused / + ) external nonReentrant isSolvent(msg.sender) returns (uint256 _shares) { / + if (_receiver == address(0)) revert InvalidReceiver();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "borrowAsset",
+        "isNotPastMaturity",
+        "whenNotPaused",
+        "nonReentrant",
+        "isSolvent",
+        "_shares"
+      ],
+      "reason": "Fraxlend V3 重构改动（function borrowAsset）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-ac465b9535",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "753-753",
+      "production_lines": "801-805",
+      "enclosing_symbol": "function borrowAsset",
+      "diff_preview": "- _updateExchangeRate(); / + if (borrowLimit < totalBorrow.amount + _borrowAmount) revert ExceedsBorrowLimit(); / + (bool _isBorrowAllowed, , ) = _updateExchangeRate(); / + if (!_isBorrowAllowed) revert ExceedsMaxOracleDeviation();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "borrowAsset",
+        "_updateExchangeRate",
+        "borrowLimit",
+        "totalBorrow",
+        "amount",
+        "_borrowAmount"
+      ],
+      "reason": "Fraxlend V3 迁移至 IDualOracle 双预言机高低价与最大偏差检查（isSolvent/borrow/removeCollateral 等引入偏差熔断）"
+    },
+    {
+      "change_id": "CH-27149217e5",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "760-770",
+      "production_lines": "820-826",
+      "enclosing_symbol": "event AddCollateral",
+      "diff_preview": "- event AddCollateral(address indexed _sender, address indexed _borrower, uint256 _collateralAmount); / - function _addCollateral( / - address _sender, / - uint256 _collateralAmount, / + event AddCollateral(address indexed sender, address indexed borrower, uint256 collateralAmount); / + function _addCollateral(address _sender, uint256 _collateralAmount, address _borrower) internal {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "AddCollateral",
+        "_sender",
+        "_borrower",
+        "_collateralAmount",
+        "_addCollateral",
+        "borrower"
+      ],
+      "reason": "Fraxlend V3 重构改动（event AddCollateral）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-14d8d8af99",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "786-786",
+      "production_lines": "842-843",
+      "enclosing_symbol": "function addCollateral",
+      "diff_preview": "- function addCollateral(uint256 _collateralAmount, address _borrower) external nonReentrant isNotPastMaturity { / + function addCollateral(uint256 _collateralAmount, address _borrower) external nonReentrant { / + if (_borrower == address(0)) revert InvalidReceiver();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "addCollateral",
+        "_collateralAmount",
+        "_borrower",
+        "nonReentrant",
+        "isNotPastMaturity",
+        "InvalidReceiver"
+      ],
+      "reason": "Fraxlend V3 重构改动（function addCollateral）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-d5fe396799",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "806-810",
+      "production_lines": "864-864",
+      "enclosing_symbol": "function _removeCollateral",
+      "diff_preview": "- function _removeCollateral( / - uint256 _collateralAmount, / - address _receiver, / - address _borrower / + function _removeCollateral(uint256 _collateralAmount, address _receiver, address _borrower) internal {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_removeCollateral",
+        "_collateralAmount",
+        "_receiver",
+        "_borrower"
+      ],
+      "reason": "Fraxlend V3 重构改动（function _removeCollateral）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-3d519dd6b4",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "828-832",
+      "production_lines": "882-886",
+      "enclosing_symbol": "function removeCollateral",
+      "diff_preview": "- function removeCollateral(uint256 _collateralAmount, address _receiver) / - external / - nonReentrant / - isSolvent(msg.sender) / + function removeCollateral( / + uint256 _collateralAmount, / + address _receiver / + ) external nonReentrant isSolvent(msg.sender) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "removeCollateral",
+        "_collateralAmount",
+        "_receiver",
+        "nonReentrant",
+        "isSolvent"
+      ],
+      "reason": "Fraxlend V3 重构改动（function removeCollateral）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-b23817ffb9",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "836-836",
+      "production_lines": "891-892",
+      "enclosing_symbol": "function removeCollateral",
+      "diff_preview": "- _updateExchangeRate(); / + (bool _isBorrowAllowed, , ) = _updateExchangeRate(); / + if (!_isBorrowAllowed) revert ExceedsMaxOracleDeviation();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "removeCollateral",
+        "_updateExchangeRate",
+        "_isBorrowAllowed",
+        "ExceedsMaxOracleDeviation"
+      ],
+      "reason": "Fraxlend V3 迁移至 IDualOracle 双预言机高低价与最大偏差检查（isSolvent/borrow/removeCollateral 等引入偏差熔断）"
+    },
+    {
+      "change_id": "CH-e3de00b2a1",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "846-846",
+      "production_lines": "902-902",
+      "enclosing_symbol": "event RepayAsset",
+      "diff_preview": "- event RepayAsset(address indexed _sender, address indexed _borrower, uint256 _amountToRepay, uint256 _shares); / + event RepayAsset(address indexed payer, address indexed borrower, uint256 amountToRepay, uint256 shares);",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅事件声明参数名或字段格式微调，不改变状态转换与资金路径逻辑"
+    },
+    {
+      "change_id": "CH-a07e0493c5",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "874-874",
+      "production_lines": "930-930",
+      "enclosing_symbol": "function _repayAsset",
+      "diff_preview": "- emit RepayAsset(msg.sender, _borrower, _amountToRepay, _shares); / + emit RepayAsset(_payer, _borrower, _amountToRepay, _shares);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_repayAsset",
+        "RepayAsset",
+        "_borrower",
+        "_amountToRepay",
+        "_shares",
+        "_payer"
+      ],
+      "reason": "Fraxlend V3 重构改动（function _repayAsset）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-01113ec297",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "939-942",
+      "enclosing_symbol": "function repayAsset",
+      "diff_preview": "+ if (_borrower == address(0)) revert InvalidReceiver(); / + if (isRepayPaused) revert RepayPaused();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "repayAsset",
+        "_borrower",
+        "InvalidReceiver",
+        "isRepayPaused",
+        "RepayPaused"
+      ],
+      "reason": "Fraxlend V3 重构改动（function repayAsset）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-1eb5e2f122",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "968-968",
+      "enclosing_symbol": "event Liquidate",
+      "diff_preview": "+ uint256 _feesAmount,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "Liquidate",
+        "_feesAmount"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-9e6c150d76",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "911-950",
+      "production_lines": "979-979",
+      "enclosing_symbol": "function liquidate",
+      "diff_preview": "- function liquidate(uint256 _shares, address _borrower) / - external / - whenNotPaused / - nonReentrant / + function liquidate(",
+      "semantic_change": "yes",
+      "identifiers": [
+        "liquidate",
+        "_shares",
+        "_borrower",
+        "whenNotPaused",
+        "nonReentrant"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-cd5e971c4b",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "954-954",
+      "production_lines": "983-987",
+      "enclosing_symbol": "function liquidate",
+      "diff_preview": "- ) external whenNotPaused nonReentrant approvedLender(msg.sender) returns (uint256 _collateralForLiquidator) { / + ) external nonReentrant returns (uint256 _collateralForLiquidator) { / + if (_borrower == address(0)) revert InvalidReceiver(); / + if (isLiquidatePaused) revert LiquidatePaused();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "liquidate",
+        "whenNotPaused",
+        "nonReentrant",
+        "approvedLender",
+        "_collateralForLiquidator",
+        "_borrower"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-6e888e6bcf",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "958-958",
+      "production_lines": "996-996",
+      "enclosing_symbol": "function liquidate",
+      "diff_preview": "- uint256 _exchangeRate = _updateExchangeRate(); / + (, uint256 _exchangeRate, ) = _updateExchangeRate();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "liquidate",
+        "_exchangeRate",
+        "_updateExchangeRate"
+      ],
+      "reason": "Fraxlend V3 迁移至 IDualOracle 双预言机高低价与最大偏差检查（isSolvent/borrow/removeCollateral 等引入偏差熔断）"
+    },
+    {
+      "change_id": "CH-87c6abd1e0",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "1010-1010",
+      "enclosing_symbol": "function liquidate",
+      "diff_preview": "+ uint256 _feesAmount;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "liquidate",
+        "_feesAmount"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-30ce534c66",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "1032-1035",
+      "enclosing_symbol": "function liquidate",
+      "diff_preview": "+ if (protocolLiquidationFee > 0) { / + _feesAmount = (protocolLiquidationFee * _collateralForLiquidator) / LIQ_PRECISION; / + _collateralForLiquidator = _collateralForLiquidator - _feesAmount; / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "liquidate",
+        "protocolLiquidationFee",
+        "_feesAmount",
+        "_collateralForLiquidator",
+        "LIQ_PRECISION"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-e1cf7cdac3",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "997-998",
+      "production_lines": "1042-1042",
+      "enclosing_symbol": "function liquidate",
+      "diff_preview": "- uint128 _sharesToAdjust; / - uint128 _amountToAdjust; / + uint128 _sharesToAdjust = 0;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "liquidate",
+        "_sharesToAdjust",
+        "_amountToAdjust"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-3af4c159dc",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "1044-1044",
+      "enclosing_symbol": "function liquidate",
+      "diff_preview": "+ uint128 _amountToAdjust = 0;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "liquidate",
+        "_amountToAdjust"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-38c5ef63b9",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "1001-1004",
+      "production_lines": "1047-1048",
+      "enclosing_symbol": "function liquidate",
+      "diff_preview": "- uint128 _leftoverBorrowShares = _borrowerShares - _sharesToLiquidate; / - if (_leftoverBorrowShares > 0) { / - _sharesToAdjust = _leftoverBorrowShares; / + _sharesToAdjust = _borrowerShares - _sharesToLiquidate; / + if (_sharesToAdjust > 0) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "liquidate",
+        "_leftoverBorrowShares",
+        "_borrowerShares",
+        "_sharesToLiquidate",
+        "_sharesToAdjust"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-6ef2644e27",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "1053-1053",
+      "enclosing_symbol": "struct will",
+      "diff_preview": "+ _totalBorrow.amount -= _amountToAdjust;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "will",
+        "_totalBorrow",
+        "amount",
+        "_amountToAdjust"
+      ],
+      "reason": "Fraxlend V3 重构改动（struct will）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-c6fdece292",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "1011-1012",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function liquidateClean",
+      "diff_preview": "- _totalBorrow.amount -= _amountToAdjust; / - _totalBorrow.shares -= _sharesToAdjust;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "liquidateClean",
+        "_totalBorrow",
+        "amount",
+        "_amountToAdjust",
+        "shares",
+        "_sharesToAdjust"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-53be9bd115",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "1015-1023",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function liquidateClean",
+      "diff_preview": "- } / - _repayAsset(_totalBorrow, _amountLiquidatorToRepay, _sharesToLiquidate, msg.sender, _borrower); // liquidator repays shares on behalf of borrower / - _removeCollateral(_collateralForLiquidator, msg.sender, _borrower);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "liquidateClean",
+        "_repayAsset",
+        "_totalBorrow",
+        "_amountLiquidatorToRepay",
+        "_sharesToLiquidate",
+        "_borrower"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-ba491dca92",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "1064-1064",
+      "enclosing_symbol": "struct will",
+      "diff_preview": "+ _feesAmount,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "will",
+        "_feesAmount"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-d1b5420a51",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "1068-1086",
+      "enclosing_symbol": "struct will",
+      "diff_preview": "+ } / + _repayAsset( / + _totalBorrow, / + _amountLiquidatorToRepay,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "will",
+        "_repayAsset",
+        "_totalBorrow",
+        "_amountLiquidatorToRepay"
+      ],
+      "reason": "Fraxlend V3 重构改动（struct will）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-17a364d20f",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "1068-1075",
+      "production_lines": "1123-1125",
+      "enclosing_symbol": "function leveragedPosition",
+      "diff_preview": "- ) / - external / - isNotPastMaturity / - nonReentrant / + ) external nonReentrant isSolvent(msg.sender) returns (uint256 _totalCollateralBalance) { / + _addInterest();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "leveragedPosition",
+        "isNotPastMaturity",
+        "nonReentrant",
+        "isSolvent",
+        "_totalCollateralBalance",
+        "_addInterest"
+      ],
+      "reason": "Fraxlend V3 重构改动（function leveragedPosition）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-25b7fb1ffa",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "1077-1078",
+      "production_lines": "1129-1131",
+      "enclosing_symbol": "function leveragedPosition",
+      "diff_preview": "- _addInterest(); / - _updateExchangeRate(); / + (bool _isBorrowAllowed, , ) = _updateExchangeRate(); / + if (!_isBorrowAllowed) revert ExceedsMaxOracleDeviation(); / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "leveragedPosition",
+        "_addInterest",
+        "_updateExchangeRate",
+        "_isBorrowAllowed",
+        "ExceedsMaxOracleDeviation"
+      ],
+      "reason": "Fraxlend V3 迁移至 IDualOracle 双预言机高低价与最大偏差检查（isSolvent/borrow/removeCollateral 等引入偏差熔断）"
+    },
+    {
+      "change_id": "CH-f25e5b4888",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "1164-1164",
+      "production_lines": "1220-1221",
+      "enclosing_symbol": "function repayAssetWithCollateral",
+      "diff_preview": "- _updateExchangeRate(); / + (bool _isBorrowAllowed, , ) = _updateExchangeRate(); / + if (!_isBorrowAllowed) revert ExceedsMaxOracleDeviation();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "repayAssetWithCollateral",
+        "_updateExchangeRate",
+        "_isBorrowAllowed",
+        "ExceedsMaxOracleDeviation"
+      ],
+      "reason": "Fraxlend V3 迁移至 IDualOracle 双预言机高低价与最大偏差检查（isSolvent/borrow/removeCollateral 等引入偏差熔断）"
+    },
+    {
+      "change_id": "CH-ff65ba77a2",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairConstants.sol",
+      "audited_lines": "2-2",
+      "production_lines": "2-2",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- pragma solidity ^0.8.15; / + pragma solidity ^0.8.18;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅编译器 pragma 版本声明从 0.8.15/0.8.16 调整至 0.8.16/0.8.18，未改变运行时逻辑"
+    },
+    {
+      "change_id": "CH-dded7230d6",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairConstants.sol",
+      "audited_lines": "34-48",
+      "production_lines": "37-46",
+      "enclosing_symbol": "contract FraxlendPairConstants",
+      "diff_preview": "- uint256 internal constant LTV_PRECISION = 1e5; // 5 decimals / - uint256 internal constant LIQ_PRECISION = 1e5; / - uint256 internal constant UTIL_PREC = 1e5; / - uint256 internal constant FEE_PRECISION = 1e5; / + uint256 public constant LTV_PRECISION = 1e5; // 5 decimals / + uint256 public constant LIQ_PRECISION = 1e5; / + uint256 public constant UTIL_PREC = 1e5; / + uint256 public constant FEE_PRECISION = 1e5;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "LTV_PRECISION",
+        "LIQ_PRECISION",
+        "UTIL_PREC",
+        "FEE_PRECISION"
+      ],
+      "reason": "精密常量可见性由 internal 改为 public，新增链上只读 ABI 暴露面"
+    },
+    {
+      "change_id": "CH-5de6060f61",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairConstants.sol",
+      "audited_lines": "52-56",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "contract FraxlendPairConstants",
+      "diff_preview": "- error OnlyApprovedBorrowers(); / - error OnlyApprovedLenders(); / - error PastMaturity(); / - error ProtocolOrOwnerOnly();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "FraxlendPairConstants",
+        "OnlyApprovedBorrowers",
+        "OnlyApprovedLenders",
+        "PastMaturity",
+        "ProtocolOrOwnerOnly"
+      ],
+      "reason": "V3 移除 V1 白名单/到期惩罚错误码并新增 SetterRevoked/ExceedsMaxOracleDeviation/InvalidReceiver 等校验错误"
+    },
+    {
+      "change_id": "CH-f9aada440b",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairConstants.sol",
+      "audited_lines": "58-61",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "contract FraxlendPairConstants",
+      "diff_preview": "- error NotOnWhitelist(address _address); / - error NotDeployer(); / - error NameEmpty(); / - error AlreadyInitialized();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "FraxlendPairConstants",
+        "NotOnWhitelist",
+        "_address",
+        "NotDeployer",
+        "NameEmpty",
+        "AlreadyInitialized"
+      ],
+      "reason": "V3 移除 V1 白名单/到期惩罚错误码并新增 SetterRevoked/ExceedsMaxOracleDeviation/InvalidReceiver 等校验错误"
+    },
+    {
+      "change_id": "CH-66330321c0",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairConstants.sol",
+      "audited_lines": "66-68",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "contract FraxlendPairConstants",
+      "diff_preview": "- error BorrowerWhitelistRequired(); / - error OnlyTimeLock(); / - error PriceTooLarge();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "FraxlendPairConstants",
+        "BorrowerWhitelistRequired",
+        "OnlyTimeLock",
+        "PriceTooLarge"
+      ],
+      "reason": "V3 移除 V1 白名单/到期惩罚错误码并新增 SetterRevoked/ExceedsMaxOracleDeviation/InvalidReceiver 等校验错误"
+    },
+    {
+      "change_id": "CH-8835b033f7",
+      "report_id": "AR01",
+      "production_path": "FraxlendPairConstants.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "56-58",
+      "enclosing_symbol": "contract FraxlendPairConstants",
+      "diff_preview": "+ error SetterRevoked(); / + error ExceedsMaxOracleDeviation(); / + error InvalidReceiver();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "FraxlendPairConstants",
+        "SetterRevoked",
+        "ExceedsMaxOracleDeviation",
+        "InvalidReceiver"
+      ],
+      "reason": "V3 移除 V1 白名单/到期惩罚错误码并新增 SetterRevoked/ExceedsMaxOracleDeviation/InvalidReceiver 等校验错误"
+    },
+    {
+      "change_id": "CH-7b431ef985",
+      "report_id": "AR01",
+      "production_path": "VariableInterestRate.sol",
+      "audited_lines": "2-2",
+      "production_lines": "2-2",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- pragma solidity ^0.8.15; / + pragma solidity ^0.8.16;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅编译器 pragma 版本声明从 0.8.15/0.8.16 调整至 0.8.16/0.8.18，未改变运行时逻辑"
+    },
+    {
+      "change_id": "CH-3b8bbb9c27",
+      "report_id": "AR01",
+      "production_path": "VariableInterestRate.sol",
+      "audited_lines": "41-41",
+      "production_lines": "41-41",
+      "enclosing_symbol": "contract VariableInterestRate",
+      "diff_preview": "- uint64 private constant MAX_INT = 146248508681; // 10,000% annual rate / + uint64 private constant MAX_INT = 146248476607; // 10,000% annual rate",
+      "semantic_change": "yes",
+      "identifiers": [
+        "MAX_INT"
+      ],
+      "reason": "MAX_INT 常量由 146248508681 微调为 146248476607，改变年化利率上限数值"
+    },
+    {
+      "change_id": "CH-ad6cf5b304",
+      "report_id": "AR01",
+      "production_path": "libraries/VaultAccount.sol",
+      "audited_lines": "2-2",
+      "production_lines": "2-2",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- pragma solidity ^0.8.15; / + pragma solidity ^0.8.18;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅编译器 pragma 版本声明从 0.8.15/0.8.16 调整至 0.8.16/0.8.18，未改变运行时逻辑"
+    },
+    {
+      "change_id": "CH-af8d9dbde1",
+      "report_id": "AR01",
+      "production_path": "libraries/VaultAccount.sol",
+      "audited_lines": "16-20",
+      "production_lines": "16-16",
+      "enclosing_symbol": "function toShares",
+      "diff_preview": "- function toShares( / - VaultAccount memory total, / - uint256 amount, / - bool roundUp / + function toShares(VaultAccount memory total, uint256 amount, bool roundUp) internal pure returns (uint256 shares) {",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅多行函数签名排版合并为单行声明，函数参数与内部实现逻辑与 V1 审计版完全一致"
+    },
+    {
+      "change_id": "CH-7b2e8f2745",
+      "report_id": "AR01",
+      "production_path": "libraries/VaultAccount.sol",
+      "audited_lines": "33-37",
+      "production_lines": "29-29",
+      "enclosing_symbol": "function toAmount",
+      "diff_preview": "- function toAmount( / - VaultAccount memory total, / - uint256 shares, / - bool roundUp / + function toAmount(VaultAccount memory total, uint256 shares, bool roundUp) internal pure returns (uint256 amount) {",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅多行函数签名排版合并为单行声明，函数参数与内部实现逻辑与 V1 审计版完全一致"
+    },
+    {
+      "change_id": "CH-aec330a86b",
+      "report_id": "AR01",
+      "production_path": "libraries/SafeERC20.sol",
+      "audited_lines": "2-2",
+      "production_lines": "2-2",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- pragma solidity ^0.8.15; / + pragma solidity ^0.8.18;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅编译器 pragma 版本声明从 0.8.15/0.8.16 调整至 0.8.16/0.8.18，未改变运行时逻辑"
+    },
+    {
+      "change_id": "CH-4825f69ec3",
+      "report_id": "AR01",
+      "production_path": "libraries/SafeERC20.sol",
+      "audited_lines": "60-64",
+      "production_lines": "60-60",
+      "enclosing_symbol": "function safeTransfer",
+      "diff_preview": "- function safeTransfer( / - IERC20 token, / - address to, / - uint256 value / + function safeTransfer(IERC20 token, address to, uint256 value) internal {",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅多行函数签名排版合并为单行声明，函数参数与内部实现逻辑与 V1 审计版完全一致"
+    },
+    {
+      "change_id": "CH-e980f2943a",
+      "report_id": "AR01",
+      "production_path": "libraries/SafeERC20.sol",
+      "audited_lines": "68-73",
+      "production_lines": "64-64",
+      "enclosing_symbol": "function safeTransferFrom",
+      "diff_preview": "- function safeTransferFrom( / - IERC20 token, / - address from, / - address to, / + function safeTransferFrom(IERC20 token, address from, address to, uint256 value) internal {",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅多行函数签名排版合并为单行声明，函数参数与内部实现逻辑与 V1 审计版完全一致"
+    },
+    {
+      "change_id": "CH-092d67991c",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "2-2",
+      "production_lines": "2-2",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- pragma solidity ^0.8.16; / + pragma solidity ^0.8.18;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅编译器 pragma 版本声明从 0.8.15/0.8.16 调整至 0.8.16/0.8.18，未改变运行时逻辑"
+    },
+    {
+      "change_id": "CH-4d61eea485",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "31-31",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- import \"@chainlink/contracts/src/v0.8/interfaces/AggregatorV3Interface.sol\";",
+      "semantic_change": "yes",
+      "identifiers": [
+        "chainlink",
+        "contracts",
+        "src",
+        "interfaces",
+        "AggregatorV3Interface",
+        "sol"
+      ],
+      "reason": "Fraxlend V1 到 V3 依赖模块重组：移除 Chainlink 直连与白名单接口，引入 FraxlendPairAccessControl 与 IDualOracle"
+    },
+    {
+      "change_id": "CH-6c7e496ab7",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "35-38",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- import \"./libraries/SafeERC20.sol\"; / - import \"./interfaces/IERC4626.sol\"; / - import \"./interfaces/IFraxlendWhitelist.sol\"; / - import \"./interfaces/IRateCalculator.sol\";",
+      "semantic_change": "yes",
+      "identifiers": [
+        "libraries",
+        "SafeERC20",
+        "sol",
+        "interfaces",
+        "IERC4626",
+        "IFraxlendWhitelist"
+      ],
+      "reason": "Fraxlend V1 到 V3 依赖模块重组：移除 Chainlink 直连与白名单接口，引入 FraxlendPairAccessControl 与 IDualOracle"
+    },
+    {
+      "change_id": "CH-5da699555e",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "42-42",
+      "enclosing_symbol": "contract FraxlendPair",
+      "diff_preview": "+ using SafeCast for uint256;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "FraxlendPair",
+        "SafeCast"
+      ],
+      "reason": "Fraxlend V3 重构改动（contract FraxlendPair）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-45f48c44bd",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "48-68",
+      "production_lines": "50-51",
+      "enclosing_symbol": "contract FraxlendPair",
+      "diff_preview": "- uint256 _maxLTV, / - uint256 _liquidationFee, / - uint256 _maturityDate, / - uint256 _penaltyRate, / + bytes memory _customConfigData / + ) FraxlendPairCore(_configData, _immutables, _customConfigData) {}",
+      "semantic_change": "yes",
+      "identifiers": [
+        "FraxlendPair",
+        "_maxLTV",
+        "_liquidationFee",
+        "_maturityDate",
+        "_penaltyRate",
+        "_customConfigData"
+      ],
+      "reason": "Fraxlend V3 重构改动（contract FraxlendPair）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-9e259c27ea",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "81-81",
+      "production_lines": "62-62",
+      "enclosing_symbol": "function symbol",
+      "diff_preview": "- return string(abi.encodePacked(\"FraxlendV1 - \", collateralContract.safeSymbol(), \"/\", assetContract.safeSymbol())); / + return symbolOfContract;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "symbol",
+        "abi",
+        "encodePacked",
+        "FraxlendV1",
+        "collateralContract",
+        "safeSymbol"
+      ],
+      "reason": "Fraxlend V3 重构改动（function symbol）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-b246a5f885",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "84-85",
+      "production_lines": "65-66",
+      "enclosing_symbol": "function decimals",
+      "diff_preview": "- function decimals() public pure override(ERC20, IERC20Metadata) returns (uint8) { / - return 18; / + function decimals() public view override(ERC20, IERC20Metadata) returns (uint8) { / + return decimalsOfContract;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "decimals",
+        "ERC20",
+        "IERC20Metadata",
+        "decimalsOfContract"
+      ],
+      "reason": "Fraxlend V3 重构改动（function decimals）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-7d991643e8",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "110-111",
+      "production_lines": "91-92",
+      "enclosing_symbol": "function getConstants",
+      "diff_preview": "- uint64 _DEFAULT_INT, / - uint16 _DEFAULT_PROTOCOL_FEE, / + uint256 _DEVIATION_PRECISION, / + uint256 _RATE_PRECISION,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "getConstants",
+        "_DEFAULT_INT",
+        "uint16",
+        "_DEFAULT_PROTOCOL_FEE",
+        "_DEVIATION_PRECISION",
+        "_RATE_PRECISION"
+      ],
+      "reason": "Fraxlend V3 重构改动（function getConstants）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-468948904e",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "120-121",
+      "production_lines": "101-102",
+      "enclosing_symbol": "function getConstants",
+      "diff_preview": "- _DEFAULT_INT = DEFAULT_INT; / - _DEFAULT_PROTOCOL_FEE = DEFAULT_PROTOCOL_FEE; / + _DEVIATION_PRECISION = DEVIATION_PRECISION; / + _RATE_PRECISION = RATE_PRECISION;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "getConstants",
+        "_DEFAULT_INT",
+        "DEFAULT_INT",
+        "_DEFAULT_PROTOCOL_FEE",
+        "DEFAULT_PROTOCOL_FEE",
+        "_DEVIATION_PRECISION"
+      ],
+      "reason": "Fraxlend V3 重构改动（function getConstants）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-ab85888195",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "136-201",
+      "production_lines": "111-113",
+      "enclosing_symbol": "function getUserSnapshot",
+      "diff_preview": "- function getImmutableAddressBool() / - external / - view / - returns ( / + function getUserSnapshot( / + address _address / + ) external view returns (uint256 _userAssetShares, uint256 _userBorrowShares, uint256 _userCollateralBalance) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "getUserSnapshot",
+        "getImmutableAddressBool",
+        "_address",
+        "_userAssetShares",
+        "_userBorrowShares",
+        "_userCollateralBalance"
+      ],
+      "reason": "Fraxlend V3 重构改动（function getUserSnapshot）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-8e1ae67d00",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "224-224",
+      "production_lines": "136-136",
+      "enclosing_symbol": "function getPairAccounting",
+      "diff_preview": "- VaultAccount memory _totalAsset = totalAsset; / + (, , , , VaultAccount memory _totalAsset, VaultAccount memory _totalBorrow) = previewAddInterest();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "getPairAccounting",
+        "VaultAccount",
+        "_totalAsset",
+        "totalAsset",
+        "_totalBorrow",
+        "previewAddInterest"
+      ],
+      "reason": "Fraxlend V3 重构改动（function getPairAccounting）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-9826320e2c",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "228-228",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function getPairAccounting",
+      "diff_preview": "- VaultAccount memory _totalBorrow = totalBorrow;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "getPairAccounting",
+        "VaultAccount",
+        "_totalBorrow",
+        "totalBorrow"
+      ],
+      "reason": "Fraxlend V3 重构改动（function getPairAccounting）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-be0358bbc0",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "237-238",
+      "production_lines": "149-158",
+      "enclosing_symbol": "function toBorrowShares",
+      "diff_preview": "- function toBorrowShares(uint256 _amount, bool _roundUp) external view returns (uint256) { / - return totalBorrow.toShares(_amount, _roundUp); / + function toBorrowShares( / + uint256 _amount, / + bool _roundUp, / + bool _previewInterest",
+      "semantic_change": "yes",
+      "identifiers": [
+        "toBorrowShares",
+        "_amount",
+        "_roundUp",
+        "totalBorrow",
+        "toShares",
+        "_previewInterest"
+      ],
+      "reason": "Fraxlend V3 重构改动（function toBorrowShares）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-5ad777502a",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "245-246",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function toBorrowAmount",
+      "diff_preview": "- function toBorrowAmount(uint256 _shares, bool _roundUp) external view returns (uint256) { / - return totalBorrow.toAmount(_shares, _roundUp);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "toBorrowAmount",
+        "_shares",
+        "_roundUp",
+        "totalBorrow",
+        "toAmount"
+      ],
+      "reason": "Fraxlend V3 重构改动（function toBorrowAmount）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-c405708c46",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "253-254",
+      "production_lines": "167-176",
+      "enclosing_symbol": "function toBorrowAmount",
+      "diff_preview": "- function toAssetAmount(uint256 _shares, bool _roundUp) external view returns (uint256) { / - return totalAsset.toAmount(_shares, _roundUp); / + function toBorrowAmount( / + uint256 _shares, / + bool _roundUp, / + bool _previewInterest",
+      "semantic_change": "yes",
+      "identifiers": [
+        "toBorrowAmount",
+        "toAssetAmount",
+        "_shares",
+        "_roundUp",
+        "totalAsset",
+        "toAmount"
+      ],
+      "reason": "Fraxlend V3 重构改动（function toBorrowAmount）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-509e8f82be",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "261-262",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function toAssetShares",
+      "diff_preview": "- function toAssetShares(uint256 _amount, bool _roundUp) external view returns (uint256) { / - return totalAsset.toShares(_amount, _roundUp);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "toAssetShares",
+        "_amount",
+        "_roundUp",
+        "totalAsset",
+        "toShares"
+      ],
+      "reason": "Fraxlend V3 重构改动（function toAssetShares）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-9043686200",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "271-278",
+      "production_lines": "185-194",
+      "enclosing_symbol": "function toAssetAmount",
+      "diff_preview": "- event SetTimeLock(address _oldAddress, address _newAddress); / - function setTimeLock(address _newAddress) external { / - if (msg.sender != TIME_LOCK_ADDRESS) revert OnlyTimeLock(); / - emit SetTimeLock(TIME_LOCK_ADDRESS, _newAddress); / + function toAssetAmount( / + uint256 _shares, / + bool _roundUp, / + bool _previewInterest",
+      "semantic_change": "yes",
+      "identifiers": [
+        "toAssetAmount",
+        "SetTimeLock",
+        "_oldAddress",
+        "_newAddress",
+        "setTimeLock",
+        "TIME_LOCK_ADDRESS"
+      ],
+      "reason": "Fraxlend V3 重构改动（function toAssetAmount）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-7ff6cac44f",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "283-288",
+      "production_lines": "196-440",
+      "enclosing_symbol": "function toAssetAmount",
+      "diff_preview": "- event ChangeFee(uint32 _newFee); / - function changeFee(uint32 _newFee) external whenNotPaused { / - if (msg.sender != TIME_LOCK_ADDRESS) revert OnlyTimeLock(); / + } / + function toAssetShares( / + uint256 _amount, / + bool _roundUp,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "toAssetAmount",
+        "ChangeFee",
+        "_newFee",
+        "changeFee",
+        "whenNotPaused",
+        "TIME_LOCK_ADDRESS"
+      ],
+      "reason": "Fraxlend V3 重构改动（function toAssetAmount）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-b9b5b86402",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "301-301",
+      "production_lines": "453-453",
+      "enclosing_symbol": "event WithdrawFees",
+      "diff_preview": "- event WithdrawFees(uint128 _shares, address _recipient, uint256 _amountToTransfer); / + event WithdrawFees(uint128 shares, address recipient, uint256 amountToTransfer, uint256 collateralAmount);",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅事件声明参数名或字段格式微调，不改变状态转换与资金路径逻辑"
+    },
+    {
+      "change_id": "CH-198ac4e854",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "460-460",
+      "enclosing_symbol": "function withdrawFees",
+      "diff_preview": "+ if (_recipient == address(0)) revert InvalidReceiver();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdrawFees",
+        "_recipient",
+        "InvalidReceiver"
+      ],
+      "reason": "Fraxlend V3 重构改动（function withdrawFees）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-12f6b878dc",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "310-310",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function withdrawFees",
+      "diff_preview": "- VaultAccount memory _totalBorrow = totalBorrow;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdrawFees",
+        "VaultAccount",
+        "_totalBorrow",
+        "totalBorrow"
+      ],
+      "reason": "Fraxlend V3 重构改动（function withdrawFees）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-48020904dc",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "319-321",
+      "production_lines": "471-475",
+      "enclosing_symbol": "function withdrawFees",
+      "diff_preview": "- uint256 _assetsAvailable = _totalAssetAvailable(_totalAsset, _totalBorrow); / - if (_assetsAvailable < _amountToTransfer) { / - revert InsufficientAssetsInContract(_assetsAvailable, _amountToTransfer); / + _approve(address(this), msg.sender, _shares); / + _redeem(_totalAsset, _amountToTransfer.toUint128(), _shares, _recipient, address(this)); / + uint256 _collateralAmount = userCollateralBalance[address(this)]; / + _removeCollateral(_collateralAmount, _recipient, address(this));",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdrawFees",
+        "_assetsAvailable",
+        "_totalAssetAvailable",
+        "_totalAsset",
+        "_totalBorrow",
+        "_amountToTransfer"
+      ],
+      "reason": "Fraxlend V3 重构改动（function withdrawFees）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-d22c436214",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "325-341",
+      "production_lines": "481-481",
+      "enclosing_symbol": "event SetSwapper",
+      "diff_preview": "- _totalAsset.amount -= uint128(_amountToTransfer); / - _totalAsset.shares -= _shares; / - _burn(address(this), _shares); / - totalAsset = _totalAsset; / + event SetSwapper(address swapper, bool approval);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "SetSwapper",
+        "_totalAsset",
+        "amount",
+        "_amountToTransfer",
+        "shares",
+        "_shares"
+      ],
+      "reason": "Fraxlend V3 重构改动（event SetSwapper）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-444526a92d",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "355-366",
+      "production_lines": "497-506",
+      "enclosing_symbol": "function pause",
+      "diff_preview": "- event SetApprovedLender(address indexed _address, bool _approval); / - function setApprovedLenders(address[] calldata _lenders, bool _approval) external approvedLender(msg.sender) { / - for (uint256 i = 0; i < _lenders.length; i++) { / - if (_approval || _lenders[i] != msg.sender) { / + function pause() external { / + _requireProtocolOrOwner(); / + if (!isBorrowAccessControlRevoked) _setBorrowLimit(0); / + if (!isDepositAccessControlRevoked) _setDepositLimit(0);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "pause",
+        "SetApprovedLender",
+        "_address",
+        "_approval",
+        "setApprovedLenders",
+        "_lenders"
+      ],
+      "reason": "Fraxlend V3 用 FraxlendPairAccessControl 粒度化限额/开关/撤销机制替代 V1 整池 pause 与白名单"
+    },
+    {
+      "change_id": "CH-5aada1a699",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "369-385",
+      "production_lines": "511-520",
+      "enclosing_symbol": "function unpause",
+      "diff_preview": "- } / - event SetApprovedBorrower(address indexed _address, bool _approval); / - function setApprovedBorrowers(address[] calldata _borrowers, bool _approval) external approvedBorrower { / - for (uint256 i = 0; i < _borrowers.length; i++) { / + function unpause() external { / + _requireTimelockOrOwner(); / + if (!isBorrowAccessControlRevoked) _setBorrowLimit(type(uint256).max); / + if (!isDepositAccessControlRevoked) _setDepositLimit(type(uint256).max);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "unpause",
+        "SetApprovedBorrower",
+        "_address",
+        "_approval",
+        "setApprovedBorrowers",
+        "_borrowers"
+      ],
+      "reason": "Fraxlend V3 用 FraxlendPairAccessControl 粒度化限额/开关/撤销机制替代 V1 整池 pause 与白名单"
+    },
+    {
+      "change_id": "CH-f8bd5e8820",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "525-528",
+      "enclosing_symbol": "function pauseBorrow",
+      "diff_preview": "+ function pauseBorrow() external { / + _requireProtocolOrOwner(); / + if (isBorrowAccessControlRevoked) revert AccessControlRevoked(); / + _setBorrowLimit(0);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "pauseBorrow",
+        "_requireProtocolOrOwner",
+        "isBorrowAccessControlRevoked",
+        "AccessControlRevoked",
+        "_setBorrowLimit"
+      ],
+      "reason": "Fraxlend V3 用 FraxlendPairAccessControl 粒度化限额/开关/撤销机制替代 V1 整池 pause 与白名单"
+    },
+    {
+      "change_id": "CH-a821ab8f49",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "390-397",
+      "production_lines": "533-536",
+      "enclosing_symbol": "function setBorrowLimit",
+      "diff_preview": "- function pause() external { / - if ( / - msg.sender != CIRCUIT_BREAKER_ADDRESS && / - msg.sender != COMPTROLLER_ADDRESS && / + function setBorrowLimit(uint256 _limit) external { / + _requireTimelockOrOwner(); / + if (isBorrowAccessControlRevoked) revert AccessControlRevoked(); / + _setBorrowLimit(_limit);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "setBorrowLimit",
+        "pause",
+        "CIRCUIT_BREAKER_ADDRESS",
+        "COMPTROLLER_ADDRESS",
+        "_limit",
+        "_requireTimelockOrOwner"
+      ],
+      "reason": "Fraxlend V3 用 FraxlendPairAccessControl 粒度化限额/开关/撤销机制替代 V1 整池 pause 与白名单"
+    },
+    {
+      "change_id": "CH-9811394c35",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "541-630",
+      "enclosing_symbol": "function revokeBorrowLimitAccessControl",
+      "diff_preview": "+ function revokeBorrowLimitAccessControl(uint256 _borrowLimit) external { / + _requireTimelock(); / + _revokeBorrowAccessControl(_borrowLimit); / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "revokeBorrowLimitAccessControl",
+        "_borrowLimit",
+        "_requireTimelock",
+        "_revokeBorrowAccessControl"
+      ],
+      "reason": "Fraxlend V3 用 FraxlendPairAccessControl 粒度化限额/开关/撤销机制替代 V1 整池 pause 与白名单"
+    },
+    {
+      "change_id": "CH-840ef5a12f",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "400-400",
+      "production_lines": "633-633",
+      "enclosing_symbol": "function pauseInterest",
+      "diff_preview": "- _pause(); / + _pauseInterest(_isPaused);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "pauseInterest",
+        "_pause",
+        "_pauseInterest",
+        "_isPaused"
+      ],
+      "reason": "Fraxlend V3 重构改动（function pauseInterest）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-d79cb2f69e",
+      "report_id": "AR02",
+      "production_path": "FraxlendPair.sol",
+      "audited_lines": "403-409",
+      "production_lines": "637-639",
+      "enclosing_symbol": "function revokeInterestAccessControl",
+      "diff_preview": "- function unpause() external { / - if (msg.sender != COMPTROLLER_ADDRESS && msg.sender != owner()) { / - revert ProtocolOrOwnerOnly(); / - } / + function revokeInterestAccessControl() external { / + _requireTimelock(); / + _revokeInterestAccessControl();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "revokeInterestAccessControl",
+        "unpause",
+        "COMPTROLLER_ADDRESS",
+        "owner",
+        "ProtocolOrOwnerOnly",
+        "_requireTimelock"
+      ],
+      "reason": "Fraxlend V3 用 FraxlendPairAccessControl 粒度化限额/开关/撤销机制替代 V1 整池 pause 与白名单"
+    },
+    {
+      "change_id": "CH-bbfdfcf20f",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "2-2",
+      "production_lines": "2-2",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- pragma solidity ^0.8.16; / + pragma solidity ^0.8.18;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅编译器 pragma 版本声明从 0.8.15/0.8.16 调整至 0.8.16/0.8.18，未改变运行时逻辑"
+    },
+    {
+      "change_id": "CH-935ce477e8",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "31-32",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- import \"@openzeppelin/contracts/security/Pausable.sol\"; / - import \"@openzeppelin/contracts/access/Ownable.sol\";",
+      "semantic_change": "yes",
+      "identifiers": [
+        "openzeppelin",
+        "contracts",
+        "security",
+        "Pausable",
+        "sol",
+        "access"
+      ],
+      "reason": "Fraxlend V1 到 V3 依赖模块重组：移除 Chainlink 直连与白名单接口，引入 FraxlendPairAccessControl 与 IDualOracle"
+    },
+    {
+      "change_id": "CH-244d9194c6",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "34-34",
+      "production_lines": "32-32",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- import \"@chainlink/contracts/src/v0.8/interfaces/AggregatorV3Interface.sol\"; / + import \"./FraxlendPairAccessControl.sol\";",
+      "semantic_change": "yes",
+      "identifiers": [
+        "chainlink",
+        "contracts",
+        "src",
+        "interfaces",
+        "AggregatorV3Interface",
+        "sol"
+      ],
+      "reason": "Fraxlend V3 用 FraxlendPairAccessControl 粒度化限额/开关/撤销机制替代 V1 整池 pause 与白名单"
+    },
+    {
+      "change_id": "CH-2ee26dd06a",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "38-40",
+      "production_lines": "36-37",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- import \"./interfaces/IERC4626.sol\"; / - import \"./interfaces/IFraxlendWhitelist.sol\"; / - import \"./interfaces/IRateCalculator.sol\"; / + import \"./interfaces/IDualOracle.sol\"; / + import \"./interfaces/IRateCalculatorV2.sol\";",
+      "semantic_change": "yes",
+      "identifiers": [
+        "interfaces",
+        "IERC4626",
+        "sol",
+        "IFraxlendWhitelist",
+        "IRateCalculator",
+        "IDualOracle"
+      ],
+      "reason": "Fraxlend V3 迁移至 IDualOracle 双预言机高低价与最大偏差检查（isSolvent/borrow/removeCollateral 等引入偏差熔断）"
+    },
+    {
+      "change_id": "CH-dd9aef963c",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "46-46",
+      "production_lines": "43-43",
+      "enclosing_symbol": "contract FraxlendPairCore",
+      "diff_preview": "- abstract contract FraxlendPairCore is FraxlendPairConstants, ERC20, Ownable, Pausable, ReentrancyGuard { / + abstract contract FraxlendPairCore is FraxlendPairAccessControl, FraxlendPairConstants, ERC20, ReentrancyGuard {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "FraxlendPairCore",
+        "FraxlendPairConstants",
+        "ERC20",
+        "Ownable",
+        "Pausable",
+        "ReentrancyGuard"
+      ],
+      "reason": "Fraxlend V3 用 FraxlendPairAccessControl 粒度化限额/开关/撤销机制替代 V1 整池 pause 与白名单"
+    },
+    {
+      "change_id": "CH-b99cbef885",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "51-51",
+      "production_lines": "48-52",
+      "enclosing_symbol": "function version",
+      "diff_preview": "- string public version = \"1.0.0\"; / + function version() external pure returns (uint256 _major, uint256 _minor, uint256 _patch) { / + _major = 3; / + _minor = 0; / + _patch = 0;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "version",
+        "_major",
+        "_minor",
+        "_patch"
+      ],
+      "reason": "Fraxlend V3 重构改动（function version）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-e325f34444",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "62-75",
+      "production_lines": "65-79",
+      "enclosing_symbol": "function version",
+      "diff_preview": "- address public immutable oracleMultiply; / - address public immutable oracleDivide; / - uint256 public immutable oracleNormalization; / - uint256 public immutable maxLTV; / + uint256 public maxLTV; / + uint256 public cleanLiquidationFee; / + uint256 public dirtyLiquidationFee; / + uint256 public protocolLiquidationFee;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "version",
+        "oracleMultiply",
+        "oracleDivide",
+        "oracleNormalization",
+        "maxLTV",
+        "cleanLiquidationFee"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-8e22180ef2",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "81-89",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function to",
+      "diff_preview": "- address public immutable DEPLOYER_ADDRESS; / - address public immutable CIRCUIT_BREAKER_ADDRESS; / - address public immutable COMPTROLLER_ADDRESS; / - address public TIME_LOCK_ADDRESS;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "DEPLOYER_ADDRESS",
+        "CIRCUIT_BREAKER_ADDRESS",
+        "COMPTROLLER_ADDRESS",
+        "TIME_LOCK_ADDRESS"
+      ],
+      "reason": "Fraxlend V3 重构改动（function to）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-15541546a4",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "95-96",
+      "production_lines": "86-87",
+      "enclosing_symbol": "function version",
+      "diff_preview": "- uint256 public immutable maturityDate; / - uint256 public immutable penaltyRate; / + string internal symbolOfContract; / + uint8 internal immutable decimalsOfContract;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "version",
+        "maturityDate",
+        "penaltyRate",
+        "symbolOfContract",
+        "decimalsOfContract"
+      ],
+      "reason": "Fraxlend V3 重构改动（function version）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-faa946a2f4",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "106-107",
+      "production_lines": "97-98",
+      "enclosing_symbol": "struct CurrentRateInfo",
+      "diff_preview": "- uint64 lastBlock; / - uint64 feeToProtocolRate; // Fee amount 1e5 precision / + uint32 lastBlock; / + uint32 feeToProtocolRate; // Fee amount 1e5 precision",
+      "semantic_change": "yes",
+      "identifiers": [
+        "CurrentRateInfo",
+        "lastBlock",
+        "feeToProtocolRate",
+        "Fee",
+        "amount",
+        "precision"
+      ],
+      "reason": "Fraxlend V3 重构改动（struct CurrentRateInfo）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-2686f6b07c",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "101-101",
+      "enclosing_symbol": "struct CurrentRateInfo",
+      "diff_preview": "+ uint64 fullUtilizationRate;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "CurrentRateInfo",
+        "fullUtilizationRate"
+      ],
+      "reason": "Fraxlend V3 重构改动（struct CurrentRateInfo）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-b588e526ee",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "116-117",
+      "production_lines": "108-112",
+      "enclosing_symbol": "struct ExchangeRateInfo",
+      "diff_preview": "- uint32 lastTimestamp; / - uint224 exchangeRate; // collateral:asset ratio. i.e. how much collateral to buy 1e18 asset / + address oracle; / + uint32 maxOracleDeviation; // % of larger number, 1e5 precision / + uint184 lastTimestamp; / + uint256 lowExchangeRate;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "ExchangeRateInfo",
+        "lastTimestamp",
+        "uint224",
+        "exchangeRate",
+        "collateral",
+        "asset"
+      ],
+      "reason": "Fraxlend V3 迁移至 IDualOracle 双预言机高低价与最大偏差检查（isSolvent/borrow/removeCollateral 等引入偏差熔断）"
+    },
+    {
+      "change_id": "CH-5f9cd41181",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "133-137",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "struct ExchangeRateInfo",
+      "diff_preview": "- bool public immutable borrowerWhitelistActive; / - mapping(address => bool) public approvedBorrowers; / - bool public immutable lenderWhitelistActive; / - mapping(address => bool) public approvedLenders;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "ExchangeRateInfo",
+        "borrowerWhitelistActive",
+        "mapping",
+        "approvedBorrowers",
+        "lenderWhitelistActive",
+        "approvedLenders"
+      ],
+      "reason": "Fraxlend V3 重构改动（struct ExchangeRateInfo）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-603b8b224a",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "154-176",
+      "production_lines": "139-140",
+      "enclosing_symbol": "function is",
+      "diff_preview": "- uint256 _maxLTV, / - uint256 _liquidationFee, / - uint256 _maturityDate, / - uint256 _penaltyRate, / + bytes memory _customConfigData / + ) FraxlendPairAccessControl(_immutables) ERC20(\"\", \"\") {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_maxLTV",
+        "_liquidationFee",
+        "_maturityDate",
+        "_penaltyRate",
+        "_customConfigData",
+        "FraxlendPairAccessControl"
+      ],
+      "reason": "Fraxlend V3 用 FraxlendPairAccessControl 粒度化限额/开关/撤销机制替代 V1 整池 pause 与白名单"
+    },
+    {
+      "change_id": "CH-21e3aa0a1f",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "182-184",
+      "production_lines": "145-146",
+      "enclosing_symbol": "function is",
+      "diff_preview": "- address _oracleMultiply, / - address _oracleDivide, / - uint256 _oracleNormalization, / + address _oracle, / + uint32 _maxOracleDeviation,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_oracleMultiply",
+        "_oracleDivide",
+        "_oracleNormalization",
+        "_oracle",
+        "_maxOracleDeviation"
+      ],
+      "reason": "Fraxlend V3 迁移至 IDualOracle 双预言机高低价与最大偏差检查（isSolvent/borrow/removeCollateral 等引入偏差熔断）"
+    },
+    {
+      "change_id": "CH-2289848c5e",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "187-187",
+      "production_lines": "148-155",
+      "enclosing_symbol": "function is",
+      "diff_preview": "- ) = abi.decode(_configData, (address, address, address, address, uint256, address, bytes)); / + uint64 _fullUtilizationRate, / + uint256 _maxLTV, / + uint256 _liquidationFee, / + uint256 _protocolLiquidationFee",
+      "semantic_change": "yes",
+      "identifiers": [
+        "abi",
+        "decode",
+        "_configData",
+        "_fullUtilizationRate",
+        "_maxLTV",
+        "_liquidationFee"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-2272a1c3ce",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "192-192",
+      "production_lines": "161-169",
+      "enclosing_symbol": "function is",
+      "diff_preview": "- currentRateInfo.feeToProtocolRate = DEFAULT_PROTOCOL_FEE; / + currentRateInfo.feeToProtocolRate = 0; / + currentRateInfo.fullUtilizationRate = _fullUtilizationRate; / + currentRateInfo.lastTimestamp = uint64(block.timestamp - 1); / + currentRateInfo.lastBlock = uint32(block.number - 1);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "currentRateInfo",
+        "feeToProtocolRate",
+        "DEFAULT_PROTOCOL_FEE",
+        "fullUtilizationRate",
+        "_fullUtilizationRate",
+        "lastTimestamp"
+      ],
+      "reason": "Fraxlend V3 重构改动（function is）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-6d7e46d526",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "194-196",
+      "production_lines": "173-174",
+      "enclosing_symbol": "function is",
+      "diff_preview": "- dirtyLiquidationFee = (_liquidationFee * 90000) / LIQ_PRECISION; // 90% of clean fee / - if (_maxLTV >= LTV_PRECISION && !_isBorrowerWhitelistActive) revert BorrowerWhitelistRequired(); / + dirtyLiquidationFee = (_liquidationFee * 90_000) / LIQ_PRECISION; // 90% of clean fee / + protocolLiquidationFee = _protocolLiquidationFee;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "dirtyLiquidationFee",
+        "_liquidationFee",
+        "LIQ_PRECISION",
+        "clean",
+        "fee",
+        "_maxLTV"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-d50f71250b",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "178-178",
+      "enclosing_symbol": "function is",
+      "diff_preview": "+ }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "FraxlendPair"
+      ],
+      "reason": "Fraxlend V3 重构改动（function is）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-68dba3cfb2",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "201-275",
+      "production_lines": "181-189",
+      "enclosing_symbol": "function is",
+      "diff_preview": "- IFraxlendWhitelist _fraxlendWhitelist = IFraxlendWhitelist(FRAXLEND_WHITELIST_ADDRESS); / - if (_oracleMultiply != address(0) && !_fraxlendWhitelist.oracleContractWhitelist(_oracleMultiply)) { / - revert NotOnWhitelist(_oracleMultiply); / - } / + (string memory _nameOfContract, string memory _symbolOfContract, uint8 _decimalsOfContract) = abi.decode( / + _customConfigData, / + (string, string, uint8) / + );",
+      "semantic_change": "yes",
+      "identifiers": [
+        "IFraxlendWhitelist",
+        "_fraxlendWhitelist",
+        "FRAXLEND_WHITELIST_ADDRESS",
+        "_oracleMultiply",
+        "oracleContractWhitelist",
+        "NotOnWhitelist"
+      ],
+      "reason": "Fraxlend V3 重构改动（function is）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-c34e58c2f4",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "292-296",
+      "production_lines": "196-209",
+      "enclosing_symbol": "function is",
+      "diff_preview": "- function _totalAssetAvailable(VaultAccount memory _totalAsset, VaultAccount memory _totalBorrow) / - internal / - pure / - returns (uint256) / + } / + function _totalAssetAvailable( / + VaultAccount memory _totalAsset, / + VaultAccount memory _totalBorrow",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_totalAssetAvailable",
+        "VaultAccount",
+        "_totalAsset",
+        "_totalBorrow"
+      ],
+      "reason": "Fraxlend V3 重构改动（function is）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-d87fec002c",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "317-319",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function _isPastMaturity",
+      "diff_preview": "- function _isPastMaturity() internal view returns (bool) { / - return maturityDate != 0 && block.timestamp > maturityDate; / - }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_isPastMaturity",
+        "maturityDate"
+      ],
+      "reason": "Fraxlend V3 重构改动（function _isPastMaturity）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-481f224f84",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "329-329",
+      "production_lines": "236-238",
+      "enclosing_symbol": "modifier isSolvent",
+      "diff_preview": "- if (!_isSolvent(_borrower, exchangeRateInfo.exchangeRate)) { / + ExchangeRateInfo memory _exchangeRateInfo = exchangeRateInfo; / + if (!_isSolvent(_borrower, exchangeRateInfo.highExchangeRate)) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "isSolvent",
+        "_isSolvent",
+        "_borrower",
+        "exchangeRateInfo",
+        "exchangeRate",
+        "ExchangeRateInfo"
+      ],
+      "reason": "Fraxlend V3 迁移至 IDualOracle 双预言机高低价与最大偏差检查（isSolvent/borrow/removeCollateral 等引入偏差熔断）"
+    },
+    {
+      "change_id": "CH-cec00b050c",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "333-333",
+      "production_lines": "242-242",
+      "enclosing_symbol": "modifier isSolvent",
+      "diff_preview": "- exchangeRateInfo.exchangeRate / + exchangeRateInfo.highExchangeRate",
+      "semantic_change": "yes",
+      "identifiers": [
+        "isSolvent",
+        "exchangeRateInfo",
+        "exchangeRate",
+        "highExchangeRate"
+      ],
+      "reason": "Fraxlend V3 迁移至 IDualOracle 双预言机高低价与最大偏差检查（isSolvent/borrow/removeCollateral 等引入偏差熔断）"
+    },
+    {
+      "change_id": "CH-0c0af98ee0",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "339-378",
+      "production_lines": "256-267",
+      "enclosing_symbol": "event AddInterest",
+      "diff_preview": "- modifier approvedBorrower() { / - if (borrowerWhitelistActive && !approvedBorrowers[msg.sender]) { / - revert OnlyApprovedBorrowers(); / - } / + event AddInterest(uint256 interestEarned, uint256 rate, uint256 feesAmount, uint256 feesShare); / + event UpdateRate( / + uint256 oldRatePerSec, / + uint256 oldFullUtilizationRate,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "AddInterest",
+        "approvedBorrower",
+        "borrowerWhitelistActive",
+        "approvedBorrowers",
+        "OnlyApprovedBorrowers",
+        "interestEarned"
+      ],
+      "reason": "Fraxlend V3 重构改动（event AddInterest）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-31ed8d3f38",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "386-390",
+      "production_lines": "277-279",
+      "enclosing_symbol": "function addInterest",
+      "diff_preview": "- event UpdateRate(uint256 _ratePerSec, uint256 _deltaTime, uint256 _utilizationRate, uint256 _newRatePerSec); / - function addInterest() / + function addInterest( / + bool _returnAccounting / + )",
+      "semantic_change": "yes",
+      "identifiers": [
+        "addInterest",
+        "UpdateRate",
+        "_ratePerSec",
+        "_deltaTime",
+        "_utilizationRate",
+        "_newRatePerSec"
+      ],
+      "reason": "Fraxlend V3 重构改动（function addInterest）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-47018e148d",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "397-397",
+      "production_lines": "286-288",
+      "enclosing_symbol": "function addInterest",
+      "diff_preview": "- uint64 _newRate / + CurrentRateInfo memory _currentRateInfo, / + VaultAccount memory _totalAsset, / + VaultAccount memory _totalBorrow",
+      "semantic_change": "yes",
+      "identifiers": [
+        "addInterest",
+        "_newRate",
+        "CurrentRateInfo",
+        "_currentRateInfo",
+        "VaultAccount",
+        "_totalAsset"
+      ],
+      "reason": "Fraxlend V3 重构改动（function addInterest）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-9a178b97e2",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "400-400",
+      "production_lines": "291-404",
+      "enclosing_symbol": "function addInterest",
+      "diff_preview": "- return _addInterest(); / + (, _interestEarned, _feesAmount, _feesShare, _currentRateInfo) = _addInterest(); / + if (_returnAccounting) { / + _totalAsset = totalAsset; / + _totalBorrow = totalBorrow;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "addInterest",
+        "_addInterest",
+        "_interestEarned",
+        "_feesAmount",
+        "_feesShare",
+        "_currentRateInfo"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-6ef4b961a9",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "417-417",
+      "enclosing_symbol": "function _addInterest",
+      "diff_preview": "+ bool _isInterestUpdated,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_addInterest",
+        "_isInterestUpdated"
+      ],
+      "reason": "Fraxlend V3 重构改动（function _addInterest）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-8174934391",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "412-412",
+      "production_lines": "421-421",
+      "enclosing_symbol": "function _addInterest",
+      "diff_preview": "- uint64 _newRate / + CurrentRateInfo memory _currentRateInfo",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_addInterest",
+        "_newRate",
+        "CurrentRateInfo",
+        "_currentRateInfo"
+      ],
+      "reason": "Fraxlend V3 重构改动（function _addInterest）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-9f664aa12a",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "416-430",
+      "production_lines": "425-448",
+      "enclosing_symbol": "function _addInterest",
+      "diff_preview": "- CurrentRateInfo memory _currentRateInfo = currentRateInfo; / - if (_currentRateInfo.lastTimestamp == block.timestamp) { / - _newRate = _currentRateInfo.ratePerSec; / - return (_interestEarned, _feesAmount, _feesShare, _newRate); / + _currentRateInfo = currentRateInfo; / + InterestCalculationResults memory _results = _calculateInterest(_currentRateInfo); / + if (_results.isInterestUpdated) { / + _isInterestUpdated = _results.isInterestUpdated;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_addInterest",
+        "CurrentRateInfo",
+        "_currentRateInfo",
+        "currentRateInfo",
+        "lastTimestamp",
+        "_newRate"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-ea2bf9667c",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "432-432",
+      "production_lines": "450-450",
+      "enclosing_symbol": "function _addInterest",
+      "diff_preview": "- _currentRateInfo.lastBlock = uint64(block.number); / + _currentRateInfo.lastBlock = uint32(block.number);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_addInterest",
+        "_currentRateInfo",
+        "lastBlock"
+      ],
+      "reason": "Fraxlend V3 重构改动（function _addInterest）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-4e3d7cf781",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "436-492",
+      "production_lines": "454-456",
+      "enclosing_symbol": "function _addInterest",
+      "diff_preview": "- } else { / - uint256 _deltaTime = block.timestamp - _currentRateInfo.lastTimestamp; / - uint256 _utilizationRate = (UTIL_PREC * _totalBorrow.amount) / _totalAsset.amount; / - if (_isPastMaturity()) { / + totalAsset = _results.totalAsset; / + totalBorrow = _results.totalBorrow; / + if (_feesShare > 0) _mint(address(this), _feesShare);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_addInterest",
+        "_deltaTime",
+        "_currentRateInfo",
+        "lastTimestamp",
+        "_utilizationRate",
+        "UTIL_PREC"
+      ],
+      "reason": "Fraxlend V3 重构改动（function _addInterest）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-b5f71b331b",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "501-507",
+      "production_lines": "467-483",
+      "enclosing_symbol": "event UpdateExchangeRate",
+      "diff_preview": "- event UpdateExchangeRate(uint256 _rate); / - function updateExchangeRate() external nonReentrant returns (uint256 _exchangeRate) { / - _exchangeRate = _updateExchangeRate(); / + event UpdateExchangeRate(uint256 lowExchangeRate, uint256 highExchangeRate); / + event WarnOracleData(address oracle); / + function updateExchangeRate() / + external",
+      "semantic_change": "yes",
+      "identifiers": [
+        "UpdateExchangeRate",
+        "_rate",
+        "updateExchangeRate",
+        "nonReentrant",
+        "_exchangeRate",
+        "_updateExchangeRate"
+      ],
+      "reason": "Fraxlend V3 迁移至 IDualOracle 双预言机高低价与最大偏差检查（isSolvent/borrow/removeCollateral 等引入偏差熔断）"
+    },
+    {
+      "change_id": "CH-bcceffc254",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "513-513",
+      "production_lines": "492-495",
+      "enclosing_symbol": "function _updateExchangeRate",
+      "diff_preview": "- function _updateExchangeRate() internal returns (uint256 _exchangeRate) { / + function _updateExchangeRate() / + internal / + returns (bool _isBorrowAllowed, uint256 _lowExchangeRate, uint256 _highExchangeRate) / + {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_updateExchangeRate",
+        "_exchangeRate",
+        "_isBorrowAllowed",
+        "_lowExchangeRate",
+        "_highExchangeRate"
+      ],
+      "reason": "Fraxlend V3 迁移至 IDualOracle 双预言机高低价与最大偏差检查（isSolvent/borrow/removeCollateral 等引入偏差熔断）"
+    },
+    {
+      "change_id": "CH-dec060ae83",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "515-516",
+      "production_lines": "500-517",
+      "enclosing_symbol": "function _updateExchangeRate",
+      "diff_preview": "- if (_exchangeRateInfo.lastTimestamp == block.timestamp) { / - return _exchangeRate = _exchangeRateInfo.exchangeRate; / + if (_exchangeRateInfo.lastTimestamp != block.timestamp) { / + bool _oneOracleBad; / + (_oneOracleBad, _lowExchangeRate, _highExchangeRate) = IDualOracle(_exchangeRateInfo.oracle).getPrices(); / + if (_oneOracleBad) emit WarnOracleData(_exchangeRateInfo.oracle);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_updateExchangeRate",
+        "_exchangeRateInfo",
+        "lastTimestamp",
+        "_exchangeRate",
+        "exchangeRate",
+        "_oneOracleBad"
+      ],
+      "reason": "Fraxlend V3 迁移至 IDualOracle 双预言机高低价与最大偏差检查（isSolvent/borrow/removeCollateral 等引入偏差熔断）"
+    },
+    {
+      "change_id": "CH-26f17d7fbb",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "519-523",
+      "production_lines": "520-524",
+      "enclosing_symbol": "event for",
+      "diff_preview": "- uint256 _price = uint256(1e36); / - if (oracleMultiply != address(0)) { / - (, int256 _answer, , , ) = AggregatorV3Interface(oracleMultiply).latestRoundData(); / - if (_answer <= 0) { / + uint256 _deviation = (DEVIATION_PRECISION * / + (_exchangeRateInfo.highExchangeRate - _exchangeRateInfo.lowExchangeRate)) / / + _exchangeRateInfo.highExchangeRate; / + if (_deviation <= _exchangeRateInfo.maxOracleDeviation) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_price",
+        "oracleMultiply",
+        "_answer",
+        "AggregatorV3Interface",
+        "latestRoundData",
+        "_deviation"
+      ],
+      "reason": "Fraxlend V3 迁移至 IDualOracle 双预言机高低价与最大偏差检查（isSolvent/borrow/removeCollateral 等引入偏差熔断）"
+    },
+    {
+      "change_id": "CH-2f0a59b73c",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "525-543",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function _updateExchangeRate",
+      "diff_preview": "- _price = _price * uint256(_answer); / - } / - if (oracleDivide != address(0)) { / - (, int256 _answer, , , ) = AggregatorV3Interface(oracleDivide).latestRoundData();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_updateExchangeRate",
+        "_price",
+        "_answer",
+        "oracleDivide",
+        "AggregatorV3Interface",
+        "latestRoundData"
+      ],
+      "reason": "Fraxlend V3 重构改动（function _updateExchangeRate）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-6e0c84870c",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "563-568",
+      "production_lines": "545-545",
+      "enclosing_symbol": "function _deposit",
+      "diff_preview": "- function _deposit( / - VaultAccount memory _totalAsset, / - uint128 _amount, / - uint128 _shares, / + function _deposit(VaultAccount memory _totalAsset, uint128 _amount, uint128 _shares, address _receiver) internal {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_deposit",
+        "VaultAccount",
+        "_totalAsset",
+        "_amount",
+        "_shares",
+        "_receiver"
+      ],
+      "reason": "Fraxlend V3 重构改动（function _deposit）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-9b6c8f87c8",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "587-594",
+      "production_lines": "559-570",
+      "enclosing_symbol": "function previewDeposit",
+      "diff_preview": "- function deposit(uint256 _amount, address _receiver) / - external / - nonReentrant / - isNotPastMaturity / + function previewDeposit(uint256 _assets) external view returns (uint256 _sharesReceived) { / + (, , , , VaultAccount memory _totalAsset, ) = previewAddInterest(); / + _sharesReceived = _totalAsset.toShares(_assets, false); / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "previewDeposit",
+        "deposit",
+        "_amount",
+        "_receiver",
+        "nonReentrant",
+        "isNotPastMaturity"
+      ],
+      "reason": "Fraxlend V3 补全 ERC4626 preview 视图并新增 depositLimit / borrowLimit 上限检查与零地址校验"
+    },
+    {
+      "change_id": "CH-614ef57a51",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "579-579",
+      "enclosing_symbol": "function deposit",
+      "diff_preview": "+ if (depositLimit < _totalAsset.amount + _amount) revert ExceedsDepositLimit();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "deposit",
+        "depositLimit",
+        "_totalAsset",
+        "amount",
+        "_amount",
+        "ExceedsDepositLimit"
+      ],
+      "reason": "Fraxlend V3 补全 ERC4626 preview 视图并新增 depositLimit / borrowLimit 上限检查与零地址校验"
+    },
+    {
+      "change_id": "CH-d47cb2a22b",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "586-609",
+      "enclosing_symbol": "function deposit",
+      "diff_preview": "+ } / + function previewMint(uint256 _shares) external view returns (uint256 _amount) { / + (, , , , VaultAccount memory _totalAsset, ) = previewAddInterest(); / + _amount = _totalAsset.toAmount(_shares, false);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "deposit",
+        "previewMint",
+        "_shares",
+        "_amount",
+        "VaultAccount",
+        "_totalAsset"
+      ],
+      "reason": "Fraxlend V3 重构改动（function deposit）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-c38f03d49e",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "666-669",
+      "enclosing_symbol": "function previewRedeem",
+      "diff_preview": "+ function previewRedeem(uint256 _shares) external view returns (uint256 _assets) { / + (, , , , VaultAccount memory _totalAsset, ) = previewAddInterest(); / + _assets = _totalAsset.toAmount(_shares, false); / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "previewRedeem",
+        "_shares",
+        "_assets",
+        "VaultAccount",
+        "_totalAsset",
+        "previewAddInterest"
+      ],
+      "reason": "Fraxlend V3 补全 ERC4626 preview 视图并新增 depositLimit / borrowLimit 上限检查与零地址校验"
+    },
+    {
+      "change_id": "CH-2d56aa69ba",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "681-684",
+      "enclosing_symbol": "function redeem",
+      "diff_preview": "+ if (_receiver == address(0)) revert InvalidReceiver(); / + if (isWithdrawPaused) revert WithdrawPaused();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "redeem",
+        "_receiver",
+        "InvalidReceiver",
+        "isWithdrawPaused",
+        "WithdrawPaused"
+      ],
+      "reason": "Fraxlend V3 重构改动（function redeem）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-b6e0369f8b",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "697-732",
+      "enclosing_symbol": "function redeem",
+      "diff_preview": "+ } / + function previewWithdraw(uint256 _amount) external view returns (uint256 _sharesToBurn) { / + (, , , , VaultAccount memory _totalAsset, ) = previewAddInterest(); / + _sharesToBurn = _totalAsset.toShares(_amount, true);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "redeem",
+        "previewWithdraw",
+        "_amount",
+        "_sharesToBurn",
+        "VaultAccount",
+        "_totalAsset"
+      ],
+      "reason": "Fraxlend V3 重构改动（function redeem）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-c134ac3b20",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "726-734",
+      "production_lines": "794-795",
+      "enclosing_symbol": "function borrowAsset",
+      "diff_preview": "- ) / - external / - isNotPastMaturity / - whenNotPaused / + ) external nonReentrant isSolvent(msg.sender) returns (uint256 _shares) { / + if (_receiver == address(0)) revert InvalidReceiver();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "borrowAsset",
+        "isNotPastMaturity",
+        "whenNotPaused",
+        "nonReentrant",
+        "isSolvent",
+        "_shares"
+      ],
+      "reason": "Fraxlend V3 重构改动（function borrowAsset）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-517d0f2883",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "736-736",
+      "production_lines": "801-805",
+      "enclosing_symbol": "function borrowAsset",
+      "diff_preview": "- _updateExchangeRate(); / + if (borrowLimit < totalBorrow.amount + _borrowAmount) revert ExceedsBorrowLimit(); / + (bool _isBorrowAllowed, , ) = _updateExchangeRate(); / + if (!_isBorrowAllowed) revert ExceedsMaxOracleDeviation();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "borrowAsset",
+        "_updateExchangeRate",
+        "borrowLimit",
+        "totalBorrow",
+        "amount",
+        "_borrowAmount"
+      ],
+      "reason": "Fraxlend V3 迁移至 IDualOracle 双预言机高低价与最大偏差检查（isSolvent/borrow/removeCollateral 等引入偏差熔断）"
+    },
+    {
+      "change_id": "CH-f22f8647da",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "743-753",
+      "production_lines": "820-826",
+      "enclosing_symbol": "event AddCollateral",
+      "diff_preview": "- event AddCollateral(address indexed _sender, address indexed _borrower, uint256 _collateralAmount); / - function _addCollateral( / - address _sender, / - uint256 _collateralAmount, / + event AddCollateral(address indexed sender, address indexed borrower, uint256 collateralAmount); / + function _addCollateral(address _sender, uint256 _collateralAmount, address _borrower) internal {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "AddCollateral",
+        "_sender",
+        "_borrower",
+        "_collateralAmount",
+        "_addCollateral",
+        "borrower"
+      ],
+      "reason": "Fraxlend V3 重构改动（event AddCollateral）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-1a69fef549",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "769-769",
+      "production_lines": "842-843",
+      "enclosing_symbol": "function addCollateral",
+      "diff_preview": "- function addCollateral(uint256 _collateralAmount, address _borrower) external nonReentrant isNotPastMaturity { / + function addCollateral(uint256 _collateralAmount, address _borrower) external nonReentrant { / + if (_borrower == address(0)) revert InvalidReceiver();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "addCollateral",
+        "_collateralAmount",
+        "_borrower",
+        "nonReentrant",
+        "isNotPastMaturity",
+        "InvalidReceiver"
+      ],
+      "reason": "Fraxlend V3 重构改动（function addCollateral）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-2e9093f922",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "789-793",
+      "production_lines": "864-864",
+      "enclosing_symbol": "function _removeCollateral",
+      "diff_preview": "- function _removeCollateral( / - uint256 _collateralAmount, / - address _receiver, / - address _borrower / + function _removeCollateral(uint256 _collateralAmount, address _receiver, address _borrower) internal {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_removeCollateral",
+        "_collateralAmount",
+        "_receiver",
+        "_borrower"
+      ],
+      "reason": "Fraxlend V3 重构改动（function _removeCollateral）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-54f37349ae",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "811-815",
+      "production_lines": "882-886",
+      "enclosing_symbol": "function removeCollateral",
+      "diff_preview": "- function removeCollateral(uint256 _collateralAmount, address _receiver) / - external / - nonReentrant / - isSolvent(msg.sender) / + function removeCollateral( / + uint256 _collateralAmount, / + address _receiver / + ) external nonReentrant isSolvent(msg.sender) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "removeCollateral",
+        "_collateralAmount",
+        "_receiver",
+        "nonReentrant",
+        "isSolvent"
+      ],
+      "reason": "Fraxlend V3 重构改动（function removeCollateral）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-d93e3f6563",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "819-819",
+      "production_lines": "891-892",
+      "enclosing_symbol": "function removeCollateral",
+      "diff_preview": "- _updateExchangeRate(); / + (bool _isBorrowAllowed, , ) = _updateExchangeRate(); / + if (!_isBorrowAllowed) revert ExceedsMaxOracleDeviation();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "removeCollateral",
+        "_updateExchangeRate",
+        "_isBorrowAllowed",
+        "ExceedsMaxOracleDeviation"
+      ],
+      "reason": "Fraxlend V3 迁移至 IDualOracle 双预言机高低价与最大偏差检查（isSolvent/borrow/removeCollateral 等引入偏差熔断）"
+    },
+    {
+      "change_id": "CH-4d17402e4d",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "829-829",
+      "production_lines": "902-902",
+      "enclosing_symbol": "event RepayAsset",
+      "diff_preview": "- event RepayAsset(address indexed _payer, address indexed _borrower, uint256 _amountToRepay, uint256 _shares); / + event RepayAsset(address indexed payer, address indexed borrower, uint256 amountToRepay, uint256 shares);",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅事件声明参数名或字段格式微调，不改变状态转换与资金路径逻辑"
+    },
+    {
+      "change_id": "CH-c761fe0b45",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "939-942",
+      "enclosing_symbol": "function repayAsset",
+      "diff_preview": "+ if (_borrower == address(0)) revert InvalidReceiver(); / + if (isRepayPaused) revert RepayPaused();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "repayAsset",
+        "_borrower",
+        "InvalidReceiver",
+        "isRepayPaused",
+        "RepayPaused"
+      ],
+      "reason": "Fraxlend V3 重构改动（function repayAsset）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-8cdf330f06",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "968-968",
+      "enclosing_symbol": "event Liquidate",
+      "diff_preview": "+ uint256 _feesAmount,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "Liquidate",
+        "_feesAmount"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-8d18a18c62",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "899-899",
+      "production_lines": "983-987",
+      "enclosing_symbol": "function liquidate",
+      "diff_preview": "- ) external whenNotPaused nonReentrant approvedLender(msg.sender) returns (uint256 _collateralForLiquidator) { / + ) external nonReentrant returns (uint256 _collateralForLiquidator) { / + if (_borrower == address(0)) revert InvalidReceiver(); / + if (isLiquidatePaused) revert LiquidatePaused();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "liquidate",
+        "whenNotPaused",
+        "nonReentrant",
+        "approvedLender",
+        "_collateralForLiquidator",
+        "_borrower"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-df5c7cfdbf",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "903-903",
+      "production_lines": "996-996",
+      "enclosing_symbol": "function liquidate",
+      "diff_preview": "- uint256 _exchangeRate = _updateExchangeRate(); / + (, uint256 _exchangeRate, ) = _updateExchangeRate();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "liquidate",
+        "_exchangeRate",
+        "_updateExchangeRate"
+      ],
+      "reason": "Fraxlend V3 迁移至 IDualOracle 双预言机高低价与最大偏差检查（isSolvent/borrow/removeCollateral 等引入偏差熔断）"
+    },
+    {
+      "change_id": "CH-12ec851c7f",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "1010-1010",
+      "enclosing_symbol": "function liquidate",
+      "diff_preview": "+ uint256 _feesAmount;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "liquidate",
+        "_feesAmount"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-1c93d6b1ed",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "1032-1035",
+      "enclosing_symbol": "function liquidate",
+      "diff_preview": "+ if (protocolLiquidationFee > 0) { / + _feesAmount = (protocolLiquidationFee * _collateralForLiquidator) / LIQ_PRECISION; / + _collateralForLiquidator = _collateralForLiquidator - _feesAmount; / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "liquidate",
+        "protocolLiquidationFee",
+        "_feesAmount",
+        "_collateralForLiquidator",
+        "LIQ_PRECISION"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-64182ae668",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "941-941",
+      "production_lines": "1042-1042",
+      "enclosing_symbol": "function liquidate",
+      "diff_preview": "- uint128 _sharesToAdjust; / + uint128 _sharesToAdjust = 0;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "liquidate",
+        "_sharesToAdjust"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-6641278bef",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "943-943",
+      "production_lines": "1044-1044",
+      "enclosing_symbol": "function liquidate",
+      "diff_preview": "- uint128 _amountToAdjust; / + uint128 _amountToAdjust = 0;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "liquidate",
+        "_amountToAdjust"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-17026edb16",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "1064-1064",
+      "enclosing_symbol": "struct will",
+      "diff_preview": "+ _feesAmount,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "will",
+        "_feesAmount"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-8bc30177b1",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "1084-1086",
+      "enclosing_symbol": "struct will",
+      "diff_preview": "+ _removeCollateral(_feesAmount, address(this), _borrower); / + _addCollateral(address(this), _feesAmount, address(this));",
+      "semantic_change": "yes",
+      "identifiers": [
+        "will",
+        "_removeCollateral",
+        "_feesAmount",
+        "_borrower",
+        "_addCollateral"
+      ],
+      "reason": "Fraxlend V3 精算与清算路径改动：新增 protocolLiquidationFee 分成并调整坏账冲销与会计更新顺序"
+    },
+    {
+      "change_id": "CH-c5fd3a7012",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "1017-1024",
+      "production_lines": "1123-1125",
+      "enclosing_symbol": "function leveragedPosition",
+      "diff_preview": "- ) / - external / - isNotPastMaturity / - nonReentrant / + ) external nonReentrant isSolvent(msg.sender) returns (uint256 _totalCollateralBalance) { / + _addInterest();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "leveragedPosition",
+        "isNotPastMaturity",
+        "nonReentrant",
+        "isSolvent",
+        "_totalCollateralBalance",
+        "_addInterest"
+      ],
+      "reason": "Fraxlend V3 重构改动（function leveragedPosition）：结构体字段、构造函数配置或核心借贷/费率逻辑相较 2022 V1 审计基线发生变化"
+    },
+    {
+      "change_id": "CH-3a4f5cf0ad",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "1026-1027",
+      "production_lines": "1129-1131",
+      "enclosing_symbol": "function leveragedPosition",
+      "diff_preview": "- _addInterest(); / - _updateExchangeRate(); / + (bool _isBorrowAllowed, , ) = _updateExchangeRate(); / + if (!_isBorrowAllowed) revert ExceedsMaxOracleDeviation(); / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "leveragedPosition",
+        "_addInterest",
+        "_updateExchangeRate",
+        "_isBorrowAllowed",
+        "ExceedsMaxOracleDeviation"
+      ],
+      "reason": "Fraxlend V3 迁移至 IDualOracle 双预言机高低价与最大偏差检查（isSolvent/borrow/removeCollateral 等引入偏差熔断）"
+    },
+    {
+      "change_id": "CH-d422a57383",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairCore.sol",
+      "audited_lines": "1113-1113",
+      "production_lines": "1220-1221",
+      "enclosing_symbol": "function repayAssetWithCollateral",
+      "diff_preview": "- _updateExchangeRate(); / + (bool _isBorrowAllowed, , ) = _updateExchangeRate(); / + if (!_isBorrowAllowed) revert ExceedsMaxOracleDeviation();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "repayAssetWithCollateral",
+        "_updateExchangeRate",
+        "_isBorrowAllowed",
+        "ExceedsMaxOracleDeviation"
+      ],
+      "reason": "Fraxlend V3 迁移至 IDualOracle 双预言机高低价与最大偏差检查（isSolvent/borrow/removeCollateral 等引入偏差熔断）"
+    },
+    {
+      "change_id": "CH-8fbca9f793",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairConstants.sol",
+      "audited_lines": "2-2",
+      "production_lines": "2-2",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- pragma solidity ^0.8.16; / + pragma solidity ^0.8.18;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅编译器 pragma 版本声明从 0.8.15/0.8.16 调整至 0.8.16/0.8.18，未改变运行时逻辑"
+    },
+    {
+      "change_id": "CH-cbe3341fce",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairConstants.sol",
+      "audited_lines": "34-45",
+      "production_lines": "37-46",
+      "enclosing_symbol": "contract FraxlendPairConstants",
+      "diff_preview": "- uint256 internal constant LTV_PRECISION = 1e5; // 5 decimals / - uint256 internal constant LIQ_PRECISION = 1e5; / - uint256 internal constant UTIL_PREC = 1e5; / - uint256 internal constant FEE_PRECISION = 1e5; / + uint256 public constant LTV_PRECISION = 1e5; // 5 decimals / + uint256 public constant LIQ_PRECISION = 1e5; / + uint256 public constant UTIL_PREC = 1e5; / + uint256 public constant FEE_PRECISION = 1e5;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "LTV_PRECISION",
+        "LIQ_PRECISION",
+        "UTIL_PREC",
+        "FEE_PRECISION"
+      ],
+      "reason": "精密常量可见性由 internal 改为 public，新增链上只读 ABI 暴露面"
+    },
+    {
+      "change_id": "CH-929e922306",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairConstants.sol",
+      "audited_lines": "49-53",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "contract FraxlendPairConstants",
+      "diff_preview": "- error OnlyApprovedBorrowers(); / - error OnlyApprovedLenders(); / - error PastMaturity(); / - error ProtocolOrOwnerOnly();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "FraxlendPairConstants",
+        "OnlyApprovedBorrowers",
+        "OnlyApprovedLenders",
+        "PastMaturity",
+        "ProtocolOrOwnerOnly"
+      ],
+      "reason": "V3 移除 V1 白名单/到期惩罚错误码并新增 SetterRevoked/ExceedsMaxOracleDeviation/InvalidReceiver 等校验错误"
+    },
+    {
+      "change_id": "CH-f6caa85776",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairConstants.sol",
+      "audited_lines": "55-58",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "contract FraxlendPairConstants",
+      "diff_preview": "- error NotOnWhitelist(address _address); / - error NotDeployer(); / - error NameEmpty(); / - error AlreadyInitialized();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "FraxlendPairConstants",
+        "NotOnWhitelist",
+        "_address",
+        "NotDeployer",
+        "NameEmpty",
+        "AlreadyInitialized"
+      ],
+      "reason": "V3 移除 V1 白名单/到期惩罚错误码并新增 SetterRevoked/ExceedsMaxOracleDeviation/InvalidReceiver 等校验错误"
+    },
+    {
+      "change_id": "CH-cffee178b3",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairConstants.sol",
+      "audited_lines": "63-65",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "contract FraxlendPairConstants",
+      "diff_preview": "- error BorrowerWhitelistRequired(); / - error OnlyTimeLock(); / - error PriceTooLarge();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "FraxlendPairConstants",
+        "BorrowerWhitelistRequired",
+        "OnlyTimeLock",
+        "PriceTooLarge"
+      ],
+      "reason": "V3 移除 V1 白名单/到期惩罚错误码并新增 SetterRevoked/ExceedsMaxOracleDeviation/InvalidReceiver 等校验错误"
+    },
+    {
+      "change_id": "CH-35e34a6e73",
+      "report_id": "AR02",
+      "production_path": "FraxlendPairConstants.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "56-58",
+      "enclosing_symbol": "contract FraxlendPairConstants",
+      "diff_preview": "+ error SetterRevoked(); / + error ExceedsMaxOracleDeviation(); / + error InvalidReceiver();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "FraxlendPairConstants",
+        "SetterRevoked",
+        "ExceedsMaxOracleDeviation",
+        "InvalidReceiver"
+      ],
+      "reason": "V3 移除 V1 白名单/到期惩罚错误码并新增 SetterRevoked/ExceedsMaxOracleDeviation/InvalidReceiver 等校验错误"
+    },
+    {
+      "change_id": "CH-58af22ef40",
+      "report_id": "AR02",
+      "production_path": "libraries/VaultAccount.sol",
+      "audited_lines": "2-2",
+      "production_lines": "2-2",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- pragma solidity ^0.8.16; / + pragma solidity ^0.8.18;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅编译器 pragma 版本声明从 0.8.15/0.8.16 调整至 0.8.16/0.8.18，未改变运行时逻辑"
+    },
+    {
+      "change_id": "CH-7b2ebf3a97",
+      "report_id": "AR02",
+      "production_path": "libraries/VaultAccount.sol",
+      "audited_lines": "16-20",
+      "production_lines": "16-16",
+      "enclosing_symbol": "function toShares",
+      "diff_preview": "- function toShares( / - VaultAccount memory total, / - uint256 amount, / - bool roundUp / + function toShares(VaultAccount memory total, uint256 amount, bool roundUp) internal pure returns (uint256 shares) {",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅多行函数签名排版合并为单行声明，函数参数与内部实现逻辑与 V1 审计版完全一致"
+    },
+    {
+      "change_id": "CH-a47ab80bcf",
+      "report_id": "AR02",
+      "production_path": "libraries/VaultAccount.sol",
+      "audited_lines": "33-37",
+      "production_lines": "29-29",
+      "enclosing_symbol": "function toAmount",
+      "diff_preview": "- function toAmount( / - VaultAccount memory total, / - uint256 shares, / - bool roundUp / + function toAmount(VaultAccount memory total, uint256 shares, bool roundUp) internal pure returns (uint256 amount) {",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅多行函数签名排版合并为单行声明，函数参数与内部实现逻辑与 V1 审计版完全一致"
+    },
+    {
+      "change_id": "CH-da1c1e6a98",
+      "report_id": "AR02",
+      "production_path": "libraries/SafeERC20.sol",
+      "audited_lines": "2-2",
+      "production_lines": "2-2",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- pragma solidity ^0.8.16; / + pragma solidity ^0.8.18;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅编译器 pragma 版本声明从 0.8.15/0.8.16 调整至 0.8.16/0.8.18，未改变运行时逻辑"
+    },
+    {
+      "change_id": "CH-5ed21944de",
+      "report_id": "AR02",
+      "production_path": "libraries/SafeERC20.sol",
+      "audited_lines": "60-64",
+      "production_lines": "60-60",
+      "enclosing_symbol": "function safeTransfer",
+      "diff_preview": "- function safeTransfer( / - IERC20 token, / - address to, / - uint256 value / + function safeTransfer(IERC20 token, address to, uint256 value) internal {",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅多行函数签名排版合并为单行声明，函数参数与内部实现逻辑与 V1 审计版完全一致"
+    },
+    {
+      "change_id": "CH-4c50488079",
+      "report_id": "AR02",
+      "production_path": "libraries/SafeERC20.sol",
+      "audited_lines": "68-73",
+      "production_lines": "64-64",
+      "enclosing_symbol": "function safeTransferFrom",
+      "diff_preview": "- function safeTransferFrom( / - IERC20 token, / - address from, / - address to, / + function safeTransferFrom(IERC20 token, address from, address to, uint256 value) internal {",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅多行函数签名排版合并为单行声明，函数参数与内部实现逻辑与 V1 审计版完全一致"
+    }
+  ]
+}

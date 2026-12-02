@@ -1,0 +1,390 @@
+{
+  "checks": [
+    {
+      "id": "CK023",
+      "business_id": "BZ01",
+      "market_id": "ALL",
+      "check_id": "L-F1.1",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD018",
+        "RD019",
+        "RD020"
+      ],
+      "reason": "借贷协议无固定到期债务；Top-5 aToken 底层实时现金 + 未偿借款余额完整覆盖 aToken 权益账面",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "CK024",
+      "business_id": "BZ01",
+      "market_id": "ALL",
+      "check_id": "L-F1.2",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "协议未公开承诺最低空闲储备比率",
+      "evidence": [
+        "https://aave.com/security"
+      ]
+    },
+    {
+      "id": "CK025",
+      "business_id": "BZ01",
+      "market_id": "ALL",
+      "check_id": "L-F2.1",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "aToken 仅直接托管 ERC20 底层资产（无额外受托策略金库划转）",
+      "evidence": [
+        "protocol/libraries/logic/SupplyLogic.sol:1-120"
+      ]
+    },
+    {
+      "id": "CK026",
+      "business_id": "BZ01",
+      "market_id": "ALL",
+      "check_id": "L-D1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD021",
+        "RD066"
+      ],
+      "reason": "Chainlink 主喂价处于活跃心跳窗口内，核心储备供借及清算估值可用",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "CK027",
+      "business_id": "BZ01",
+      "market_id": "ALL",
+      "check_id": "L-D2.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD007"
+      ],
+      "reason": "AaveOracle 在读取 price <= 0 时自动回退到 fallbackOracle（当前 fallback=0x0 并在无有效价格时拒绝），不存在静默 0 价放行分支",
+      "evidence": [
+        "misc/AaveOracle.sol:104-120",
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "CK028",
+      "business_id": "BZ01",
+      "market_id": "ALL",
+      "check_id": "OR-1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "单一权威 Chainlink / CAPO 适配源映射，无未经约束的自研报价混合",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "CK029",
+      "business_id": "BZ01",
+      "market_id": "ALL",
+      "check_id": "OR-3",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "CAPO 适配器为 wstETH/USDC/USDT 施加年度增长上限或稳定币价格封顶（Capped Adapter），防止预言机单边脱锚放大借贷额度",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "CK030",
+      "business_id": "BZ01",
+      "market_id": "ALL",
+      "check_id": "OR-4",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD007"
+      ],
+      "reason": "AaveOracle.getAssetPrice 对 <= 0 价格拦截且具备明确失效语义",
+      "evidence": [
+        "misc/AaveOracle.sol:104-120"
+      ]
+    },
+    {
+      "id": "CK031",
+      "business_id": "BZ01",
+      "market_id": "MK01",
+      "check_id": "OR-2",
+      "inputs": [
+        {
+          "name": "oracle_type",
+          "reading_id": "无",
+          "constant": "push",
+          "divide_by": 1,
+          "note": "Chainlink 推送式预言机",
+          "group": "无"
+        },
+        {
+          "name": "max_age_s",
+          "reading_id": "RD022",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "实测最新轮更新时间差",
+          "group": "无"
+        },
+        {
+          "name": "heartbeat_s",
+          "reading_id": "无",
+          "constant": "3600",
+          "divide_by": 1,
+          "note": "Chainlink 以太坊主网喂价心跳（ETH/BTC 3600s；USD 稳定币 86400s）",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD022"
+      ],
+      "reason": "WETH Chainlink 喂价新鲜度在 2 × heartbeat 安全阈内",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json",
+        "file:证据/raw/payloads-and-oracles-extra.json"
+      ]
+    },
+    {
+      "id": "CK032",
+      "business_id": "BZ01",
+      "market_id": "MK02",
+      "check_id": "OR-2",
+      "inputs": [
+        {
+          "name": "oracle_type",
+          "reading_id": "无",
+          "constant": "push",
+          "divide_by": 1,
+          "note": "Chainlink 推送式预言机",
+          "group": "无"
+        },
+        {
+          "name": "max_age_s",
+          "reading_id": "RD037",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "实测最新轮更新时间差",
+          "group": "无"
+        },
+        {
+          "name": "heartbeat_s",
+          "reading_id": "无",
+          "constant": "3600",
+          "divide_by": 1,
+          "note": "Chainlink 以太坊主网喂价心跳（ETH/BTC 3600s；USD 稳定币 86400s）",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD037"
+      ],
+      "reason": "wstETH Chainlink 喂价新鲜度在 2 × heartbeat 安全阈内",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json",
+        "file:证据/raw/payloads-and-oracles-extra.json"
+      ]
+    },
+    {
+      "id": "CK033",
+      "business_id": "BZ01",
+      "market_id": "MK03",
+      "check_id": "OR-2",
+      "inputs": [
+        {
+          "name": "oracle_type",
+          "reading_id": "无",
+          "constant": "push",
+          "divide_by": 1,
+          "note": "Chainlink 推送式预言机",
+          "group": "无"
+        },
+        {
+          "name": "max_age_s",
+          "reading_id": "RD052",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "实测最新轮更新时间差",
+          "group": "无"
+        },
+        {
+          "name": "heartbeat_s",
+          "reading_id": "无",
+          "constant": "3600",
+          "divide_by": 1,
+          "note": "Chainlink 以太坊主网喂价心跳（ETH/BTC 3600s；USD 稳定币 86400s）",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD052"
+      ],
+      "reason": "WBTC Chainlink 喂价新鲜度在 2 × heartbeat 安全阈内",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json",
+        "file:证据/raw/payloads-and-oracles-extra.json"
+      ]
+    },
+    {
+      "id": "CK034",
+      "business_id": "BZ01",
+      "market_id": "MK04",
+      "check_id": "OR-2",
+      "inputs": [
+        {
+          "name": "oracle_type",
+          "reading_id": "无",
+          "constant": "push",
+          "divide_by": 1,
+          "note": "Chainlink 推送式预言机",
+          "group": "无"
+        },
+        {
+          "name": "max_age_s",
+          "reading_id": "RD067",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "实测最新轮更新时间差",
+          "group": "无"
+        },
+        {
+          "name": "heartbeat_s",
+          "reading_id": "无",
+          "constant": "86400",
+          "divide_by": 1,
+          "note": "Chainlink 以太坊主网喂价心跳（ETH/BTC 3600s；USD 稳定币 86400s）",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD067"
+      ],
+      "reason": "USDC Chainlink 喂价新鲜度在 2 × heartbeat 安全阈内",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json",
+        "file:证据/raw/payloads-and-oracles-extra.json"
+      ]
+    },
+    {
+      "id": "CK035",
+      "business_id": "BZ01",
+      "market_id": "MK05",
+      "check_id": "OR-2",
+      "inputs": [
+        {
+          "name": "oracle_type",
+          "reading_id": "无",
+          "constant": "push",
+          "divide_by": 1,
+          "note": "Chainlink 推送式预言机",
+          "group": "无"
+        },
+        {
+          "name": "max_age_s",
+          "reading_id": "RD082",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "实测最新轮更新时间差",
+          "group": "无"
+        },
+        {
+          "name": "heartbeat_s",
+          "reading_id": "无",
+          "constant": "86400",
+          "divide_by": 1,
+          "note": "Chainlink 以太坊主网喂价心跳（ETH/BTC 3600s；USD 稳定币 86400s）",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD082"
+      ],
+      "reason": "USDT Chainlink 喂价新鲜度在 2 × heartbeat 安全阈内",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json",
+        "file:证据/raw/payloads-and-oracles-extra.json"
+      ]
+    }
+  ]
+}

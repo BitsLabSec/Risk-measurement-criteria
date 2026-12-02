@@ -310,6 +310,7 @@
                       "eoa",
                       "multisig",
                       "timelock",
+                      "dao_governance",
                       "other",
                       "no_holder"
                     ]
@@ -1249,6 +1250,9 @@
         "reports": {
           "type": "array"
         },
+        "bounties": {
+          "type": "array"
+        },
         "temporaryRules": {
           "type": "array"
         },
@@ -1913,6 +1917,23 @@
         },
         "reportIds": {
           "type": "array"
+        },
+        "bountyIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^BB\\d{2,}$"
+          }
+        },
+        "coverageSources": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "pentest",
+              "external_audit",
+              "bug_bounty"
+            ]
+          }
         }
       }
     },
@@ -1967,6 +1988,23 @@
         },
         "reportIds": {
           "type": "array"
+        },
+        "bountyIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^BB\\d{2,}$"
+          }
+        },
+        "coverageSources": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "pentest",
+              "external_audit",
+              "bug_bounty"
+            ]
+          }
         }
       }
     },

@@ -1,0 +1,3017 @@
+{
+  "changes": [
+    {
+      "change_id": "CH-4967de2e30",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "5-5",
+      "enclosing_symbol": "未知",
+      "diff_preview": "+ import {ReentrancyGuardTransient} from 'openzeppelin-contracts/contracts/utils/ReentrancyGuardTransient.sol';",
+      "semantic_change": "yes",
+      "identifiers": [
+        "ReentrancyGuardTransient",
+        "openzeppelin",
+        "contracts",
+        "utils",
+        "sol"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-1af00cfca0",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "38-38",
+      "production_lines": "39-45",
+      "enclosing_symbol": "contract Pool",
+      "diff_preview": "- abstract contract Pool is VersionedInitializable, PoolStorage, IPool, Multicall { / + abstract contract Pool is / + VersionedInitializable, / + ReentrancyGuardTransient, / + PoolStorage,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "abstract",
+        "Pool",
+        "VersionedInitializable",
+        "PoolStorage",
+        "IPool",
+        "Multicall"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-3dd6a1c76b",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "58-61",
+      "enclosing_symbol": "modifier onlyNotReentrant",
+      "diff_preview": "+ modifier onlyNotReentrant() { / + require(!_reentrancyGuardEntered(), ReentrancyGuardReentrantCall()); / + _; / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "modifier",
+        "onlyNotReentrant",
+        "_reentrancyGuardEntered",
+        "ReentrancyGuardReentrantCall"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-733279e93d",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "123-123",
+      "production_lines": "138-138",
+      "enclosing_symbol": "function supply",
+      "diff_preview": "- ) public virtual override { / + ) public virtual override nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-1775d33b12",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "150-150",
+      "production_lines": "165-165",
+      "enclosing_symbol": "function supplyWithPermit",
+      "diff_preview": "- ) public virtual override { / + ) public virtual override nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-245812a9f5",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "183-183",
+      "production_lines": "198-198",
+      "enclosing_symbol": "function withdraw",
+      "diff_preview": "- ) public virtual override returns (uint256) { / + ) public virtual override nonReentrant returns (uint256) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-e0066c6c1d",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "209-209",
+      "production_lines": "224-224",
+      "enclosing_symbol": "function borrow",
+      "diff_preview": "- ) public virtual override { / + ) public virtual override nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-6366ad2c9d",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "236-236",
+      "production_lines": "251-251",
+      "enclosing_symbol": "function repay",
+      "diff_preview": "- ) public virtual override returns (uint256) { / + ) public virtual override nonReentrant returns (uint256) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-5d0f762e5b",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "267-267",
+      "production_lines": "282-282",
+      "enclosing_symbol": "function repayWithPermit",
+      "diff_preview": "- ) public virtual override returns (uint256) { / + ) public virtual override nonReentrant returns (uint256) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-197f8d7ef3",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "308-308",
+      "production_lines": "323-323",
+      "enclosing_symbol": "function repayWithATokens",
+      "diff_preview": "- ) public virtual override returns (uint256) { / + ) public virtual override nonReentrant returns (uint256) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-e2c7c7f73a",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "333-333",
+      "production_lines": "348-348",
+      "enclosing_symbol": "function setUserUseReserveAsCollateral",
+      "diff_preview": "- ) public virtual override { / + ) public virtual override nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-b773c11342",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "354-354",
+      "production_lines": "369-369",
+      "enclosing_symbol": "function liquidationCall",
+      "diff_preview": "- ) public virtual override { / + ) public virtual override nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-c5a3ad1071",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "383-383",
+      "production_lines": "398-398",
+      "enclosing_symbol": "function flashLoan",
+      "diff_preview": "- ) public virtual override { / + ) public virtual override onlyNotReentrant {",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "代码行包装或签名换行格式调整，无语义变更"
+    },
+    {
+      "change_id": "CH-f989e23d01",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "418-418",
+      "production_lines": "433-433",
+      "enclosing_symbol": "function flashLoanSimple",
+      "diff_preview": "- ) public virtual override { / + ) public virtual override onlyNotReentrant {",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "代码行包装或签名换行格式调整，无语义变更"
+    },
+    {
+      "change_id": "CH-40e4d52b5f",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "433-433",
+      "production_lines": "448-448",
+      "enclosing_symbol": "function mintToTreasury",
+      "diff_preview": "- function mintToTreasury(address[] calldata assets) external virtual override { / + function mintToTreasury(address[] calldata assets) external virtual override nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "mintToTreasury",
+        "assets",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-d6e6717cac",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "582-582",
+      "production_lines": "597-597",
+      "enclosing_symbol": "function finalizeTransfer",
+      "diff_preview": "- ) external virtual override { / + ) external virtual override nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-b593d90b41",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "606-606",
+      "production_lines": "621-621",
+      "enclosing_symbol": "function initReserve",
+      "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-e235bc6c30",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "625-625",
+      "production_lines": "640-642",
+      "enclosing_symbol": "function syncIndexesState",
+      "diff_preview": "- function syncIndexesState(address asset) external virtual override onlyPoolConfigurator { / + function syncIndexesState( / + address asset / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "syncIndexesState",
+        "asset",
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-8bd20616a1",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "630-630",
+      "production_lines": "647-649",
+      "enclosing_symbol": "function syncRatesState",
+      "diff_preview": "- function syncRatesState(address asset) external virtual override onlyPoolConfigurator { / + function syncRatesState( / + address asset / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "syncRatesState",
+        "asset",
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-363daf2e2e",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "638-638",
+      "production_lines": "657-657",
+      "enclosing_symbol": "function setConfiguration",
+      "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-d6ae07f8f6",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "647-647",
+      "production_lines": "666-666",
+      "enclosing_symbol": "function updateFlashloanPremium",
+      "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-8b50404b5c",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "655-655",
+      "production_lines": "674-674",
+      "enclosing_symbol": "function configureEModeCategory",
+      "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-865a4d1736",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "669-669",
+      "production_lines": "688-688",
+      "enclosing_symbol": "function configureEModeCategoryCollateralBitmap",
+      "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-deef8f1531",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "679-679",
+      "production_lines": "698-698",
+      "enclosing_symbol": "function configureEModeCategoryBorrowableBitmap",
+      "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-630a1cf003",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "689-689",
+      "production_lines": "708-708",
+      "enclosing_symbol": "function configureEModeCategoryLtvzeroBitmap",
+      "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-de34263099",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "699-699",
+      "production_lines": "718-718",
+      "enclosing_symbol": "function configureEModeCategoryIsolated",
+      "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-f5a691ab6b",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "754-754",
+      "production_lines": "773-773",
+      "enclosing_symbol": "function setUserEMode",
+      "diff_preview": "- function setUserEMode(uint8 categoryId) external virtual override { / + function setUserEMode(uint8 categoryId) external virtual override nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "setUserEMode",
+        "categoryId",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-e57184c6bd",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "783-783",
+      "production_lines": "802-802",
+      "enclosing_symbol": "function setLiquidationGracePeriod",
+      "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-5cd6b0b187",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "793-793",
+      "production_lines": "812-812",
+      "enclosing_symbol": "function rescueTokens",
+      "diff_preview": "- ) external virtual override onlyPoolAdmin { / + ) external virtual override onlyNotReentrant onlyPoolAdmin {",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "代码行包装或签名换行格式调整，无语义变更"
+    },
+    {
+      "change_id": "CH-e925ec7403",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "804-804",
+      "production_lines": "823-823",
+      "enclosing_symbol": "function deposit",
+      "diff_preview": "- ) external virtual override { / + ) external virtual override nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-382c1cbd13",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "825-825",
+      "production_lines": "844-844",
+      "enclosing_symbol": "function eliminateReserveDeficit",
+      "diff_preview": "- ) external override onlyUmbrella returns (uint256) { / + ) external override nonReentrant onlyUmbrella returns (uint256) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyUmbrella",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-cacdb9ec2a",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "863-863",
+      "production_lines": "882-882",
+      "enclosing_symbol": "function setUserUseReserveAsCollateralOnBehalfOf",
+      "diff_preview": "- ) external override onlyPositionManager(onBehalfOf) { / + ) external override nonReentrant onlyPositionManager(onBehalfOf) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPositionManager",
+        "onBehalfOf",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-ec18d9bdaa",
+      "report_id": "AR01",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "881-881",
+      "production_lines": "900-900",
+      "enclosing_symbol": "function setUserEModeOnBehalfOf",
+      "diff_preview": "- ) external override onlyPositionManager(onBehalfOf) { / + ) external override nonReentrant onlyPositionManager(onBehalfOf) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPositionManager",
+        "onBehalfOf",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-ba3d108efa",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/configuration/ReserveConfiguration.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "22-23",
+      "enclosing_symbol": "library ReserveConfiguration",
+      "diff_preview": "+ uint256 internal constant BORROWABLE_IN_ISOLATION_MASK =   0x0000000000000000000000000000000000000000000000002000000000000000; // prettier-ignore / + uint256 internal constant SILOED_BORROWING_MASK =          0x0000000000000000000000000000000000000000000000004000000000000000; // prettier-ignore",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-1203ba46f0",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/configuration/ReserveConfiguration.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "31-31",
+      "enclosing_symbol": "library ReserveConfiguration",
+      "diff_preview": "+ uint256 internal constant DEBT_CEILING_MASK =              0x0FFFFFFFFFF00000000000000000000000000000000000000000000000000000; // prettier-ignore",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-3bd3401e64",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/configuration/ReserveConfiguration.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "43-44",
+      "enclosing_symbol": "library ReserveConfiguration",
+      "diff_preview": "+ uint256 internal constant BORROWABLE_IN_ISOLATION_START_BIT_POSITION = 61; / + uint256 internal constant SILOED_BORROWING_START_BIT_POSITION = 62;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-dfd0fa0a55",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/configuration/ReserveConfiguration.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "52-52",
+      "enclosing_symbol": "library ReserveConfiguration",
+      "diff_preview": "+ uint256 internal constant DEBT_CEILING_START_BIT_POSITION = 212;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-cae60fcd4b",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/configuration/ReserveConfiguration.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "64-66",
+      "enclosing_symbol": "library ReserveConfiguration",
+      "diff_preview": "+ uint256 internal constant MAX_VALID_DEBT_CEILING = 1099511627775; / + uint256 public constant DEBT_CEILING_DECIMALS = 2;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-ad24a3c3bd",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/configuration/ReserveConfiguration.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "237-286",
+      "enclosing_symbol": "function setBorrowableInIsolation",
+      "diff_preview": "+ function setBorrowableInIsolation( / + DataTypes.ReserveConfigurationMap memory self, / + bool borrowable / + ) internal pure {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "setBorrowableInIsolation",
+        "DataTypes",
+        "ReserveConfigurationMap",
+        "self",
+        "borrowable"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-f2edb61789",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/configuration/ReserveConfiguration.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "388-412",
+      "enclosing_symbol": "function getSupplyCap",
+      "diff_preview": "+ } / + function setDebtCeiling( / + DataTypes.ReserveConfigurationMap memory self, / + uint256 ceiling",
+      "semantic_change": "yes",
+      "identifiers": [
+        "setDebtCeiling",
+        "DataTypes",
+        "ReserveConfigurationMap",
+        "self",
+        "ceiling"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-f0bb150952",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/configuration/UserConfiguration.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "78-86",
+      "enclosing_symbol": "function isUsingAsCollateralOrBorrowing",
+      "diff_preview": "+ function isUsingAsCollateralOrBorrowing( / + DataTypes.UserConfigurationMap memory self, / + uint256 reserveIndex / + ) internal pure returns (bool) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "isUsingAsCollateralOrBorrowing",
+        "DataTypes",
+        "UserConfigurationMap",
+        "self",
+        "reserveIndex"
+      ],
+      "reason": "主网合约保留 UserConfiguration.getIsolationModeState 等兼容查询辅助函数"
+    },
+    {
+      "change_id": "CH-9f9f575ca3",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/configuration/UserConfiguration.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "182-221",
+      "enclosing_symbol": "function getIsolationModeState",
+      "diff_preview": "+ function getIsolationModeState( / + DataTypes.UserConfigurationMap memory self, / + mapping(address => DataTypes.ReserveData) storage reservesData, / + mapping(uint256 => address) storage reservesList",
+      "semantic_change": "yes",
+      "identifiers": [
+        "getIsolationModeState",
+        "DataTypes",
+        "UserConfigurationMap",
+        "self",
+        "mapping",
+        "ReserveData"
+      ],
+      "reason": "主网合约保留 UserConfiguration.getIsolationModeState 等兼容查询辅助函数"
+    },
+    {
+      "change_id": "CH-0f119f6295",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "75-75",
+      "production_lines": "75-75",
+      "enclosing_symbol": "struct ReserveData",
+      "diff_preview": "- uint128 __deprecatedIsolationModeTotalDebt; / + uint128 isolationModeTotalDebt;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-cce7a2794a",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "137-137",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "struct EModeCategoryBaseConfiguration",
+      "diff_preview": "- bool isolated;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "isolated"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-930619661d",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "147-147",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "struct EModeCategory",
+      "diff_preview": "- bool isolated; // if true, only assets in collateralBitmap can be used as collateral, and all others will have ltv0 rules applying",
+      "semantic_change": "yes",
+      "identifiers": [
+        "isolated",
+        "true",
+        "only",
+        "assets",
+        "collateralBitmap",
+        "can"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-01eafe5f9e",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "150-150",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "struct EModeCategory",
+      "diff_preview": "- uint128 ltvzeroBitmap; // if true, the asset will be treated as ltv0 and ltv0 rules apply",
+      "semantic_change": "yes",
+      "identifiers": [
+        "ltvzeroBitmap",
+        "true",
+        "the",
+        "asset",
+        "will",
+        "treated"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-2fa5d8fadc",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "181-181",
+      "enclosing_symbol": "struct ExecuteLiquidationCallParams",
+      "diff_preview": "+ address priceOracleSentinel;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "priceOracleSentinel"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-43934154a8",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "194-194",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "struct ExecuteSupplyParams",
+      "diff_preview": "- uint8 supplierEModeCategory;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "supplierEModeCategory"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-dcc663699d",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "205-205",
+      "enclosing_symbol": "struct ExecuteBorrowParams",
+      "diff_preview": "+ address priceOracleSentinel;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "priceOracleSentinel"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-e2ea946441",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "218-219",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "struct ExecuteRepayParams",
+      "diff_preview": "- address oracle; / - uint8 userEModeCategory;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "oracle",
+        "userEModeCategory"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-0ef2cffa13",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "243-244",
+      "production_lines": "239-241",
+      "enclosing_symbol": "struct FinalizeTransferParams",
+      "diff_preview": "- uint256 scaledAmount; / - uint256 scaledBalanceFromBefore; / + uint256 amount; / + uint256 balanceFromBefore; / + uint256 balanceToBefore;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "scaledAmount",
+        "scaledBalanceFromBefore",
+        "amount",
+        "balanceFromBefore",
+        "balanceToBefore"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-3ddda1a922",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "259-259",
+      "enclosing_symbol": "struct FlashloanParams",
+      "diff_preview": "+ uint8 userEModeCategory;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "userEModeCategory"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-23b4f6f0d5",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "293-293",
+      "enclosing_symbol": "struct ValidateBorrowParams",
+      "diff_preview": "+ UserConfigurationMap userConfig;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "UserConfigurationMap",
+        "userConfig"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-0a6292cd54",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "296-296",
+      "production_lines": "295-296",
+      "enclosing_symbol": "struct ValidateBorrowParams",
+      "diff_preview": "- uint256 amountScaled; / + address userAddress; / + uint256 amount;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "amountScaled",
+        "userAddress",
+        "amount"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-cac3b37101",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "298-298",
+      "enclosing_symbol": "struct ValidateBorrowParams",
+      "diff_preview": "+ address oracle;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "oracle"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-43a42a641f",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "300-300",
+      "enclosing_symbol": "struct ValidateBorrowParams",
+      "diff_preview": "+ address priceOracleSentinel;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "priceOracleSentinel"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-7328944b3d",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "307-307",
+      "enclosing_symbol": "struct ValidateLiquidationCallParams",
+      "diff_preview": "+ address priceOracleSentinel;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "priceOracleSentinel"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-b7b1a11d01",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/helpers/Errors.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "38-38",
+      "enclosing_symbol": "function must",
+      "diff_preview": "+ error CollateralBalanceIsZero(); // 'The collateral balance is 0'",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-917f28ec77",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/helpers/Errors.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "50-52",
+      "enclosing_symbol": "function must",
+      "diff_preview": "+ error DebtCeilingExceeded(); // 'Debt ceiling is exceeded' / + error UnderlyingClaimableRightsNotZero(); // 'Claimable rights over underlying not zero (aToken supply or accruedToTreasury)' / + error VariableDebtSupplyNotZero(); // 'Variable debt supply is not zero'",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-74404d3ecd",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/helpers/Errors.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "55-56",
+      "enclosing_symbol": "function must",
+      "diff_preview": "+ error PriceOracleSentinelCheckFailed(); // 'Price oracle sentinel validation failed' / + error AssetNotBorrowableInIsolation(); // 'Asset is not borrowable in isolation mode'",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-2f8a5f6b41",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/helpers/Errors.sol",
+      "audited_lines": "52-52",
+      "production_lines": "58-58",
+      "enclosing_symbol": "function must",
+      "diff_preview": "- error UserHasAssetWithZeroLtv(); // 'User has asset with ltv being zero' / + error UserInIsolationModeOrLtvZero(); // 'User is in isolation mode or ltv is zero'",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-a10506aee2",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/helpers/Errors.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "67-67",
+      "enclosing_symbol": "function must",
+      "diff_preview": "+ error InvalidDebtCeiling(); // 'Invalid debt ceiling for the reserve'",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-c3bf75b060",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/helpers/Errors.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "75-75",
+      "enclosing_symbol": "function must",
+      "diff_preview": "+ error DebtCeilingNotZero(); // 'Debt ceiling is not zero'",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-801de7c983",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/helpers/Errors.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "81-81",
+      "enclosing_symbol": "function must",
+      "diff_preview": "+ error SiloedBorrowingViolation(); // 'User is trying to borrow multiple assets including a siloed one'",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-e9e4f7fff4",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/helpers/Errors.sol",
+      "audited_lines": "84-84",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function is",
+      "diff_preview": "- error InvalidLtvzeroState(); // Reserve is already in the passed ltvzero state",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-17ca1c5746",
+      "report_id": "AR01",
+      "production_path": "protocol/libraries/helpers/Errors.sol",
+      "audited_lines": "92-94",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function is",
+      "diff_preview": "- error InvalidCollateralInEmode(address reserve, uint256 categoryId); /// Thrown when trying to enter an eMode with an invalid collateral asset / - error InvalidDebtInEmode(address reserve, uint256 categoryId); /// Thrown when trying to enter an eMode with an invalid debt asset / - error MustBeEmodeCollateral(address reserve, uint256 categoryId); /// Thrown when trying to configure an asset as eMode-ltvzero that is not an eMode collateral",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-3684801e12",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "5-5",
+      "enclosing_symbol": "未知",
+      "diff_preview": "+ import {ReentrancyGuardTransient} from 'openzeppelin-contracts/contracts/utils/ReentrancyGuardTransient.sol';",
+      "semantic_change": "yes",
+      "identifiers": [
+        "ReentrancyGuardTransient",
+        "openzeppelin",
+        "contracts",
+        "utils",
+        "sol"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-3737e49419",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "38-38",
+      "production_lines": "39-45",
+      "enclosing_symbol": "contract Pool",
+      "diff_preview": "- abstract contract Pool is VersionedInitializable, PoolStorage, IPool, Multicall { / + abstract contract Pool is / + VersionedInitializable, / + ReentrancyGuardTransient, / + PoolStorage,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "abstract",
+        "Pool",
+        "VersionedInitializable",
+        "PoolStorage",
+        "IPool",
+        "Multicall"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-3998811765",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "58-61",
+      "enclosing_symbol": "modifier onlyNotReentrant",
+      "diff_preview": "+ modifier onlyNotReentrant() { / + require(!_reentrancyGuardEntered(), ReentrancyGuardReentrantCall()); / + _; / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "modifier",
+        "onlyNotReentrant",
+        "_reentrancyGuardEntered",
+        "ReentrancyGuardReentrantCall"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-127b80c033",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "123-123",
+      "production_lines": "138-138",
+      "enclosing_symbol": "function supply",
+      "diff_preview": "- ) public virtual override { / + ) public virtual override nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-885415eb64",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "150-150",
+      "production_lines": "165-165",
+      "enclosing_symbol": "function supplyWithPermit",
+      "diff_preview": "- ) public virtual override { / + ) public virtual override nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-fc0d35264c",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "183-183",
+      "production_lines": "198-198",
+      "enclosing_symbol": "function withdraw",
+      "diff_preview": "- ) public virtual override returns (uint256) { / + ) public virtual override nonReentrant returns (uint256) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-6d3b7fed02",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "209-209",
+      "production_lines": "224-224",
+      "enclosing_symbol": "function borrow",
+      "diff_preview": "- ) public virtual override { / + ) public virtual override nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-44ef3aa357",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "236-236",
+      "production_lines": "251-251",
+      "enclosing_symbol": "function repay",
+      "diff_preview": "- ) public virtual override returns (uint256) { / + ) public virtual override nonReentrant returns (uint256) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-4837a5085e",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "267-267",
+      "production_lines": "282-282",
+      "enclosing_symbol": "function repayWithPermit",
+      "diff_preview": "- ) public virtual override returns (uint256) { / + ) public virtual override nonReentrant returns (uint256) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-9f40994912",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "308-308",
+      "production_lines": "323-323",
+      "enclosing_symbol": "function repayWithATokens",
+      "diff_preview": "- ) public virtual override returns (uint256) { / + ) public virtual override nonReentrant returns (uint256) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-bec157ab03",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "333-333",
+      "production_lines": "348-348",
+      "enclosing_symbol": "function setUserUseReserveAsCollateral",
+      "diff_preview": "- ) public virtual override { / + ) public virtual override nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-72711f0fc8",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "354-354",
+      "production_lines": "369-369",
+      "enclosing_symbol": "function liquidationCall",
+      "diff_preview": "- ) public virtual override { / + ) public virtual override nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-b7149cd030",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "383-383",
+      "production_lines": "398-398",
+      "enclosing_symbol": "function flashLoan",
+      "diff_preview": "- ) public virtual override { / + ) public virtual override onlyNotReentrant {",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "代码行包装或签名换行格式调整，无语义变更"
+    },
+    {
+      "change_id": "CH-00fc9341c3",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "418-418",
+      "production_lines": "433-433",
+      "enclosing_symbol": "function flashLoanSimple",
+      "diff_preview": "- ) public virtual override { / + ) public virtual override onlyNotReentrant {",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "代码行包装或签名换行格式调整，无语义变更"
+    },
+    {
+      "change_id": "CH-4f03357cd1",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "433-433",
+      "production_lines": "448-448",
+      "enclosing_symbol": "function mintToTreasury",
+      "diff_preview": "- function mintToTreasury(address[] calldata assets) external virtual override { / + function mintToTreasury(address[] calldata assets) external virtual override nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "mintToTreasury",
+        "assets",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-3a7bb41cd7",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "582-582",
+      "production_lines": "597-597",
+      "enclosing_symbol": "function finalizeTransfer",
+      "diff_preview": "- ) external virtual override { / + ) external virtual override nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-2e38d2001e",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "606-606",
+      "production_lines": "621-621",
+      "enclosing_symbol": "function initReserve",
+      "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-aafc7bfbc8",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "625-625",
+      "production_lines": "640-642",
+      "enclosing_symbol": "function syncIndexesState",
+      "diff_preview": "- function syncIndexesState(address asset) external virtual override onlyPoolConfigurator { / + function syncIndexesState( / + address asset / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "syncIndexesState",
+        "asset",
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-0fe7a98951",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "630-630",
+      "production_lines": "647-649",
+      "enclosing_symbol": "function syncRatesState",
+      "diff_preview": "- function syncRatesState(address asset) external virtual override onlyPoolConfigurator { / + function syncRatesState( / + address asset / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "syncRatesState",
+        "asset",
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-a7f6b9a17a",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "638-638",
+      "production_lines": "657-657",
+      "enclosing_symbol": "function setConfiguration",
+      "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-dcd017983c",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "647-647",
+      "production_lines": "666-666",
+      "enclosing_symbol": "function updateFlashloanPremium",
+      "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-257508d9ed",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "655-655",
+      "production_lines": "674-674",
+      "enclosing_symbol": "function configureEModeCategory",
+      "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-7bbe755abc",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "669-669",
+      "production_lines": "688-688",
+      "enclosing_symbol": "function configureEModeCategoryCollateralBitmap",
+      "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-7b5560acb0",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "679-679",
+      "production_lines": "698-698",
+      "enclosing_symbol": "function configureEModeCategoryBorrowableBitmap",
+      "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-401610e516",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "689-689",
+      "production_lines": "708-708",
+      "enclosing_symbol": "function configureEModeCategoryLtvzeroBitmap",
+      "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-3778349c2e",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "699-699",
+      "production_lines": "718-718",
+      "enclosing_symbol": "function configureEModeCategoryIsolated",
+      "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-edb07922cc",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "754-754",
+      "production_lines": "773-773",
+      "enclosing_symbol": "function setUserEMode",
+      "diff_preview": "- function setUserEMode(uint8 categoryId) external virtual override { / + function setUserEMode(uint8 categoryId) external virtual override nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "setUserEMode",
+        "categoryId",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-24cb7de143",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "783-783",
+      "production_lines": "802-802",
+      "enclosing_symbol": "function setLiquidationGracePeriod",
+      "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-c1ace92847",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "793-793",
+      "production_lines": "812-812",
+      "enclosing_symbol": "function rescueTokens",
+      "diff_preview": "- ) external virtual override onlyPoolAdmin { / + ) external virtual override onlyNotReentrant onlyPoolAdmin {",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "代码行包装或签名换行格式调整，无语义变更"
+    },
+    {
+      "change_id": "CH-ee575c4f23",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "804-804",
+      "production_lines": "823-823",
+      "enclosing_symbol": "function deposit",
+      "diff_preview": "- ) external virtual override { / + ) external virtual override nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-7385c60fb5",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "825-825",
+      "production_lines": "844-844",
+      "enclosing_symbol": "function eliminateReserveDeficit",
+      "diff_preview": "- ) external override onlyUmbrella returns (uint256) { / + ) external override nonReentrant onlyUmbrella returns (uint256) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyUmbrella",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-91639319b7",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "863-863",
+      "production_lines": "882-882",
+      "enclosing_symbol": "function setUserUseReserveAsCollateralOnBehalfOf",
+      "diff_preview": "- ) external override onlyPositionManager(onBehalfOf) { / + ) external override nonReentrant onlyPositionManager(onBehalfOf) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPositionManager",
+        "onBehalfOf",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-483fe7ddd0",
+      "report_id": "AR02",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "881-881",
+      "production_lines": "900-900",
+      "enclosing_symbol": "function setUserEModeOnBehalfOf",
+      "diff_preview": "- ) external override onlyPositionManager(onBehalfOf) { / + ) external override nonReentrant onlyPositionManager(onBehalfOf) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPositionManager",
+        "onBehalfOf",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-7f1e2ae1e5",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/configuration/ReserveConfiguration.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "22-23",
+      "enclosing_symbol": "library ReserveConfiguration",
+      "diff_preview": "+ uint256 internal constant BORROWABLE_IN_ISOLATION_MASK =   0x0000000000000000000000000000000000000000000000002000000000000000; // prettier-ignore / + uint256 internal constant SILOED_BORROWING_MASK =          0x0000000000000000000000000000000000000000000000004000000000000000; // prettier-ignore",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-828e5b6403",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/configuration/ReserveConfiguration.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "31-31",
+      "enclosing_symbol": "library ReserveConfiguration",
+      "diff_preview": "+ uint256 internal constant DEBT_CEILING_MASK =              0x0FFFFFFFFFF00000000000000000000000000000000000000000000000000000; // prettier-ignore",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-6524f4ab09",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/configuration/ReserveConfiguration.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "43-44",
+      "enclosing_symbol": "library ReserveConfiguration",
+      "diff_preview": "+ uint256 internal constant BORROWABLE_IN_ISOLATION_START_BIT_POSITION = 61; / + uint256 internal constant SILOED_BORROWING_START_BIT_POSITION = 62;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-ab552c8796",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/configuration/ReserveConfiguration.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "52-52",
+      "enclosing_symbol": "library ReserveConfiguration",
+      "diff_preview": "+ uint256 internal constant DEBT_CEILING_START_BIT_POSITION = 212;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-abda7c953f",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/configuration/ReserveConfiguration.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "64-66",
+      "enclosing_symbol": "library ReserveConfiguration",
+      "diff_preview": "+ uint256 internal constant MAX_VALID_DEBT_CEILING = 1099511627775; / + uint256 public constant DEBT_CEILING_DECIMALS = 2;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-940c5784a7",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/configuration/ReserveConfiguration.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "237-286",
+      "enclosing_symbol": "function setBorrowableInIsolation",
+      "diff_preview": "+ function setBorrowableInIsolation( / + DataTypes.ReserveConfigurationMap memory self, / + bool borrowable / + ) internal pure {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "setBorrowableInIsolation",
+        "DataTypes",
+        "ReserveConfigurationMap",
+        "self",
+        "borrowable"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-64e0d3acc4",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/configuration/ReserveConfiguration.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "388-412",
+      "enclosing_symbol": "function getSupplyCap",
+      "diff_preview": "+ } / + function setDebtCeiling( / + DataTypes.ReserveConfigurationMap memory self, / + uint256 ceiling",
+      "semantic_change": "yes",
+      "identifiers": [
+        "setDebtCeiling",
+        "DataTypes",
+        "ReserveConfigurationMap",
+        "self",
+        "ceiling"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-d43995738b",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/configuration/UserConfiguration.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "78-86",
+      "enclosing_symbol": "function isUsingAsCollateralOrBorrowing",
+      "diff_preview": "+ function isUsingAsCollateralOrBorrowing( / + DataTypes.UserConfigurationMap memory self, / + uint256 reserveIndex / + ) internal pure returns (bool) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "isUsingAsCollateralOrBorrowing",
+        "DataTypes",
+        "UserConfigurationMap",
+        "self",
+        "reserveIndex"
+      ],
+      "reason": "主网合约保留 UserConfiguration.getIsolationModeState 等兼容查询辅助函数"
+    },
+    {
+      "change_id": "CH-7b7d03f303",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/configuration/UserConfiguration.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "182-221",
+      "enclosing_symbol": "function getIsolationModeState",
+      "diff_preview": "+ function getIsolationModeState( / + DataTypes.UserConfigurationMap memory self, / + mapping(address => DataTypes.ReserveData) storage reservesData, / + mapping(uint256 => address) storage reservesList",
+      "semantic_change": "yes",
+      "identifiers": [
+        "getIsolationModeState",
+        "DataTypes",
+        "UserConfigurationMap",
+        "self",
+        "mapping",
+        "ReserveData"
+      ],
+      "reason": "主网合约保留 UserConfiguration.getIsolationModeState 等兼容查询辅助函数"
+    },
+    {
+      "change_id": "CH-18a3ba1cc1",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "75-75",
+      "production_lines": "75-75",
+      "enclosing_symbol": "struct ReserveData",
+      "diff_preview": "- uint128 __deprecatedIsolationModeTotalDebt; / + uint128 isolationModeTotalDebt;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-c539fbf8e3",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "137-137",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "struct EModeCategoryBaseConfiguration",
+      "diff_preview": "- bool isolated;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "isolated"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-d9d29bd5dc",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "147-147",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "struct EModeCategory",
+      "diff_preview": "- bool isolated; // if true, only assets in collateralBitmap can be used as collateral, and all others will have ltv0 rules applying",
+      "semantic_change": "yes",
+      "identifiers": [
+        "isolated",
+        "true",
+        "only",
+        "assets",
+        "collateralBitmap",
+        "can"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-8789465eac",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "150-150",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "struct EModeCategory",
+      "diff_preview": "- uint128 ltvzeroBitmap; // if true, the asset will be treated as ltv0 and ltv0 rules apply",
+      "semantic_change": "yes",
+      "identifiers": [
+        "ltvzeroBitmap",
+        "true",
+        "the",
+        "asset",
+        "will",
+        "treated"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-28c1e20f45",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "181-181",
+      "enclosing_symbol": "struct ExecuteLiquidationCallParams",
+      "diff_preview": "+ address priceOracleSentinel;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "priceOracleSentinel"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-3a8788231b",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "194-194",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "struct ExecuteSupplyParams",
+      "diff_preview": "- uint8 supplierEModeCategory;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "supplierEModeCategory"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-3e5540a17d",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "205-205",
+      "enclosing_symbol": "struct ExecuteBorrowParams",
+      "diff_preview": "+ address priceOracleSentinel;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "priceOracleSentinel"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-8f2e7be5b2",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "218-219",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "struct ExecuteRepayParams",
+      "diff_preview": "- address oracle; / - uint8 userEModeCategory;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "oracle",
+        "userEModeCategory"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-6a27b89342",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "243-244",
+      "production_lines": "239-241",
+      "enclosing_symbol": "struct FinalizeTransferParams",
+      "diff_preview": "- uint256 scaledAmount; / - uint256 scaledBalanceFromBefore; / + uint256 amount; / + uint256 balanceFromBefore; / + uint256 balanceToBefore;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "scaledAmount",
+        "scaledBalanceFromBefore",
+        "amount",
+        "balanceFromBefore",
+        "balanceToBefore"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-99aa204557",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "259-259",
+      "enclosing_symbol": "struct FlashloanParams",
+      "diff_preview": "+ uint8 userEModeCategory;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "userEModeCategory"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-333dfc2f29",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "293-293",
+      "enclosing_symbol": "struct ValidateBorrowParams",
+      "diff_preview": "+ UserConfigurationMap userConfig;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "UserConfigurationMap",
+        "userConfig"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-e99c07bc48",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "296-296",
+      "production_lines": "295-296",
+      "enclosing_symbol": "struct ValidateBorrowParams",
+      "diff_preview": "- uint256 amountScaled; / + address userAddress; / + uint256 amount;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "amountScaled",
+        "userAddress",
+        "amount"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-f7f40f01a8",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "298-298",
+      "enclosing_symbol": "struct ValidateBorrowParams",
+      "diff_preview": "+ address oracle;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "oracle"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-7a37b51591",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "300-300",
+      "enclosing_symbol": "struct ValidateBorrowParams",
+      "diff_preview": "+ address priceOracleSentinel;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "priceOracleSentinel"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-3d4004eca3",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/types/DataTypes.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "307-307",
+      "enclosing_symbol": "struct ValidateLiquidationCallParams",
+      "diff_preview": "+ address priceOracleSentinel;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "priceOracleSentinel"
+      ],
+      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+    },
+    {
+      "change_id": "CH-b6b7d807c6",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/helpers/Errors.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "38-38",
+      "enclosing_symbol": "function must",
+      "diff_preview": "+ error CollateralBalanceIsZero(); // 'The collateral balance is 0'",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-8a17dadc00",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/helpers/Errors.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "50-52",
+      "enclosing_symbol": "function must",
+      "diff_preview": "+ error DebtCeilingExceeded(); // 'Debt ceiling is exceeded' / + error UnderlyingClaimableRightsNotZero(); // 'Claimable rights over underlying not zero (aToken supply or accruedToTreasury)' / + error VariableDebtSupplyNotZero(); // 'Variable debt supply is not zero'",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-2f542ef98a",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/helpers/Errors.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "55-56",
+      "enclosing_symbol": "function must",
+      "diff_preview": "+ error PriceOracleSentinelCheckFailed(); // 'Price oracle sentinel validation failed' / + error AssetNotBorrowableInIsolation(); // 'Asset is not borrowable in isolation mode'",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-f0e169ba30",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/helpers/Errors.sol",
+      "audited_lines": "52-52",
+      "production_lines": "58-58",
+      "enclosing_symbol": "function must",
+      "diff_preview": "- error UserHasAssetWithZeroLtv(); // 'User has asset with ltv being zero' / + error UserInIsolationModeOrLtvZero(); // 'User is in isolation mode or ltv is zero'",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-06d45e7192",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/helpers/Errors.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "67-67",
+      "enclosing_symbol": "function must",
+      "diff_preview": "+ error InvalidDebtCeiling(); // 'Invalid debt ceiling for the reserve'",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-7ca9d53d05",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/helpers/Errors.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "75-75",
+      "enclosing_symbol": "function must",
+      "diff_preview": "+ error DebtCeilingNotZero(); // 'Debt ceiling is not zero'",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-01fe835224",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/helpers/Errors.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "81-81",
+      "enclosing_symbol": "function must",
+      "diff_preview": "+ error SiloedBorrowingViolation(); // 'User is trying to borrow multiple assets including a siloed one'",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-7f67e885d4",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/helpers/Errors.sol",
+      "audited_lines": "84-84",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function is",
+      "diff_preview": "- error InvalidLtvzeroState(); // Reserve is already in the passed ltvzero state",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-3b94368522",
+      "report_id": "AR02",
+      "production_path": "protocol/libraries/helpers/Errors.sol",
+      "audited_lines": "92-94",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function is",
+      "diff_preview": "- error InvalidCollateralInEmode(address reserve, uint256 categoryId); /// Thrown when trying to enter an eMode with an invalid collateral asset / - error InvalidDebtInEmode(address reserve, uint256 categoryId); /// Thrown when trying to enter an eMode with an invalid debt asset / - error MustBeEmodeCollateral(address reserve, uint256 categoryId); /// Thrown when trying to configure an asset as eMode-ltvzero that is not an eMode collateral",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "保留与早期主网储位布局向后兼容的隔离模式/债务上限字段命名与错误常量定义（storage 槽位一一对应，无新可执行分支）"
+    },
+    {
+      "change_id": "CH-ee66bb536b",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "5-5",
+      "enclosing_symbol": "未知",
+      "diff_preview": "+ import {ReentrancyGuardTransient} from 'openzeppelin-contracts/contracts/utils/ReentrancyGuardTransient.sol';",
+      "semantic_change": "yes",
+      "identifiers": [
+        "ReentrancyGuardTransient",
+        "openzeppelin",
+        "contracts",
+        "utils",
+        "sol"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-77bad17d58",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "38-38",
+      "production_lines": "39-45",
+      "enclosing_symbol": "contract Pool",
+      "diff_preview": "- abstract contract Pool is VersionedInitializable, PoolStorage, IPool, Multicall { / + abstract contract Pool is / + VersionedInitializable, / + ReentrancyGuardTransient, / + PoolStorage,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "abstract",
+        "Pool",
+        "VersionedInitializable",
+        "PoolStorage",
+        "IPool",
+        "Multicall"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-3fea9849b1",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "58-61",
+      "enclosing_symbol": "modifier onlyNotReentrant",
+      "diff_preview": "+ modifier onlyNotReentrant() { / + require(!_reentrancyGuardEntered(), ReentrancyGuardReentrantCall()); / + _; / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "modifier",
+        "onlyNotReentrant",
+        "_reentrancyGuardEntered",
+        "ReentrancyGuardReentrantCall"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-269d22a401",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "123-123",
+      "production_lines": "138-138",
+      "enclosing_symbol": "function supply",
+      "diff_preview": "- ) public virtual override { / + ) public virtual override nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-1539fce67a",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "150-150",
+      "production_lines": "165-165",
+      "enclosing_symbol": "function supplyWithPermit",
+      "diff_preview": "- ) public virtual override { / + ) public virtual override nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-9b2800feef",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "183-183",
+      "production_lines": "198-198",
+      "enclosing_symbol": "function withdraw",
+      "diff_preview": "- ) public virtual override returns (uint256) { / + ) public virtual override nonReentrant returns (uint256) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-d6df9c9eb9",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "209-209",
+      "production_lines": "224-224",
+      "enclosing_symbol": "function borrow",
+      "diff_preview": "- ) public virtual override { / + ) public virtual override nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-7ec0f9e1e6",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "236-236",
+      "production_lines": "251-251",
+      "enclosing_symbol": "function repay",
+      "diff_preview": "- ) public virtual override returns (uint256) { / + ) public virtual override nonReentrant returns (uint256) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-ed852662ae",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "267-267",
+      "production_lines": "282-282",
+      "enclosing_symbol": "function repayWithPermit",
+      "diff_preview": "- ) public virtual override returns (uint256) { / + ) public virtual override nonReentrant returns (uint256) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-59cfef9f2c",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "308-308",
+      "production_lines": "323-323",
+      "enclosing_symbol": "function repayWithATokens",
+      "diff_preview": "- ) public virtual override returns (uint256) { / + ) public virtual override nonReentrant returns (uint256) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-c416796042",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "333-333",
+      "production_lines": "348-348",
+      "enclosing_symbol": "function setUserUseReserveAsCollateral",
+      "diff_preview": "- ) public virtual override { / + ) public virtual override nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-89f5914faf",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "354-354",
+      "production_lines": "369-369",
+      "enclosing_symbol": "function liquidationCall",
+      "diff_preview": "- ) public virtual override { / + ) public virtual override nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-4b5af73a1d",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "383-383",
+      "production_lines": "398-398",
+      "enclosing_symbol": "function flashLoan",
+      "diff_preview": "- ) public virtual override { / + ) public virtual override onlyNotReentrant {",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "代码行包装或签名换行格式调整，无语义变更"
+    },
+    {
+      "change_id": "CH-fdc4dd698e",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "418-418",
+      "production_lines": "433-433",
+      "enclosing_symbol": "function flashLoanSimple",
+      "diff_preview": "- ) public virtual override { / + ) public virtual override onlyNotReentrant {",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "代码行包装或签名换行格式调整，无语义变更"
+    },
+    {
+      "change_id": "CH-2dad14ff53",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "433-433",
+      "production_lines": "448-448",
+      "enclosing_symbol": "function mintToTreasury",
+      "diff_preview": "- function mintToTreasury(address[] calldata assets) external virtual override { / + function mintToTreasury(address[] calldata assets) external virtual override nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "mintToTreasury",
+        "assets",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-d97a06062b",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "582-582",
+      "production_lines": "597-597",
+      "enclosing_symbol": "function finalizeTransfer",
+      "diff_preview": "- ) external virtual override { / + ) external virtual override nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-a2ea9e0d33",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "606-606",
+      "production_lines": "621-621",
+      "enclosing_symbol": "function initReserve",
+      "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-cf256e6503",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "625-625",
+      "production_lines": "640-642",
+      "enclosing_symbol": "function syncIndexesState",
+      "diff_preview": "- function syncIndexesState(address asset) external virtual override onlyPoolConfigurator { / + function syncIndexesState( / + address asset / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "syncIndexesState",
+        "asset",
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-03d8fb46fb",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "630-630",
+      "production_lines": "647-649",
+      "enclosing_symbol": "function syncRatesState",
+      "diff_preview": "- function syncRatesState(address asset) external virtual override onlyPoolConfigurator { / + function syncRatesState( / + address asset / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "syncRatesState",
+        "asset",
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-74e5601517",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "638-638",
+      "production_lines": "657-657",
+      "enclosing_symbol": "function setConfiguration",
+      "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-c11d57c27a",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "647-647",
+      "production_lines": "666-666",
+      "enclosing_symbol": "function updateFlashloanPremium",
+      "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-0a4ae7b5f4",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "655-655",
+      "production_lines": "674-674",
+      "enclosing_symbol": "function configureEModeCategory",
+      "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-5e0bd678ae",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "669-669",
+      "production_lines": "688-688",
+      "enclosing_symbol": "function configureEModeCategoryCollateralBitmap",
+      "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-7d04583e2b",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "679-679",
+      "production_lines": "698-698",
+      "enclosing_symbol": "function configureEModeCategoryBorrowableBitmap",
+      "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-e942ff98b9",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "689-689",
+      "production_lines": "708-708",
+      "enclosing_symbol": "function configureEModeCategoryLtvzeroBitmap",
+      "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-d245d8a920",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "699-699",
+      "production_lines": "718-718",
+      "enclosing_symbol": "function configureEModeCategoryIsolated",
+      "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-64e86aee00",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "754-754",
+      "production_lines": "773-773",
+      "enclosing_symbol": "function setUserEMode",
+      "diff_preview": "- function setUserEMode(uint8 categoryId) external virtual override { / + function setUserEMode(uint8 categoryId) external virtual override nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "setUserEMode",
+        "categoryId",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-2db935c6e2",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "783-783",
+      "production_lines": "802-802",
+      "enclosing_symbol": "function setLiquidationGracePeriod",
+      "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPoolConfigurator",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-76defb3146",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "793-793",
+      "production_lines": "812-812",
+      "enclosing_symbol": "function rescueTokens",
+      "diff_preview": "- ) external virtual override onlyPoolAdmin { / + ) external virtual override onlyNotReentrant onlyPoolAdmin {",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "代码行包装或签名换行格式调整，无语义变更"
+    },
+    {
+      "change_id": "CH-2ec29d502e",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "804-804",
+      "production_lines": "823-823",
+      "enclosing_symbol": "function deposit",
+      "diff_preview": "- ) external virtual override { / + ) external virtual override nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-c7d46f070d",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "825-825",
+      "production_lines": "844-844",
+      "enclosing_symbol": "function eliminateReserveDeficit",
+      "diff_preview": "- ) external override onlyUmbrella returns (uint256) { / + ) external override nonReentrant onlyUmbrella returns (uint256) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyUmbrella",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-1f40118c2c",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "863-863",
+      "production_lines": "882-882",
+      "enclosing_symbol": "function setUserUseReserveAsCollateralOnBehalfOf",
+      "diff_preview": "- ) external override onlyPositionManager(onBehalfOf) { / + ) external override nonReentrant onlyPositionManager(onBehalfOf) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPositionManager",
+        "onBehalfOf",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-b3670eeb00",
+      "report_id": "AR03",
+      "production_path": "protocol/pool/Pool.sol",
+      "audited_lines": "881-881",
+      "production_lines": "900-900",
+      "enclosing_symbol": "function setUserEModeOnBehalfOf",
+      "diff_preview": "- ) external override onlyPositionManager(onBehalfOf) { / + ) external override nonReentrant onlyPositionManager(onBehalfOf) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyPositionManager",
+        "onBehalfOf",
+        "nonReentrant"
+      ],
+      "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
+    },
+    {
+      "change_id": "CH-76735a6956",
+      "report_id": "AR04",
+      "production_path": "misc/DefaultReserveInterestRateStrategyV2.sol",
+      "audited_lines": "52-52",
+      "production_lines": "52-52",
+      "enclosing_symbol": "modifier onlyPoolConfigurator",
+      "diff_preview": "- Errors.CallerNotPoolConfigurator() / + Errors.CALLER_NOT_POOL_CONFIGURATOR",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "生产利率策略合约仅 revert 错误表现形式（字符串常量 vs 自定义错误）与 memory/calldata 修饰符等价差异，利率曲线数学与权限校验一致"
+    },
+    {
+      "change_id": "CH-31847e5fcb",
+      "report_id": "AR04",
+      "production_path": "misc/DefaultReserveInterestRateStrategyV2.sol",
+      "audited_lines": "62-62",
+      "production_lines": "62-62",
+      "enclosing_symbol": "modifier onlyPoolConfigurator",
+      "diff_preview": "- require(provider != address(0), Errors.InvalidAddressesProvider()); / + require(provider != address(0), Errors.INVALID_ADDRESSES_PROVIDER);",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "生产利率策略合约仅 revert 错误表现形式（字符串常量 vs 自定义错误）与 memory/calldata 修饰符等价差异，利率曲线数学与权限校验一致"
+    },
+    {
+      "change_id": "CH-44c6e70f96",
+      "report_id": "AR04",
+      "production_path": "misc/DefaultReserveInterestRateStrategyV2.sol",
+      "audited_lines": "126-126",
+      "production_lines": "126-126",
+      "enclosing_symbol": "function calculateInterestRates",
+      "diff_preview": "- DataTypes.CalculateInterestRatesParams calldata params / + DataTypes.CalculateInterestRatesParams memory params",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "生产利率策略合约仅 revert 错误表现形式（字符串常量 vs 自定义错误）与 memory/calldata 修饰符等价差异，利率曲线数学与权限校验一致"
+    },
+    {
+      "change_id": "CH-7bff7befc3",
+      "report_id": "AR04",
+      "production_path": "misc/DefaultReserveInterestRateStrategyV2.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "132-134",
+      "enclosing_symbol": "function calculateInterestRates",
+      "diff_preview": "+ if (!params.usingVirtualBalance) { / + return (0, rateData.baseVariableBorrowRate); / + }",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "生产利率策略合约仅 revert 错误表现形式（字符串常量 vs 自定义错误）与 memory/calldata 修饰符等价差异，利率曲线数学与权限校验一致"
+    },
+    {
+      "change_id": "CH-8ff28bff25",
+      "report_id": "AR04",
+      "production_path": "misc/DefaultReserveInterestRateStrategyV2.sol",
+      "audited_lines": "179-179",
+      "production_lines": "185-185",
+      "enclosing_symbol": "function _setInterestRateParams",
+      "diff_preview": "- require(reserve != address(0), Errors.ZeroAddressNotValid()); / + require(reserve != address(0), Errors.ZERO_ADDRESS_NOT_VALID);",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "生产利率策略合约仅 revert 错误表现形式（字符串常量 vs 自定义错误）与 memory/calldata 修饰符等价差异，利率曲线数学与权限校验一致"
+    },
+    {
+      "change_id": "CH-7c88ffec4f",
+      "report_id": "AR04",
+      "production_path": "misc/DefaultReserveInterestRateStrategyV2.sol",
+      "audited_lines": "184-184",
+      "production_lines": "190-190",
+      "enclosing_symbol": "function _setInterestRateParams",
+      "diff_preview": "- Errors.InvalidOptimalUsageRatio() / + Errors.INVALID_OPTIMAL_USAGE_RATIO",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "生产利率策略合约仅 revert 错误表现形式（字符串常量 vs 自定义错误）与 memory/calldata 修饰符等价差异，利率曲线数学与权限校验一致"
+    },
+    {
+      "change_id": "CH-7bb1c2b53b",
+      "report_id": "AR04",
+      "production_path": "misc/DefaultReserveInterestRateStrategyV2.sol",
+      "audited_lines": "189-189",
+      "production_lines": "195-195",
+      "enclosing_symbol": "function _setInterestRateParams",
+      "diff_preview": "- Errors.Slope2MustBeGteSlope1() / + Errors.SLOPE_2_MUST_BE_GTE_SLOPE_1",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "生产利率策略合约仅 revert 错误表现形式（字符串常量 vs 自定义错误）与 memory/calldata 修饰符等价差异，利率曲线数学与权限校验一致"
+    },
+    {
+      "change_id": "CH-bcf40b9b6d",
+      "report_id": "AR04",
+      "production_path": "misc/DefaultReserveInterestRateStrategyV2.sol",
+      "audited_lines": "198-198",
+      "production_lines": "204-204",
+      "enclosing_symbol": "function _setInterestRateParams",
+      "diff_preview": "- Errors.InvalidMaxRate() / + Errors.INVALID_MAX_RATE",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "生产利率策略合约仅 revert 错误表现形式（字符串常量 vs 自定义错误）与 memory/calldata 修饰符等价差异，利率曲线数学与权限校验一致"
+    },
+    {
+      "change_id": "CH-5d548c3532",
+      "report_id": "AR04",
+      "production_path": "protocol/configuration/ACLManager.sol",
+      "audited_lines": "2-2",
+      "production_lines": "2-2",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- pragma solidity ^0.8.10; / + pragma solidity 0.8.10;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "早期已部署不可变合约仅 pragma 版本锁定（^0.8.10 vs 0.8.10）、相对导入路径或自定义错误与字符串错误等价调整"
+    },
+    {
+      "change_id": "CH-7a00a23ed4",
+      "report_id": "AR04",
+      "production_path": "protocol/configuration/ACLManager.sol",
+      "audited_lines": "32-32",
+      "production_lines": "32-32",
+      "enclosing_symbol": "contract ACLManager",
+      "diff_preview": "- require(aclAdmin != address(0), Errors.AclAdminCannotBeZero()); / + require(aclAdmin != address(0), Errors.ACL_ADMIN_CANNOT_BE_ZERO);",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "早期已部署不可变合约仅 pragma 版本锁定（^0.8.10 vs 0.8.10）、相对导入路径或自定义错误与字符串错误等价调整"
+    },
+    {
+      "change_id": "CH-f4535b0aa3",
+      "report_id": "AR04",
+      "production_path": "protocol/configuration/ACLManager.sol",
+      "audited_lines": "37-40",
+      "production_lines": "37-41",
+      "enclosing_symbol": "function setRoleAdmin",
+      "diff_preview": "- function setRoleAdmin( / - bytes32 role, / - bytes32 adminRole / - ) external override onlyRole(DEFAULT_ADMIN_ROLE) { / + function setRoleAdmin(bytes32 role, bytes32 adminRole) / + external / + override / + onlyRole(DEFAULT_ADMIN_ROLE)",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "早期 v3.0.2–v3.3 部署合约参数换行与接口兼容格式调整，权限与路由行为未变化"
+    },
+    {
+      "change_id": "CH-44c5fee87f",
+      "report_id": "AR04",
+      "production_path": "instances/PoolInstance.sol",
+      "audited_lines": "15-15",
+      "production_lines": "15-15",
+      "enclosing_symbol": "contract PoolInstance",
+      "diff_preview": "- uint256 public constant POOL_REVISION = 8; / + uint256 public constant POOL_REVISION = 12;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "POOL_REVISION"
+      ],
+      "reason": "PoolInstance 常量 POOL_REVISION 由 8/11 升级至 12，对应主网 ReentrancyGuardTransient 升级版本"
+    },
+    {
+      "change_id": "CH-dec0a77c95",
+      "report_id": "AR04",
+      "production_path": "instances/PoolConfiguratorInstance.sol",
+      "audited_lines": "12-12",
+      "production_lines": "12-12",
+      "enclosing_symbol": "contract PoolConfiguratorInstance",
+      "diff_preview": "- uint256 public constant CONFIGURATOR_REVISION = 6; / + uint256 public constant CONFIGURATOR_REVISION = 8;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "CONFIGURATOR_REVISION"
+      ],
+      "reason": "PoolConfiguratorInstance 常量 CONFIGURATOR_REVISION 由 6 升级至当前主网部署版本"
+    },
+    {
+      "change_id": "CH-51d735f4fe",
+      "report_id": "AR04",
+      "production_path": "protocol/libraries/math/MathUtils.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "100-104",
+      "enclosing_symbol": "function mulDivCeil",
+      "diff_preview": "+ function mulDivCeil(uint256 a, uint256 b, uint256 c) internal pure returns (uint256 d) { / + assembly { / + if iszero(c) { / + revert(0, 0)",
+      "semantic_change": "yes",
+      "identifiers": [
+        "mulDivCeil",
+        "assembly",
+        "iszero",
+        "revert"
+      ],
+      "reason": "主网新增/保留 mulDivCeil 等高精度向上取整数学工具函数，已在 v3.5–v3.7 审计范围内复核，但相对 v3.4 基线存在函数定义新增"
+    },
+    {
+      "change_id": "CH-bcc7b35985",
+      "report_id": "AR04",
+      "production_path": "protocol/libraries/math/MathUtils.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "108-116",
+      "enclosing_symbol": "function mulDivCeil",
+      "diff_preview": "+ if iszero(or(iszero(b), iszero(gt(a, div(not(0), b))))) { / + revert(0, 0) / + } / + let product := mul(a, b)",
+      "semantic_change": "yes",
+      "identifiers": [
+        "iszero",
+        "div",
+        "not",
+        "revert",
+        "let",
+        "product"
+      ],
+      "reason": "主网新增/保留 mulDivCeil 等高精度向上取整数学工具函数，已在 v3.5–v3.7 审计范围内复核，但相对 v3.4 基线存在函数定义新增"
+    },
+    {
+      "change_id": "CH-ca11e4c246",
+      "report_id": "AR05",
+      "production_path": "helpers/AaveProtocolDataProvider.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "13-13",
+      "enclosing_symbol": "未知",
+      "diff_preview": "+ import {Errors} from '../protocol/libraries/helpers/Errors.sol';",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只读视图合约依赖导入与非零检查等价表达"
+    },
+    {
+      "change_id": "CH-d45f73d00c",
+      "report_id": "AR05",
+      "production_path": "helpers/AaveProtocolDataProvider.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "32-32",
+      "enclosing_symbol": "contract AaveProtocolDataProvider",
+      "diff_preview": "+ IPool public immutable POOL;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只读视图合约依赖导入与非零检查等价表达"
+    },
+    {
+      "change_id": "CH-6fb1df2c81",
+      "report_id": "AR05",
+      "production_path": "helpers/AaveProtocolDataProvider.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "41-47",
+      "enclosing_symbol": "contract AaveProtocolDataProvider",
+      "diff_preview": "+ address pool = addressesProvider.getPool(); / + require(pool != address(0), Errors.ZeroAddressNotValid()); / + POOL = IPool(pool);",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只读视图合约依赖导入与非零检查等价表达"
+    },
+    {
+      "change_id": "CH-e781368306",
+      "report_id": "AR05",
+      "production_path": "helpers/AaveProtocolDataProvider.sol",
+      "audited_lines": "40-41",
+      "production_lines": "52-52",
+      "enclosing_symbol": "function getAllReservesTokens",
+      "diff_preview": "- IPool pool = IPool(ADDRESSES_PROVIDER.getPool()); / - address[] memory reserves = pool.getReservesList(); / + address[] memory reserves = POOL.getReservesList();",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只读视图合约依赖导入与非零检查等价表达"
+    },
+    {
+      "change_id": "CH-02b2f46875",
+      "report_id": "AR05",
+      "production_path": "helpers/AaveProtocolDataProvider.sol",
+      "audited_lines": "62-63",
+      "production_lines": "73-73",
+      "enclosing_symbol": "function getAllATokens",
+      "diff_preview": "- IPool pool = IPool(ADDRESSES_PROVIDER.getPool()); / - address[] memory reserves = pool.getReservesList(); / + address[] memory reserves = POOL.getReservesList();",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只读视图合约依赖导入与非零检查等价表达"
+    },
+    {
+      "change_id": "CH-90bf34d63c",
+      "report_id": "AR05",
+      "production_path": "helpers/AaveProtocolDataProvider.sol",
+      "audited_lines": "66-66",
+      "production_lines": "76-76",
+      "enclosing_symbol": "function getAllATokens",
+      "diff_preview": "- address aTokenAddress = pool.getReserveAToken(reserves[i]); / + address aTokenAddress = POOL.getReserveAToken(reserves[i]);",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只读视图合约依赖导入与非零检查等价表达"
+    },
+    {
+      "change_id": "CH-00e5d4192a",
+      "report_id": "AR05",
+      "production_path": "helpers/AaveProtocolDataProvider.sol",
+      "audited_lines": "95-96",
+      "production_lines": "105-105",
+      "enclosing_symbol": "function getReserveConfigurationData",
+      "diff_preview": "- DataTypes.ReserveConfigurationMap memory configuration = IPool(ADDRESSES_PROVIDER.getPool()) / - .getConfiguration(asset); / + DataTypes.ReserveConfigurationMap memory configuration = POOL.getConfiguration(asset);",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只读视图合约依赖导入与非零检查等价表达"
+    },
+    {
+      "change_id": "CH-c34dbe3421",
+      "report_id": "AR05",
+      "production_path": "helpers/AaveProtocolDataProvider.sol",
+      "audited_lines": "113-113",
+      "production_lines": "122-122",
+      "enclosing_symbol": "function getReserveCaps",
+      "diff_preview": "- (borrowCap, supplyCap) = IPool(ADDRESSES_PROVIDER.getPool()).getConfiguration(asset).getCaps(); / + (borrowCap, supplyCap) = POOL.getConfiguration(asset).getCaps();",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只读视图合约依赖导入与非零检查等价表达"
+    },
+    {
+      "change_id": "CH-659c573a38",
+      "report_id": "AR05",
+      "production_path": "helpers/AaveProtocolDataProvider.sol",
+      "audited_lines": "118-118",
+      "production_lines": "127-127",
+      "enclosing_symbol": "function getPaused",
+      "diff_preview": "- (, , , isPaused) = IPool(ADDRESSES_PROVIDER.getPool()).getConfiguration(asset).getFlags(); / + (, , , isPaused) = POOL.getConfiguration(asset).getFlags();",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只读视图合约依赖导入与非零检查等价表达"
+    },
+    {
+      "change_id": "CH-bf1c4fb9d3",
+      "report_id": "AR05",
+      "production_path": "helpers/AaveProtocolDataProvider.sol",
+      "audited_lines": "123-123",
+      "production_lines": "132-132",
+      "enclosing_symbol": "function getSiloedBorrowing",
+      "diff_preview": "- return IPool(ADDRESSES_PROVIDER.getPool()).getConfiguration(asset).getSiloedBorrowing(); / + return POOL.getConfiguration(asset).getSiloedBorrowing();",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只读视图合约依赖导入与非零检查等价表达"
+    },
+    {
+      "change_id": "CH-f284d2f1a9",
+      "report_id": "AR05",
+      "production_path": "helpers/AaveProtocolDataProvider.sol",
+      "audited_lines": "128-128",
+      "production_lines": "137-137",
+      "enclosing_symbol": "function getLiquidationProtocolFee",
+      "diff_preview": "- return IPool(ADDRESSES_PROVIDER.getPool()).getConfiguration(asset).getLiquidationProtocolFee(); / + return POOL.getConfiguration(asset).getLiquidationProtocolFee();",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只读视图合约依赖导入与非零检查等价表达"
+    },
+    {
+      "change_id": "CH-b23828e5cc",
+      "report_id": "AR05",
+      "production_path": "helpers/AaveProtocolDataProvider.sol",
+      "audited_lines": "132-133",
+      "production_lines": "141-142",
+      "enclosing_symbol": "function getUnbackedMintCap",
+      "diff_preview": "- function getUnbackedMintCap(address asset) external view override returns (uint256) { / - return IPool(ADDRESSES_PROVIDER.getPool()).getConfiguration(asset).getUnbackedMintCap(); / + function getUnbackedMintCap(address) external pure override returns (uint256) { / + return 0;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只读视图合约依赖导入与非零检查等价表达"
+    },
+    {
+      "change_id": "CH-b7c82f68b4",
+      "report_id": "AR05",
+      "production_path": "helpers/AaveProtocolDataProvider.sol",
+      "audited_lines": "138-138",
+      "production_lines": "147-147",
+      "enclosing_symbol": "function getDebtCeiling",
+      "diff_preview": "- return IPool(ADDRESSES_PROVIDER.getPool()).getConfiguration(asset).getDebtCeiling(); / + return POOL.getConfiguration(asset).getDebtCeiling();",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只读视图合约依赖导入与非零检查等价表达"
+    },
+    {
+      "change_id": "CH-1e7ed244ab",
+      "report_id": "AR05",
+      "production_path": "helpers/AaveProtocolDataProvider.sol",
+      "audited_lines": "154-154",
+      "production_lines": "163-163",
+      "enclosing_symbol": "function getReserveData",
+      "diff_preview": "- uint256 unbacked, / + uint256 /* unbacked */,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "unbacked"
+      ],
+      "reason": "AaveProtocolDataProvider 储备视图返回字段或只读查询辅助与 v3.3.0 基线存在接口增量"
+    },
+    {
+      "change_id": "CH-18faaca38b",
+      "report_id": "AR05",
+      "production_path": "helpers/AaveProtocolDataProvider.sol",
+      "audited_lines": "168-170",
+      "production_lines": "177-177",
+      "enclosing_symbol": "function getReserveData",
+      "diff_preview": "- DataTypes.ReserveDataLegacy memory reserve = IPool(ADDRESSES_PROVIDER.getPool()).getReserveData( / - asset / - ); / + DataTypes.ReserveDataLegacy memory reserve = POOL.getReserveData(asset);",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只读视图合约依赖导入与非零检查等价表达"
+    },
+    {
+      "change_id": "CH-c18a112ac6",
+      "report_id": "AR05",
+      "production_path": "helpers/AaveProtocolDataProvider.sol",
+      "audited_lines": "174-174",
+      "production_lines": "181-181",
+      "enclosing_symbol": "function getReserveData",
+      "diff_preview": "- reserve.unbacked, / + 0, // @dev unbacked is deprecated from v3.4.0, always zero, never used",
+      "semantic_change": "yes",
+      "identifiers": [
+        "reserve",
+        "unbacked",
+        "dev",
+        "deprecated",
+        "always",
+        "zero"
+      ],
+      "reason": "AaveProtocolDataProvider 储备视图返回字段或只读查询辅助与 v3.3.0 基线存在接口增量"
+    },
+    {
+      "change_id": "CH-80022e1c06",
+      "report_id": "AR05",
+      "production_path": "helpers/AaveProtocolDataProvider.sol",
+      "audited_lines": "191-191",
+      "production_lines": "198-198",
+      "enclosing_symbol": "function getATokenTotalSupply",
+      "diff_preview": "- address aTokenAddress = IPool(ADDRESSES_PROVIDER.getPool()).getReserveAToken(asset); / + address aTokenAddress = POOL.getReserveAToken(asset);",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只读视图合约依赖导入与非零检查等价表达"
+    },
+    {
+      "change_id": "CH-f316312bc3",
+      "report_id": "AR05",
+      "production_path": "helpers/AaveProtocolDataProvider.sol",
+      "audited_lines": "197-198",
+      "production_lines": "204-204",
+      "enclosing_symbol": "function getTotalDebt",
+      "diff_preview": "- address variableDebtTokenAddress = IPool(ADDRESSES_PROVIDER.getPool()) / - .getReserveVariableDebtToken(asset); / + address variableDebtTokenAddress = POOL.getReserveVariableDebtToken(asset);",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只读视图合约依赖导入与非零检查等价表达"
+    },
+    {
+      "change_id": "CH-d6ca59b365",
+      "report_id": "AR05",
+      "production_path": "helpers/AaveProtocolDataProvider.sol",
+      "audited_lines": "222-227",
+      "production_lines": "228-230",
+      "enclosing_symbol": "function getUserReserveData",
+      "diff_preview": "- DataTypes.ReserveDataLegacy memory reserve = IPool(ADDRESSES_PROVIDER.getPool()).getReserveData( / - asset / - ); / - DataTypes.UserConfigurationMap memory userConfig = IPool(ADDRESSES_PROVIDER.getPool()) / + DataTypes.ReserveDataLegacy memory reserve = POOL.getReserveData(asset); / + DataTypes.UserConfigurationMap memory userConfig = POOL.getUserConfiguration(user);",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只读视图合约依赖导入与非零检查等价表达"
+    },
+    {
+      "change_id": "CH-487579ab1c",
+      "report_id": "AR05",
+      "production_path": "helpers/AaveProtocolDataProvider.sol",
+      "audited_lines": "253-256",
+      "production_lines": "257-257",
+      "enclosing_symbol": "function getReserveTokensAddresses",
+      "diff_preview": "- IPool pool = IPool(ADDRESSES_PROVIDER.getPool()); / - return (pool.getReserveAToken(asset), address(0), pool.getReserveVariableDebtToken(asset)); / + return (POOL.getReserveAToken(asset), address(0), POOL.getReserveVariableDebtToken(asset));",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只读视图合约依赖导入与非零检查等价表达"
+    },
+    {
+      "change_id": "CH-b9f82ea827",
+      "report_id": "AR05",
+      "production_path": "helpers/AaveProtocolDataProvider.sol",
+      "audited_lines": "261-261",
+      "production_lines": "262-262",
+      "enclosing_symbol": "function getInterestRateStrategyAddress",
+      "diff_preview": "- address asset / + address",
+      "semantic_change": "yes",
+      "identifiers": [
+        "asset"
+      ],
+      "reason": "AaveProtocolDataProvider 储备视图返回字段或只读查询辅助与 v3.3.0 基线存在接口增量"
+    },
+    {
+      "change_id": "CH-05360420a8",
+      "report_id": "AR05",
+      "production_path": "helpers/AaveProtocolDataProvider.sol",
+      "audited_lines": "263-267",
+      "production_lines": "264-264",
+      "enclosing_symbol": "function getInterestRateStrategyAddress",
+      "diff_preview": "- DataTypes.ReserveDataLegacy memory reserve = IPool(ADDRESSES_PROVIDER.getPool()).getReserveData( / - asset / - ); / - return (reserve.interestRateStrategyAddress); / + return POOL.RESERVE_INTEREST_RATE_STRATEGY();",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只读视图合约依赖导入与非零检查等价表达"
+    },
+    {
+      "change_id": "CH-8d41286fb8",
+      "report_id": "AR05",
+      "production_path": "helpers/AaveProtocolDataProvider.sol",
+      "audited_lines": "272-273",
+      "production_lines": "269-269",
+      "enclosing_symbol": "function getFlashLoanEnabled",
+      "diff_preview": "- DataTypes.ReserveConfigurationMap memory configuration = IPool(ADDRESSES_PROVIDER.getPool()) / - .getConfiguration(asset); / + DataTypes.ReserveConfigurationMap memory configuration = POOL.getConfiguration(asset);",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只读视图合约依赖导入与非零检查等价表达"
+    },
+    {
+      "change_id": "CH-626b0fba9f",
+      "report_id": "AR05",
+      "production_path": "helpers/AaveProtocolDataProvider.sol",
+      "audited_lines": "279-283",
+      "production_lines": "275-276",
+      "enclosing_symbol": "function getIsVirtualAccActive",
+      "diff_preview": "- function getIsVirtualAccActive(address asset) external view override returns (bool) { / - DataTypes.ReserveConfigurationMap memory configuration = IPool(ADDRESSES_PROVIDER.getPool()) / - .getConfiguration(asset); / - return configuration.getIsVirtualAccActive(); / + function getIsVirtualAccActive(address) external pure override returns (bool) { / + return true;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只读视图合约依赖导入与非零检查等价表达"
+    },
+    {
+      "change_id": "CH-9c36614b8c",
+      "report_id": "AR05",
+      "production_path": "helpers/AaveProtocolDataProvider.sol",
+      "audited_lines": "288-288",
+      "production_lines": "281-281",
+      "enclosing_symbol": "function getVirtualUnderlyingBalance",
+      "diff_preview": "- return IPool(ADDRESSES_PROVIDER.getPool()).getVirtualUnderlyingBalance(asset); / + return POOL.getVirtualUnderlyingBalance(asset);",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只读视图合约依赖导入与非零检查等价表达"
+    },
+    {
+      "change_id": "CH-4730936d49",
+      "report_id": "AR05",
+      "production_path": "helpers/AaveProtocolDataProvider.sol",
+      "audited_lines": "293-293",
+      "production_lines": "286-286",
+      "enclosing_symbol": "function getReserveDeficit",
+      "diff_preview": "- return IPool(ADDRESSES_PROVIDER.getPool()).getReserveDeficit(asset); / + return POOL.getReserveDeficit(asset);",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只读视图合约依赖导入与非零检查等价表达"
+    },
+    {
+      "change_id": "CH-f9aff65a97",
+      "report_id": "AR05",
+      "production_path": "protocol/configuration/PoolAddressesProvider.sol",
+      "audited_lines": "2-2",
+      "production_lines": "2-2",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- pragma solidity ^0.8.10; / + pragma solidity 0.8.10;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "早期已部署不可变合约仅 pragma 版本锁定（^0.8.10 vs 0.8.10）、相对导入路径或自定义错误与字符串错误等价调整"
+    },
+    {
+      "change_id": "CH-af680e4299",
+      "report_id": "AR05",
+      "production_path": "protocol/configuration/PoolAddressesProvider.sol",
+      "audited_lines": "6-6",
+      "production_lines": "6-6",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- import {InitializableImmutableAdminUpgradeabilityProxy} from '../../misc/aave-upgradeability/InitializableImmutableAdminUpgradeabilityProxy.sol'; / + import {InitializableImmutableAdminUpgradeabilityProxy} from '../libraries/aave-upgradeability/InitializableImmutableAdminUpgradeabilityProxy.sol';",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "早期已部署不可变合约仅 pragma 版本锁定（^0.8.10 vs 0.8.10）、相对导入路径或自定义错误与字符串错误等价调整"
+    },
+    {
+      "change_id": "CH-e7514fcea1",
+      "report_id": "AR05",
+      "production_path": "protocol/configuration/PoolAddressesProvider.sol",
+      "audited_lines": "64-67",
+      "production_lines": "64-68",
+      "enclosing_symbol": "function setAddressAsProxy",
+      "diff_preview": "- function setAddressAsProxy( / - bytes32 id, / - address newImplementationAddress / - ) external override onlyOwner { / + function setAddressAsProxy(bytes32 id, address newImplementationAddress) / + external / + override / + onlyOwner",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "早期 v3.0.2–v3.3 部署合约参数换行与接口兼容格式调整，权限与路由行为未变化"
+    },
+    {
+      "change_id": "CH-38d734930e",
+      "report_id": "AR05",
+      "production_path": "misc/AaveOracle.sol",
+      "audited_lines": "2-2",
+      "production_lines": "2-2",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- pragma solidity ^0.8.10; / + pragma solidity 0.8.10;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "早期已部署不可变合约仅 pragma 版本锁定（^0.8.10 vs 0.8.10）、相对导入路径或自定义错误与字符串错误等价调整"
+    },
+    {
+      "change_id": "CH-0a973f00be",
+      "report_id": "AR05",
+      "production_path": "misc/AaveOracle.sol",
+      "audited_lines": "64-67",
+      "production_lines": "64-68",
+      "enclosing_symbol": "function setAssetSources",
+      "diff_preview": "- function setAssetSources( / - address[] calldata assets, / - address[] calldata sources / - ) external override onlyAssetListingOrPoolAdmins { / + function setAssetSources(address[] calldata assets, address[] calldata sources) / + external / + override / + onlyAssetListingOrPoolAdmins",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "早期 v3.0.2–v3.3 部署合约参数换行与接口兼容格式调整，权限与路由行为未变化"
+    },
+    {
+      "change_id": "CH-064cd1188b",
+      "report_id": "AR05",
+      "production_path": "misc/AaveOracle.sol",
+      "audited_lines": "72-74",
+      "production_lines": "73-77",
+      "enclosing_symbol": "function setFallbackOracle",
+      "diff_preview": "- function setFallbackOracle( / - address fallbackOracle / - ) external override onlyAssetListingOrPoolAdmins { / + function setFallbackOracle(address fallbackOracle) / + external / + override / + onlyAssetListingOrPoolAdmins",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "早期 v3.0.2–v3.3 部署合约参数换行与接口兼容格式调整，权限与路由行为未变化"
+    },
+    {
+      "change_id": "CH-4b8be90433",
+      "report_id": "AR05",
+      "production_path": "misc/AaveOracle.sol",
+      "audited_lines": "119-121",
+      "production_lines": "122-127",
+      "enclosing_symbol": "function getAssetsPrices",
+      "diff_preview": "- function getAssetsPrices( / - address[] calldata assets / - ) external view override returns (uint256[] memory) { / + function getAssetsPrices(address[] calldata assets) / + external / + view / + override",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "早期 v3.0.2–v3.3 部署合约参数换行与接口兼容格式调整，权限与路由行为未变化"
+    }
+  ]
+}

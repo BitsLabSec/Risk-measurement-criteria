@@ -1,0 +1,64 @@
+{
+  "findings": [
+    {
+      "report_id": "AR02",
+      "finding_id": "TOB-FXLEND-1",
+      "title": "Lack of two-step process for contract ownership changes",
+      "severity": "medium",
+      "assessor_severity": "same",
+      "assessor_severity_reason": "无",
+      "production_applicable": "no",
+      "applicability_evidence": "生产 V3 合约已引入 Ownable2Step 与 Timelock2Step 两步式转移机制",
+      "applicability_refs": [
+        "Timelock2Step.sol:1-123"
+      ],
+      "fix_status": "fixed_and_reviewed",
+      "fix_evidence": "已升级为 Ownable2Step + Timelock2Step，消除单步误转移风险",
+      "fix_refs": [
+        "https://github.com/trailofbits/publications/blob/master/reviews/2022-10-fraxfinance-fraxlend-fraxferry-securityreview.pdf"
+      ],
+      "centralization_only": false,
+      "root_cause_group": "无"
+    },
+    {
+      "report_id": "AR02",
+      "finding_id": "TOB-FXLEND-3",
+      "title": "Incorrect application of penalty fee rate",
+      "severity": "medium",
+      "assessor_severity": "same",
+      "assessor_severity_reason": "无",
+      "production_applicable": "no",
+      "applicability_evidence": "已于后续 V1/V3 迭代修复且 Top-5 永续借贷对不含固定到期罚息路径",
+      "applicability_refs": [
+        "https://github.com/trailofbits/publications/blob/master/reviews/2022-10-fraxfinance-fraxlend-fraxferry-securityreview.pdf"
+      ],
+      "fix_status": "fixed_and_reviewed",
+      "fix_evidence": "Trail of Bits 建议修复条件后未在主网永续池复现",
+      "fix_refs": [
+        "https://github.com/trailofbits/publications/blob/master/reviews/2022-10-fraxfinance-fraxlend-fraxferry-securityreview.pdf"
+      ],
+      "centralization_only": false,
+      "root_cause_group": "无"
+    },
+    {
+      "report_id": "AR02",
+      "finding_id": "TOB-FXLEND-4",
+      "title": "Improper validation of Chainlink data",
+      "severity": "low",
+      "assessor_severity": "same",
+      "assessor_severity_reason": "无",
+      "production_applicable": "no",
+      "applicability_evidence": "V3 DualOracle 已实施 maximumOracleDelay（86700s）及双源偏差阈值校验",
+      "applicability_refs": [
+        "file:证据/raw/fraxlend-extra-rates-oracles.json"
+      ],
+      "fix_status": "fixed_and_reviewed",
+      "fix_evidence": "DualOracle 强制校验价格陈旧度与双源偏差上限",
+      "fix_refs": [
+        "https://github.com/trailofbits/publications/blob/master/reviews/2022-10-fraxfinance-fraxlend-fraxferry-securityreview.pdf"
+      ],
+      "centralization_only": false,
+      "root_cause_group": "无"
+    }
+  ]
+}

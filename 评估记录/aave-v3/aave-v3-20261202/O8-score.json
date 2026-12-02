@@ -1,0 +1,627 @@
+{
+  "rule_version": "onchain-v1.1 / skeleton-v1.2 / workflow-v1.0",
+  "status": "已评分",
+  "project_score": 87.31105351187671,
+  "project_score_exact": "63357025633208/725647247225",
+  "dimension_view": {
+    "permissions": 85.0,
+    "configuration": 77.70351170625568,
+    "funds_dependencies": 100.0
+  },
+  "dimension_view_exact": {
+    "permissions": "85",
+    "configuration": "11277067873872/145129449445",
+    "funds_dependencies": "100"
+  },
+  "weight_note": "max(TVL 占比, 5%) 后归一",
+  "blocking_gaps": [],
+  "businesses": [
+    {
+      "business_id": "BZ01",
+      "specialty": "lending",
+      "dimensions": {
+        "permissions": {
+          "score": 85,
+          "by_consequence": {
+            "H1": 85,
+            "H2": 85,
+            "H3": 85
+          },
+          "paths": [
+            {
+              "path_id": "PA01",
+              "business_ids": [
+                "BZ01"
+              ],
+              "declared": "H1",
+              "consequence": "H1",
+              "description": "Executor_lvl1（86400s 公开 DAO 时间锁）→ PoolAddressesProvider 升级核心实现 / 替换预言机",
+              "keys": 2,
+              "effective_delay_s": 86400,
+              "score": 85,
+              "x1_candidate": false
+            },
+            {
+              "path_id": "PA02",
+              "business_ids": [
+                "BZ01"
+              ],
+              "declared": "H2",
+              "consequence": "H2",
+              "description": "Executor_lvl1（86400s 公开 DAO 时间锁）→ PoolConfigurator 修改资产上线与抵押系数",
+              "keys": 2,
+              "effective_delay_s": 86400,
+              "score": 85,
+              "x1_candidate": false
+            },
+            {
+              "path_id": "PA03",
+              "business_ids": [
+                "BZ01"
+              ],
+              "declared": "H3",
+              "consequence": "H3",
+              "description": "Protocol Guardian 4/7 Safe 可发起暂停，但 Executor_lvl1（86400s DAO 时间锁）持有解除暂停并撤销其角色之权能",
+              "keys": 2,
+              "effective_delay_s": 86400,
+              "score": 85,
+              "initiator_keys": 4,
+              "initiator_ids": [
+                "PR02"
+              ],
+              "x1_candidate": false
+            },
+            {
+              "path_id": "PA04",
+              "business_ids": [
+                "BZ01"
+              ],
+              "declared": "H2",
+              "consequence": "H2",
+              "description": "RiskSteward（owner=Executor_lvl1）受限调整供借上限与利率参数",
+              "keys": 2,
+              "effective_delay_s": 86400,
+              "score": 85,
+              "x1_candidate": false
+            }
+          ],
+          "key_concentration": {
+            "paths_considered": 4,
+            "levels": [
+              {
+                "keys": 2,
+                "addresses": [
+                  "dao:0xdabad81af85554e9ae636395611c58f7ec1aaec5#1",
+                  "dao:0xdabad81af85554e9ae636395611c58f7ec1aaec5#2"
+                ],
+                "controlled_paths": [
+                  "PA01",
+                  "PA02",
+                  "PA03",
+                  "PA04"
+                ],
+                "uncontrolled_paths": [],
+                "member_of": {
+                  "dao:0xdabad81af85554e9ae636395611c58f7ec1aaec5#1": [],
+                  "dao:0xdabad81af85554e9ae636395611c58f7ec1aaec5#2": []
+                }
+              }
+            ],
+            "all_paths_keys": 2
+          },
+          "temporary_block": {
+            "min_keys": 4,
+            "paths": [
+              "PA03"
+            ]
+          },
+          "score_exact": "85"
+        },
+        "configuration": {
+          "score": 77.70351170625568,
+          "markets": [
+            {
+              "market_id": "MK01",
+              "score": 60,
+              "tvl_usd": 3758287243.1
+            },
+            {
+              "market_id": "MK02",
+              "score": 60,
+              "tvl_usd": 2097201583.89
+            },
+            {
+              "market_id": "MK03",
+              "score": 60,
+              "tvl_usd": 2234203849.58
+            },
+            {
+              "market_id": "MK04",
+              "score": 100,
+              "tvl_usd": 3655445679.2
+            },
+            {
+              "market_id": "MK05",
+              "score": 100,
+              "tvl_usd": 2767806588.73
+            }
+          ],
+          "checks": [
+            {
+              "check": "CK001",
+              "check_id": "L-C1.1",
+              "business_id": "BZ01",
+              "market_id": "ALL",
+              "reason": "Pool.getReservesList() 共返回 68 个唯一储备地址，Top-5 资产均对应独立 aToken/vDebtToken/Oracle 来源无重复",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK002",
+              "check_id": "L-C3.1",
+              "business_id": "BZ01",
+              "market_id": "ALL",
+              "reason": "Top-5 核心储备 getPaused() 均为 false，还款、提款、借款、清算入口正常运行",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK003",
+              "check_id": "L-C2.1",
+              "business_id": "BZ01",
+              "market_id": "MK01",
+              "reason": "WETH 主市场抵押缓冲检验（LTV=81.00% / LT=84.00% / LB=105.00%）",
+              "formula": "lending_buffer",
+              "calc": {
+                "D_open": "0.035714",
+                "M": "0.118",
+                "B_buf": "0.035714",
+                "d1": "0.05"
+              },
+              "result": 60,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK004",
+              "check_id": "L-C2.2",
+              "business_id": "BZ01",
+              "market_id": "MK01",
+              "reason": "WETH 双段拐点利率曲线单调且正斜率",
+              "formula": "rate_curve",
+              "calc": {
+                "r0": "0",
+                "r_kink": "0.01932",
+                "r1": "0.02412",
+                "k_low": "0.021",
+                "k_high": "0.06"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK005",
+              "check_id": "L-C2.3",
+              "business_id": "BZ01",
+              "market_id": "MK01",
+              "reason": "WETH 本轮评估针对默认隔离储备参数（eMode 专项类别按独立组合单独核验）",
+              "result": "N/A",
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK006",
+              "check_id": "L-C2.4",
+              "business_id": "BZ01",
+              "market_id": "MK01",
+              "reason": "WETH 均设有有限供/借上限（supplyCap=2500000, borrowCap=2050000）",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK007",
+              "check_id": "L-C2.1",
+              "business_id": "BZ01",
+              "market_id": "MK02",
+              "reason": "wstETH 主市场抵押缓冲检验（LTV=79.00% / LT=82.00% / LB=106.00%）",
+              "formula": "lending_buffer",
+              "calc": {
+                "D_open": "0.036585",
+                "M": "0.1308",
+                "B_buf": "0.036585",
+                "d1": "0.05"
+              },
+              "result": 60,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK008",
+              "check_id": "L-C2.2",
+              "business_id": "BZ01",
+              "market_id": "MK02",
+              "reason": "wstETH 双段拐点利率曲线单调且正斜率",
+              "formula": "rate_curve",
+              "calc": {
+                "r0": "0",
+                "r_kink": "0.008",
+                "r1": "0.088",
+                "k_low": "0.01",
+                "k_high": "0.4"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK009",
+              "check_id": "L-C2.3",
+              "business_id": "BZ01",
+              "market_id": "MK02",
+              "reason": "wstETH 本轮评估针对默认隔离储备参数（eMode 专项类别按独立组合单独核验）",
+              "result": "N/A",
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK010",
+              "check_id": "L-C2.4",
+              "business_id": "BZ01",
+              "market_id": "MK02",
+              "reason": "wstETH 均设有有限供/借上限（supplyCap=1150000, borrowCap=10000）",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK011",
+              "check_id": "L-C2.1",
+              "business_id": "BZ01",
+              "market_id": "MK03",
+              "reason": "WBTC 主市场抵押缓冲检验（LTV=81.00% / LT=85.00% / LB=105.00%）",
+              "formula": "lending_buffer",
+              "calc": {
+                "D_open": "0.047059",
+                "M": "0.1075",
+                "B_buf": "0.047059",
+                "d1": "0.05"
+              },
+              "result": 60,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK012",
+              "check_id": "L-C2.2",
+              "business_id": "BZ01",
+              "market_id": "MK03",
+              "reason": "WBTC 双段拐点利率曲线单调且正斜率",
+              "formula": "rate_curve",
+              "calc": {
+                "r0": "0.0025",
+                "r_kink": "0.0225",
+                "r1": "0.6225",
+                "k_low": "0.025",
+                "k_high": "3"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK013",
+              "check_id": "L-C2.3",
+              "business_id": "BZ01",
+              "market_id": "MK03",
+              "reason": "WBTC 本轮评估针对默认隔离储备参数（eMode 专项类别按独立组合单独核验）",
+              "result": "N/A",
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK014",
+              "check_id": "L-C2.4",
+              "business_id": "BZ01",
+              "market_id": "MK03",
+              "reason": "WBTC 均设有有限供/借上限（supplyCap=39000, borrowCap=1000）",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK015",
+              "check_id": "L-C2.1",
+              "business_id": "BZ01",
+              "market_id": "MK04",
+              "reason": "USDC 默认模式下 LTV = 0（不可作为普通借款抵押品，不参与默认抵押缓冲公式）",
+              "result": "N/A",
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK016",
+              "check_id": "L-C2.2",
+              "business_id": "BZ01",
+              "market_id": "MK04",
+              "reason": "USDC 双段拐点利率曲线单调且正斜率",
+              "formula": "rate_curve",
+              "calc": {
+                "r0": "0.01",
+                "r_kink": "0.0433",
+                "r1": "0.0533",
+                "k_low": "0.037",
+                "k_high": "0.1"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK017",
+              "check_id": "L-C2.3",
+              "business_id": "BZ01",
+              "market_id": "MK04",
+              "reason": "USDC 本轮评估针对默认隔离储备参数（eMode 专项类别按独立组合单独核验）",
+              "result": "N/A",
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK018",
+              "check_id": "L-C2.4",
+              "business_id": "BZ01",
+              "market_id": "MK04",
+              "reason": "USDC 均设有有限供/借上限（supplyCap=5000000000, borrowCap=3700000000）",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK019",
+              "check_id": "L-C2.1",
+              "business_id": "BZ01",
+              "market_id": "MK05",
+              "reason": "USDT 默认模式下 LTV = 0（不可作为普通借款抵押品，不参与默认抵押缓冲公式）",
+              "result": "N/A",
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK020",
+              "check_id": "L-C2.2",
+              "business_id": "BZ01",
+              "market_id": "MK05",
+              "reason": "USDT 双段拐点利率曲线单调且正斜率",
+              "formula": "rate_curve",
+              "calc": {
+                "r0": "0.01",
+                "r_kink": "0.0422",
+                "r1": "0.0502",
+                "k_low": "0.035",
+                "k_high": "0.1"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK021",
+              "check_id": "L-C2.3",
+              "business_id": "BZ01",
+              "market_id": "MK05",
+              "reason": "USDT 本轮评估针对默认隔离储备参数（eMode 专项类别按独立组合单独核验）",
+              "result": "N/A",
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK022",
+              "check_id": "L-C2.4",
+              "business_id": "BZ01",
+              "market_id": "MK05",
+              "reason": "USDT 均设有有限供/借上限（supplyCap=3480000000, borrowCap=2800000000）",
+              "result": 100,
+              "dimension": "configuration"
+            }
+          ],
+          "disclosures": [],
+          "score_exact": "11277067873872/145129449445"
+        },
+        "funds_dependencies": {
+          "score": 100.0,
+          "markets": [
+            {
+              "market_id": "MK01",
+              "score": 100,
+              "tvl_usd": 3758287243.1
+            },
+            {
+              "market_id": "MK02",
+              "score": 100,
+              "tvl_usd": 2097201583.89
+            },
+            {
+              "market_id": "MK03",
+              "score": 100,
+              "tvl_usd": 2234203849.58
+            },
+            {
+              "market_id": "MK04",
+              "score": 100,
+              "tvl_usd": 3655445679.2
+            },
+            {
+              "market_id": "MK05",
+              "score": 100,
+              "tvl_usd": 2767806588.73
+            }
+          ],
+          "checks": [
+            {
+              "check": "CK023",
+              "check_id": "L-F1.1",
+              "business_id": "BZ01",
+              "market_id": "ALL",
+              "reason": "借贷协议无固定到期债务；Top-5 aToken 底层实时现金 + 未偿借款余额完整覆盖 aToken 权益账面",
+              "result": "N/A",
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK024",
+              "check_id": "L-F1.2",
+              "business_id": "BZ01",
+              "market_id": "ALL",
+              "reason": "协议未公开承诺最低空闲储备比率",
+              "result": "N/A",
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK025",
+              "check_id": "L-F2.1",
+              "business_id": "BZ01",
+              "market_id": "ALL",
+              "reason": "aToken 仅直接托管 ERC20 底层资产（无额外受托策略金库划转）",
+              "result": "N/A",
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK026",
+              "check_id": "L-D1.1",
+              "business_id": "BZ01",
+              "market_id": "ALL",
+              "reason": "Chainlink 主喂价处于活跃心跳窗口内，核心储备供借及清算估值可用",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK027",
+              "check_id": "L-D2.1",
+              "business_id": "BZ01",
+              "market_id": "ALL",
+              "reason": "AaveOracle 在读取 price <= 0 时自动回退到 fallbackOracle（当前 fallback=0x0 并在无有效价格时拒绝），不存在静默 0 价放行分支",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK028",
+              "check_id": "OR-1",
+              "business_id": "BZ01",
+              "market_id": "ALL",
+              "reason": "单一权威 Chainlink / CAPO 适配源映射，无未经约束的自研报价混合",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK029",
+              "check_id": "OR-3",
+              "business_id": "BZ01",
+              "market_id": "ALL",
+              "reason": "CAPO 适配器为 wstETH/USDC/USDT 施加年度增长上限或稳定币价格封顶（Capped Adapter），防止预言机单边脱锚放大借贷额度",
+              "result": "disclosure",
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK030",
+              "check_id": "OR-4",
+              "business_id": "BZ01",
+              "market_id": "ALL",
+              "reason": "AaveOracle.getAssetPrice 对 <= 0 价格拦截且具备明确失效语义",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK031",
+              "check_id": "OR-2",
+              "business_id": "BZ01",
+              "market_id": "MK01",
+              "reason": "WETH Chainlink 喂价新鲜度在 2 × heartbeat 安全阈内",
+              "formula": "oracle_age",
+              "calc": {
+                "limit_s": "7200"
+              },
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK032",
+              "check_id": "OR-2",
+              "business_id": "BZ01",
+              "market_id": "MK02",
+              "reason": "wstETH Chainlink 喂价新鲜度在 2 × heartbeat 安全阈内",
+              "formula": "oracle_age",
+              "calc": {
+                "limit_s": "7200"
+              },
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK033",
+              "check_id": "OR-2",
+              "business_id": "BZ01",
+              "market_id": "MK03",
+              "reason": "WBTC Chainlink 喂价新鲜度在 2 × heartbeat 安全阈内",
+              "formula": "oracle_age",
+              "calc": {
+                "limit_s": "7200"
+              },
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK034",
+              "check_id": "OR-2",
+              "business_id": "BZ01",
+              "market_id": "MK04",
+              "reason": "USDC Chainlink 喂价新鲜度在 2 × heartbeat 安全阈内",
+              "formula": "oracle_age",
+              "calc": {
+                "limit_s": "172800"
+              },
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK035",
+              "check_id": "OR-2",
+              "business_id": "BZ01",
+              "market_id": "MK05",
+              "reason": "USDT Chainlink 喂价新鲜度在 2 × heartbeat 安全阈内",
+              "formula": "oracle_age",
+              "calc": {
+                "limit_s": "172800"
+              },
+              "result": 100,
+              "dimension": "funds_dependencies"
+            }
+          ],
+          "disclosures": [
+            {
+              "check": "CK029",
+              "check_id": "OR-3",
+              "business_id": "BZ01",
+              "market_id": "ALL",
+              "reason": "CAPO 适配器为 wstETH/USDC/USDT 施加年度增长上限或稳定币价格封顶（Capped Adapter），防止预言机单边脱锚放大借贷额度",
+              "result": "disclosure",
+              "dimension": "funds_dependencies"
+            }
+          ],
+          "score_exact": "100"
+        }
+      },
+      "incomplete": [],
+      "zero_markets": [],
+      "notes": [
+        "选定的 5 个市场 TVL 合计 14512944944.50 美元，占业务 TVL 的 100.0%；配置和资金两个大项只代表这部分资金"
+      ],
+      "fatal": [],
+      "raw_score": 87.31105351187671,
+      "score": 87.31105351187671,
+      "status": "已评分",
+      "score_exact": "63357025633208/725647247225",
+      "tvl_usd": 14512944944.5,
+      "weight": 1.0,
+      "weight_exact": "1",
+      "market_coverage": {
+        "selected_tvl_usd": 14512944944.5,
+        "business_tvl_usd": 14512944944.5,
+        "ratio": 1.0,
+        "same_source": true
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "chain_id": "evm:1",
+      "block_or_checkpoint": "26542551",
+      "block_hash_or_digest": "0xa004f11814d8361115fc472ebf4325e3a3ec6cf0696ddcb14ec73aa946367f6a",
+      "time_utc": "2026-12-02T12:51:35Z",
+      "evidence": "file:证据/raw/snapshot.json"
+    }
+  ],
+  "validity": "分数只代表快照时点的状态。权限持有人或门限变更、合约升级、核心参数改动后，结果过期，需要重评。",
+  "budget": 45
+}

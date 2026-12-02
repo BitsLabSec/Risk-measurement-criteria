@@ -1,0 +1,140 @@
+{
+  "responsibilities": [
+    {
+      "id": "D01",
+      "result": "存款、赎回、借款、还款与清算的核心账本记账及本金收付",
+      "business_ids": [
+        "BZ01"
+      ],
+      "module_ids": [
+        "M01",
+        "M02",
+        "M05",
+        "M08",
+        "M09"
+      ],
+      "ranges": [
+        {
+          "source_id": "S01",
+          "file": "FraxlendPair.sol",
+          "start": 1,
+          "end": 641
+        },
+        {
+          "source_id": "S01",
+          "file": "FraxlendPairCore.sol",
+          "start": 1,
+          "end": 1270
+        },
+        {
+          "source_id": "S01",
+          "file": "FraxlendPairConstants.sol",
+          "start": 1,
+          "end": 59
+        },
+        {
+          "source_id": "S01",
+          "file": "libraries/VaultAccount.sol",
+          "start": 1,
+          "end": 39
+        },
+        {
+          "source_id": "S01",
+          "file": "libraries/SafeERC20.sol",
+          "start": 1,
+          "end": 67
+        }
+      ],
+      "q1_assets_or_authority": "yes",
+      "q1_evidence": "FraxlendPairCore 托管全部抵押品与可贷余额，通过 VaultAccount 计算份额与资产折算并收付代币",
+      "q1_locations": [
+        "FraxlendPairCore.sol:1-300",
+        "libraries/VaultAccount.sol:1-39"
+      ],
+      "q2_preconditions_or_availability": "yes",
+      "q2_evidence": "存款、借款、还款、提款与清算均检查限额、暂停位与偿付健康度，单 Pair 独立隔离",
+      "q2_locations": [
+        "FraxlendPairCore.sol:700-760"
+      ],
+      "impact_object": "单个隔离 Pair 全部借贷资金与抵押品",
+      "failure_consequence": "H1"
+    },
+    {
+      "id": "D02",
+      "result": "依实时利用率与半衰期更新存借利率（VariableInterestRate）",
+      "business_ids": [
+        "BZ01"
+      ],
+      "module_ids": [
+        "M07"
+      ],
+      "ranges": [
+        {
+          "source_id": "S01",
+          "file": "VariableInterestRate.sol",
+          "start": 1,
+          "end": 86
+        }
+      ],
+      "q1_assets_or_authority": "yes",
+      "q1_evidence": "FraxlendPairCore.addInterest 调用 VariableInterestRate 计算本周期累积利率与借款债务增长",
+      "q1_locations": [
+        "FraxlendPairCore.sol:277-320",
+        "VariableInterestRate.sol:1-86"
+      ],
+      "q2_preconditions_or_availability": "yes",
+      "q2_evidence": "利率计算仅依赖于目标利用率上下界与最低/最高全利用率常量，边界单调有界",
+      "q2_locations": [
+        "VariableInterestRate.sol:1-86"
+      ],
+      "impact_object": "借款利息与出借人收益",
+      "failure_consequence": "H2"
+    },
+    {
+      "id": "D03",
+      "result": "特权参数配置（Oracle / maxLTV / 清算费率 / 利率合约）与多维度紧急暂停",
+      "business_ids": [
+        "BZ01"
+      ],
+      "module_ids": [
+        "M03",
+        "M04",
+        "M06"
+      ],
+      "ranges": [
+        {
+          "source_id": "S01",
+          "file": "FraxlendPairAccessControl.sol",
+          "start": 1,
+          "end": 218
+        },
+        {
+          "source_id": "S01",
+          "file": "FraxlendPairAccessControlErrors.sol",
+          "start": 1,
+          "end": 37
+        },
+        {
+          "source_id": "S01",
+          "file": "Timelock2Step.sol",
+          "start": 1,
+          "end": 123
+        }
+      ],
+      "q1_assets_or_authority": "yes",
+      "q1_evidence": "Timelock 与 CircuitBreaker 可设置限额、暂停还款/提款/清算及替换预言机与清算惩罚参数",
+      "q1_locations": [
+        "FraxlendPair.sol:314-445",
+        "FraxlendPairAccessControl.sol:76-218"
+      ],
+      "q2_preconditions_or_availability": "yes",
+      "q2_evidence": "严格受 _requireTimelock、_requireProtocolOrOwner 与 Timelock2Step 两步移交约束",
+      "q2_locations": [
+        "FraxlendPairAccessControl.sol:76-92",
+        "Timelock2Step.sol:1-123"
+      ],
+      "impact_object": "Pair 风控参数与入口可用性",
+      "failure_consequence": "H2"
+    }
+  ]
+}

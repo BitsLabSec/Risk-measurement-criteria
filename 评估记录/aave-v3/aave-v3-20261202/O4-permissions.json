@@ -1,0 +1,360 @@
+{
+  "role_holders": [
+    {
+      "role_id": "R01",
+      "chain_id": "evm:1",
+      "credential": "0x5300a1a15135ea4dc7ad5a167152c01efc9b192a",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR01"
+      ],
+      "reading_ids": [
+        "RD001",
+        "RD002",
+        "RD003"
+      ],
+      "evidence": [
+        "file:证据/raw/core-addresses-and-proxies.json",
+        "file:证据/raw/payloads-and-oracles-extra.json"
+      ]
+    },
+    {
+      "role_id": "R02",
+      "chain_id": "evm:1",
+      "credential": "ACLManager.POOL_ADMIN_ROLE",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR01"
+      ],
+      "reading_ids": [
+        "RD002",
+        "RD003"
+      ],
+      "evidence": [
+        "file:证据/raw/governance-verified.json"
+      ]
+    },
+    {
+      "role_id": "R03",
+      "chain_id": "evm:1",
+      "credential": "ACLManager.EMERGENCY_ADMIN_ROLE",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR02"
+      ],
+      "reading_ids": [
+        "RD004",
+        "RD005"
+      ],
+      "evidence": [
+        "file:证据/raw/governance-verified.json"
+      ]
+    },
+    {
+      "role_id": "R04",
+      "chain_id": "evm:1",
+      "credential": "ACLManager.RISK_ADMIN_ROLE",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR01"
+      ],
+      "reading_ids": [
+        "RD006"
+      ],
+      "evidence": [
+        "file:证据/raw/governance-verified.json"
+      ]
+    }
+  ],
+  "principals": [
+    {
+      "id": "PR01",
+      "chain_id": "evm:1",
+      "address": "0x5300a1a15135ea4dc7ad5a167152c01efc9b192a",
+      "kind": "timelock",
+      "threshold": 1,
+      "members": [
+        {
+          "principal_id": "PR05",
+          "weight": 1
+        }
+      ],
+      "reading_ids": [
+        "RD002",
+        "RD003"
+      ],
+      "delay_seconds": 86400
+    },
+    {
+      "id": "PR02",
+      "chain_id": "evm:1",
+      "address": "0x2cfe3ec4d5a6811f4b8067f0de7e47dfa938aa30",
+      "kind": "multisig",
+      "threshold": 4,
+      "members": [
+        {
+          "principal_id": "PR10",
+          "weight": 1
+        },
+        {
+          "principal_id": "PR11",
+          "weight": 1
+        },
+        {
+          "principal_id": "PR12",
+          "weight": 1
+        },
+        {
+          "principal_id": "PR13",
+          "weight": 1
+        },
+        {
+          "principal_id": "PR14",
+          "weight": 1
+        },
+        {
+          "principal_id": "PR15",
+          "weight": 1
+        },
+        {
+          "principal_id": "PR16",
+          "weight": 1
+        }
+      ],
+      "reading_ids": [
+        "RD004",
+        "RD005"
+      ],
+      "delay_seconds": 0
+    },
+    {
+      "id": "PR03",
+      "chain_id": "evm:1",
+      "address": "0x13a9cc64344b02bacc5ad9cf38b5711f1b9ec3d4",
+      "kind": "other",
+      "threshold": 0,
+      "members": [],
+      "reading_ids": [
+        "RD006"
+      ],
+      "delay_seconds": 0
+    },
+    {
+      "id": "PR05",
+      "chain_id": "evm:1",
+      "address": "0xdabad81af85554e9ae636395611c58f7ec1aaec5",
+      "kind": "dao_governance",
+      "threshold": 0,
+      "members": [],
+      "reading_ids": [
+        "RD002"
+      ],
+      "delay_seconds": 0
+    },
+    {
+      "id": "PR10",
+      "chain_id": "evm:1",
+      "address": "0x3fa960f8355d00874d9c7e3350147f5e94859bc2",
+      "kind": "eoa",
+      "threshold": 0,
+      "members": [],
+      "reading_ids": [
+        "RD005"
+      ],
+      "delay_seconds": 0
+    },
+    {
+      "id": "PR11",
+      "chain_id": "evm:1",
+      "address": "0xa2dcdd6e0b5e0d118e2fa8922552ac0fe26efe58",
+      "kind": "eoa",
+      "threshold": 0,
+      "members": [],
+      "reading_ids": [
+        "RD005"
+      ],
+      "delay_seconds": 0
+    },
+    {
+      "id": "PR12",
+      "chain_id": "evm:1",
+      "address": "0xb291232f480f41c75802c4a60f1d2ac03404afef",
+      "kind": "eoa",
+      "threshold": 0,
+      "members": [],
+      "reading_ids": [
+        "RD005"
+      ],
+      "delay_seconds": 0
+    },
+    {
+      "id": "PR13",
+      "chain_id": "evm:1",
+      "address": "0xe6838d834674ec35edd53d485770baa10bdd6aae",
+      "kind": "eoa",
+      "threshold": 0,
+      "members": [],
+      "reading_ids": [
+        "RD005"
+      ],
+      "delay_seconds": 0
+    },
+    {
+      "id": "PR14",
+      "chain_id": "evm:1",
+      "address": "0xc2674c1a1af0557e1d217ff4f13df44a637c7c13",
+      "kind": "eoa",
+      "threshold": 0,
+      "members": [],
+      "reading_ids": [
+        "RD005"
+      ],
+      "delay_seconds": 0
+    },
+    {
+      "id": "PR15",
+      "chain_id": "evm:1",
+      "address": "0x4ab2bed1d667260db34244ba412817651c2dd52b",
+      "kind": "eoa",
+      "threshold": 0,
+      "members": [],
+      "reading_ids": [
+        "RD005"
+      ],
+      "delay_seconds": 0
+    },
+    {
+      "id": "PR16",
+      "chain_id": "evm:1",
+      "address": "0xd4af2e86a27f8f77b0556e081f97b215c9ca8f2e",
+      "kind": "eoa",
+      "threshold": 0,
+      "members": [],
+      "reading_ids": [
+        "RD005"
+      ],
+      "delay_seconds": 0
+    }
+  ],
+  "paths": [
+    {
+      "id": "PA01",
+      "business_ids": [
+        "BZ01"
+      ],
+      "consequence": "H1",
+      "control_ids": [
+        "K01"
+      ],
+      "description": "Executor_lvl1（86400s 公开 DAO 时间锁）→ PoolAddressesProvider 升级核心实现 / 替换预言机",
+      "approver_ids": [
+        "PR01"
+      ],
+      "initiator_ids": [],
+      "delay_seconds": 86400,
+      "delay_public": "yes",
+      "delay_bypass": "no",
+      "exit_closable_in_delay": "no",
+      "h1_rate_limited": "no",
+      "h1_covers_all_assets": "yes",
+      "h3_auto_expire": "na",
+      "reading_ids": [
+        "RD001",
+        "RD002",
+        "RD003"
+      ],
+      "evidence": [
+        "file:证据/raw/core-addresses-and-proxies.json",
+        "file:证据/raw/payloads-and-oracles-extra.json"
+      ]
+    },
+    {
+      "id": "PA02",
+      "business_ids": [
+        "BZ01"
+      ],
+      "consequence": "H2",
+      "control_ids": [
+        "K02"
+      ],
+      "description": "Executor_lvl1（86400s 公开 DAO 时间锁）→ PoolConfigurator 修改资产上线与抵押系数",
+      "approver_ids": [
+        "PR01"
+      ],
+      "initiator_ids": [],
+      "delay_seconds": 86400,
+      "delay_public": "yes",
+      "delay_bypass": "no",
+      "exit_closable_in_delay": "no",
+      "h1_rate_limited": "na",
+      "h1_covers_all_assets": "na",
+      "h3_auto_expire": "na",
+      "reading_ids": [
+        "RD003"
+      ],
+      "evidence": [
+        "file:证据/raw/governance-verified.json"
+      ]
+    },
+    {
+      "id": "PA03",
+      "business_ids": [
+        "BZ01"
+      ],
+      "consequence": "H3",
+      "control_ids": [
+        "K03"
+      ],
+      "description": "Protocol Guardian 4/7 Safe 可发起暂停，但 Executor_lvl1（86400s DAO 时间锁）持有解除暂停并撤销其角色之权能",
+      "approver_ids": [
+        "PR01"
+      ],
+      "initiator_ids": [
+        "PR02"
+      ],
+      "delay_seconds": 86400,
+      "delay_public": "yes",
+      "delay_bypass": "no",
+      "exit_closable_in_delay": "no",
+      "h1_rate_limited": "na",
+      "h1_covers_all_assets": "na",
+      "h3_auto_expire": "no",
+      "reading_ids": [
+        "RD004",
+        "RD005"
+      ],
+      "evidence": [
+        "file:证据/raw/governance-verified.json"
+      ]
+    },
+    {
+      "id": "PA04",
+      "business_ids": [
+        "BZ01"
+      ],
+      "consequence": "H2",
+      "control_ids": [
+        "K04"
+      ],
+      "description": "RiskSteward（owner=Executor_lvl1）受限调整供借上限与利率参数",
+      "approver_ids": [
+        "PR01"
+      ],
+      "initiator_ids": [],
+      "delay_seconds": 86400,
+      "delay_public": "yes",
+      "delay_bypass": "no",
+      "exit_closable_in_delay": "no",
+      "h1_rate_limited": "na",
+      "h1_covers_all_assets": "na",
+      "h3_auto_expire": "na",
+      "reading_ids": [
+        "RD006"
+      ],
+      "evidence": [
+        "file:证据/raw/governance-verified.json"
+      ]
+    }
+  ],
+  "absent": []
+}

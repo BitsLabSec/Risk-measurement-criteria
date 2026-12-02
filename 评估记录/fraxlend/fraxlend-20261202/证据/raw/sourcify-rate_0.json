@@ -1,0 +1,310 @@
+{
+ "abi": [
+  {
+   "type": "constructor",
+   "inputs": [
+    {
+     "name": "_suffix",
+     "type": "string",
+     "internalType": "string"
+    },
+    {
+     "name": "_vertexUtilization",
+     "type": "uint256",
+     "internalType": "uint256"
+    },
+    {
+     "name": "_vertexRatePercentOfDelta",
+     "type": "uint256",
+     "internalType": "uint256"
+    },
+    {
+     "name": "_minUtil",
+     "type": "uint256",
+     "internalType": "uint256"
+    },
+    {
+     "name": "_maxUtil",
+     "type": "uint256",
+     "internalType": "uint256"
+    },
+    {
+     "name": "_zeroUtilizationRate",
+     "type": "uint256",
+     "internalType": "uint256"
+    },
+    {
+     "name": "_minFullUtilizationRate",
+     "type": "uint256",
+     "internalType": "uint256"
+    },
+    {
+     "name": "_maxFullUtilizationRate",
+     "type": "uint256",
+     "internalType": "uint256"
+    },
+    {
+     "name": "_rateHalfLife",
+     "type": "uint256",
+     "internalType": "uint256"
+    }
+   ],
+   "stateMutability": "nonpayable"
+  },
+  {
+   "name": "MAX_FULL_UTIL_RATE",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint256",
+     "internalType": "uint256"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "MAX_TARGET_UTIL",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint256",
+     "internalType": "uint256"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "MIN_FULL_UTIL_RATE",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint256",
+     "internalType": "uint256"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "MIN_TARGET_UTIL",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint256",
+     "internalType": "uint256"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "RATE_HALF_LIFE",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint256",
+     "internalType": "uint256"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "RATE_PREC",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint256",
+     "internalType": "uint256"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "UTIL_PREC",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint256",
+     "internalType": "uint256"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "VERTEX_RATE_PERCENT",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint256",
+     "internalType": "uint256"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "VERTEX_UTILIZATION",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint256",
+     "internalType": "uint256"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "ZERO_UTIL_RATE",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint256",
+     "internalType": "uint256"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "getNewRate",
+   "type": "function",
+   "inputs": [
+    {
+     "name": "_deltaTime",
+     "type": "uint256",
+     "internalType": "uint256"
+    },
+    {
+     "name": "_utilization",
+     "type": "uint256",
+     "internalType": "uint256"
+    },
+    {
+     "name": "_oldFullUtilizationInterest",
+     "type": "uint64",
+     "internalType": "uint64"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "_newRatePerSec",
+     "type": "uint64",
+     "internalType": "uint64"
+    },
+    {
+     "name": "_newFullUtilizationInterest",
+     "type": "uint64",
+     "internalType": "uint64"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "name",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "string",
+     "internalType": "string"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "suffix",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "string",
+     "internalType": "string"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "version",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "_major",
+     "type": "uint256",
+     "internalType": "uint256"
+    },
+    {
+     "name": "_minor",
+     "type": "uint256",
+     "internalType": "uint256"
+    },
+    {
+     "name": "_patch",
+     "type": "uint256",
+     "internalType": "uint256"
+    }
+   ],
+   "stateMutability": "pure"
+  }
+ ],
+ "sources": {
+  "src/contracts/VariableInterestRate.sol": {
+   "content": "// SPDX-License-Identifier: ISC\npragma solidity ^0.8.17;\n\n// ====================================================================\n// |     ______                   _______                             |\n// |    / _____________ __  __   / ____(_____  ____ _____  ________   |\n// |   / /_  / ___/ __ `| |/_/  / /_  / / __ \\/ __ `/ __ \\/ ___/ _ \\  |\n// |  / __/ / /  / /_/ _>  <   / __/ / / / / / /_/ / / / / /__/  __/  |\n// | /_/   /_/   \\__,_/_/|_|  /_/   /_/_/ /_/\\__,_/_/ /_/\\___/\\___/   |\n// |                                                                  |\n// ====================================================================\n// ====================== VariableInterestRate ========================\n// ====================================================================\n// Frax Finance: https://github.com/FraxFinance\n\n// Primary Author\n// Drake Evans: https://github.com/DrakeEvans\n\n// Reviewers\n// Dennis: https://github.com/denett\n\n// ====================================================================\n\nimport \"@openzeppelin/contracts/utils/Strings.sol\";\nimport \"./interfaces/IRateCalculatorV2.sol\";\n\n/// @title A formula for calculating interest rates as a function of utilization and time\n/// @author Drake Evans github.com/drakeevans\n/// @notice A Contract for calculating interest rates as a function of utilization and time\ncontract VariableInterestRate is IRateCalculatorV2 {\n    using Strings for uint256;\n\n    // Name Suffix\n    string public suffix;\n\n    // Utilization Settings\n    /// @notice The minimimum utilization wherein no adjustment to full utilization and vertex rates occurs\n    uint256 public immutable MIN_TARGET_UTIL;\n    /// @notice The maximum utilization wherein no adjustment to full utilization and vertex rates occurs\n    uint256 public immutable MAX_TARGET_UTIL;\n    /// @notice The utilization at which the slope increases\n    uint256 public immutable VERTEX_UTILIZATION;\n    /// @notice precision of utilization calculations\n    uint256 public constant UTIL_PREC = 1e5; // 5 decimals\n\n    // Interest Rate Settings (all rates are per second), 365.24 days per year\n    /// @notice The minimum interest rate (per second) when utilization is 100%\n    uint256 public immutable MIN_FULL_UTIL_RATE; // 18 decimals\n    /// @notice The maximum interest rate (per second) when utilization is 100%\n    uint256 public immutable MAX_FULL_UTIL_RATE; // 18 decimals\n    /// @notice The interest rate (per second) when utilization is 0%\n    uint256 public immutable ZERO_UTIL_RATE; // 18 decimals\n    /// @notice The interest rate half life in seconds, determines rate of adjustments to rate curve\n    uint256 public immutable RATE_HALF_LIFE; // 1 decimals\n    /// @notice The percent of the delta between max and min\n    uint256 public immutable VERTEX_RATE_PERCENT; // 18 decimals\n    /// @notice The precision of interest rate calculations\n    uint256 public constant RATE_PREC = 1e18; // 18 decimals\n\n    /// @notice The ```constructor``` function\n    /// @param _vertexUtilization The utilization at which the slope increases\n    /// @param _vertexRatePercentOfDelta The percent of the delta between max and min, defines vertex rate\n    /// @param _minUtil The minimimum utilization wherein no adjustment to full utilization and vertex rates occurs\n    /// @param _maxUtil The maximum utilization wherein no adjustment to full utilization and vertex rates occurs\n    /// @param _zeroUtilizationRate The interest rate (per second) when utilization is 0%\n    /// @param _minFullUtilizationRate The minimum interest rate at 100% utilization\n    /// @param _maxFullUtilizationRate The maximum interest rate at 100% utilization\n    /// @param _rateHalfLife The half life parameter for interest rate adjustments\n    constructor(\n        string memory _suffix,\n        uint256 _vertexUtilization,\n        uint256 _vertexRatePercentOfDelta,\n        uint256 _minUtil,\n        uint256 _maxUtil,\n        uint256 _zeroUtilizationRate,\n        uint256 _minFullUtilizationRate,\n        uint256 _maxFullUtilizationRate,\n        uint256 _rateHalfLife\n    ) {\n        suffix = _suffix;\n        MIN_TARGET_UTIL = _minUtil;\n        MAX_TARGET_UTIL = _maxUtil;\n        VERTEX_UTILIZATION = _vertexUtilization;\n        ZERO_UTIL_RATE = _zeroUtilizationRate;\n        MIN_FULL_UTIL_RATE = _minFullUtilizationRate;\n        MAX_FULL_UTIL_RATE = _maxFullUtilizationRate;\n        RATE_HALF_LIFE = _rateHalfLife;\n        VERTEX_RATE_PERCENT = _vertexRatePercentOfDelta;\n    }\n\n    /// @notice The ```name``` function returns the name of the rate contract\n    /// @return memory name of contract\n    function name() external view returns (string memory) {\n        return\n            string(\n                abi.encodePacked(\n                    \"Variable Rate V2 \",\n                    suffix\n                )\n            );\n    }\n\n    /// @notice The ```version``` function returns the semantic version of the rate contract\n    /// @dev Follows semantic versioning\n    /// @return _major Major version\n    /// @return _minor Minor version\n    /// @return _patch Patch version\n    function version() external pure returns (uint256 _major, uint256 _minor, uint256 _patch) {\n        _major = 2;\n        _minor = 0;\n        _patch = 0;\n    }\n\n    /// @notice The ```getFullUtilizationInterest``` function calculate the new maximum interest rate, i.e. rate when utilization is 100%\n    /// @dev Given in interest per second\n    /// @param _deltaTime The elapsed time since last update given in seconds\n    /// @param _utilization The utilization %, given with 5 decimals of precision\n    /// @param _fullUtilizationInterest The interest value when utilization is 100%, given with 18 decimals of precision\n    /// @return _newFullUtilizationInterest The new maximum interest rate\n    function getFullUtilizationInterest(uint256 _deltaTime, uint256 _utilization, uint64 _fullUtilizationInterest)\n        internal\n        view\n        returns (uint64 _newFullUtilizationInterest)\n    {\n        if (_utilization < MIN_TARGET_UTIL) {\n            // 18 decimals\n            uint256 _deltaUtilization = ((MIN_TARGET_UTIL - _utilization) * 1e18) / MIN_TARGET_UTIL;\n            // 36 decimals\n            uint256 _decayGrowth = (RATE_HALF_LIFE * 1e36) + (_deltaUtilization * _deltaUtilization * _deltaTime);\n            // 18 decimals\n            _newFullUtilizationInterest = uint64((_fullUtilizationInterest * (RATE_HALF_LIFE * 1e36)) / _decayGrowth);\n        } else if (_utilization > MAX_TARGET_UTIL) {\n            // 18 decimals\n            uint256 _deltaUtilization = ((_utilization - MAX_TARGET_UTIL) * 1e18) / (UTIL_PREC - MAX_TARGET_UTIL);\n            // 36 decimals\n            uint256 _decayGrowth = (RATE_HALF_LIFE * 1e36) + (_deltaUtilization * _deltaUtilization * _deltaTime);\n            // 18 decimals\n            _newFullUtilizationInterest = uint64((_fullUtilizationInterest * _decayGrowth) / (RATE_HALF_LIFE * 1e36));\n        } else {\n            _newFullUtilizationInterest = _fullUtilizationInterest;\n        }\n        if (_newFullUtilizationInterest > MAX_FULL_UTIL_RATE) {\n            _newFullUtilizationInterest = uint64(MAX_FULL_UTIL_RATE);\n        } else if (_newFullUtilizationInterest < MIN_FULL_UTIL_RATE) {\n            _newFullUtilizationInterest = uint64(MIN_FULL_UTIL_RATE);\n        }\n    }\n\n    /// @notice The ```getNewRate``` function calculates interest rates using two linear functions f(utilization)\n    /// @param _deltaTime The elapsed time since last update, given in seconds\n    /// @param _utilization The utilization %, given with 5 decimals of precision\n    /// @param _oldFullUtilizationInterest The interest value when utilization is 100%, given with 18 decimals of precision\n    /// @return _newRatePerSec The new interest rate, 18 decimals of precision\n    /// @return _newFullUtilizationInterest The new max interest rate, 18 decimals of precision\n    function getNewRate(uint256 _deltaTime, uint256 _utilization, uint64 _oldFullUtilizationInterest)\n        external\n        view\n        returns (uint64 _newRatePerSec, uint64 _newFullUtilizationInterest)\n    {\n        _newFullUtilizationInterest = getFullUtilizationInterest(_deltaTime, _utilization, _oldFullUtilizationInterest);\n\n        // _vertexInterest is calculated as the percentage of the detla between min and max interest\n        uint256 _vertexInterest = (((_newFullUtilizationInterest - ZERO_UTIL_RATE) * VERTEX_RATE_PERCENT) / RATE_PREC) +\n            ZERO_UTIL_RATE;\n        if (_utilization < VERTEX_UTILIZATION) {\n            // For readability, the following formula is equivalent to:\n            // uint256 _slope = ((_vertexInterest - ZERO_UTIL_RATE) * UTIL_PREC) / VERTEX_UTILIZATION;\n            // _newRatePerSec = uint64(ZERO_UTIL_RATE + ((_utilization * _slope) / UTIL_PREC));\n\n            // 18 decimals\n            _newRatePerSec = uint64(\n                ZERO_UTIL_RATE + (_utilization * (_vertexInterest - ZERO_UTIL_RATE)) / VERTEX_UTILIZATION\n            );\n        } else {\n            // For readability, the following formula is equivalent to:\n            // uint256 _slope = (((_newFullUtilizationInterest - _vertexInterest) * UTIL_PREC) / (UTIL_PREC - VERTEX_UTILIZATION));\n            // _newRatePerSec = uint64(_vertexInterest + (((_utilization - VERTEX_UTILIZATION) * _slope) / UTIL_PREC));\n\n            // 18 decimals\n            _newRatePerSec = uint64(\n                _vertexInterest +\n                    ((_utilization - VERTEX_UTILIZATION) * (_newFullUtilizationInterest - _vertexInterest)) /\n                    (UTIL_PREC - VERTEX_UTILIZATION)\n            );\n        }\n    }\n}\n"
+  },
+  "src/contracts/interfaces/IRateCalculatorV2.sol": {
+   "content": "// SPDX-License-Identifier: ISC\npragma solidity ^0.8.17;\n\ninterface IRateCalculatorV2 {\n    function name() external view returns (string memory);\n\n    function version() external view returns (uint256, uint256, uint256);\n\n    function getNewRate(uint256 _deltaTime, uint256 _utilization, uint64 _maxInterest)\n        external\n        view\n        returns (uint64 _newRatePerSec, uint64 _newMaxInterest);\n}\n"
+  },
+  "@openzeppelin/contracts/utils/Strings.sol": {
+   "content": "// SPDX-License-Identifier: MIT\n// OpenZeppelin Contracts (last updated v4.7.0) (utils/Strings.sol)\n\npragma solidity ^0.8.0;\n\n/**\n * @dev String operations.\n */\nlibrary Strings {\n    bytes16 private constant _HEX_SYMBOLS = \"0123456789abcdef\";\n    uint8 private constant _ADDRESS_LENGTH = 20;\n\n    /**\n     * @dev Converts a `uint256` to its ASCII `string` decimal representation.\n     */\n    function toString(uint256 value) internal pure returns (string memory) {\n        // Inspired by OraclizeAPI's implementation - MIT licence\n        // https://github.com/oraclize/ethereum-api/blob/b42146b063c7d6ee1358846c198246239e9360e8/oraclizeAPI_0.4.25.sol\n\n        if (value == 0) {\n            return \"0\";\n        }\n        uint256 temp = value;\n        uint256 digits;\n        while (temp != 0) {\n            digits++;\n            temp /= 10;\n        }\n        bytes memory buffer = new bytes(digits);\n        while (value != 0) {\n            digits -= 1;\n            buffer[digits] = bytes1(uint8(48 + uint256(value % 10)));\n            value /= 10;\n        }\n        return string(buffer);\n    }\n\n    /**\n     * @dev Converts a `uint256` to its ASCII `string` hexadecimal representation.\n     */\n    function toHexString(uint256 value) internal pure returns (string memory) {\n        if (value == 0) {\n            return \"0x00\";\n        }\n        uint256 temp = value;\n        uint256 length = 0;\n        while (temp != 0) {\n            length++;\n            temp >>= 8;\n        }\n        return toHexString(value, length);\n    }\n\n    /**\n     * @dev Converts a `uint256` to its ASCII `string` hexadecimal representation with fixed length.\n     */\n    function toHexString(uint256 value, uint256 length) internal pure returns (string memory) {\n        bytes memory buffer = new bytes(2 * length + 2);\n        buffer[0] = \"0\";\n        buffer[1] = \"x\";\n        for (uint256 i = 2 * length + 1; i > 1; --i) {\n            buffer[i] = _HEX_SYMBOLS[value & 0xf];\n            value >>= 4;\n        }\n        require(value == 0, \"Strings: hex length insufficient\");\n        return string(buffer);\n    }\n\n    /**\n     * @dev Converts an `address` with fixed length of 20 bytes to its not checksummed ASCII `string` hexadecimal representation.\n     */\n    function toHexString(address addr) internal pure returns (string memory) {\n        return toHexString(uint256(uint160(addr)), _ADDRESS_LENGTH);\n    }\n}\n"
+  }
+ },
+ "compilation": {
+  "language": "Solidity",
+  "compiler": "solc",
+  "compilerVersion": "0.8.17+commit.8df45f5f",
+  "compilerSettings": {
+   "viaIR": true,
+   "metadata": {
+    "bytecodeHash": "none"
+   },
+   "libraries": {},
+   "optimizer": {
+    "runs": 100000,
+    "enabled": true
+   }
+  },
+  "name": "VariableInterestRate",
+  "fullyQualifiedName": "src/contracts/VariableInterestRate.sol:VariableInterestRate"
+ },
+ "deployment": {
+  "transactionHash": "0xd2049cb7f6c2689bc6c112df72fca3e19d975794f8f918cf08e9824dd6a60f03",
+  "blockNumber": "16015062",
+  "transactionIndex": "94",
+  "deployer": "0xcE66ceB64E92A9DcE6b2C5fBe546f2a3Cf98EAeb"
+ },
+ "matchId": "6483725",
+ "creationMatch": "match",
+ "runtimeMatch": "match",
+ "verifiedAt": "2025-06-21T09:22:27Z",
+ "match": "match",
+ "chainId": "1",
+ "address": "0x18500cB1f2fE7a40eBdA393383A0B8548a31F261"
+}

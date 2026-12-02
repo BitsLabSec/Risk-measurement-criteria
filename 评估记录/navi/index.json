@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T02:01:59Z",
+  "generatedAt": "2026-12-02T12:36:56Z",
   "assessments": [
     {
       "assessmentId": "navi-20261126",
@@ -29,6 +29,7 @@
         {
           "dimension": "code_security",
           "purpose": "部署基线：代码安全评估的是这个时点实际执行的代码",
+          "purposeEn": "Deployment baseline: code security assesses the code actually running at this point",
           "chainId": "sui:mainnet",
           "blockOrCheckpoint": "349261112",
           "hash": "5cBnTTqw39GFNPrxEdMALAVKq7aGUC5Tz2tT4Sg9VhV2",
@@ -37,6 +38,7 @@
         {
           "dimension": "onchain",
           "purpose": "链上快照：权限、参数、资金都按这个时点读取",
+          "purposeEn": "On-chain snapshot: permissions, parameters and funds are all read at this point",
           "chainId": "sui:mainnet",
           "blockOrCheckpoint": "349261112",
           "hash": "5cBnTTqw39GFNPrxEdMALAVKq7aGUC5Tz2tT4Sg9VhV2",
@@ -55,6 +57,63 @@
         }
       },
       "deliverable": "navi-20261126/deliverable.json"
+    },
+    {
+      "assessmentId": "navi-20261202",
+      "directory": "navi-20261202",
+      "date": "2026-12-02",
+      "previousAssessmentId": "navi-20261126",
+      "reason": "correction",
+      "dimensions": {
+        "code_security": {
+          "status": "rated",
+          "score": 67.09
+        },
+        "onchain": {
+          "status": "rated",
+          "score": 91.02
+        },
+        "business_security": {
+          "status": "rated",
+          "score": 49.0
+        },
+        "intelligence": {
+          "status": "rated",
+          "score": 92.86
+        }
+      },
+      "snapshots": [
+        {
+          "dimension": "code_security",
+          "purpose": "部署基线：代码安全评估的是这个时点实际执行的代码",
+          "purposeEn": "Deployment baseline: code security assesses the code actually running at this point",
+          "chainId": "sui:mainnet",
+          "blockOrCheckpoint": "349261112",
+          "hash": "5cBnTTqw39GFNPrxEdMALAVKq7aGUC5Tz2tT4Sg9VhV2",
+          "timeUtc": "2026-11-26T02:15:08.135Z"
+        },
+        {
+          "dimension": "onchain",
+          "purpose": "链上快照：权限、参数、资金都按这个时点读取",
+          "purposeEn": "On-chain snapshot: permissions, parameters and funds are all read at this point",
+          "chainId": "sui:mainnet",
+          "blockOrCheckpoint": "351556698",
+          "hash": "38Ctvk97iPQN8GE1ZddnXYhZg11QwYpLv2YVdhdZSmiS",
+          "timeUtc": "2026-12-02T12:35:39.668Z"
+        }
+      ],
+      "ruleVersions": {
+        "skeleton": "1.2",
+        "codeSecurity": "1.1",
+        "onchain": "1.1",
+        "businessSecurity": "0.8",
+        "intelligence": "0.1",
+        "workflow": "1.0",
+        "specialties": {
+          "lending": "1.2"
+        }
+      },
+      "deliverable": "navi-20261202/deliverable.json"
     }
   ],
   "problems": []

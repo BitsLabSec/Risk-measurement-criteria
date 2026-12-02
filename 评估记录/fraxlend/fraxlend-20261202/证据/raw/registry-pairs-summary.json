@@ -1,0 +1,646 @@
+{
+  "block": 26542742,
+  "time_utc": "2026-12-02T13:29:59Z",
+  "count": 71,
+  "pairs": [
+    {
+      "address": "0xab3cb84c310186b2fa4b4503624a5d90b5dcb22d",
+      "name": "Fraxlend Interest Bearing frxUSD (Staked Frax Ether) - 58",
+      "asset": "0xcacd6fd266af91b8aed52accc382b4e165586e29",
+      "collateral": "0xac3e018457b222d93114458476f3e3416abbe38f",
+      "totalAsset_amt": 4635395699847113896528193,
+      "totalBorrow_amt": 3745084048610006584166766,
+      "totalCollateral": 4538636637802013328069
+    },
+    {
+      "address": "0x32467a5fc2d72d21e8dce990906547a2b012f382",
+      "name": "FraxlendV1 - Wrapped BTC/Frax - Variable Time-Weighted Interest Rate - 1",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+      "totalAsset_amt": 1121501976214905402980690,
+      "totalBorrow_amt": 717651018308080576279592,
+      "totalCollateral": 2973893780
+    },
+    {
+      "address": "0x78bb3aec3d855431bd9289fd98da13f9ebb7ef15",
+      "name": "Fraxlend Interest Bearing FRAX (Staked Frax Ether) - 16",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0xac3e018457b222d93114458476f3e3416abbe38f",
+      "totalAsset_amt": 924300922533826947377277,
+      "totalBorrow_amt": 387609523350473079984701,
+      "totalCollateral": 560067761679506707018
+    },
+    {
+      "address": "0xc045a53936d793839bfca146058976ef4285161e",
+      "name": "Fraxlend Interest Bearing frxUSD (Staked Frax USD) - 69",
+      "asset": "0xcacd6fd266af91b8aed52accc382b4e165586e29",
+      "collateral": "0xcf62f905562626cfcdd2261162a51fd02fc9c5b6",
+      "totalAsset_amt": 625640700450861059981553,
+      "totalBorrow_amt": 114851388739024620363321,
+      "totalCollateral": 119886363608806399383934
+    },
+    {
+      "address": "0x470c677af6cce089ac38245332bfa03b22b4caed",
+      "name": "Fraxlend Interest Bearing frxUSD (Wrapped Frax) - 68",
+      "asset": "0xcacd6fd266af91b8aed52accc382b4e165586e29",
+      "collateral": "0x04acaf8d2865c0714f79da09645c13fd2888977f",
+      "totalAsset_amt": 453902037804624095627171,
+      "totalBorrow_amt": 119468267728006271227823,
+      "totalCollateral": 919587730013064127087495
+    },
+    {
+      "address": "0x1c0c222989a37247d974937782cebc8bf4f25733",
+      "name": "Fraxlend Interest Bearing FRAX (FXB_4_DEC312026) - 24",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0x76237bcfdbe8e06fb774663add96216961df4ff3",
+      "totalAsset_amt": 363501208051386453291049,
+      "totalBorrow_amt": 192018867608930763549295,
+      "totalCollateral": 685610361695308091473462
+    },
+    {
+      "address": "0x28cdf6ce79702aaefbf217cf98cbd11f5639b9f1",
+      "name": "Fraxlend Interest Bearing frxUSD (Staked USDe) - 59",
+      "asset": "0xcacd6fd266af91b8aed52accc382b4e165586e29",
+      "collateral": "0x9d39a5de30e57443bff2a8307a4256c8797a3497",
+      "totalAsset_amt": 167329658416264170022805,
+      "totalBorrow_amt": 298772519865150390636,
+      "totalCollateral": 294598769351326844215
+    },
+    {
+      "address": "0x8e5f09de0cd7841239410f929a905e214443d9e0",
+      "name": "Fraxlend Interest Bearing frxUSD (Wrapped BTC) - 62",
+      "asset": "0xcacd6fd266af91b8aed52accc382b4e165586e29",
+      "collateral": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+      "totalAsset_amt": 164304933537247406989949,
+      "totalBorrow_amt": 67038733377300629391326,
+      "totalCollateral": 205907388
+    },
+    {
+      "address": "0x8087346b8865e5b0bf9f8a49742c2d83f6a50a6c",
+      "name": "Fraxlend Interest Bearing frxUSD (Savings crvUSD) - 61",
+      "asset": "0xcacd6fd266af91b8aed52accc382b4e165586e29",
+      "collateral": "0x0655977feb2f289a4ab78af67bab0d17aab84367",
+      "totalAsset_amt": 64396737023745555041337,
+      "totalBorrow_amt": 870866720766343848993,
+      "totalCollateral": 864485365067108348653
+    },
+    {
+      "address": "0xa1d100a5bf6bfd2736837c97248853d989a9ed84",
+      "name": "FraxlendV1 - Convex Token/Frax - Variable Time-Weighted Interest Rate - 4",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0x4e3fbd56cd56c3e72c1403e103b45db9da5b9d2b",
+      "totalAsset_amt": 36814728009911100371433,
+      "totalBorrow_amt": 4639322613128069292080,
+      "totalCollateral": 10524300955446201849755
+    },
+    {
+      "address": "0xb5a46f712f03808ae5c4b885c6f598fa06442684",
+      "name": "Fraxlend Interest Bearing FRAX (Wrapped liquid staked Ether 2.0) - 28",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+      "totalAsset_amt": 35600276989587445158898,
+      "totalBorrow_amt": 35561316765351758877372,
+      "totalCollateral": 28561871704863561772
+    },
+    {
+      "address": "0x3835a58ca93cdb5f912519ad366826ac9a752510",
+      "name": "FraxlendV1 - Curve DAO Token/Frax - Variable Time-Weighted Interest Rate - 6",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+      "totalAsset_amt": 22693049008243536031750,
+      "totalBorrow_amt": 3130854386396399026470,
+      "totalCollateral": 48262455918987678743500
+    },
+    {
+      "address": "0xc6cada314389430d396c7b0c70c6281e99ca7fe8",
+      "name": "Fraxlend Interest Bearing FRAX (Uniswap) - 19",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+      "totalAsset_amt": 20903582881074988013871,
+      "totalBorrow_amt": 210606806582937790322,
+      "totalCollateral": 1401612405148089129485
+    },
+    {
+      "address": "0xb5ae5b75c0df5632c572a657109375646ce66f90",
+      "name": "Fraxlend Interest Bearing FRAX (Staked USDe) - 31",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0x9d39a5de30e57443bff2a8307a4256c8797a3497",
+      "totalAsset_amt": 13642621737935917797717,
+      "totalBorrow_amt": 6607548158930666983363,
+      "totalCollateral": 6168403583296232041647
+    },
+    {
+      "address": "0x7093f6141293f7c4f67e5efd922ac934402e452d",
+      "name": "Fraxlend Interest Bearing FRAX (ChainLink Token) - 27",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0x514910771af9ca656af840dff83e8264ecf986ca",
+      "totalAsset_amt": 7519901813426354668909,
+      "totalBorrow_amt": 43481920310623159,
+      "totalCollateral": 45034491659728593559
+    },
+    {
+      "address": "0x66bf36dba79d4606039f04b32946a260bcd3ff52",
+      "name": "Fraxlend Interest Bearing FRAX (Governance OHM) - 11",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0x0ab87046fbb341d058f17cbc4c1133f25a20a52f",
+      "totalAsset_amt": 6248634417460149091920,
+      "totalBorrow_amt": 39996626147750037997,
+      "totalCollateral": 1783134945723794527
+    },
+    {
+      "address": "0x794f6b13fbd7eb7ef10d1ed205c9a416910207ff",
+      "name": "FraxlendV1 - Wrapped Ether/Frax - Variable Time-Weighted Interest Rate - 2",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "totalAsset_amt": 3638216702223482847761,
+      "totalBorrow_amt": 2138213230336064547626,
+      "totalCollateral": 3022686485833070235
+    },
+    {
+      "address": "0xdbe88dbac39263c47629ebba02b3ef4cf0752a72",
+      "name": "FraxlendV1 - Frax Share/Frax - Variable Time-Weighted Interest Rate - 5",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0x3432b6a60d23ca0dfca7761b7ab56459d9c964d0",
+      "totalAsset_amt": 2552753403634476662290,
+      "totalBorrow_amt": 2238186700755585141,
+      "totalCollateral": 30445659102367171960730
+    },
+    {
+      "address": "0xeca60a11c49486088ad7c5e4ad7dae2c061dbb1c",
+      "name": "Fraxlend Interest Bearing FRAX (USDe) - 32",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0x4c9edd5852cd905f086c759e8383e09bff1e68b3",
+      "totalAsset_amt": 1199353293179096115972,
+      "totalBorrow_amt": 126146007770963370010,
+      "totalCollateral": 278220142493515015577
+    },
+    {
+      "address": "0xa4ddd4770588ef97a3a03e4b7e3885d824159baa",
+      "name": "Fraxlend Interest Bearing FRAX (Rocket Pool ETH) - 30",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0xae78736cd615f374d3085123a210448e74fc6393",
+      "totalAsset_amt": 1078147252502539800069,
+      "totalBorrow_amt": 1041823342550097725,
+      "totalCollateral": 1101351176387805
+    },
+    {
+      "address": "0xc779fee076eb04b9f8ea424ec19de27efd17a68d",
+      "name": "Fraxlend Interest Bearing FRAX (Aave Token) - 20",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+      "totalAsset_amt": 906029881382827255995,
+      "totalBorrow_amt": 104142676376059104850,
+      "totalCollateral": 5204645775105633927
+    },
+    {
+      "address": "0x48f32b7c960fd0280297f6f0182e2607a3398db5",
+      "name": "Fraxlend Interest Bearing FRAX (Staked Dola) - 38",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0xb45ad160634c528cc3d2926d9807104fa3157305",
+      "totalAsset_amt": 816861036535756524282,
+      "totalBorrow_amt": 549427945300342973,
+      "totalCollateral": 571840925571184316
+    },
+    {
+      "address": "0x0601b72bef2b3f09e9f48b7d60a8d7d2d3800c6e",
+      "name": "Fraxlend Interest Bearing FRAX (Lido DAO Token) - 29",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0x5a98fcbea516cf06857215779fd812ca3bef1b32",
+      "totalAsset_amt": 580713453654126776226,
+      "totalBorrow_amt": 761333095756966964,
+      "totalCollateral": 1134561101496434410
+    },
+    {
+      "address": "0x3a25b9ab8c07ffefee614531c75905e810d8a239",
+      "name": "Fraxlend Interest Bearing FRAX (ApeCoin) - 17",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0x4d224452801aced8b2f0aebe155379bb5d594381",
+      "totalAsset_amt": 500473986398438180007,
+      "totalBorrow_amt": 192925898516053034151,
+      "totalCollateral": 13394975779207977713
+    },
+    {
+      "address": "0x281e6cb341a552e4faccc6b4eef1a6fcc523682d",
+      "name": "Fraxlend Interest Bearing FRAX (Curve.fi ETH/frxETH) - 21",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0xf43211935c781d5ca1a41d2041f397b8a7366c7a",
+      "totalAsset_amt": 305305255775659770423,
+      "totalBorrow_amt": 1513279096149030,
+      "totalCollateral": 38761808451335616
+    },
+    {
+      "address": "0x50e627a1df8d665524942ad7ec6392b6ba60293a",
+      "name": "FraxlendV1 - Frax Price Index/Frax - Variable Time-Weighted Interest Rate - 7",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0x5ca135cb8527d76e932f34b5145575f9d8cbe08e",
+      "totalAsset_amt": 257177099349081653860,
+      "totalBorrow_amt": 15689357116444998205,
+      "totalCollateral": 37793265365384061970
+    },
+    {
+      "address": "0x82ec28636b77661a95f021090f6be0c8d379dd5d",
+      "name": "Fraxlend Interest Bearing FRAX (Maker) - 18",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0x9f8f72aa9304c8b593d555f12ef6589cc3a579a2",
+      "totalAsset_amt": 212241085509040985451,
+      "totalBorrow_amt": 148066312581260138236,
+      "totalCollateral": 2815734040989953204
+    },
+    {
+      "address": "0x1fff4a418471a7b44efa023320e02dcdb486ed77",
+      "name": "Fraxlend Interest Bearing FRAX (Curve.fi FRAX/USDC) - 22",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0x3175df0976dfa876431c2e9ee6bc45b65d3473cc",
+      "totalAsset_amt": 200361328680064263983,
+      "totalBorrow_amt": 140511025825609170376,
+      "totalCollateral": 197000000000000000000
+    },
+    {
+      "address": "0xd1887398f3bbdc9d10d0d5616ad83506ddf5057a",
+      "name": "Fraxlend Interest Bearing FRAX (FXB_2_DEC312024) - 25",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0xf8fde8a259a3698902c88bdb1e13ff28cd7f6f09",
+      "totalAsset_amt": 103034513785289712201,
+      "totalBorrow_amt": 52371133527676982040,
+      "totalCollateral": 105246350456983697834
+    },
+    {
+      "address": "0x74f82bd9d0390a4180daaec92d64cf0708751759",
+      "name": "Fraxlend Interest Bearing FRAX (Frax Price Index) - 12",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0x5ca135cb8527d76e932f34b5145575f9d8cbe08e",
+      "totalAsset_amt": 101376485858307089559,
+      "totalBorrow_amt": 46230605056837463064,
+      "totalCollateral": 177783870711147747925
+    },
+    {
+      "address": "0x35e08b28d5b01d058cbb1c39da9188cc521a79af",
+      "name": "Fraxlend Interest Bearing FRAX (FXB_1_JUN302024) - 23",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0x0de54cfdfed8005176f8b7a9d5438b45c4f1df1e",
+      "totalAsset_amt": 101104570927303473671,
+      "totalBorrow_amt": 40727806743379950833,
+      "totalCollateral": 50000004868541754559
+    },
+    {
+      "address": "0x76ff120ff669591b7cb5452995c0269437bea414",
+      "name": "Fraxlend Interest Bearing FRAX (Wrapped Ether) - 42",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "totalAsset_amt": 57934133426393829277,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 4025641974223
+    },
+    {
+      "address": "0xc4d57603d47fb842ec11a5332748f9f96d44cbeb",
+      "name": "FraxlendV1 - Curve DAO Token/Frax - Variable Time-Weighted Interest Rate - 3",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+      "totalAsset_amt": 46113295481143891228,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 0
+    },
+    {
+      "address": "0x21e354da5d929a4da55428f6bfd71ed9ffd5001f",
+      "name": "Fraxlend Interest Bearing FRAX (Staked Frax Ether) - 9",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0xac3e018457b222d93114458476f3e3416abbe38f",
+      "totalAsset_amt": 45704725672092344754,
+      "totalBorrow_amt": 32759047936638251469,
+      "totalCollateral": 1468591172820820128
+    },
+    {
+      "address": "0xb49b5cf2efb64d97825c70706a49059e93625865",
+      "name": "Fraxlend Interest Bearing DOLA (Staked FRAX) - 50",
+      "asset": "0x865377367054516e17014ccded1e7d814edc9ce4",
+      "collateral": "0xa663b02cf0a4b149d2ad41910cb81e23e1c41c32",
+      "totalAsset_amt": 42977940777716841606,
+      "totalBorrow_amt": 209563719843138721,
+      "totalCollateral": 213485406142451387
+    },
+    {
+      "address": "0x809d2fbffa273334b73a5d1f070ee421a0a4f3c1",
+      "name": "Fraxlend Interest Bearing frxUSD (Convex Token) - 64",
+      "asset": "0xcacd6fd266af91b8aed52accc382b4e165586e29",
+      "collateral": "0x4e3fbd56cd56c3e72c1403e103b45db9da5b9d2b",
+      "totalAsset_amt": 35767960491355250688,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 0
+    },
+    {
+      "address": "0xc653f61ba422f97beb141b34580906184f3765a2",
+      "name": "Fraxlend Interest Bearing frxUSD (reUSD/scrvUSD) - 67",
+      "asset": "0xcacd6fd266af91b8aed52accc382b4e165586e29",
+      "collateral": "0xc522a6606bba746d7960404f22a3db936b6f4f50",
+      "totalAsset_amt": 23312910759585835913,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 2094854762203740745
+    },
+    {
+      "address": "0xbe08194b3f4ae9cd80bd7f553a9a782c0ed65d17",
+      "name": "Fraxlend Interest Bearing FRAX (Coinbase Wrapped Staked ETH) - 39",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0xbe9895146f7af43049ca1c1ae358b0541ea49704",
+      "totalAsset_amt": 15519564131178543105,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 970578088322
+    },
+    {
+      "address": "0x37110563e3856d413b821f07c7e3991c4493673d",
+      "name": "Fraxlend Interest Bearing frxUSD (Wrapped BTC) - 60",
+      "asset": "0xcacd6fd266af91b8aed52accc382b4e165586e29",
+      "collateral": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+      "totalAsset_amt": 12000000000000000000,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 710
+    },
+    {
+      "address": "0x54e20b542eed95e6c7d8f29ad46a3cf5661c3048",
+      "name": "Fraxlend Interest Bearing frxETH (Wrapped OETH) - 45",
+      "asset": "0x5e8422345238f34275888049021821e8e08caa1f",
+      "collateral": "0xdcee70654261af21c44c093c300ed3bb97b78192",
+      "totalAsset_amt": 10001235524534702883,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 416640679852
+    },
+    {
+      "address": "0x7640aeed096982adad9c8ba668ebe35c1f6551de",
+      "name": "Fraxlend Interest Bearing frxUSD (Curve DAO Token) - 63",
+      "asset": "0xcacd6fd266af91b8aed52accc382b4e165586e29",
+      "collateral": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+      "totalAsset_amt": 10000000000000000000,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 0
+    },
+    {
+      "address": "0xedba32045bb3d69e42e6bcb6ef6f1337c89c76c8",
+      "name": "Fraxlend Interest Bearing frxUSD (Staked Dola) - 65",
+      "asset": "0xcacd6fd266af91b8aed52accc382b4e165586e29",
+      "collateral": "0xb45ad160634c528cc3d2926d9807104fa3157305",
+      "totalAsset_amt": 10000000000000000000,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 0
+    },
+    {
+      "address": "0xdb856afae2a71eb20bd47d5dc37def1d83d29fd7",
+      "name": "Fraxlend Interest Bearing frxUSD (Staked Frax USD) - 66",
+      "asset": "0xcacd6fd266af91b8aed52accc382b4e165586e29",
+      "collateral": "0xcf62f905562626cfcdd2261162a51fd02fc9c5b6",
+      "totalAsset_amt": 10000000000000000000,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 0
+    },
+    {
+      "address": "0xa201e7bbb7ca60ab88514d12dd91fc6748e6d050",
+      "name": "Fraxlend Interest Bearing frxUSD (Senior Royco USDC) - 70",
+      "asset": "0xcacd6fd266af91b8aed52accc382b4e165586e29",
+      "collateral": "0xcd9f5907f92818bc06c9ad70217f089e190d2a32",
+      "totalAsset_amt": 10000000000000000000,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 0
+    },
+    {
+      "address": "0x00c242ca3ef5c2cb909ed3ed972b6f24624b4337",
+      "name": "Fraxlend Interest Bearing frxUSD (KRWQ) - 71",
+      "asset": "0xcacd6fd266af91b8aed52accc382b4e165586e29",
+      "collateral": "0xc00db6b41473d065027f5ed6fada20fde75f142e",
+      "totalAsset_amt": 10000000000000000000,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 0
+    },
+    {
+      "address": "0x8c9db7a9329f221ed1ffe56bf4bd073aa320eed9",
+      "name": "Fraxlend Interest Bearing FRAX (Wrapped eETH) - 41",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee",
+      "totalAsset_amt": 5010388452002849858,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 190609337427427450
+    },
+    {
+      "address": "0x6a80be9df5f46eb11d0c6ed706607f72c0d1c337",
+      "name": "Fraxlend Interest Bearing crvUSD (Staked Frax Ether) - 47",
+      "asset": "0xf939e0a03fb07f59a73314e73794be0e57ac1b4e",
+      "collateral": "0xac3e018457b222d93114458476f3e3416abbe38f",
+      "totalAsset_amt": 5000000337429263918,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 0
+    },
+    {
+      "address": "0x5ee658b7f46fd9dee4608ae9c8e7d78aad7509c2",
+      "name": "Fraxlend Interest Bearing FRAX (Renzo Restaked ETH) - 33",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0xbf5495efe5db9ce00f80364c8b423567e58d2110",
+      "totalAsset_amt": 5000000000000000000,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 0
+    },
+    {
+      "address": "0x5ea719aa26c158b7b0f5b6363c6bebcf4ae3cdb6",
+      "name": "Fraxlend Interest Bearing DOLA (Staked Frax Ether) - 48",
+      "asset": "0x865377367054516e17014ccded1e7d814edc9ce4",
+      "collateral": "0xac3e018457b222d93114458476f3e3416abbe38f",
+      "totalAsset_amt": 5000000000000000000,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 0
+    },
+    {
+      "address": "0x5f9deea62fdd79efdd22fd714670e53de33463a5",
+      "name": "Fraxlend Interest Bearing FRAX (Wrapped BTC) - 53",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+      "totalAsset_amt": 5000000000000000000,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 108
+    },
+    {
+      "address": "0x81268a140ae319c744388d1e4203b21bf8879129",
+      "name": "Fraxlend Interest Bearing FRAX (Ethereum Name Service) - 54",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0xc18360217d8f7ab5e7c516566761ea12ce7f9d72",
+      "totalAsset_amt": 5000000000000000000,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 0
+    },
+    {
+      "address": "0xb5fbab8ebd088c512add09a0cf3ffa9f9ca437bf",
+      "name": "Fraxlend Interest Bearing FRAX (Graph Token) - 55",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0xc944e90c64b2c07662a292be6244bdf05cda44a7",
+      "totalAsset_amt": 5000000000000000000,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 0
+    },
+    {
+      "address": "0x427d3b3b645ec5cbaa321cdcab1af1d9ce4c0805",
+      "name": "Fraxlend Interest Bearing FRAX (ETHPlus) - 56",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0xe72b141df173b999ae7c1adcbf60cc9833ce56a8",
+      "totalAsset_amt": 5000000000000000000,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 0
+    },
+    {
+      "address": "0xa042f783b33f78e7580608d1698fa35b2dec245a",
+      "name": "Fraxlend Interest Bearing DAI (Staked Frax Ether) - 49",
+      "asset": "0x6b175474e89094c44da98b954eedeac495271d0f",
+      "collateral": "0xac3e018457b222d93114458476f3e3416abbe38f",
+      "totalAsset_amt": 2000000000000000000,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 100000000000000
+    },
+    {
+      "address": "0xc16b81e004288c465eaadf080028994044a3c69f",
+      "name": "Fraxlend Interest Bearing FRAX (Pepe) - 46",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0x6982508145454ce325ddbe47a25d4ec3d2311933",
+      "totalAsset_amt": 129198625907265111,
+      "totalBorrow_amt": 446213206361,
+      "totalCollateral": 30942339283152957
+    },
+    {
+      "address": "0xce2c6d5dd135d1190822ce0e21edd4adf41350c9",
+      "name": "Fraxlend Interest Bearing frxETH (ETHPlus) - 57",
+      "asset": "0x5e8422345238f34275888049021821e8e08caa1f",
+      "collateral": "0xe72b141df173b999ae7c1adcbf60cc9833ce56a8",
+      "totalAsset_amt": 10000000000000000,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 0
+    },
+    {
+      "address": "0x501256b1dc7bb99cde57af188a69307bcc7e00e8",
+      "name": "Fraxlend Interest Bearing sfrxETH (Staked FRAX) - 35",
+      "asset": "0xac3e018457b222d93114458476f3e3416abbe38f",
+      "collateral": "0xa663b02cf0a4b149d2ad41910cb81e23e1c41c32",
+      "totalAsset_amt": 60271361980248,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 245835139107783693517
+    },
+    {
+      "address": "0xee847a804b67f4887c9e8fe559a2da4278defb52",
+      "name": "Fraxlend Interest Bearing USDC (Staked Frax Ether) - 26",
+      "asset": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "collateral": "0xac3e018457b222d93114458476f3e3416abbe38f",
+      "totalAsset_amt": 17819151993,
+      "totalBorrow_amt": 15702384369,
+      "totalCollateral": 28261685363405778448
+    },
+    {
+      "address": "0x1d95c12d7a8d525f8d8cb0c44814b12cd13dfa01",
+      "name": "Fraxlend Interest Bearing USDC (Wrapped liquid staked Ether 2.0) - 40",
+      "asset": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "collateral": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+      "totalAsset_amt": 5000000,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 0
+    },
+    {
+      "address": "0xbb95286b7973f8b217ce903ca15c75528cbd8e69",
+      "name": "Fraxlend Interest Bearing USDC (Staked FRAX) - 51",
+      "asset": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "collateral": "0xa663b02cf0a4b149d2ad41910cb81e23e1c41c32",
+      "totalAsset_amt": 5000000,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 248279987763
+    },
+    {
+      "address": "0x672500520a4734af8401915dbdda42f6e01bfba9",
+      "name": "Fraxlend Interest Bearing AUSD (Staked FRAX) - 52",
+      "asset": "0x00000000efe302beaa2b3e6e1b18d08d69a9012a",
+      "collateral": "0xa663b02cf0a4b149d2ad41910cb81e23e1c41c32",
+      "totalAsset_amt": 5000000,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 0
+    },
+    {
+      "address": "0x918ac498470d073c6518b55f3f74c203d6df38fd",
+      "name": "Fraxlend Interest Bearing FRAX (Frax Price Index) - 10",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0x5ca135cb8527d76e932f34b5145575f9d8cbe08e",
+      "totalAsset_amt": 2,
+      "totalBorrow_amt": 1,
+      "totalCollateral": 11
+    },
+    {
+      "address": "0x62e3fcdfcbef3fd7ed344aea26939e8980c83cec",
+      "name": "Fraxlend Interest Bearing FRAX (Staked Frax Ether) - 8",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0xac3e018457b222d93114458476f3e3416abbe38f",
+      "totalAsset_amt": 0,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 0
+    },
+    {
+      "address": "0x9234ea70c2360576c3c9e706e7f3f3219e6d885c",
+      "name": "Fraxlend Interest Bearing FRAX (Staked Frax Ether) - 13",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0xac3e018457b222d93114458476f3e3416abbe38f",
+      "totalAsset_amt": 0,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 0
+    },
+    {
+      "address": "0xa96eb85d1afb297bb67eb4856ad5a469ec921d00",
+      "name": "Fraxlend Interest Bearing FRAX (Staked Frax Ether) - 14",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0xac3e018457b222d93114458476f3e3416abbe38f",
+      "totalAsset_amt": 0,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 0
+    },
+    {
+      "address": "0xe1b6a8c4a044b38fcd862ba509844c54393cc737",
+      "name": "Fraxlend Interest Bearing FRAX (Staked Frax Ether) - 15",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0xac3e018457b222d93114458476f3e3416abbe38f",
+      "totalAsset_amt": 0,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 0
+    },
+    {
+      "address": "0xb67bd04f74bd79a505c5167675e8812355270ed5",
+      "name": "Fraxlend Interest Bearing WBTC (Staked FRAX) - 34",
+      "asset": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+      "collateral": "0xa663b02cf0a4b149d2ad41910cb81e23e1c41c32",
+      "totalAsset_amt": 0,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 0
+    },
+    {
+      "address": "0x1ee17be9b788bcf3eb86c08d0e2b049e036f6eb1",
+      "name": "Fraxlend Interest Bearing frxETH (Renzo Restaked ETH) - 36",
+      "asset": "0x5e8422345238f34275888049021821e8e08caa1f",
+      "collateral": "0xbf5495efe5db9ce00f80364c8b423567e58d2110",
+      "totalAsset_amt": 0,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 0
+    },
+    {
+      "address": "0xcfe3550206ea801c3f7dc7997376f09e0b7e4b81",
+      "name": "Fraxlend Interest Bearing frxETH (rsETH) - 37",
+      "asset": "0x5e8422345238f34275888049021821e8e08caa1f",
+      "collateral": "0xa1290d69c65a6fe4df752f95823fae25cb99e5a7",
+      "totalAsset_amt": 0,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 0
+    },
+    {
+      "address": "0x138e6b890d14a07c11f69b51dca9270968b01b8b",
+      "name": "Fraxlend Interest Bearing FRAX (Matic Token) - 43",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0x7d1afa7b718fb893db30a3abc0cfc608aacfebb0",
+      "totalAsset_amt": 0,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 0
+    },
+    {
+      "address": "0x254fbc9dbb12c446ea5c9a4439c816d34b875920",
+      "name": "Fraxlend Interest Bearing FRAX (Wrapped OETH) - 44",
+      "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+      "collateral": "0xdcee70654261af21c44c093c300ed3bb97b78192",
+      "totalAsset_amt": 0,
+      "totalBorrow_amt": 0,
+      "totalCollateral": 0
+    }
+  ]
+}

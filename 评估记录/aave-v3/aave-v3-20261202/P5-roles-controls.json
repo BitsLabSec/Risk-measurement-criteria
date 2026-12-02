@@ -1,0 +1,127 @@
+{
+  "roles": [
+    {
+      "id": "R01",
+      "credential": "PoolAddressesProvider.owner() / DEFAULT_ADMIN_ROLE",
+      "check_locations": [
+        "protocol/configuration/PoolAddressesProvider.sol:81-125"
+      ],
+      "how_obtained": "由 Aave DAO GovernanceV3 执行器 Executor_lvl1 持有，受 PayloadsController 投票与时间锁约束",
+      "granted_by_role_ids": [
+        "R01"
+      ]
+    },
+    {
+      "id": "R02",
+      "credential": "ACLManager.POOL_ADMIN_ROLE",
+      "check_locations": [
+        "protocol/configuration/ACLManager.sol:46-55",
+        "protocol/pool/PoolConfigurator.sol:38-45"
+      ],
+      "how_obtained": "由 DEFAULT_ADMIN_ROLE（Executor_lvl1）在 ACLManager 中授予",
+      "granted_by_role_ids": [
+        "R01"
+      ]
+    },
+    {
+      "id": "R03",
+      "credential": "ACLManager.EMERGENCY_ADMIN_ROLE",
+      "check_locations": [
+        "protocol/configuration/ACLManager.sol:61-70",
+        "protocol/pool/PoolConfigurator.sol:474-490"
+      ],
+      "how_obtained": "由 DEFAULT_ADMIN_ROLE 授予 Aave Protocol Guardian 多签",
+      "granted_by_role_ids": [
+        "R01"
+      ]
+    },
+    {
+      "id": "R04",
+      "credential": "ACLManager.RISK_ADMIN_ROLE",
+      "check_locations": [
+        "protocol/configuration/ACLManager.sol:76-85",
+        "protocol/pool/PoolConfigurator.sol:62-70"
+      ],
+      "how_obtained": "由 DEFAULT_ADMIN_ROLE 授予 RiskSteward 合约（owner=Executor_lvl1）",
+      "granted_by_role_ids": [
+        "R01"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "K01",
+      "role_ids": [
+        "R01"
+      ],
+      "entry": "PoolAddressesProvider::setPoolImpl / setPoolConfiguratorImpl / setPriceOracle",
+      "conditions": "需经 GovernanceV3 提案投票并通过 Executor_lvl1 24 小时时间锁",
+      "what_changes": "Pool / PoolConfigurator EIP-1967 实现地址与核心预言机合约",
+      "effect_locations": [
+        "protocol/configuration/PoolAddressesProvider.sol:81-110"
+      ],
+      "affected_responsibility_ids": [
+        "D01",
+        "D03",
+        "D05"
+      ],
+      "consequence": "H1",
+      "reachability": "config_dependent"
+    },
+    {
+      "id": "K02",
+      "role_ids": [
+        "R02"
+      ],
+      "entry": "PoolConfigurator::initReserves / configureReserveAsCollateral",
+      "conditions": "需经 Executor_lvl1（86400s 公开时间锁）",
+      "what_changes": "上架新资产、调整抵押/清算线/清算奖励与池配置",
+      "effect_locations": [
+        "protocol/pool/PoolConfigurator.sol:118-130"
+      ],
+      "affected_responsibility_ids": [
+        "D01",
+        "D04"
+      ],
+      "consequence": "H2",
+      "reachability": "config_dependent"
+    },
+    {
+      "id": "K03",
+      "role_ids": [
+        "R03"
+      ],
+      "entry": "PoolConfigurator::setPoolPause / setReservePause",
+      "conditions": "紧急哨兵 4/7 多签即时暂停全部市场写入、借款与提款",
+      "what_changes": "全市场或单储备 paused 状态位",
+      "effect_locations": [
+        "protocol/pool/PoolConfigurator.sol:240-265",
+        "protocol/pool/PoolConfigurator.sol:474-490"
+      ],
+      "affected_responsibility_ids": [
+        "D01",
+        "D04"
+      ],
+      "consequence": "H3",
+      "reachability": "config_dependent"
+    },
+    {
+      "id": "K04",
+      "role_ids": [
+        "R04"
+      ],
+      "entry": "PoolConfigurator::setSupplyCap / setBorrowCap / setReserveInterestRateParams",
+      "conditions": "RiskSteward 受限步长/最小间隔（owner=Executor_lvl1）",
+      "what_changes": "储备供借上限与利率拐点参数",
+      "effect_locations": [
+        "protocol/pool/PoolConfigurator.sol:62-70"
+      ],
+      "affected_responsibility_ids": [
+        "D02",
+        "D04"
+      ],
+      "consequence": "H2",
+      "reachability": "config_dependent"
+    }
+  ]
+}

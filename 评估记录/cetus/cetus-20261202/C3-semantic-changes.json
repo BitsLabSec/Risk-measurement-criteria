@@ -1,0 +1,832 @@
+{
+  "changes": [
+    {
+      "change_id": "CH-a07d36f975",
+      "report_id": "AR03",
+      "production_path": "sources/config.move",
+      "audited_lines": "52-55",
+      "production_lines": "55-59",
+      "enclosing_symbol": "module cetus_clmm",
+      "diff_preview": "- const ACL_EMERGENCY_PAUSE: u8 = 5; / - const VERSION: u64 = 13; / + const ACL_EMERGENCY_UNPAUSE: u8 = 5; / + const ACL_EMERGENCY_PAUSE: u8 = 6; / + const VERSION: u64 = 15;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "ACL_EMERGENCY_UNPAUSE",
+        "ACL_EMERGENCY_PAUSE",
+        "VERSION",
+        "ENoEmergencyUnpausePermission"
+      ],
+      "reason": "v14/v15 新增独立 ACL_EMERGENCY_UNPAUSE 权限位、错误码与包版本号升级（已由 AR01/AR02 审计覆盖）"
+    },
+    {
+      "change_id": "CH-0b15e870bb",
+      "report_id": "AR03",
+      "production_path": "sources/config.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "86-86",
+      "enclosing_symbol": "module cetus_clmm",
+      "diff_preview": "+ const ENoEmergencyUnpausePermission: u64 = 17;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "ACL_EMERGENCY_UNPAUSE",
+        "ACL_EMERGENCY_PAUSE",
+        "VERSION",
+        "ENoEmergencyUnpausePermission"
+      ],
+      "reason": "v14/v15 新增独立 ACL_EMERGENCY_UNPAUSE 权限位、错误码与包版本号升级（已由 AR01/AR02 审计覆盖）"
+    },
+    {
+      "change_id": "CH-15189b39a6",
+      "report_id": "AR03",
+      "production_path": "sources/config.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "480-485",
+      "enclosing_symbol": "fun check_emergency_unpause_role",
+      "diff_preview": "+ public fun check_emergency_unpause_role(config: &GlobalConfig, member: address) { / + assert!( / + acl::has_role(&config.acl, member, ACL_EMERGENCY_UNPAUSE), / + ENoEmergencyUnpausePermission,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "check_emergency_unpause_role"
+      ],
+      "reason": "v14/v15 对 check_emergency_unpause_role 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-3a8d3c3869",
+      "report_id": "AR03",
+      "production_path": "sources/config.move",
+      "audited_lines": "540-540",
+      "production_lines": "555-555",
+      "enclosing_symbol": "fun emergency_unpause",
+      "diff_preview": "- check_emergency_pause_role(config, tx_context::sender(ctx)); / + check_emergency_unpause_role(config, tx_context::sender(ctx));",
+      "semantic_change": "yes",
+      "identifiers": [
+        "emergency_unpause"
+      ],
+      "reason": "v14/v15 对 emergency_unpause 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-0eb8f446cd",
+      "report_id": "AR03",
+      "production_path": "sources/config.move",
+      "audited_lines": "552-552",
+      "production_lines": "567-567",
+      "enclosing_symbol": "fun emergency_unpause",
+      "diff_preview": "- assert!(version >= before_version, EInvalidPackageVersion); / + assert!(version >= before_version && version <= package_version(), EInvalidPackageVersion);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "emergency_unpause"
+      ],
+      "reason": "v14/v15 对 emergency_unpause 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-00e36801c6",
+      "report_id": "AR03",
+      "production_path": "sources/config.move",
+      "audited_lines": "620-620",
+      "production_lines": "635-635",
+      "enclosing_symbol": "fun test_init",
+      "diff_preview": "- assert_eq!(config.fee_tiers.size(), 1); / + assert_eq!(config.fee_tiers.length(), 1);",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅测试代码或测试辅助函数断言方法调整（size -> length / 溢出测试用例），不影响生产路径行为"
+    },
+    {
+      "change_id": "CH-cceecc079c",
+      "report_id": "AR03",
+      "production_path": "sources/factory.move",
+      "audited_lines": "309-309",
+      "production_lines": "309-309",
+      "enclosing_symbol": "fun in_allowed_list",
+      "diff_preview": "- table::contains<TypeName, bool>(&coin_list.allowed_list, type_name::get<Coin>()) / + table::contains<TypeName, bool>(&coin_list.allowed_list, type_name::with_defining_ids<Coin>())",
+      "semantic_change": "yes",
+      "identifiers": [
+        "in_allowed_list"
+      ],
+      "reason": "v14/v15 对 in_allowed_list 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-922a1e04ea",
+      "report_id": "AR03",
+      "production_path": "sources/factory.move",
+      "audited_lines": "324-324",
+      "production_lines": "324-324",
+      "enclosing_symbol": "fun in_denied_list",
+      "diff_preview": "- table::contains<TypeName, bool>(&coin_list.denied_list, type_name::get<Coin>()) / + table::contains<TypeName, bool>(&coin_list.denied_list, type_name::with_defining_ids<Coin>())",
+      "semantic_change": "yes",
+      "identifiers": [
+        "in_denied_list"
+      ],
+      "reason": "v14/v15 对 in_denied_list 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-9b658d3778",
+      "report_id": "AR03",
+      "production_path": "sources/factory.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "332-338",
+      "enclosing_symbol": "fun is_allowed_coin",
+      "diff_preview": "+ let mut is_allowed = in_allowed_list<Coin>(pools); / + is_allowed = is_allowed || !in_denied_list<Coin>(pools); / + is_allowed / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "is_allowed_coin"
+      ],
+      "reason": "v14/v15 对 is_allowed_coin 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-19c7f2de6d",
+      "report_id": "AR03",
+      "production_path": "sources/factory.move",
+      "audited_lines": "398-398",
+      "production_lines": "405-405",
+      "enclosing_symbol": "fun init_manager_and_whitelist",
+      "diff_preview": "- !table::contains(&manager.allowed_pair_config, type_name::get<SUI>()), / + !table::contains(&manager.allowed_pair_config, type_name::with_defining_ids<SUI>()),",
+      "semantic_change": "yes",
+      "identifiers": [
+        "init_manager_and_whitelist"
+      ],
+      "reason": "v14/v15 对 init_manager_and_whitelist 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-aeaf47c52b",
+      "report_id": "AR03",
+      "production_path": "sources/factory.move",
+      "audited_lines": "403-403",
+      "production_lines": "410-410",
+      "enclosing_symbol": "fun init_manager_and_whitelist",
+      "diff_preview": "- type_name::get<SUI>(), / + type_name::with_defining_ids<SUI>(),",
+      "semantic_change": "yes",
+      "identifiers": [
+        "init_manager_and_whitelist"
+      ],
+      "reason": "v14/v15 对 init_manager_and_whitelist 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-682f50dbdf",
+      "report_id": "AR03",
+      "production_path": "sources/factory.move",
+      "audited_lines": "436-436",
+      "production_lines": "443-443",
+      "enclosing_symbol": "fun add_allowed_list",
+      "diff_preview": "- let c_type = type_name::get<Coin>(); / + let c_type = type_name::with_defining_ids<Coin>();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "add_allowed_list"
+      ],
+      "reason": "v14/v15 对 add_allowed_list 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-acb25f157d",
+      "report_id": "AR03",
+      "production_path": "sources/factory.move",
+      "audited_lines": "459-459",
+      "production_lines": "466-466",
+      "enclosing_symbol": "fun remove_allowed_list",
+      "diff_preview": "- let c_type = type_name::get<Coin>(); / + let c_type = type_name::with_defining_ids<Coin>();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "remove_allowed_list"
+      ],
+      "reason": "v14/v15 对 remove_allowed_list 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-747e61194b",
+      "report_id": "AR03",
+      "production_path": "sources/factory.move",
+      "audited_lines": "492-492",
+      "production_lines": "499-499",
+      "enclosing_symbol": "fun remove_denied_list",
+      "diff_preview": "- let c_type = type_name::get<Coin>(); / + let c_type = type_name::with_defining_ids<Coin>();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "remove_denied_list"
+      ],
+      "reason": "v14/v15 对 remove_denied_list 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-5ec3bd2007",
+      "report_id": "AR03",
+      "production_path": "sources/factory.move",
+      "audited_lines": "524-524",
+      "production_lines": "531-531",
+      "enclosing_symbol": "fun add_allowed_pair_config",
+      "diff_preview": "- let name = type_name::get<Coin>(); / + let name = type_name::with_defining_ids<Coin>();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "add_allowed_pair_config"
+      ],
+      "reason": "v14/v15 对 add_allowed_pair_config 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-3c172705a4",
+      "report_id": "AR03",
+      "production_path": "sources/factory.move",
+      "audited_lines": "564-564",
+      "production_lines": "571-571",
+      "enclosing_symbol": "fun remove_allowed_pair_config",
+      "diff_preview": "- let coin_type = type_name::get<Coin>(); / + let coin_type = type_name::with_defining_ids<Coin>();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "remove_allowed_pair_config"
+      ],
+      "reason": "v14/v15 对 remove_allowed_pair_config 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-071d9022ae",
+      "report_id": "AR03",
+      "production_path": "sources/factory.move",
+      "audited_lines": "607-607",
+      "production_lines": "614-614",
+      "enclosing_symbol": "fun mint_pool_creation_cap",
+      "diff_preview": "- let c_type = type_name::get<Coin>(); / + let c_type = type_name::with_defining_ids<Coin>();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "mint_pool_creation_cap"
+      ],
+      "reason": "v14/v15 对 mint_pool_creation_cap 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-a5741a0479",
+      "report_id": "AR03",
+      "production_path": "sources/factory.move",
+      "audited_lines": "628-628",
+      "production_lines": "635-635",
+      "enclosing_symbol": "fun mint_pool_creation_cap_by_admin",
+      "diff_preview": "- let c_type = type_name::get<Coin>(); / + let c_type = type_name::with_defining_ids<Coin>();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "mint_pool_creation_cap_by_admin"
+      ],
+      "reason": "v14/v15 对 mint_pool_creation_cap_by_admin 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-fea5d319f1",
+      "report_id": "AR03",
+      "production_path": "sources/factory.move",
+      "audited_lines": "690-690",
+      "production_lines": "697-697",
+      "enclosing_symbol": "fun register_permission_pair_internal",
+      "diff_preview": "- let quote_coin = type_name::get<CoinTypeB>(); / + let quote_coin = type_name::with_defining_ids<CoinTypeB>();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "register_permission_pair_internal"
+      ],
+      "reason": "v14/v15 对 register_permission_pair_internal 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-668cffb604",
+      "report_id": "AR03",
+      "production_path": "sources/factory.move",
+      "audited_lines": "698-698",
+      "production_lines": "705-705",
+      "enclosing_symbol": "fun register_permission_pair_internal",
+      "diff_preview": "- assert!(type_name::get<CoinTypeA>() == cap.coin_type, ECapNotMatchWithCoinType); / + assert!(type_name::with_defining_ids<CoinTypeA>() == cap.coin_type, ECapNotMatchWithCoinType);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "register_permission_pair_internal"
+      ],
+      "reason": "v14/v15 对 register_permission_pair_internal 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-f6ba379af7",
+      "report_id": "AR03",
+      "production_path": "sources/factory.move",
+      "audited_lines": "744-744",
+      "production_lines": "751-751",
+      "enclosing_symbol": "fun unregister_permission_pair_internal",
+      "diff_preview": "- let quote_coin = type_name::get<CoinTypeB>(); / + let quote_coin = type_name::with_defining_ids<CoinTypeB>();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "unregister_permission_pair_internal"
+      ],
+      "reason": "v14/v15 对 unregister_permission_pair_internal 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-1cc2911a2a",
+      "report_id": "AR03",
+      "production_path": "sources/factory.move",
+      "audited_lines": "772-772",
+      "production_lines": "779-779",
+      "enclosing_symbol": "fun add_denied_coin",
+      "diff_preview": "- let c_type = type_name::get<Coin>(); / + let c_type = type_name::with_defining_ids<Coin>();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "add_denied_coin"
+      ],
+      "reason": "v14/v15 对 add_denied_coin 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-11ac247565",
+      "report_id": "AR03",
+      "production_path": "sources/factory.move",
+      "audited_lines": "865-865",
+      "production_lines": "872-872",
+      "enclosing_symbol": "fun create_pool_with_liquidity",
+      "diff_preview": "- #[allow(lint(share_owned))] / + #[allow(unused_variable, unused_mut_parameter, unused_let_mut)]",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅 #[allow(...)] 编译检查属性或注释调整，未改变运行时逻辑"
+    },
+    {
+      "change_id": "CH-7942f7fd06",
+      "report_id": "AR03",
+      "production_path": "sources/factory.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "891-925",
+      "enclosing_symbol": "fun create_pool_v2_",
+      "diff_preview": "+ abort EMethodDeprecated / + } / + #[allow(lint(share_owned))] / + public(package) fun create_pool_v3_<CoinTypeA, CoinTypeB>(",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_pool_v2_"
+      ],
+      "reason": "v14/v15 对 create_pool_v2_ 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-be45d48deb",
+      "report_id": "AR03",
+      "production_path": "sources/factory.move",
+      "audited_lines": "902-903",
+      "production_lines": "927-928",
+      "enclosing_symbol": "fun create_pool_v3_",
+      "diff_preview": "- assert!(is_allowed_coin<CoinTypeA>(pools, metadata_a), ECoinTypeNotAllowed); / - assert!(is_allowed_coin<CoinTypeB>(pools, metadata_b), ECoinTypeNotAllowed); / + assert!(is_allowed_coin_v2<CoinTypeA>(pools), ECoinTypeNotAllowed); / + assert!(is_allowed_coin_v2<CoinTypeB>(pools), ECoinTypeNotAllowed);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_pool_v3_"
+      ],
+      "reason": "v14/v15 对 create_pool_v3_ 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-0b38be90b1",
+      "report_id": "AR03",
+      "production_path": "sources/factory.move",
+      "audited_lines": "964-964",
+      "production_lines": "989-989",
+      "enclosing_symbol": "fun create_pool_internal",
+      "diff_preview": "- let (coin_type_a, coin_type_b) = (type_name::get<CoinTypeA>(), type_name::get<CoinTypeB>()); / + let (coin_type_a, coin_type_b) = (type_name::with_defining_ids<CoinTypeA>(), type_name::with_defining_ids<CoinTypeB>());",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_pool_internal"
+      ],
+      "reason": "v14/v15 对 create_pool_internal 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-eea96298e1",
+      "report_id": "AR03",
+      "production_path": "sources/factory.move",
+      "audited_lines": "1050-1051",
+      "production_lines": "1075-1076",
+      "enclosing_symbol": "fun new_pool_key",
+      "diff_preview": "- let mut coin_type_a = *ascii::as_bytes(&type_name::into_string(type_name::get<CoinTypeA>())); / - let coin_type_b = *ascii::as_bytes(&type_name::into_string(type_name::get<CoinTypeB>())); / + let mut coin_type_a = *ascii::as_bytes(&type_name::into_string(type_name::with_defining_ids<CoinTypeA>())); / + let coin_type_b = *ascii::as_bytes(&type_name::into_string(type_name::with_defining_ids<CoinTypeB>()));",
+      "semantic_change": "yes",
+      "identifiers": [
+        "new_pool_key"
+      ],
+      "reason": "v14/v15 对 new_pool_key 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-d678bf48f6",
+      "report_id": "AR03",
+      "production_path": "sources/factory.move",
+      "audited_lines": "1087-1088",
+      "production_lines": "1112-1113",
+      "enclosing_symbol": "fun is_right_order",
+      "diff_preview": "- let coin_type_a = *ascii::as_bytes(&type_name::into_string(type_name::get<CoinTypeA>())); / - let coin_type_b = *ascii::as_bytes(&type_name::into_string(type_name::get<CoinTypeB>())); / + let coin_type_a = *ascii::as_bytes(&type_name::into_string(type_name::with_defining_ids<CoinTypeA>())); / + let coin_type_b = *ascii::as_bytes(&type_name::into_string(type_name::with_defining_ids<CoinTypeB>()));",
+      "semantic_change": "yes",
+      "identifiers": [
+        "is_right_order"
+      ],
+      "reason": "v14/v15 对 is_right_order 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-313e4f1922",
+      "report_id": "AR03",
+      "production_path": "sources/math/clmm_math.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "452-466",
+      "enclosing_symbol": "fun get_liquidity_by_amount",
+      "diff_preview": "+ #[test] / + #[expected_failure(abort_code = EAMOUNT_CAST_TO_U128_OVERFLOW)] / + public fun test_overflow_in_get_liquidity_from_a() { / + let sqrt_price_0: u128 = tick_math::max_sqrt_price();",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅测试代码或测试辅助函数断言方法调整（size -> length / 溢出测试用例），不影响生产路径行为"
+    },
+    {
+      "change_id": "CH-9c64769c97",
+      "report_id": "AR03",
+      "production_path": "sources/partner.move",
+      "audited_lines": "327-327",
+      "production_lines": "327-327",
+      "enclosing_symbol": "fun receive_ref_fee_internal",
+      "diff_preview": "- let type_name = type_name::get<T>(); / + let type_name = type_name::with_defining_ids<T>();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "receive_ref_fee_internal"
+      ],
+      "reason": "v14/v15 对 receive_ref_fee_internal 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-016e8dc750",
+      "report_id": "AR03",
+      "production_path": "sources/partner.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "355-364",
+      "enclosing_symbol": "fun claim_ref_fee",
+      "diff_preview": "+ let fee_coin = claim_ref_fee_coin<T>(config, partner_cap, partner, ctx); / + transfer::public_transfer<Coin<T>>(fee_coin, ctx.sender()); / + } / + public fun claim_ref_fee_coin<T>(",
+      "semantic_change": "yes",
+      "identifiers": [
+        "claim_ref_fee"
+      ],
+      "reason": "v14/v15 对 claim_ref_fee 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-f2ea7c9769",
+      "report_id": "AR03",
+      "production_path": "sources/partner.move",
+      "audited_lines": "358-358",
+      "production_lines": "368-368",
+      "enclosing_symbol": "fun claim_ref_fee_coin",
+      "diff_preview": "- let type_name = type_name::get<T>(); / + let type_name = type_name::with_defining_ids<T>();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "claim_ref_fee_coin"
+      ],
+      "reason": "v14/v15 对 claim_ref_fee_coin 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-80fd99dc9a",
+      "report_id": "AR03",
+      "production_path": "sources/partner.move",
+      "audited_lines": "369-369",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun claim_ref_fee",
+      "diff_preview": "- transfer::public_transfer<Coin<T>>(fee_coin, tx_context::sender(ctx));",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "claim_ref_fee 改为委派给 claim_ref_fee_coin，相关转移逻辑已在对应函数覆盖"
+    },
+    {
+      "change_id": "CH-1cd44b6674",
+      "report_id": "AR03",
+      "production_path": "sources/partner.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "385-385",
+      "enclosing_symbol": "fun claim_ref_fee_coin",
+      "diff_preview": "+ fee_coin",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "函数返回值重整"
+    },
+    {
+      "change_id": "CH-f24d002450",
+      "report_id": "AR03",
+      "production_path": "sources/partner.move",
+      "audited_lines": "434-434",
+      "production_lines": "445-445",
+      "enclosing_symbol": "fun test_init",
+      "diff_preview": "- assert_eq!(partners.partners.size(), 0); / + assert_eq!(partners.partners.length(), 0);",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅测试代码或测试辅助函数断言方法调整（size -> length / 溢出测试用例），不影响生产路径行为"
+    },
+    {
+      "change_id": "CH-80e77fbe66",
+      "report_id": "AR03",
+      "production_path": "sources/pool.move",
+      "audited_lines": "598-599",
+      "production_lines": "598-599",
+      "enclosing_symbol": "fun set_display",
+      "diff_preview": "- let coin_type_a = string::from_ascii(type_name::into_string(type_name::get<CoinTypeA>())); / - let coin_type_b = string::from_ascii(type_name::into_string(type_name::get<CoinTypeB>())); / + let coin_type_a = string::from_ascii(type_name::into_string(type_name::with_defining_ids<CoinTypeA>())); / + let coin_type_b = string::from_ascii(type_name::into_string(type_name::with_defining_ids<CoinTypeB>()));",
+      "semantic_change": "yes",
+      "identifiers": [
+        "set_display"
+      ],
+      "reason": "v14/v15 对 set_display 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-e1901a1cf3",
+      "report_id": "AR03",
+      "production_path": "sources/pool.move",
+      "audited_lines": "1003-1003",
+      "production_lines": "1003-1003",
+      "enclosing_symbol": "fun collect_reward",
+      "diff_preview": "- rewarder_type: type_name::get<CoinTypeC>(), / + rewarder_type: type_name::with_defining_ids<CoinTypeC>(),",
+      "semantic_change": "yes",
+      "identifiers": [
+        "collect_reward"
+      ],
+      "reason": "v14/v15 对 collect_reward 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-1377cc308b",
+      "report_id": "AR03",
+      "production_path": "sources/pool.move",
+      "audited_lines": "1381-1381",
+      "production_lines": "1381-1381",
+      "enclosing_symbol": "fun initialize_rewarder",
+      "diff_preview": "- rewarder_type: type_name::get<CoinTypeC>(), / + rewarder_type: type_name::with_defining_ids<CoinTypeC>(),",
+      "semantic_change": "yes",
+      "identifiers": [
+        "initialize_rewarder"
+      ],
+      "reason": "v14/v15 对 initialize_rewarder 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-0c9b3b871e",
+      "report_id": "AR03",
+      "production_path": "sources/pool.move",
+      "audited_lines": "1418-1418",
+      "production_lines": "1418-1418",
+      "enclosing_symbol": "fun update_emission",
+      "diff_preview": "- rewarder_type: type_name::get<CoinTypeC>(), / + rewarder_type: type_name::with_defining_ids<CoinTypeC>(),",
+      "semantic_change": "yes",
+      "identifiers": [
+        "update_emission"
+      ],
+      "reason": "v14/v15 对 update_emission 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-922ebe6174",
+      "report_id": "AR03",
+      "production_path": "sources/pool.move",
+      "audited_lines": "2659-2659",
+      "production_lines": "2659-2659",
+      "enclosing_symbol": "fun add_liquidity_internal",
+      "diff_preview": "- liquidity, / + liquidity: delta_liquidity,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "add_liquidity_internal"
+      ],
+      "reason": "v14/v15 对 add_liquidity_internal 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-e238d2be5b",
+      "report_id": "AR03",
+      "production_path": "sources/pool_creator.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "40-40",
+      "enclosing_symbol": "fun create_pool_v2_by_creation_cap",
+      "diff_preview": "+ #[allow(unused_variable)]",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅 #[allow(...)] 编译检查属性或注释调整，未改变运行时逻辑"
+    },
+    {
+      "change_id": "CH-249742c229",
+      "report_id": "AR03",
+      "production_path": "sources/pool_creator.move",
+      "audited_lines": "74-104",
+      "production_lines": "58-58",
+      "enclosing_symbol": "fun create_pool_v2_with_creation_cap",
+      "diff_preview": "- let (amount_a, amount_b) = (coin::value(&coin_a), coin::value(&coin_b)); / - assert!( / - permission_pair_cap<CoinTypeA, CoinTypeB>(pools, tick_spacing) == object::id(cap), / - ECapNotMatchWithPoolKey, / + abort EMethodDeprecated",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_pool_v2_with_creation_cap"
+      ],
+      "reason": "v14/v15 对 create_pool_v2_with_creation_cap 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-9358af2674",
+      "report_id": "AR03",
+      "production_path": "sources/pool_creator.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "61-61",
+      "enclosing_symbol": "fun create_pool_v2_with_creation_cap",
+      "diff_preview": "+ #[allow(unused_variable)]",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅 #[allow(...)] 编译检查属性或注释调整，未改变运行时逻辑"
+    },
+    {
+      "change_id": "CH-b3c36c3a8e",
+      "report_id": "AR03",
+      "production_path": "sources/pool_creator.move",
+      "audited_lines": "无（新增）",
+      "production_lines": "78-172",
+      "enclosing_symbol": "fun create_pool_v2",
+      "diff_preview": "+ abort EMethodDeprecated / + } / + public fun create_pool_v3_with_creation_cap<CoinTypeA, CoinTypeB>( / + config: &GlobalConfig,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_pool_v2"
+      ],
+      "reason": "v14/v15 对 create_pool_v2 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-7fc9faadf1",
+      "report_id": "AR03",
+      "production_path": "sources/pool_creator.move",
+      "audited_lines": "151-151",
+      "production_lines": "185-185",
+      "enclosing_symbol": "fun create_pool_v3",
+      "diff_preview": "- let (position, coin_a, coin_b) = factory::create_pool_v2_<CoinTypeA, CoinTypeB>( / + let (position, coin_a, coin_b) = factory::create_pool_v3_<CoinTypeA, CoinTypeB>(",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_pool_v3"
+      ],
+      "reason": "v14/v15 对 create_pool_v3 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-285182488a",
+      "report_id": "AR03",
+      "production_path": "sources/pool_creator.move",
+      "audited_lines": "161-162",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "fun create_pool_v2",
+      "diff_preview": "- metadata_a, / - metadata_b,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "create_pool_v2"
+      ],
+      "reason": "v14/v15 对 create_pool_v2 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-204557733f",
+      "report_id": "AR03",
+      "production_path": "sources/position.move",
+      "audited_lines": "252-253",
+      "production_lines": "252-253",
+      "enclosing_symbol": "fun open_position",
+      "diff_preview": "- coin_type_a: type_name::get<CoinTypeA>(), / - coin_type_b: type_name::get<CoinTypeB>(), / + coin_type_a: type_name::with_defining_ids<CoinTypeA>(), / + coin_type_b: type_name::with_defining_ids<CoinTypeB>(),",
+      "semantic_change": "yes",
+      "identifiers": [
+        "open_position"
+      ],
+      "reason": "v14/v15 对 open_position 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-0a4a964a92",
+      "report_id": "AR03",
+      "production_path": "sources/rewarder.move",
+      "audited_lines": "188-188",
+      "production_lines": "188-188",
+      "enclosing_symbol": "fun rewarder_index",
+      "diff_preview": "- if (vector::borrow(&manager.rewarders, idx).reward_coin == type_name::get<CoinType>()) { / + if (vector::borrow(&manager.rewarders, idx).reward_coin == type_name::with_defining_ids<CoinType>()) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "rewarder_index"
+      ],
+      "reason": "v14/v15 对 rewarder_index 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-8c1649bb82",
+      "report_id": "AR03",
+      "production_path": "sources/rewarder.move",
+      "audited_lines": "202-202",
+      "production_lines": "202-202",
+      "enclosing_symbol": "fun borrow_rewarder",
+      "diff_preview": "- if (vector::borrow(&manager.rewarders, idx).reward_coin == type_name::get<CoinType>()) { / + if (vector::borrow(&manager.rewarders, idx).reward_coin == type_name::with_defining_ids<CoinType>()) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "borrow_rewarder"
+      ],
+      "reason": "v14/v15 对 borrow_rewarder 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-db96e0dda2",
+      "report_id": "AR03",
+      "production_path": "sources/rewarder.move",
+      "audited_lines": "216-216",
+      "production_lines": "216-216",
+      "enclosing_symbol": "fun borrow_mut_rewarder",
+      "diff_preview": "- if (vector::borrow(&manager.rewarders, idx).reward_coin == type_name::get<CoinType>()) { / + if (vector::borrow(&manager.rewarders, idx).reward_coin == type_name::with_defining_ids<CoinType>()) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "borrow_mut_rewarder"
+      ],
+      "reason": "v14/v15 对 borrow_mut_rewarder 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-751e53b0cc",
+      "report_id": "AR03",
+      "production_path": "sources/rewarder.move",
+      "audited_lines": "231-231",
+      "production_lines": "231-231",
+      "enclosing_symbol": "fun add_rewarder",
+      "diff_preview": "- let rewarder_type = type_name::get<CoinType>(); / + let rewarder_type = type_name::with_defining_ids<CoinType>();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "add_rewarder"
+      ],
+      "reason": "v14/v15 对 add_rewarder 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-5953b5c4de",
+      "report_id": "AR03",
+      "production_path": "sources/rewarder.move",
+      "audited_lines": "306-306",
+      "production_lines": "306-306",
+      "enclosing_symbol": "fun update_emission",
+      "diff_preview": "- let reward_type = type_name::get<CoinType>(); / + let reward_type = type_name::with_defining_ids<CoinType>();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "update_emission"
+      ],
+      "reason": "v14/v15 对 update_emission 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-75e1d2c216",
+      "report_id": "AR03",
+      "production_path": "sources/rewarder.move",
+      "audited_lines": "330-330",
+      "production_lines": "330-330",
+      "enclosing_symbol": "fun withdraw_reward",
+      "diff_preview": "- assert!(bag::contains(&vault.balances, type_name::get<CoinType>()), ERewardCoinNotEnough); / + assert!(bag::contains(&vault.balances, type_name::with_defining_ids<CoinType>()), ERewardCoinNotEnough);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw_reward"
+      ],
+      "reason": "v14/v15 对 withdraw_reward 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-7cd351ff0d",
+      "report_id": "AR03",
+      "production_path": "sources/rewarder.move",
+      "audited_lines": "333-333",
+      "production_lines": "333-333",
+      "enclosing_symbol": "fun withdraw_reward",
+      "diff_preview": "- type_name::get<CoinType>(), / + type_name::with_defining_ids<CoinType>(),",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdraw_reward"
+      ],
+      "reason": "v14/v15 对 withdraw_reward 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-1fdf7b6d2b",
+      "report_id": "AR03",
+      "production_path": "sources/rewarder.move",
+      "audited_lines": "350-350",
+      "production_lines": "350-350",
+      "enclosing_symbol": "fun deposit_reward",
+      "diff_preview": "- let reward_type = type_name::get<CoinType>(); / + let reward_type = type_name::with_defining_ids<CoinType>();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "deposit_reward"
+      ],
+      "reason": "v14/v15 对 deposit_reward 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-083e4d5006",
+      "report_id": "AR03",
+      "production_path": "sources/rewarder.move",
+      "audited_lines": "357-357",
+      "production_lines": "357-357",
+      "enclosing_symbol": "fun deposit_reward",
+      "diff_preview": "- type_name::get<CoinType>(), / + type_name::with_defining_ids<CoinType>(),",
+      "semantic_change": "yes",
+      "identifiers": [
+        "deposit_reward"
+      ],
+      "reason": "v14/v15 对 deposit_reward 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-cbc58dde95",
+      "report_id": "AR03",
+      "production_path": "sources/rewarder.move",
+      "audited_lines": "361-361",
+      "production_lines": "361-361",
+      "enclosing_symbol": "fun deposit_reward",
+      "diff_preview": "- reward_type: type_name::get<CoinType>(), / + reward_type: type_name::with_defining_ids<CoinType>(),",
+      "semantic_change": "yes",
+      "identifiers": [
+        "deposit_reward"
+      ],
+      "reason": "v14/v15 对 deposit_reward 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-c0c337f5e0",
+      "report_id": "AR03",
+      "production_path": "sources/rewarder.move",
+      "audited_lines": "384-384",
+      "production_lines": "384-384",
+      "enclosing_symbol": "fun emergent_withdraw",
+      "diff_preview": "- reward_type: type_name::get<CoinType>(), / + reward_type: type_name::with_defining_ids<CoinType>(),",
+      "semantic_change": "yes",
+      "identifiers": [
+        "emergent_withdraw"
+      ],
+      "reason": "v14/v15 对 emergent_withdraw 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-ccdde6f167",
+      "report_id": "AR03",
+      "production_path": "sources/rewarder.move",
+      "audited_lines": "402-402",
+      "production_lines": "402-402",
+      "enclosing_symbol": "fun balance_of",
+      "diff_preview": "- let reward_type = type_name::get<CoinType>(); / + let reward_type = type_name::with_defining_ids<CoinType>();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "balance_of"
+      ],
+      "reason": "v14/v15 对 balance_of 的类型身份（with_defining_ids）、废弃入口或权限版本校验做了行为升级（已由 AR01 覆盖）"
+    },
+    {
+      "change_id": "CH-4b7411c7fb",
+      "report_id": "AR03",
+      "production_path": "sources/rewarder.move",
+      "audited_lines": "424-424",
+      "production_lines": "424-424",
+      "enclosing_symbol": "fun new_rewarder_for_test",
+      "diff_preview": "- reward_coin: type_name::get<CoinType>(), / + reward_coin: type_name::with_defining_ids<CoinType>(),",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "仅测试代码或测试辅助函数断言方法调整（size -> length / 溢出测试用例），不影响生产路径行为"
+    }
+  ]
+}

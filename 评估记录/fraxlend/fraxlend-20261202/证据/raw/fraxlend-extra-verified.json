@@ -1,0 +1,28 @@
+{
+  "block": 26542742,
+  "ts": 1796218199,
+  "tl_admin": "0xb1748c79709f4ba2dd82834b8c82d4a505003f27",
+  "feeds": {
+    "0x5f4ec3df9cbd43714fe2740f5e3616155c5b8419": {
+      "updatedAt": 1796217215,
+      "age_s": 984
+    },
+    "0x6ebc52c8c1089be9eb3945c4350b68b8e4c2233f": {
+      "updatedAt": 1796164739,
+      "age_s": 53460
+    }
+  },
+  "p59": {
+    "maxLTV": [
+      95000
+    ],
+    "cleanFee": [
+      4500
+    ],
+    "tl": "0xb1748c79709f4ba2dd82834b8c82d4a505003f27",
+    "cb": "0xfd3065c629ee890fd74f43b802c2fea4b7279b8c",
+    "cm": null,
+    "rc": "0x987a96c6637cf7e7b369ba7c1110d5fb69fb2d17",
+    "bal": "167030885896399019632169"
+  }
+}

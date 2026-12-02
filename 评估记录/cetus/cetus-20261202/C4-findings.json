@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "report_id": "AR01",
+      "finding_id": "CEA-02",
+      "title": "Centralization Related Risks And Upgradability",
+      "severity": "unrated",
+      "assessor_severity": "informational",
+      "assessor_severity_reason": "CertiK 将特权集中与升级能力单列为 Centralization（1 Acknowledged），不作为代码逻辑漏洞等级，交由链上权限维度独立评估",
+      "production_applicable": "yes",
+      "applicability_evidence": "生产版本保留 AdminCap、UpgradeCap 与 pool_manager ACL 角色路径",
+      "applicability_refs": [
+        "sources/acl.move:1-120",
+        "sources/config.move:1-200"
+      ],
+      "fix_status": "acknowledged",
+      "fix_evidence": "CertiK 报告记录为 Acknowledged，交由多签控制（在 O4 链上权限评价）",
+      "fix_refs": [
+        "https://raw.githubusercontent.com/CetusProtocol/Audit/e6cde26e7505281af6c7a3167fc4b18c54b85f6c/01-clmm/reports/Oct%202026-CLMM%20Audit%20by%20Certik.pdf"
+      ],
+      "centralization_only": true,
+      "root_cause_group": "无"
+    },
+    {
+      "report_id": "AR01",
+      "finding_id": "CEA-04",
+      "title": "Cross-Module Publisher Misuse In pool And position Modules",
+      "severity": "low",
+      "assessor_severity": "same",
+      "assessor_severity_reason": "无",
+      "production_applicable": "no",
+      "applicability_evidence": "CertiK 2026-10 报告终审确认为 All 4 minor findings resolved，对应 commit ffd7345d 与生产源码一致",
+      "applicability_refs": [
+        "sources/pool.move:1-100"
+      ],
+      "fix_status": "fixed_and_reviewed",
+      "fix_evidence": "报告 Summary 确认 Minor 全部 Resolved",
+      "fix_refs": [
+        "https://raw.githubusercontent.com/CetusProtocol/Audit/e6cde26e7505281af6c7a3167fc4b18c54b85f6c/01-clmm/reports/Oct%202026-CLMM%20Audit%20by%20Certik.pdf"
+      ],
+      "centralization_only": false,
+      "root_cause_group": "无"
+    },
+    {
+      "report_id": "AR01",
+      "finding_id": "CEA-05",
+      "title": "Potential Division By Zero In get_next_sqrt_price_a_up Function",
+      "severity": "low",
+      "assessor_severity": "same",
+      "assessor_severity_reason": "无",
+      "production_applicable": "no",
+      "applicability_evidence": "CertiK 2026-10 报告确认已修复并复核（Resolved）",
+      "applicability_refs": [
+        "sources/math/clmm_math.move:1-120"
+      ],
+      "fix_status": "fixed_and_reviewed",
+      "fix_evidence": "报告 Summary 确认 Minor 全部 Resolved",
+      "fix_refs": [
+        "https://raw.githubusercontent.com/CetusProtocol/Audit/e6cde26e7505281af6c7a3167fc4b18c54b85f6c/01-clmm/reports/Oct%202026-CLMM%20Audit%20by%20Certik.pdf"
+      ],
+      "centralization_only": false,
+      "root_cause_group": "无"
+    },
+    {
+      "report_id": "AR01",
+      "finding_id": "CEA-21",
+      "title": "Incorrect Snapshot Logic In apply_liquidity_cut May Block Position Closure",
+      "severity": "low",
+      "assessor_severity": "same",
+      "assessor_severity_reason": "无",
+      "production_applicable": "no",
+      "applicability_evidence": "CertiK 2026-10 报告确认已修复并复核（Resolved）",
+      "applicability_refs": [
+        "sources/position_snapshot.move:1-120"
+      ],
+      "fix_status": "fixed_and_reviewed",
+      "fix_evidence": "报告 Summary 确认 Minor 全部 Resolved",
+      "fix_refs": [
+        "https://raw.githubusercontent.com/CetusProtocol/Audit/e6cde26e7505281af6c7a3167fc4b18c54b85f6c/01-clmm/reports/Oct%202026-CLMM%20Audit%20by%20Certik.pdf"
+      ],
+      "centralization_only": false,
+      "root_cause_group": "无"
+    },
+    {
+      "report_id": "AR01",
+      "finding_id": "CEA-22",
+      "title": "Add/Remove/Repay Liquidity Sequence Allows Flashloan Like Operation With No Cost",
+      "severity": "low",
+      "assessor_severity": "same",
+      "assessor_severity_reason": "无",
+      "production_applicable": "no",
+      "applicability_evidence": "CertiK 2026-10 报告确认已修复并复核（Resolved）",
+      "applicability_refs": [
+        "sources/pool.move:758-843"
+      ],
+      "fix_status": "fixed_and_reviewed",
+      "fix_evidence": "报告 Summary 确认 Minor 全部 Resolved",
+      "fix_refs": [
+        "https://raw.githubusercontent.com/CetusProtocol/Audit/e6cde26e7505281af6c7a3167fc4b18c54b85f6c/01-clmm/reports/Oct%202026-CLMM%20Audit%20by%20Certik.pdf"
+      ],
+      "centralization_only": false,
+      "root_cause_group": "无"
+    }
+  ]
+}

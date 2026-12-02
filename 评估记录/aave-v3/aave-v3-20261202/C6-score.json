@@ -1,0 +1,88 @@
+{
+  "rule_version": "code-security-v1.1 / skeleton-v1.2 / workflow-v1.0",
+  "assessment_id": "aave-v3-20261202",
+  "project": "Aave V3",
+  "baseline_id": "B01",
+  "status": "已评分",
+  "blockers": [],
+  "tiers": [
+    {
+      "tier": 5,
+      "name": "核心",
+      "status": "适用",
+      "lines": 5001,
+      "covered": 4176,
+      "covered_direct": 3267,
+      "covered_carried": 909,
+      "uncovered_by_reason": {
+        "changed": 79,
+        "dependency-changed": 746
+      },
+      "rate": 0.8350329934013198,
+      "full": 90.0,
+      "score": 75.15296940611877,
+      "score_exact": "125280/1667"
+    },
+    {
+      "tier": 3,
+      "name": "重要",
+      "status": "不适用"
+    },
+    {
+      "tier": 1,
+      "name": "辅助",
+      "status": "不适用"
+    }
+  ],
+  "coverage_score": 75.15296940611877,
+  "coverage_score_exact": "125280/1667",
+  "overall_score": 7,
+  "overall_items": [
+    {
+      "code": "A1",
+      "points": 1,
+      "fact": "Aave V3.7 与核心组件经 MixBytes（AR01）、Pashov（AR02）、Certora（AR03）、Blackthorn（AR04）与 Sherlock（AR05）等多家独立机构审计与复核"
+    },
+    {
+      "code": "A2",
+      "points": 1,
+      "fact": "v3.7 升级变更经过 MixBytes、Pashov、Certora 等联合增量审计（AR01–AR03）"
+    },
+    {
+      "code": "A3",
+      "points": 1,
+      "fact": "Certora 完成 Aave V3.7（2026-03）及此前形式化验证报告（AR03）"
+    },
+    {
+      "code": "B2",
+      "points": -1,
+      "fact": "核心函数过长：protocol/libraries/logic/LiquidationLogic.sol:166-460 executeLiquidationCall（224 有效行）"
+    }
+  ],
+  "a4_failed_because": [
+    "CH-3dd6a1c76b protocol/pool/Pool.sol 第 58-61 行：新增了受审版本中没有的函数或结构体",
+    "CH-3998811765 protocol/pool/Pool.sol 第 58-61 行：新增了受审版本中没有的函数或结构体",
+    "CH-3fea9849b1 protocol/pool/Pool.sol 第 58-61 行：新增了受审版本中没有的函数或结构体"
+  ],
+  "b1_observations": [],
+  "cap": 94,
+  "capping_findings": [
+    {
+      "report_id": "AR01",
+      "finding_id": "L-1",
+      "title": "Unused Imports and using Directives Across Protocol Contracts",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR02",
+      "finding_id": "PASHOV-L01",
+      "title": "Pashov v3.7 Review Low Observations (2 Low findings, 0 Critical/High/Medium)",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    }
+  ],
+  "applicability_unknown_findings": [],
+  "final_score": 82.15296940611877,
+  "final_score_exact": "136949/1667"
+}

@@ -1,0 +1,460 @@
+{
+ "abi": [
+  {
+   "type": "constructor",
+   "inputs": [
+    {
+     "name": "params",
+     "type": "tuple",
+     "components": [
+      {
+       "name": "timelockAddress",
+       "type": "address",
+       "internalType": "address"
+      },
+      {
+       "name": "sfrxUSD",
+       "type": "address",
+       "internalType": "address"
+      }
+     ],
+     "internalType": "struct ConstructorParams"
+    }
+   ],
+   "stateMutability": "nonpayable"
+  },
+  {
+   "name": "OnlyPendingTimelock",
+   "type": "error",
+   "inputs": []
+  },
+  {
+   "name": "OnlyTimelock",
+   "type": "error",
+   "inputs": []
+  },
+  {
+   "name": "TimelockTransferStarted",
+   "type": "event",
+   "inputs": [
+    {
+     "name": "previousTimelock",
+     "type": "address",
+     "indexed": true,
+     "internalType": "address"
+    },
+    {
+     "name": "newTimelock",
+     "type": "address",
+     "indexed": true,
+     "internalType": "address"
+    }
+   ],
+   "anonymous": false
+  },
+  {
+   "name": "TimelockTransferred",
+   "type": "event",
+   "inputs": [
+    {
+     "name": "previousTimelock",
+     "type": "address",
+     "indexed": true,
+     "internalType": "address"
+    },
+    {
+     "name": "newTimelock",
+     "type": "address",
+     "indexed": true,
+     "internalType": "address"
+    }
+   ],
+   "anonymous": false
+  },
+  {
+   "name": "BASE_TOKEN_0",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "address",
+     "internalType": "address"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "BASE_TOKEN_0_DECIMALS",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint256",
+     "internalType": "uint256"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "BASE_TOKEN_1",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "address",
+     "internalType": "address"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "BASE_TOKEN_1_DECIMALS",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint256",
+     "internalType": "uint256"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "NORMALIZATION_0",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "int256",
+     "internalType": "int256"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "NORMALIZATION_1",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "int256",
+     "internalType": "int256"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "ORACLE_PRECISION",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint256",
+     "internalType": "uint256"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "QUOTE_TOKEN_0",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "address",
+     "internalType": "address"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "QUOTE_TOKEN_0_DECIMALS",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint256",
+     "internalType": "uint256"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "QUOTE_TOKEN_1",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "address",
+     "internalType": "address"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "QUOTE_TOKEN_1_DECIMALS",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint256",
+     "internalType": "uint256"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "acceptTransferTimelock",
+   "type": "function",
+   "inputs": [],
+   "outputs": [],
+   "stateMutability": "nonpayable"
+  },
+  {
+   "name": "decimals",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint8",
+     "internalType": "uint8"
+    }
+   ],
+   "stateMutability": "pure"
+  },
+  {
+   "name": "getPrices",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "isBadData",
+     "type": "bool",
+     "internalType": "bool"
+    },
+    {
+     "name": "priceLow",
+     "type": "uint256",
+     "internalType": "uint256"
+    },
+    {
+     "name": "priceHigh",
+     "type": "uint256",
+     "internalType": "uint256"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "getPricesNormalized",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "isBadDataNormal",
+     "type": "bool",
+     "internalType": "bool"
+    },
+    {
+     "name": "priceLowNormal",
+     "type": "uint256",
+     "internalType": "uint256"
+    },
+    {
+     "name": "priceHighNormal",
+     "type": "uint256",
+     "internalType": "uint256"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "name",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "_name",
+     "type": "string",
+     "internalType": "string"
+    }
+   ],
+   "stateMutability": "pure"
+  },
+  {
+   "name": "pendingTimelockAddress",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "address",
+     "internalType": "address"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "renounceTimelock",
+   "type": "function",
+   "inputs": [],
+   "outputs": [],
+   "stateMutability": "nonpayable"
+  },
+  {
+   "name": "sfrxUSD",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "address",
+     "internalType": "contract ISfrxUSD"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "supportsInterface",
+   "type": "function",
+   "inputs": [
+    {
+     "name": "interfaceId",
+     "type": "bytes4",
+     "internalType": "bytes4"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "",
+     "type": "bool",
+     "internalType": "bool"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "timelockAddress",
+   "type": "function",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "address",
+     "internalType": "address"
+    }
+   ],
+   "stateMutability": "view"
+  },
+  {
+   "name": "transferTimelock",
+   "type": "function",
+   "inputs": [
+    {
+     "name": "_newTimelock",
+     "type": "address",
+     "internalType": "address"
+    }
+   ],
+   "outputs": [],
+   "stateMutability": "nonpayable"
+  }
+ ],
+ "sources": {
+  "src/contracts/SfrxUsdOracle.sol": {
+   "content": "// SPDX-License-Identifier: ISC\npragma solidity ^0.8.20;\n\n// ====================================================================\n// |     ______                   _______                             |\n// |    / _____________ __  __   / ____(_____  ____ _____  ________   |\n// |   / /_  / ___/ __ `| |/_/  / /_  / / __ \\/ __ `/ __ \\/ ___/ _ \\  |\n// |  / __/ / /  / /_/ _>  <   / __/ / / / / / /_/ / / / / /__/  __/  |\n// | /_/   /_/   \\__,_/_/|_|  /_/   /_/_/ /_/\\__,_/_/ /_/\\___/\\___/   |\n// |                                                                  |\n// ====================================================================\n// ====================== SfrxUsdPriceOracle ==========================\n// ====================================================================\n// Frax Finance: https://github.com/FraxFinance\n\n// ====================================================================\nimport { Timelock2Step } from \"frax-std/access-control/v1/Timelock2Step.sol\";\nimport { ITimelock2Step } from \"frax-std/access-control/v1/interfaces/ITimelock2Step.sol\";\nimport { DualOracleBase, ConstructorParams as DualOracleBaseParams } from \"./DualOracleBase.sol\";\nimport { IDualOracle } from \"interfaces/IDualOracle.sol\";\nimport { ERC165Storage } from \"src/contracts/utils/ERC165Storage.sol\";\nimport { ISfrxUSD } from \"src/contracts/interfaces/ISfrxUSD.sol\";\n\nstruct ConstructorParams {\n    // = Timelock2Step\n    address timelockAddress;\n    // sfrxUSD\n    address sfrxUSD;\n}\n\n/// @title SfrxUsdPriceOracle\n/// @notice An oracle for SfrxUsd\ncontract SfrxUsdPriceOracle is Timelock2Step, DualOracleBase, ERC165Storage {\n    ISfrxUSD public sfrxUSD;\n\n    constructor(\n        ConstructorParams memory params\n    )\n        Timelock2Step()\n        DualOracleBase(\n            DualOracleBaseParams({\n                baseToken0: address(840),\n                baseToken0Decimals: 18,\n                quoteToken0: params.sfrxUSD,\n                quoteToken0Decimals: 18,\n                baseToken1: address(840),\n                baseToken1Decimals: 18,\n                quoteToken1: params.sfrxUSD,\n                quoteToken1Decimals: 18\n            })\n        )\n    {\n        _setTimelock({ _newTimelock: params.timelockAddress });\n        _registerInterface({ interfaceId: type(IDualOracle).interfaceId });\n        _registerInterface({ interfaceId: type(ITimelock2Step).interfaceId });\n        sfrxUSD = ISfrxUSD(params.sfrxUSD);\n    }\n\n    // ====================================================================\n    // View Helpers\n    // ====================================================================\n\n    /// @notice The ```name``` function returns the name of the contract\n    /// @return _name The name of the contract\n    function name() external pure returns (string memory _name) {\n        _name = \"sfrxUSD Oracle\";\n    }\n\n    // ====================================================================\n    // Price Functions\n    // ====================================================================\n\n    /// @notice The ```getPricesNormalized``` function returns the normalized prices in human readable form\n    /// @dev decimals of underlying tokens match so we can just return _getPrices()\n    /// @return isBadDataNormal If the Chainlink oracle is stale\n    /// @return priceLowNormal The normalized low price\n    /// @return priceHighNormal The normalized high price\n    function getPricesNormalized()\n        external\n        view\n        override\n        returns (bool isBadDataNormal, uint256 priceLowNormal, uint256 priceHighNormal)\n    {\n        (isBadDataNormal, priceLowNormal, priceHighNormal) = _getPrices();\n        priceLowNormal = priceLowNormal;\n        priceHighNormal = priceHighNormal;\n    }\n\n    function _getPrices() internal view returns (bool isBadData, uint256 priceLow, uint256 priceHigh) {\n        uint256 frxUsdPersFrxUsd = sfrxUSD.pricePerShare();\n        uint256 sfrxUsdPerUsd = (ORACLE_PRECISION ** 2) / (frxUsdPersFrxUsd);\n        priceLow = priceHigh = sfrxUsdPerUsd;\n    }\n\n    /// @notice The ```getPrices``` function is intended to return two prices from different oracles\n    /// @dev `priceLow` will be equivalent to `priceHigh` for this oracle\n    /// @return isBadData is true when data is stale or otherwise bad\n    /// @return priceLow is the lower of the two prices\n    /// @return priceHigh is the higher of the two prices\n    function getPrices() external view returns (bool isBadData, uint256 priceLow, uint256 priceHigh) {\n        (isBadData, priceLow, priceHigh) = _getPrices();\n    }\n}\n"
+  },
+  "node_modules/frax-standard-solidity/src/access-control/v1/Timelock2Step.sol": {
+   "content": "// SPDX-License-Identifier: ISC\npragma solidity >=0.8.0;\n\n// ====================================================================\n// |     ______                   _______                             |\n// |    / _____________ __  __   / ____(_____  ____ _____  ________   |\n// |   / /_  / ___/ __ `| |/_/  / /_  / / __ \\/ __ `/ __ \\/ ___/ _ \\  |\n// |  / __/ / /  / /_/ _>  <   / __/ / / / / / /_/ / / / / /__/  __/  |\n// | /_/   /_/   \\__,_/_/|_|  /_/   /_/_/ /_/\\__,_/_/ /_/\\___/\\___/   |\n// |                                                                  |\n// ====================================================================\n// ========================== Timelock2Step ===========================\n// ====================================================================\n// Frax Finance: https://github.com/FraxFinance\n\n// Primary Author\n// Drake Evans: https://github.com/DrakeEvans\n\n// Reviewers\n// Dennis: https://github.com/denett\n\n// ====================================================================\n\n/// @title Timelock2Step\n/// @author Drake Evans (Frax Finance) https://github.com/drakeevans\n/// @dev Inspired by the OpenZeppelin's Ownable2Step contract\n/// @notice  An abstract contract which contains 2-step transfer and renounce logic for a timelock address\nabstract contract Timelock2Step {\n    /// @notice The pending timelock address\n    address public pendingTimelockAddress;\n\n    /// @notice The current timelock address\n    address public timelockAddress;\n\n    constructor() {\n        timelockAddress = msg.sender;\n    }\n\n    /// @notice Emitted when timelock is transferred\n    error OnlyTimelock();\n\n    /// @notice Emitted when pending timelock is transferred\n    error OnlyPendingTimelock();\n\n    /// @notice The ```TimelockTransferStarted``` event is emitted when the timelock transfer is initiated\n    /// @param previousTimelock The address of the previous timelock\n    /// @param newTimelock The address of the new timelock\n    event TimelockTransferStarted(address indexed previousTimelock, address indexed newTimelock);\n\n    /// @notice The ```TimelockTransferred``` event is emitted when the timelock transfer is completed\n    /// @param previousTimelock The address of the previous timelock\n    /// @param newTimelock The address of the new timelock\n    event TimelockTransferred(address indexed previousTimelock, address indexed newTimelock);\n\n    /// @notice The ```_isSenderTimelock``` function checks if msg.sender is current timelock address\n    /// @return Whether or not msg.sender is current timelock address\n    function _isSenderTimelock() internal view returns (bool) {\n        return msg.sender == timelockAddress;\n    }\n\n    /// @notice The ```_requireTimelock``` function reverts if msg.sender is not current timelock address\n    function _requireTimelock() internal view {\n        if (msg.sender != timelockAddress) revert OnlyTimelock();\n    }\n\n    /// @notice The ```_isSenderPendingTimelock``` function checks if msg.sender is pending timelock address\n    /// @return Whether or not msg.sender is pending timelock address\n    function _isSenderPendingTimelock() internal view returns (bool) {\n        return msg.sender == pendingTimelockAddress;\n    }\n\n    /// @notice The ```_requirePendingTimelock``` function reverts if msg.sender is not pending timelock address\n    function _requirePendingTimelock() internal view {\n        if (msg.sender != pendingTimelockAddress) revert OnlyPendingTimelock();\n    }\n\n    /// @notice The ```_transferTimelock``` function initiates the timelock transfer\n    /// @dev This function is to be implemented by a public function\n    /// @param _newTimelock The address of the nominated (pending) timelock\n    function _transferTimelock(address _newTimelock) internal {\n        pendingTimelockAddress = _newTimelock;\n        emit TimelockTransferStarted(timelockAddress, _newTimelock);\n    }\n\n    /// @notice The ```_acceptTransferTimelock``` function completes the timelock transfer\n    /// @dev This function is to be implemented by a public function\n    function _acceptTransferTimelock() internal {\n        pendingTimelockAddress = address(0);\n        _setTimelock(msg.sender);\n    }\n\n    /// @notice The ```_setTimelock``` function sets the timelock address\n    /// @dev This function is to be implemented by a public function\n    /// @param _newTimelock The address of the new timelock\n    function _setTimelock(address _newTimelock) internal {\n        emit TimelockTransferred(timelockAddress, _newTimelock);\n        timelockAddress = _newTimelock;\n    }\n\n    /// @notice The ```transferTimelock``` function initiates the timelock transfer\n    /// @dev Must be called by the current timelock\n    /// @param _newTimelock The address of the nominated (pending) timelock\n    function transferTimelock(address _newTimelock) external virtual {\n        _requireTimelock();\n        _transferTimelock(_newTimelock);\n    }\n\n    /// @notice The ```acceptTransferTimelock``` function completes the timelock transfer\n    /// @dev Must be called by the pending timelock\n    function acceptTransferTimelock() external virtual {\n        _requirePendingTimelock();\n        _acceptTransferTimelock();\n    }\n\n    /// @notice The ```renounceTimelock``` function renounces the timelock after setting pending timelock to current timelock\n    /// @dev Pending timelock must be set to current timelock before renouncing, creating a 2-step renounce process\n    function renounceTimelock() external virtual {\n        _requireTimelock();\n        _requirePendingTimelock();\n        _transferTimelock(address(0));\n        _setTimelock(address(0));\n    }\n}\n"
+  },
+  "node_modules/frax-standard-solidity/src/access-control/v1/interfaces/ITimelock2Step.sol": {
+   "content": "// SPDX-License-Identifier: UNLICENSED\npragma solidity >=0.8.0;\n\ninterface ITimelock2Step {\n    event TimelockTransferStarted(address indexed previousTimelock, address indexed newTimelock);\n    event TimelockTransferred(address indexed previousTimelock, address indexed newTimelock);\n\n    function acceptTransferTimelock() external;\n\n    function pendingTimelockAddress() external view returns (address);\n\n    function renounceTimelock() external;\n\n    function timelockAddress() external view returns (address);\n\n    function transferTimelock(address _newTimelock) external;\n}\n"
+  },
+  "src/contracts/DualOracleBase.sol": {
+   "content": "// SPDX-License-Identifier: ISC\npragma solidity ^0.8.20;\n\n// ====================================================================\n// |     ______                   _______                             |\n// |    / _____________ __  __   / ____(_____  ____ _____  ________   |\n// |   / /_  / ___/ __ `| |/_/  / /_  / / __ \\/ __ `/ __ \\/ ___/ _ \\  |\n// |  / __/ / /  / /_/ _>  <   / __/ / / / / / /_/ / / / / /__/  __/  |\n// | /_/   /_/   \\__,_/_/|_|  /_/   /_/_/ /_/\\__,_/_/ /_/\\___/\\___/   |\n// |                                                                  |\n// ====================================================================\n// ========================== DualOracleBase ==========================\n// ====================================================================\n// Frax Finance: https://github.com/FraxFinance\n\n// Author\n// Drake Evans: https://github.com/DrakeEvans\n\n// ====================================================================\n\nimport \"interfaces/IDualOracle.sol\";\n\nstruct ConstructorParams {\n    address baseToken0;\n    uint8 baseToken0Decimals;\n    address quoteToken0;\n    uint8 quoteToken0Decimals;\n    address baseToken1;\n    uint8 baseToken1Decimals;\n    address quoteToken1;\n    uint8 quoteToken1Decimals;\n}\n\n/// @title DualOracleBase\n/// @author Drake Evans (Frax Finance) https://github.com/drakeevans\n/// @notice  Base Contract for Frax Dual Oracles\nabstract contract DualOracleBase is IDualOracle {\n    /// @notice The precision of the oracle\n    uint256 public constant ORACLE_PRECISION = 1e18;\n\n    /// @notice The first quote token\n    address public immutable QUOTE_TOKEN_0;\n\n    /// @notice The first quote token decimals\n    uint256 public immutable QUOTE_TOKEN_0_DECIMALS;\n\n    /// @notice The second quote token\n    address public immutable QUOTE_TOKEN_1;\n\n    /// @notice The second quote token decimals\n    uint256 public immutable QUOTE_TOKEN_1_DECIMALS;\n\n    /// @notice The first base token\n    address public immutable BASE_TOKEN_0;\n\n    /// @notice The first base token decimals\n    uint256 public immutable BASE_TOKEN_0_DECIMALS;\n\n    /// @notice The second base token\n    address public immutable BASE_TOKEN_1;\n\n    /// @notice The second base token decimals\n    uint256 public immutable BASE_TOKEN_1_DECIMALS;\n\n    /// @notice The first normalization factor which accounts for different decimals across ERC20s\n    /// @dev Normalization = quoteTokenDecimals - baseTokenDecimals\n    int256 public immutable NORMALIZATION_0;\n\n    /// @notice The second normalization factor which accounts for different decimals across ERC20s\n    /// @dev Normalization = quoteTokenDecimals - baseTokenDecimals\n    int256 public immutable NORMALIZATION_1;\n\n    constructor(ConstructorParams memory _params) {\n        QUOTE_TOKEN_0 = _params.quoteToken0;\n        QUOTE_TOKEN_0_DECIMALS = _params.quoteToken0Decimals;\n        QUOTE_TOKEN_1 = _params.quoteToken1;\n        QUOTE_TOKEN_1_DECIMALS = _params.quoteToken1Decimals;\n        BASE_TOKEN_0 = _params.baseToken0;\n        BASE_TOKEN_0_DECIMALS = _params.baseToken0Decimals;\n        BASE_TOKEN_1 = _params.baseToken1;\n        BASE_TOKEN_1_DECIMALS = _params.baseToken1Decimals;\n        NORMALIZATION_0 = int256(QUOTE_TOKEN_0_DECIMALS) - int256(BASE_TOKEN_0_DECIMALS);\n        NORMALIZATION_1 = int256(QUOTE_TOKEN_1_DECIMALS) - int256(BASE_TOKEN_1_DECIMALS);\n    }\n\n    // ====================================================================\n    // View Helpers\n    // ====================================================================\n\n    function decimals() external pure returns (uint8) {\n        return 18;\n    }\n}\n"
+  },
+  "src/contracts/interfaces/IDualOracle.sol": {
+   "content": "// SPDX-License-Identifier: UNLICENSED\npragma solidity 0.8.20;\n\nimport \"@openzeppelin/contracts/utils/introspection/IERC165.sol\";\n\ninterface IDualOracle is IERC165 {\n    function ORACLE_PRECISION() external view returns (uint256);\n\n    function BASE_TOKEN_0() external view returns (address);\n\n    function BASE_TOKEN_0_DECIMALS() external view returns (uint256);\n\n    function BASE_TOKEN_1() external view returns (address);\n\n    function BASE_TOKEN_1_DECIMALS() external view returns (uint256);\n\n    function decimals() external view returns (uint8);\n\n    function getPricesNormalized() external view returns (bool _isBadData, uint256 _priceLow, uint256 _priceHigh);\n\n    function getPrices() external view returns (bool _isBadData, uint256 _priceLow, uint256 _priceHigh);\n\n    function name() external view returns (string memory);\n\n    function NORMALIZATION_0() external view returns (int256);\n\n    function NORMALIZATION_1() external view returns (int256);\n\n    function QUOTE_TOKEN_0() external view returns (address);\n\n    function QUOTE_TOKEN_0_DECIMALS() external view returns (uint256);\n\n    function QUOTE_TOKEN_1() external view returns (address);\n\n    function QUOTE_TOKEN_1_DECIMALS() external view returns (uint256);\n}\n"
+  },
+  "src/contracts/utils/ERC165Storage.sol": {
+   "content": "// SPDX-License-Identifier: MIT\n// OpenZeppelin Contracts v4.4.1 (utils/introspection/ERC165Storage.sol)\npragma solidity ^0.8.0;\n\nimport { ERC165 } from \"@openzeppelin/contracts/utils/introspection/ERC165.sol\";\n\n/**\n * @dev Storage based implementation of the {IERC165} interface.\n *\n * Contracts may inherit from this and call {_registerInterface} to declare\n * their support of an interface.\n */\nabstract contract ERC165Storage is ERC165 {\n    /**\n     * @dev Mapping of interface ids to whether or not it's supported.\n     */\n    mapping(bytes4 => bool) private _supportedInterfaces;\n\n    /**\n     * @dev See {IERC165-supportsInterface}.\n     */\n    function supportsInterface(bytes4 interfaceId) public view virtual override returns (bool) {\n        return super.supportsInterface(interfaceId) || _supportedInterfaces[interfaceId];\n    }\n\n    /**\n     * @dev Registers the contract as an implementer of the interface defined by\n     * `interfaceId`. Support of the actual ERC165 interface is automatic and\n     * registering its interface id is not required.\n     *\n     * See {IERC165-supportsInterface}.\n     *\n     * Requirements:\n     *\n     * - `interfaceId` cannot be the ERC165 invalid interface (`0xffffffff`).\n     */\n    function _registerInterface(bytes4 interfaceId) internal virtual {\n        require(interfaceId != 0xffffffff, \"ERC165: invalid interface id\");\n        _supportedInterfaces[interfaceId] = true;\n    }\n}\n"
+  },
+  "src/contracts/interfaces/ISfrxUSD.sol": {
+   "content": "// SPDX-License-Identifier: ISC\npragma solidity ^0.8.20;\n\ninterface ISfrxUSD {\n    function previewDistributeRewards() external view returns (uint256);\n    function previewWithdraw(uint256) external view returns (uint256);\n    function previewRedeem(uint256) external view returns (uint256);\n    function pricePerShare() external view returns (uint256);\n}\n"
+  },
+  "node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol": {
+   "content": "// SPDX-License-Identifier: MIT\n// OpenZeppelin Contracts (last updated v5.1.0) (utils/introspection/IERC165.sol)\n\npragma solidity ^0.8.20;\n\n/**\n * @dev Interface of the ERC-165 standard, as defined in the\n * https://eips.ethereum.org/EIPS/eip-165[ERC].\n *\n * Implementers can declare support of contract interfaces, which can then be\n * queried by others ({ERC165Checker}).\n *\n * For an implementation, see {ERC165}.\n */\ninterface IERC165 {\n    /**\n     * @dev Returns true if this contract implements the interface defined by\n     * `interfaceId`. See the corresponding\n     * https://eips.ethereum.org/EIPS/eip-165#how-interfaces-are-identified[ERC section]\n     * to learn more about how these ids are created.\n     *\n     * This function call must use less than 30 000 gas.\n     */\n    function supportsInterface(bytes4 interfaceId) external view returns (bool);\n}\n"
+  },
+  "node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol": {
+   "content": "// SPDX-License-Identifier: MIT\n// OpenZeppelin Contracts (last updated v5.1.0) (utils/introspection/ERC165.sol)\n\npragma solidity ^0.8.20;\n\nimport {IERC165} from \"./IERC165.sol\";\n\n/**\n * @dev Implementation of the {IERC165} interface.\n *\n * Contracts that want to implement ERC-165 should inherit from this contract and override {supportsInterface} to check\n * for the additional interface id that will be supported. For example:\n *\n * ```solidity\n * function supportsInterface(bytes4 interfaceId) public view virtual override returns (bool) {\n *     return interfaceId == type(MyInterface).interfaceId || super.supportsInterface(interfaceId);\n * }\n * ```\n */\nabstract contract ERC165 is IERC165 {\n    /**\n     * @dev See {IERC165-supportsInterface}.\n     */\n    function supportsInterface(bytes4 interfaceId) public view virtual returns (bool) {\n        return interfaceId == type(IERC165).interfaceId;\n    }\n}\n"
+  }
+ },
+ "compilation": {
+  "language": "Solidity",
+  "compiler": "solc",
+  "compilerVersion": "0.8.20+commit.a1b79de6",
+  "compilerSettings": {
+   "viaIR": false,
+   "metadata": {
+    "appendCBOR": true,
+    "bytecodeHash": "none",
+    "useLiteralContent": false
+   },
+   "optimizer": {
+    "runs": 1000000,
+    "enabled": true
+   },
+   "evmVersion": "shanghai",
+   "remappings": [
+    "ds-test/=node_modules/ds-test/src/",
+    "forge-std/=node_modules/forge-std/src/",
+    "frax-std/=node_modules/frax-standard-solidity/src/",
+    "script/=src/script/",
+    "src/=src/",
+    "test/=src/test/",
+    "interfaces/=src/contracts/interfaces/",
+    "arbitrum/=node_modules/@arbitrum/",
+    "rlp/=node_modules/solidity-rlp/contracts/",
+    "@solmate/=node_modules/@rari-capital/solmate/src/",
+    "@arbitrum/=node_modules/@arbitrum/",
+    "@chainlink/=node_modules/@chainlink/",
+    "@mean-finance/=node_modules/@mean-finance/",
+    "@openzeppelin/=node_modules/@openzeppelin/",
+    "@rari-capital/=node_modules/@rari-capital/",
+    "@uniswap/=node_modules/@uniswap/",
+    "dev-fraxswap/=node_modules/dev-fraxswap/",
+    "frax-standard-solidity/=node_modules/frax-standard-solidity/",
+    "prb-math/=node_modules/prb-math/",
+    "solidity-bytes-utils/=node_modules/solidity-bytes-utils/",
+    "solidity-rlp/=node_modules/solidity-rlp/"
+   ]
+  },
+  "name": "SfrxUsdPriceOracle",
+  "fullyQualifiedName": "src/contracts/SfrxUsdOracle.sol:SfrxUsdPriceOracle"
+ },
+ "deployment": {
+  "transactionHash": "0x5c33e548ffd38f85bd72821e9a416d9749318a2b0228bfc423b91b94faf115c0",
+  "blockNumber": "23821176",
+  "transactionIndex": "89",
+  "deployer": "0x31562ae726AFEBe25417df01bEdC72EF489F45b3"
+ },
+ "matchId": "10155025",
+ "creationMatch": "match",
+ "runtimeMatch": "match",
+ "verifiedAt": "2025-11-17T20:17:19Z",
+ "match": "match",
+ "chainId": "1",
+ "address": "0x31319750e37BEf9bc1e2f29ad27065A8380Ef802"
+}

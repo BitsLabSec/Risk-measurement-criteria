@@ -1,0 +1,446 @@
+{
+  "businesses": [
+    {
+      "id": "BZ01",
+      "name": "借贷（Ethereum 主市场）",
+      "specialty": "lending",
+      "user_entries": [
+        "Pool::supply",
+        "Pool::withdraw",
+        "Pool::borrow",
+        "Pool::repay",
+        "Pool::liquidationCall",
+        "Pool::flashLoan"
+      ],
+      "assets_or_state": [
+        "68 个主网储备池的 aToken 底层资产余额与债权账本",
+        "variableDebtToken 借款债务状态与储备利率索引",
+        "AaveOracle / Chainlink / CAPO 预言机价格源映射",
+        "PoolAddressesProvider 与 ACLManager 权限控制状态"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "M01",
+      "name": "Pool",
+      "source_id": "S01",
+      "file": "protocol/pool/Pool.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "Pool 主入口合约：供、提、借、还、清算、闪电贷（含 ReentrancyGuardTransient）",
+      "calls_module_ids": [
+        "M02",
+        "M03",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M12",
+        "M13"
+      ]
+    },
+    {
+      "id": "M02",
+      "name": "PoolInstance",
+      "source_id": "S01",
+      "file": "instances/PoolInstance.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "以太坊主网 Pool 实例实现（POOL_REVISION = 12）",
+      "calls_module_ids": [
+        "M01"
+      ]
+    },
+    {
+      "id": "M03",
+      "name": "PoolStorage",
+      "source_id": "S01",
+      "file": "protocol/pool/PoolStorage.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "Pool 核心储备与 eMode 状态存储布局",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M04",
+      "name": "PoolConfigurator",
+      "source_id": "S01",
+      "file": "protocol/pool/PoolConfigurator.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "储备参数配置、资产上下线、额度上限与紧急暂停",
+      "calls_module_ids": [
+        "M14"
+      ]
+    },
+    {
+      "id": "M05",
+      "name": "PoolConfiguratorInstance",
+      "source_id": "S01",
+      "file": "instances/PoolConfiguratorInstance.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "以太坊主网 PoolConfigurator 实例实现",
+      "calls_module_ids": [
+        "M04"
+      ]
+    },
+    {
+      "id": "M06",
+      "name": "PoolLogic",
+      "source_id": "S01",
+      "file": "protocol/libraries/logic/PoolLogic.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "储备初始化与参数/配置执行逻辑库",
+      "calls_module_ids": [
+        "M16",
+        "M17",
+        "M22"
+      ]
+    },
+    {
+      "id": "M07",
+      "name": "SupplyLogic",
+      "source_id": "S01",
+      "file": "protocol/libraries/logic/SupplyLogic.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "存款与提款核心记账逻辑库",
+      "calls_module_ids": [
+        "M11",
+        "M12",
+        "M14",
+        "M16",
+        "M17",
+        "M20"
+      ]
+    },
+    {
+      "id": "M08",
+      "name": "BorrowLogic",
+      "source_id": "S01",
+      "file": "protocol/libraries/logic/BorrowLogic.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "借款与还款核心记账逻辑库",
+      "calls_module_ids": [
+        "M11",
+        "M12",
+        "M14",
+        "M16",
+        "M17",
+        "M20"
+      ]
+    },
+    {
+      "id": "M09",
+      "name": "LiquidationLogic",
+      "source_id": "S01",
+      "file": "protocol/libraries/logic/LiquidationLogic.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "健康因子校验与清算扣押逻辑库",
+      "calls_module_ids": [
+        "M10",
+        "M11",
+        "M12",
+        "M14",
+        "M16",
+        "M17",
+        "M19",
+        "M20"
+      ]
+    },
+    {
+      "id": "M10",
+      "name": "GenericLogic",
+      "source_id": "S01",
+      "file": "protocol/libraries/logic/GenericLogic.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "用户总抵押品、债务与加权 LTV/LT 计算",
+      "calls_module_ids": [
+        "M15",
+        "M16",
+        "M17",
+        "M20"
+      ]
+    },
+    {
+      "id": "M11",
+      "name": "ValidationLogic",
+      "source_id": "S01",
+      "file": "protocol/libraries/logic/ValidationLogic.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "存取借还清前提条件与额度校验逻辑库",
+      "calls_module_ids": [
+        "M10",
+        "M15",
+        "M16",
+        "M17",
+        "M20"
+      ]
+    },
+    {
+      "id": "M12",
+      "name": "ReserveLogic",
+      "source_id": "S01",
+      "file": "protocol/libraries/logic/ReserveLogic.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "储备利率更新与复利指数累积逻辑库",
+      "calls_module_ids": [
+        "M18",
+        "M19",
+        "M20"
+      ]
+    },
+    {
+      "id": "M13",
+      "name": "FlashLoanLogic",
+      "source_id": "S01",
+      "file": "protocol/libraries/logic/FlashLoanLogic.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "闪电贷资金转出与溢价校验逻辑库",
+      "calls_module_ids": [
+        "M11",
+        "M12",
+        "M16",
+        "M20"
+      ]
+    },
+    {
+      "id": "M14",
+      "name": "ConfiguratorLogic",
+      "source_id": "S01",
+      "file": "protocol/libraries/logic/ConfiguratorLogic.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "储备初始化与配置更新逻辑库",
+      "calls_module_ids": [
+        "M16",
+        "M22"
+      ]
+    },
+    {
+      "id": "M15",
+      "name": "EModeConfiguration",
+      "source_id": "S01",
+      "file": "protocol/libraries/configuration/EModeConfiguration.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "eMode 类别位图与 LTV/LT 配置库",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M16",
+      "name": "ReserveConfiguration",
+      "source_id": "S01",
+      "file": "protocol/libraries/configuration/ReserveConfiguration.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "储备位图编码（LTV/LT/LB/Cap/Pause）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M17",
+      "name": "UserConfiguration",
+      "source_id": "S01",
+      "file": "protocol/libraries/configuration/UserConfiguration.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "用户抵押品与借款位图配置库",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M18",
+      "name": "TokenMath",
+      "source_id": "S01",
+      "file": "protocol/libraries/helpers/TokenMath.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "aToken/vDebtToken 份额铸毁舍入运算",
+      "calls_module_ids": [
+        "M20"
+      ]
+    },
+    {
+      "id": "M19",
+      "name": "MathUtils",
+      "source_id": "S01",
+      "file": "protocol/libraries/math/MathUtils.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "线性与复利利息近似数学工具库",
+      "calls_module_ids": [
+        "M20"
+      ]
+    },
+    {
+      "id": "M20",
+      "name": "PercentageMath",
+      "source_id": "S01",
+      "file": "protocol/libraries/math/PercentageMath.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "万分比高精度舍入运算库",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M21",
+      "name": "WadRayMath",
+      "source_id": "S01",
+      "file": "protocol/libraries/math/WadRayMath.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "WAD(1e18) 与 RAY(1e27) 定点运算库",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M22",
+      "name": "DataTypes",
+      "source_id": "S01",
+      "file": "protocol/libraries/types/DataTypes.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "核心储备/用户/配置数据结构定义",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M23",
+      "name": "ConfiguratorInputTypes",
+      "source_id": "S01",
+      "file": "protocol/libraries/types/ConfiguratorInputTypes.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "Configurator 输入结构体定义",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M24",
+      "name": "Errors",
+      "source_id": "S01",
+      "file": "protocol/libraries/helpers/Errors.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "协议标准错误码定义",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M25",
+      "name": "ACLManager",
+      "source_id": "S01",
+      "file": "protocol/configuration/ACLManager.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "基于 OpenZeppelin AccessControl 的协议角色管理",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M26",
+      "name": "PoolAddressesProvider",
+      "source_id": "S01",
+      "file": "protocol/configuration/PoolAddressesProvider.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "核心代理注册表与管理员地址登记",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M27",
+      "name": "AaveOracle",
+      "source_id": "S01",
+      "file": "misc/AaveOracle.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "Aave 预言机路由器（资产喂价源与基准货币换算）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M28",
+      "name": "DefaultReserveInterestRateStrategyV2",
+      "source_id": "S01",
+      "file": "misc/DefaultReserveInterestRateStrategyV2.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "双段拐点利率模型策略合约",
+      "calls_module_ids": [
+        "M21"
+      ]
+    },
+    {
+      "id": "M29",
+      "name": "AaveProtocolDataProvider",
+      "source_id": "S01",
+      "file": "helpers/AaveProtocolDataProvider.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "只读链上配置与储备指标视图合约",
+      "calls_module_ids": []
+    }
+  ]
+}

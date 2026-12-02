@@ -1,0 +1,727 @@
+{
+  "checks": [
+    {
+      "id": "CK001",
+      "business_id": "BZ01",
+      "market_id": "ALL",
+      "check_id": "L-C1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "Pool.getReservesList() 共返回 68 个唯一储备地址，Top-5 资产均对应独立 aToken/vDebtToken/Oracle 来源无重复",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "CK002",
+      "business_id": "BZ01",
+      "market_id": "ALL",
+      "check_id": "L-C3.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD011",
+        "RD056"
+      ],
+      "reason": "Top-5 核心储备 getPaused() 均为 false，还款、提款、借款、清算入口正常运行",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "CK003",
+      "business_id": "BZ01",
+      "market_id": "MK01",
+      "check_id": "L-C2.1",
+      "inputs": [
+        {
+          "name": "b",
+          "reading_id": "RD008",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "bps 精度",
+          "group": "无"
+        },
+        {
+          "name": "lambda",
+          "reading_id": "RD009",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "bps 精度",
+          "group": "无"
+        },
+        {
+          "name": "beta",
+          "reading_id": "RD010",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "Aave liquidationBonus 10500=1.05x 扣押倍率",
+          "group": "无"
+        },
+        {
+          "name": "same_underlying",
+          "reading_id": "无",
+          "constant": "no",
+          "divide_by": 1,
+          "note": "一般跨资产默认抵押组合",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD008",
+        "RD009",
+        "RD010"
+      ],
+      "reason": "WETH 主市场抵押缓冲检验（LTV=81.00% / LT=84.00% / LB=105.00%）",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "CK004",
+      "business_id": "BZ01",
+      "market_id": "MK01",
+      "check_id": "L-C2.2",
+      "inputs": [
+        {
+          "name": "base_rate",
+          "reading_id": "RD015",
+          "constant": "无",
+          "divide_by": 1e+27,
+          "note": "ray 精度",
+          "group": "无"
+        },
+        {
+          "name": "slope_low",
+          "reading_id": "RD016",
+          "constant": "无",
+          "divide_by": 1e+27,
+          "note": "ray 精度",
+          "group": "无"
+        },
+        {
+          "name": "slope_high",
+          "reading_id": "RD017",
+          "constant": "无",
+          "divide_by": 1e+27,
+          "note": "ray 精度",
+          "group": "无"
+        },
+        {
+          "name": "u_kink",
+          "reading_id": "RD014",
+          "constant": "无",
+          "divide_by": 1e+27,
+          "note": "ray 精度",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD014",
+        "RD015",
+        "RD016",
+        "RD017"
+      ],
+      "reason": "WETH 双段拐点利率曲线单调且正斜率",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "CK005",
+      "business_id": "BZ01",
+      "market_id": "MK01",
+      "check_id": "L-C2.3",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "WETH 本轮评估针对默认隔离储备参数（eMode 专项类别按独立组合单独核验）",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "CK006",
+      "business_id": "BZ01",
+      "market_id": "MK01",
+      "check_id": "L-C2.4",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD012",
+        "RD013"
+      ],
+      "reason": "WETH 均设有有限供/借上限（supplyCap=2500000, borrowCap=2050000）",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "CK007",
+      "business_id": "BZ01",
+      "market_id": "MK02",
+      "check_id": "L-C2.1",
+      "inputs": [
+        {
+          "name": "b",
+          "reading_id": "RD023",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "bps 精度",
+          "group": "无"
+        },
+        {
+          "name": "lambda",
+          "reading_id": "RD024",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "bps 精度",
+          "group": "无"
+        },
+        {
+          "name": "beta",
+          "reading_id": "RD025",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "Aave liquidationBonus 10500=1.05x 扣押倍率",
+          "group": "无"
+        },
+        {
+          "name": "same_underlying",
+          "reading_id": "无",
+          "constant": "no",
+          "divide_by": 1,
+          "note": "一般跨资产默认抵押组合",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD023",
+        "RD024",
+        "RD025"
+      ],
+      "reason": "wstETH 主市场抵押缓冲检验（LTV=79.00% / LT=82.00% / LB=106.00%）",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "CK008",
+      "business_id": "BZ01",
+      "market_id": "MK02",
+      "check_id": "L-C2.2",
+      "inputs": [
+        {
+          "name": "base_rate",
+          "reading_id": "RD030",
+          "constant": "无",
+          "divide_by": 1e+27,
+          "note": "ray 精度",
+          "group": "无"
+        },
+        {
+          "name": "slope_low",
+          "reading_id": "RD031",
+          "constant": "无",
+          "divide_by": 1e+27,
+          "note": "ray 精度",
+          "group": "无"
+        },
+        {
+          "name": "slope_high",
+          "reading_id": "RD032",
+          "constant": "无",
+          "divide_by": 1e+27,
+          "note": "ray 精度",
+          "group": "无"
+        },
+        {
+          "name": "u_kink",
+          "reading_id": "RD029",
+          "constant": "无",
+          "divide_by": 1e+27,
+          "note": "ray 精度",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD029",
+        "RD030",
+        "RD031",
+        "RD032"
+      ],
+      "reason": "wstETH 双段拐点利率曲线单调且正斜率",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "CK009",
+      "business_id": "BZ01",
+      "market_id": "MK02",
+      "check_id": "L-C2.3",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "wstETH 本轮评估针对默认隔离储备参数（eMode 专项类别按独立组合单独核验）",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "CK010",
+      "business_id": "BZ01",
+      "market_id": "MK02",
+      "check_id": "L-C2.4",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD027",
+        "RD028"
+      ],
+      "reason": "wstETH 均设有有限供/借上限（supplyCap=1150000, borrowCap=10000）",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "CK011",
+      "business_id": "BZ01",
+      "market_id": "MK03",
+      "check_id": "L-C2.1",
+      "inputs": [
+        {
+          "name": "b",
+          "reading_id": "RD038",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "bps 精度",
+          "group": "无"
+        },
+        {
+          "name": "lambda",
+          "reading_id": "RD039",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "bps 精度",
+          "group": "无"
+        },
+        {
+          "name": "beta",
+          "reading_id": "RD040",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "Aave liquidationBonus 10500=1.05x 扣押倍率",
+          "group": "无"
+        },
+        {
+          "name": "same_underlying",
+          "reading_id": "无",
+          "constant": "no",
+          "divide_by": 1,
+          "note": "一般跨资产默认抵押组合",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD038",
+        "RD039",
+        "RD040"
+      ],
+      "reason": "WBTC 主市场抵押缓冲检验（LTV=81.00% / LT=85.00% / LB=105.00%）",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "CK012",
+      "business_id": "BZ01",
+      "market_id": "MK03",
+      "check_id": "L-C2.2",
+      "inputs": [
+        {
+          "name": "base_rate",
+          "reading_id": "RD045",
+          "constant": "无",
+          "divide_by": 1e+27,
+          "note": "ray 精度",
+          "group": "无"
+        },
+        {
+          "name": "slope_low",
+          "reading_id": "RD046",
+          "constant": "无",
+          "divide_by": 1e+27,
+          "note": "ray 精度",
+          "group": "无"
+        },
+        {
+          "name": "slope_high",
+          "reading_id": "RD047",
+          "constant": "无",
+          "divide_by": 1e+27,
+          "note": "ray 精度",
+          "group": "无"
+        },
+        {
+          "name": "u_kink",
+          "reading_id": "RD044",
+          "constant": "无",
+          "divide_by": 1e+27,
+          "note": "ray 精度",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD044",
+        "RD045",
+        "RD046",
+        "RD047"
+      ],
+      "reason": "WBTC 双段拐点利率曲线单调且正斜率",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "CK013",
+      "business_id": "BZ01",
+      "market_id": "MK03",
+      "check_id": "L-C2.3",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "WBTC 本轮评估针对默认隔离储备参数（eMode 专项类别按独立组合单独核验）",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "CK014",
+      "business_id": "BZ01",
+      "market_id": "MK03",
+      "check_id": "L-C2.4",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD042",
+        "RD043"
+      ],
+      "reason": "WBTC 均设有有限供/借上限（supplyCap=39000, borrowCap=1000）",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "CK015",
+      "business_id": "BZ01",
+      "market_id": "MK04",
+      "check_id": "L-C2.1",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD053",
+        "RD054",
+        "RD055"
+      ],
+      "reason": "USDC 默认模式下 LTV = 0（不可作为普通借款抵押品，不参与默认抵押缓冲公式）",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "CK016",
+      "business_id": "BZ01",
+      "market_id": "MK04",
+      "check_id": "L-C2.2",
+      "inputs": [
+        {
+          "name": "base_rate",
+          "reading_id": "RD060",
+          "constant": "无",
+          "divide_by": 1e+27,
+          "note": "ray 精度",
+          "group": "无"
+        },
+        {
+          "name": "slope_low",
+          "reading_id": "RD061",
+          "constant": "无",
+          "divide_by": 1e+27,
+          "note": "ray 精度",
+          "group": "无"
+        },
+        {
+          "name": "slope_high",
+          "reading_id": "RD062",
+          "constant": "无",
+          "divide_by": 1e+27,
+          "note": "ray 精度",
+          "group": "无"
+        },
+        {
+          "name": "u_kink",
+          "reading_id": "RD059",
+          "constant": "无",
+          "divide_by": 1e+27,
+          "note": "ray 精度",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD059",
+        "RD060",
+        "RD061",
+        "RD062"
+      ],
+      "reason": "USDC 双段拐点利率曲线单调且正斜率",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "CK017",
+      "business_id": "BZ01",
+      "market_id": "MK04",
+      "check_id": "L-C2.3",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "USDC 本轮评估针对默认隔离储备参数（eMode 专项类别按独立组合单独核验）",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "CK018",
+      "business_id": "BZ01",
+      "market_id": "MK04",
+      "check_id": "L-C2.4",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD057",
+        "RD058"
+      ],
+      "reason": "USDC 均设有有限供/借上限（supplyCap=5000000000, borrowCap=3700000000）",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "CK019",
+      "business_id": "BZ01",
+      "market_id": "MK05",
+      "check_id": "L-C2.1",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD068",
+        "RD069",
+        "RD070"
+      ],
+      "reason": "USDT 默认模式下 LTV = 0（不可作为普通借款抵押品，不参与默认抵押缓冲公式）",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "CK020",
+      "business_id": "BZ01",
+      "market_id": "MK05",
+      "check_id": "L-C2.2",
+      "inputs": [
+        {
+          "name": "base_rate",
+          "reading_id": "RD075",
+          "constant": "无",
+          "divide_by": 1e+27,
+          "note": "ray 精度",
+          "group": "无"
+        },
+        {
+          "name": "slope_low",
+          "reading_id": "RD076",
+          "constant": "无",
+          "divide_by": 1e+27,
+          "note": "ray 精度",
+          "group": "无"
+        },
+        {
+          "name": "slope_high",
+          "reading_id": "RD077",
+          "constant": "无",
+          "divide_by": 1e+27,
+          "note": "ray 精度",
+          "group": "无"
+        },
+        {
+          "name": "u_kink",
+          "reading_id": "RD074",
+          "constant": "无",
+          "divide_by": 1e+27,
+          "note": "ray 精度",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD074",
+        "RD075",
+        "RD076",
+        "RD077"
+      ],
+      "reason": "USDT 双段拐点利率曲线单调且正斜率",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "CK021",
+      "business_id": "BZ01",
+      "market_id": "MK05",
+      "check_id": "L-C2.3",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "USDT 本轮评估针对默认隔离储备参数（eMode 专项类别按独立组合单独核验）",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "CK022",
+      "business_id": "BZ01",
+      "market_id": "MK05",
+      "check_id": "L-C2.4",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD072",
+        "RD073"
+      ],
+      "reason": "USDT 均设有有限供/借上限（supplyCap=3480000000, borrowCap=2800000000）",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json"
+      ]
+    }
+  ]
+}

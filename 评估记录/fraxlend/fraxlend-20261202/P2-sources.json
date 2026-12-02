@@ -1,0 +1,39 @@
+{
+  "sources": [
+    {
+      "id": "S01",
+      "deployment_ids": [
+        "I01",
+        "I02",
+        "I03",
+        "I04",
+        "I05",
+        "I06"
+      ],
+      "language": "solidity",
+      "repo_url": "https://github.com/FraxFinance/fraxlend",
+      "commit": "2bed49d4dcc6702d92dede825c3424893517d841",
+      "local_path": "工作流/.src-cache/fraxlend-prod/src/contracts",
+      "in_scope_globs": [
+        "*.sol",
+        "libraries/*.sol"
+      ],
+      "excluded_globs": [
+        "interfaces/**",
+        "frax-oracle/**",
+        "utils/**",
+        "abstracts/**",
+        "DualOracleBase.sol",
+        "SfrxEthUsdTripleOracle.sol",
+        "SfrxUsdOracle.sol",
+        "WFraxDualOracle.sol"
+      ],
+      "verify_method": "sourcify_exact",
+      "verify_result": "match",
+      "verify_evidence": [
+        "file:证据/raw/fraxlend-top5-and-gov.json",
+        "https://sourcify.dev/server/v2/contract/1/0xab3cb84c310186b2fa4b4503624a5d90b5dcb22d"
+      ]
+    }
+  ]
+}

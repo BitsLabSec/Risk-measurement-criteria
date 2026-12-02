@@ -1,0 +1,253 @@
+{
+  "targets": [
+    {
+      "id": "OT01",
+      "chain_id": "evm:1",
+      "address": "0x8412ebf45bac1b340bbe8f318b928c466c4e39ca",
+      "kind": "timelock",
+      "fields": [
+        {
+          "name": "delay",
+          "meaning": "Frax Timelock 延迟（秒）"
+        },
+        {
+          "name": "admin",
+          "meaning": "Timelock admin（3/5 Safe）"
+        }
+      ],
+      "serves": [
+        "H2@BZ01"
+      ],
+      "priority": "required",
+      "reason": "V1 与早期 V3 Pair 治理时间锁"
+    },
+    {
+      "id": "OT02",
+      "chain_id": "evm:1",
+      "address": "0xb1748c79709f4ba2dd82834b8c82d4a505003f27",
+      "kind": "multisig",
+      "fields": [
+        {
+          "name": "threshold",
+          "meaning": "Comptroller 3/5 Safe 门限"
+        },
+        {
+          "name": "owners",
+          "meaning": "Comptroller 签名成员"
+        }
+      ],
+      "serves": [
+        "H2@BZ01",
+        "H3@BZ01"
+      ],
+      "priority": "required",
+      "reason": "V3 Pair timelockAddress 与 Timelock admin"
+    },
+    {
+      "id": "OT03",
+      "chain_id": "evm:1",
+      "address": "0xfd3065c629ee890fd74f43b802c2fea4b7279b8c",
+      "kind": "multisig",
+      "fields": [
+        {
+          "name": "threshold",
+          "meaning": "CircuitBreaker 1/5 Safe 门限"
+        },
+        {
+          "name": "owners",
+          "meaning": "CircuitBreaker 签名成员"
+        }
+      ],
+      "serves": [
+        "H3@BZ01"
+      ],
+      "priority": "required",
+      "reason": "全网 Fraxlend Pair 紧急断路器多签"
+    },
+    {
+      "id": "OT04",
+      "chain_id": "evm:1",
+      "address": "0xab3cb84c310186b2fa4b4503624a5d90b5dcb22d",
+      "kind": "market_or_pool",
+      "fields": [
+        {
+          "name": "maxLTV",
+          "meaning": "有效清算线 / 最大 LTV (1e5)"
+        },
+        {
+          "name": "cleanLiquidationFee",
+          "meaning": "清算奖励比例 (1e5)"
+        },
+        {
+          "name": "totalAsset",
+          "meaning": "总借出存款规模"
+        },
+        {
+          "name": "totalBorrow",
+          "meaning": "总未偿借款规模"
+        },
+        {
+          "name": "asset_balanceOf_pair",
+          "meaning": "Pair 实际借贷资产现金余额"
+        },
+        {
+          "name": "oracle_age_s",
+          "meaning": "底层 Chainlink 喂价延迟（秒）"
+        }
+      ],
+      "serves": [
+        "MK01@BZ01"
+      ],
+      "priority": "required",
+      "reason": "sfrxETH / frxUSD（Pair #58） 链上风控与资金读数"
+    },
+    {
+      "id": "OT05",
+      "chain_id": "evm:1",
+      "address": "0x32467a5fc2d72d21e8dce990906547a2b012f382",
+      "kind": "market_or_pool",
+      "fields": [
+        {
+          "name": "maxLTV",
+          "meaning": "有效清算线 / 最大 LTV (1e5)"
+        },
+        {
+          "name": "cleanLiquidationFee",
+          "meaning": "清算奖励比例 (1e5)"
+        },
+        {
+          "name": "totalAsset",
+          "meaning": "总借出存款规模"
+        },
+        {
+          "name": "totalBorrow",
+          "meaning": "总未偿借款规模"
+        },
+        {
+          "name": "asset_balanceOf_pair",
+          "meaning": "Pair 实际借贷资产现金余额"
+        },
+        {
+          "name": "oracle_age_s",
+          "meaning": "底层 Chainlink 喂价延迟（秒）"
+        }
+      ],
+      "serves": [
+        "MK02@BZ01"
+      ],
+      "priority": "required",
+      "reason": "WBTC / FRAX（Pair #1 V1） 链上风控与资金读数"
+    },
+    {
+      "id": "OT06",
+      "chain_id": "evm:1",
+      "address": "0x78bb3aec3d855431bd9289fd98da13f9ebb7ef15",
+      "kind": "market_or_pool",
+      "fields": [
+        {
+          "name": "maxLTV",
+          "meaning": "有效清算线 / 最大 LTV (1e5)"
+        },
+        {
+          "name": "cleanLiquidationFee",
+          "meaning": "清算奖励比例 (1e5)"
+        },
+        {
+          "name": "totalAsset",
+          "meaning": "总借出存款规模"
+        },
+        {
+          "name": "totalBorrow",
+          "meaning": "总未偿借款规模"
+        },
+        {
+          "name": "asset_balanceOf_pair",
+          "meaning": "Pair 实际借贷资产现金余额"
+        },
+        {
+          "name": "oracle_age_s",
+          "meaning": "底层 Chainlink 喂价延迟（秒）"
+        }
+      ],
+      "serves": [
+        "MK03@BZ01"
+      ],
+      "priority": "required",
+      "reason": "sfrxETH / FRAX（Pair #16） 链上风控与资金读数"
+    },
+    {
+      "id": "OT07",
+      "chain_id": "evm:1",
+      "address": "0x470c677af6cce089ac38245332bfa03b22b4caed",
+      "kind": "market_or_pool",
+      "fields": [
+        {
+          "name": "maxLTV",
+          "meaning": "有效清算线 / 最大 LTV (1e5)"
+        },
+        {
+          "name": "cleanLiquidationFee",
+          "meaning": "清算奖励比例 (1e5)"
+        },
+        {
+          "name": "totalAsset",
+          "meaning": "总借出存款规模"
+        },
+        {
+          "name": "totalBorrow",
+          "meaning": "总未偿借款规模"
+        },
+        {
+          "name": "asset_balanceOf_pair",
+          "meaning": "Pair 实际借贷资产现金余额"
+        },
+        {
+          "name": "oracle_age_s",
+          "meaning": "底层 Chainlink 喂价延迟（秒）"
+        }
+      ],
+      "serves": [
+        "MK04@BZ01"
+      ],
+      "priority": "required",
+      "reason": "wFRAX / frxUSD（Pair #68） 链上风控与资金读数"
+    },
+    {
+      "id": "OT08",
+      "chain_id": "evm:1",
+      "address": "0x28cdf6ce79702aaefbf217cf98cbd11f5639b9f1",
+      "kind": "market_or_pool",
+      "fields": [
+        {
+          "name": "maxLTV",
+          "meaning": "有效清算线 / 最大 LTV (1e5)"
+        },
+        {
+          "name": "cleanLiquidationFee",
+          "meaning": "清算奖励比例 (1e5)"
+        },
+        {
+          "name": "totalAsset",
+          "meaning": "总借出存款规模"
+        },
+        {
+          "name": "totalBorrow",
+          "meaning": "总未偿借款规模"
+        },
+        {
+          "name": "asset_balanceOf_pair",
+          "meaning": "Pair 实际借贷资产现金余额"
+        },
+        {
+          "name": "oracle_age_s",
+          "meaning": "底层 Chainlink 喂价延迟（秒）"
+        }
+      ],
+      "serves": [
+        "MK05@BZ01"
+      ],
+      "priority": "required",
+      "reason": "sUSDe / frxUSD（Pair #59） 链上风控与资金读数"
+    }
+  ]
+}

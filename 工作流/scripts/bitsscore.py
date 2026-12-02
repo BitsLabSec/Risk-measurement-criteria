@@ -120,7 +120,16 @@ def fp(d, name):
 def template(spec):
     t = spec["type"]
     if t == "obj":
-        return {k: template(v) for k, v in spec["fields"].items()}
+        out = {}
+        for k, v in spec["fields"].items():
+            if v.get("optional"):
+                if v["type"] == "list":
+                    out[k] = []
+                elif k == "report_kind":
+                    out[k] = "internal_pentest"
+                continue
+            out[k] = template(v)
+        return out
     if t == "list":
         if spec.get("min", 0) >= 1 or spec["item"]["type"] == "obj":
             return [template(spec["item"])]
@@ -200,7 +209,8 @@ def check(spec, v, file, path, ctx):
             return
         for k, fs in spec["fields"].items():
             if k not in v:
-                ctx.err(file, path + "." + k, "缺少字段")
+                if not fs.get("optional"):
+                    ctx.err(file, path + "." + k, "缺少字段")
             else:
                 check(fs, v[k], file, path + "." + k, ctx)
         for k in v:

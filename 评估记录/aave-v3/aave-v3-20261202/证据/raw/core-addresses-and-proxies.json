@@ -1,0 +1,42 @@
+{
+  "pap": {
+    "block": 26542551,
+    "block_ts": 1796215895,
+    "time_utc": "2026-12-02T12:51:35Z",
+    "pap": "0x2f39d218133afab8f2b819b1066c7e434ad94e9e",
+    "pool": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+    "configurator": "0x64b761d848206f447fe2dd461b0c635ec39ebb27",
+    "oracle": "0x54586be62e3c3580375ae3723c145253060ca0c2",
+    "aclManager": "0xc2aacf6553d20d1e9d78e365aaba8032af9c85b0",
+    "aclAdmin": "0x5300a1a15135ea4dc7ad5a167152c01efc9b192a",
+    "dataProvider": "0x0a16f2fcc0d44fae41cc54e079281d84a363becd",
+    "owner": "0x5300a1a15135ea4dc7ad5a167152c01efc9b192a"
+  },
+  "slots": {
+    "pool": {
+      "address": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+      "eip1967_impl": "0x4295fe69b3e978eb511e4558b4407ad871612fcb",
+      "eip1967_admin": "0x0000000000000000000000000000000000000000"
+    },
+    "configurator": {
+      "address": "0x64b761d848206f447fe2dd461b0c635ec39ebb27",
+      "eip1967_impl": "0xff42ce30054dce7dc7c1282a9a497aa58eabce99",
+      "eip1967_admin": "0x0000000000000000000000000000000000000000"
+    },
+    "aclManager": {
+      "address": "0xc2aacf6553d20d1e9d78e365aaba8032af9c85b0",
+      "eip1967_impl": "0x0000000000000000000000000000000000000000",
+      "eip1967_admin": "0x0000000000000000000000000000000000000000"
+    },
+    "oracle": {
+      "address": "0x54586be62e3c3580375ae3723c145253060ca0c2",
+      "eip1967_impl": "0x0000000000000000000000000000000000000000",
+      "eip1967_admin": "0x0000000000000000000000000000000000000000"
+    },
+    "dataProvider": {
+      "address": "0x0a16f2fcc0d44fae41cc54e079281d84a363becd",
+      "eip1967_impl": "0x0000000000000000000000000000000000000000",
+      "eip1967_admin": "0x0000000000000000000000000000000000000000"
+    }
+  }
+}

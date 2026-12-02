@@ -1,0 +1,638 @@
+{
+  "rule_version": "onchain-v1.1 / skeleton-v1.2 / workflow-v1.0",
+  "status": "已评分",
+  "project_score": 91.72502908791886,
+  "project_score_exact": "33490781584/365121515",
+  "dimension_view": {
+    "permissions": 80.0,
+    "configuration": 99.08343029306285,
+    "funds_dependencies": 100.0
+  },
+  "dimension_view_exact": {
+    "permissions": "80",
+    "configuration": "7235498436/73024303",
+    "funds_dependencies": "100"
+  },
+  "weight_note": "max(TVL 占比, 5%) 后归一",
+  "blocking_gaps": [],
+  "businesses": [
+    {
+      "business_id": "BZ01",
+      "specialty": "lending",
+      "dimensions": {
+        "permissions": {
+          "score": 80,
+          "by_consequence": {
+            "H1": 100,
+            "H2": 80,
+            "H3": 80
+          },
+          "paths": [
+            {
+              "path_id": "PA01",
+              "business_ids": [
+                "BZ01"
+              ],
+              "declared": "H2",
+              "consequence": "H2",
+              "description": "Pair #58/#68/#59 timelockAddress 为 3/5 Safe (0xb174...) → 直接修改 maxLTV / 清算费率 / 预言机",
+              "keys": 3,
+              "effective_delay_s": 0,
+              "score": 80,
+              "x1_candidate": false
+            },
+            {
+              "path_id": "PA02",
+              "business_ids": [
+                "BZ01"
+              ],
+              "declared": "H2",
+              "consequence": "H2",
+              "description": "Pair #1/#16 timelockAddress 为 48h Frax Timelock (0x8412...)，admin 为 3/5 Safe → 延迟后改参数",
+              "keys": 3,
+              "effective_delay_s": 172800,
+              "score": 95,
+              "x1_candidate": false
+            },
+            {
+              "path_id": "PA03",
+              "business_ids": [
+                "BZ01"
+              ],
+              "declared": "H3",
+              "consequence": "H3",
+              "description": "CircuitBreaker 1/5 Safe 可发起紧急暂停；Timelock 3/5 Safe 可调用 setCircuitBreaker 替换并解除暂停",
+              "keys": 3,
+              "effective_delay_s": 0,
+              "score": 80,
+              "initiator_keys": 1,
+              "initiator_ids": [
+                "PR03"
+              ],
+              "x1_candidate": false
+            }
+          ],
+          "key_concentration": {
+            "paths_considered": 3,
+            "levels": [
+              {
+                "keys": 3,
+                "addresses": [
+                  "0x17e06ce6914e3969f7bd37d8b2a563890ca1c96e",
+                  "0x6933bcc3e96f1c4d2cb73cb391d854b18ab7a4f2",
+                  "0x6e74053a3798e0fc9a9775f7995316b27f21c4d2"
+                ],
+                "controlled_paths": [
+                  "PA01",
+                  "PA02",
+                  "PA03"
+                ],
+                "uncontrolled_paths": [],
+                "member_of": {
+                  "0x17e06ce6914e3969f7bd37d8b2a563890ca1c96e": [
+                    "PR02 3/5",
+                    "PR03 1/5"
+                  ],
+                  "0x6933bcc3e96f1c4d2cb73cb391d854b18ab7a4f2": [
+                    "PR02 3/5",
+                    "PR03 1/5"
+                  ],
+                  "0x6e74053a3798e0fc9a9775f7995316b27f21c4d2": [
+                    "PR02 3/5",
+                    "PR03 1/5"
+                  ]
+                }
+              }
+            ],
+            "all_paths_keys": 3
+          },
+          "temporary_block": {
+            "min_keys": 1,
+            "paths": [
+              "PA03"
+            ]
+          },
+          "score_exact": "80"
+        },
+        "configuration": {
+          "score": 99.08343029306285,
+          "markets": [
+            {
+              "market_id": "MK01",
+              "score": 100,
+              "tvl_usd": 4635395.7
+            },
+            {
+              "market_id": "MK02",
+              "score": 100,
+              "tvl_usd": 1121501.98
+            },
+            {
+              "market_id": "MK03",
+              "score": 100,
+              "tvl_usd": 924300.92
+            },
+            {
+              "market_id": "MK04",
+              "score": 100,
+              "tvl_usd": 453902.04
+            },
+            {
+              "market_id": "MK05",
+              "score": 60,
+              "tvl_usd": 167329.66
+            }
+          ],
+          "checks": [
+            {
+              "check": "CK001",
+              "check_id": "L-C1.1",
+              "business_id": "BZ01",
+              "market_id": "ALL",
+              "reason": "FraxlendPairRegistry 共登记 71 个独立 Pair 合约，Top-5 Pair 各自独立绑定 asset/collateral/rate/oracle 无混淆",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK002",
+              "check_id": "L-C3.1",
+              "business_id": "BZ01",
+              "market_id": "ALL",
+              "reason": "Top-5 Pair 当前还款、提款与清算入口均未全局阻断，VaultAccount 正常可取",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK003",
+              "check_id": "L-C2.1",
+              "business_id": "BZ01",
+              "market_id": "MK01",
+              "reason": "sfrxETH / frxUSD（Pair #58） 单一清算缓冲检验（maxLTV=75.0%, cleanLiquidationFee=10.00%）",
+              "formula": "lending_buffer",
+              "calc": {
+                "D_open": null,
+                "M": "0.175",
+                "B_buf": "0.175",
+                "d1": "0.05"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK004",
+              "check_id": "L-C2.2",
+              "business_id": "BZ01",
+              "market_id": "MK01",
+              "reason": "sfrxETH / frxUSD（Pair #58） VariableInterestRate 双段拐点单调正斜率曲线",
+              "formula": "rate_curve",
+              "calc": {
+                "r0": "0.0336",
+                "r_kink": "0.1",
+                "r1": "1",
+                "k_low": "0.075886",
+                "k_high": "7.2"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK005",
+              "check_id": "L-C2.3",
+              "business_id": "BZ01",
+              "market_id": "MK01",
+              "reason": "sfrxETH / frxUSD（Pair #58） 为单一参数孤立对，无多档 E-mode",
+              "result": "N/A",
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK006",
+              "check_id": "L-C2.4",
+              "business_id": "BZ01",
+              "market_id": "MK01",
+              "reason": "sfrxETH / frxUSD（Pair #58） 孤立 Pair 风险边界限定于单池托管资产与 borrowLimit/depositLimit 控制",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK007",
+              "check_id": "L-C2.1",
+              "business_id": "BZ01",
+              "market_id": "MK02",
+              "reason": "WBTC / FRAX（Pair #1 V1） 单一清算缓冲检验（maxLTV=75.0%, cleanLiquidationFee=10.00%）",
+              "formula": "lending_buffer",
+              "calc": {
+                "D_open": null,
+                "M": "0.175",
+                "B_buf": "0.175",
+                "d1": "0.05"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK008",
+              "check_id": "L-C2.2",
+              "business_id": "BZ01",
+              "market_id": "MK02",
+              "reason": "WBTC / FRAX（Pair #1 V1） VariableInterestRate 双段拐点单调正斜率曲线",
+              "formula": "rate_curve",
+              "calc": {
+                "r0": "0.0025",
+                "r_kink": "0.0382",
+                "r1": "0.382",
+                "k_low": "0.042",
+                "k_high": "2.292"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK009",
+              "check_id": "L-C2.3",
+              "business_id": "BZ01",
+              "market_id": "MK02",
+              "reason": "WBTC / FRAX（Pair #1 V1） 为单一参数孤立对，无多档 E-mode",
+              "result": "N/A",
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK010",
+              "check_id": "L-C2.4",
+              "business_id": "BZ01",
+              "market_id": "MK02",
+              "reason": "WBTC / FRAX（Pair #1 V1） 孤立 Pair 风险边界限定于单池托管资产与 borrowLimit/depositLimit 控制",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK011",
+              "check_id": "L-C2.1",
+              "business_id": "BZ01",
+              "market_id": "MK03",
+              "reason": "sfrxETH / FRAX（Pair #16） 单一清算缓冲检验（maxLTV=75.0%, cleanLiquidationFee=10.00%）",
+              "formula": "lending_buffer",
+              "calc": {
+                "D_open": null,
+                "M": "0.175",
+                "B_buf": "0.175",
+                "d1": "0.05"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK012",
+              "check_id": "L-C2.2",
+              "business_id": "BZ01",
+              "market_id": "MK03",
+              "reason": "sfrxETH / FRAX（Pair #16） VariableInterestRate 双段拐点单调正斜率曲线",
+              "formula": "rate_curve",
+              "calc": {
+                "r0": "0.005",
+                "r_kink": "0.3866",
+                "r1": "1.933",
+                "k_low": "0.436114",
+                "k_high": "12.3712"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK013",
+              "check_id": "L-C2.3",
+              "business_id": "BZ01",
+              "market_id": "MK03",
+              "reason": "sfrxETH / FRAX（Pair #16） 为单一参数孤立对，无多档 E-mode",
+              "result": "N/A",
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK014",
+              "check_id": "L-C2.4",
+              "business_id": "BZ01",
+              "market_id": "MK03",
+              "reason": "sfrxETH / FRAX（Pair #16） 孤立 Pair 风险边界限定于单池托管资产与 borrowLimit/depositLimit 控制",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK015",
+              "check_id": "L-C2.1",
+              "business_id": "BZ01",
+              "market_id": "MK04",
+              "reason": "wFRAX / frxUSD（Pair #68） 单一清算缓冲检验（maxLTV=75.0%, cleanLiquidationFee=10.00%）",
+              "formula": "lending_buffer",
+              "calc": {
+                "D_open": null,
+                "M": "0.175",
+                "B_buf": "0.175",
+                "d1": "0.05"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK016",
+              "check_id": "L-C2.2",
+              "business_id": "BZ01",
+              "market_id": "MK04",
+              "reason": "wFRAX / frxUSD（Pair #68） VariableInterestRate 双段拐点单调正斜率曲线",
+              "formula": "rate_curve",
+              "calc": {
+                "r0": "0.0336",
+                "r_kink": "0.0402",
+                "r1": "0.402",
+                "k_low": "0.007543",
+                "k_high": "2.8944"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK017",
+              "check_id": "L-C2.3",
+              "business_id": "BZ01",
+              "market_id": "MK04",
+              "reason": "wFRAX / frxUSD（Pair #68） 为单一参数孤立对，无多档 E-mode",
+              "result": "N/A",
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK018",
+              "check_id": "L-C2.4",
+              "business_id": "BZ01",
+              "market_id": "MK04",
+              "reason": "wFRAX / frxUSD（Pair #68） 孤立 Pair 风险边界限定于单池托管资产与 borrowLimit/depositLimit 控制",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK019",
+              "check_id": "L-C2.1",
+              "business_id": "BZ01",
+              "market_id": "MK05",
+              "reason": "sUSDe / frxUSD（Pair #59） 单一清算缓冲检验（maxLTV=95.0%, cleanLiquidationFee=4.50%）",
+              "formula": "lending_buffer",
+              "calc": {
+                "D_open": null,
+                "M": "0.00725",
+                "B_buf": "0.00725",
+                "d1": "0.05"
+              },
+              "result": 60,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK020",
+              "check_id": "L-C2.2",
+              "business_id": "BZ01",
+              "market_id": "MK05",
+              "reason": "sUSDe / frxUSD（Pair #59） VariableInterestRate 双段拐点单调正斜率曲线",
+              "formula": "rate_curve",
+              "calc": {
+                "r0": "0.0336",
+                "r_kink": "0.0336",
+                "r1": "0.3365",
+                "k_low": "0",
+                "k_high": "2.4232"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK021",
+              "check_id": "L-C2.3",
+              "business_id": "BZ01",
+              "market_id": "MK05",
+              "reason": "sUSDe / frxUSD（Pair #59） 为单一参数孤立对，无多档 E-mode",
+              "result": "N/A",
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK022",
+              "check_id": "L-C2.4",
+              "business_id": "BZ01",
+              "market_id": "MK05",
+              "reason": "sUSDe / frxUSD（Pair #59） 孤立 Pair 风险边界限定于单池托管资产与 borrowLimit/depositLimit 控制",
+              "result": 100,
+              "dimension": "configuration"
+            }
+          ],
+          "disclosures": [],
+          "score_exact": "7235498436/73024303"
+        },
+        "funds_dependencies": {
+          "score": 100.0,
+          "markets": [
+            {
+              "market_id": "MK01",
+              "score": 100,
+              "tvl_usd": 4635395.7
+            },
+            {
+              "market_id": "MK02",
+              "score": 100,
+              "tvl_usd": 1121501.98
+            },
+            {
+              "market_id": "MK03",
+              "score": 100,
+              "tvl_usd": 924300.92
+            },
+            {
+              "market_id": "MK04",
+              "score": 100,
+              "tvl_usd": 453902.04
+            },
+            {
+              "market_id": "MK05",
+              "score": 100,
+              "tvl_usd": 167329.66
+            }
+          ],
+          "checks": [
+            {
+              "check": "CK023",
+              "check_id": "L-F1.1",
+              "business_id": "BZ01",
+              "market_id": "ALL",
+              "reason": "孤立借贷对无固定到期负债；Top-5 实测空闲现金 + 未偿借款严格等于 totalAsset 账面权益（如 #58: 890,311 + 3,745,084 = 4,635,395）",
+              "result": "N/A",
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK024",
+              "check_id": "L-F1.2",
+              "business_id": "BZ01",
+              "market_id": "ALL",
+              "reason": "协议未对外承诺固定最低空闲现金比",
+              "result": "N/A",
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK025",
+              "check_id": "L-F2.1",
+              "business_id": "BZ01",
+              "market_id": "ALL",
+              "reason": "FraxlendPair 直接托管出借资产与抵押品，无外部策略生息再质押路径",
+              "result": "N/A",
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK026",
+              "check_id": "L-D1.1",
+              "business_id": "BZ01",
+              "market_id": "ALL",
+              "reason": "DualOracle / Chainlink 主喂价均在心跳间隔内正常返回估值",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK027",
+              "check_id": "L-D2.1",
+              "business_id": "BZ01",
+              "market_id": "ALL",
+              "reason": "V3 DualOracle 强制比较 lowExchangeRate/highExchangeRate 并内置 maximumOracleDelay=86700s 及偏差告警，不接受静默归零",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK028",
+              "check_id": "OR-1",
+              "business_id": "BZ01",
+              "market_id": "ALL",
+              "reason": "V3 DualOracle 组合 Chainlink/Redstone/Curve EMA/TWAP 双数据源并设上下偏差界（V1 使用 Chainlink ETH/BTC 喂价）",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK029",
+              "check_id": "OR-3",
+              "business_id": "BZ01",
+              "market_id": "ALL",
+              "reason": "DualOracle 对 low/high 双价设定 maxOracleDeviation 保护及陈旧拒绝",
+              "result": "disclosure",
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK030",
+              "check_id": "OR-4",
+              "business_id": "BZ01",
+              "market_id": "ALL",
+              "reason": "Chainlink<=0 或超时直接回退或触发坏数据标志",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK031",
+              "check_id": "OR-2",
+              "business_id": "BZ01",
+              "market_id": "MK01",
+              "reason": "sfrxETH / frxUSD（Pair #58）：ETH/USD Chainlink 0x5f4ec3df (age 984s / hb 3600s)，处于 2 × heartbeat 安全阈内",
+              "formula": "oracle_age",
+              "calc": {
+                "limit_s": "7200"
+              },
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK032",
+              "check_id": "OR-2",
+              "business_id": "BZ01",
+              "market_id": "MK02",
+              "reason": "WBTC / FRAX（Pair #1 V1）：BTC/USD Chainlink 0xf4030086 (age 1440s / hb 3600s)，处于 2 × heartbeat 安全阈内",
+              "formula": "oracle_age",
+              "calc": {
+                "limit_s": "7200"
+              },
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK033",
+              "check_id": "OR-2",
+              "business_id": "BZ01",
+              "market_id": "MK03",
+              "reason": "sfrxETH / FRAX（Pair #16）：ETH/USD Chainlink 0x5f4ec3df (age 984s / hb 3600s)，处于 2 × heartbeat 安全阈内",
+              "formula": "oracle_age",
+              "calc": {
+                "limit_s": "7200"
+              },
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK034",
+              "check_id": "OR-2",
+              "business_id": "BZ01",
+              "market_id": "MK04",
+              "reason": "wFRAX / frxUSD（Pair #68）：FXS/USD Chainlink 0x6ebc52c8 (age 53460s / hb 86400s)，处于 2 × heartbeat 安全阈内",
+              "formula": "oracle_age",
+              "calc": {
+                "limit_s": "172800"
+              },
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK035",
+              "check_id": "OR-2",
+              "business_id": "BZ01",
+              "market_id": "MK05",
+              "reason": "sUSDe / frxUSD（Pair #59）：sUSDe/USD Chainlink 0xff3bc18ccbd5999ce63e788a1c250a88626ad099 (age 37668s / hb 86400s)，处于 2 × heartbeat 安全阈内",
+              "formula": "oracle_age",
+              "calc": {
+                "limit_s": "172800"
+              },
+              "result": 100,
+              "dimension": "funds_dependencies"
+            }
+          ],
+          "disclosures": [
+            {
+              "check": "CK029",
+              "check_id": "OR-3",
+              "business_id": "BZ01",
+              "market_id": "ALL",
+              "reason": "DualOracle 对 low/high 双价设定 maxOracleDeviation 保护及陈旧拒绝",
+              "result": "disclosure",
+              "dimension": "funds_dependencies"
+            }
+          ],
+          "score_exact": "100"
+        }
+      },
+      "incomplete": [],
+      "zero_markets": [],
+      "notes": [
+        "选定的 5 个市场 TVL 合计 7302430.30 美元，占业务 TVL 的 100.0%；配置和资金两个大项只代表这部分资金"
+      ],
+      "fatal": [],
+      "raw_score": 91.72502908791886,
+      "score": 91.72502908791886,
+      "status": "已评分",
+      "score_exact": "33490781584/365121515",
+      "tvl_usd": 7302430.3,
+      "weight": 1.0,
+      "weight_exact": "1",
+      "market_coverage": {
+        "selected_tvl_usd": 7302430.3,
+        "business_tvl_usd": 7302430.3,
+        "ratio": 1.0,
+        "same_source": true
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "chain_id": "evm:1",
+      "block_or_checkpoint": "26542742",
+      "block_hash_or_digest": "0x44d3a182429ffb1ed3289a9ae887ff65a0954465def7ceda494feb3f606b25b4",
+      "time_utc": "2026-12-02T13:29:59Z",
+      "evidence": "file:证据/raw/snapshot.json"
+    }
+  ],
+  "validity": "分数只代表快照时点的状态。权限持有人或门限变更、合约升级、核心参数改动后，结果过期，需要重评。",
+  "budget": 45
+}

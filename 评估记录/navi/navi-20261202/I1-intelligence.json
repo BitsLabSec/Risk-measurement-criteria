@@ -1,0 +1,122 @@
+{
+  "items": [
+    {
+      "item_id": "I1",
+      "status": "conform",
+      "reason": "Official homepage resolved and cross-linked with docs.",
+      "evidence": [
+        "https://naviprotocol.io/"
+      ]
+    },
+    {
+      "item_id": "I2",
+      "status": "conform",
+      "reason": "@navi_protocol confirmed via docs and GitHub.",
+      "evidence": [
+        "https://x.com/navi_protocol"
+      ]
+    },
+    {
+      "item_id": "I3",
+      "status": "conform",
+      "reason": "Telegram and Discord confirmed via docs and GitHub.",
+      "evidence": [
+        "https://naviprotocol.gitbook.io/navi-protocol-docs"
+      ]
+    },
+    {
+      "item_id": "S1",
+      "status": "conform",
+      "reason": "11 code audits + 1 formal verification report published.",
+      "evidence": [
+        "https://github.com/naviprotocol/navi-smart-contracts/tree/main/audits"
+      ]
+    },
+    {
+      "item_id": "S2",
+      "status": "conform",
+      "reason": "HackenProof smart-contract and web programs active.",
+      "evidence": [
+        "https://hackenproof.com/programs/navi-protocol"
+      ]
+    },
+    {
+      "item_id": "S3",
+      "status": "conform",
+      "reason": "Public lookup completed; Apr 2026 Volo vault precautionary pause recorded.",
+      "evidence": [
+        "https://defillama.com/protocol/navi-protocol"
+      ]
+    },
+    {
+      "item_id": "S4",
+      "status": "conform",
+      "reason": "Co-founder Elliscope Fang publicly confirmed.",
+      "evidence": [
+        "https://www.sui.io/blog/sui-basecamp-2025-lands-in-dubai"
+      ]
+    },
+    {
+      "item_id": "S5",
+      "status": "conform",
+      "reason": "OKX Ventures co-lead publicly confirmed.",
+      "evidence": [
+        "https://www.globenewswire.com/news-release/2024/02/01/2821670/0/en/OKX-Ventures-Co-Leads-Investment-in-NAVI-Sui-s-First-Native-One-Stop-Liquidity-Protocol.html"
+      ]
+    },
+    {
+      "item_id": "M1",
+      "status": "conform",
+      "reason": "DefiLlama $91,809,475 at 2026-11-18T06:07:59Z.",
+      "evidence": [
+        "https://defillama.com/protocol/navi-lending"
+      ]
+    },
+    {
+      "item_id": "M2",
+      "status": "conform",
+      "reason": "CoinGecko $0.00798026 / MC $6,514,780.",
+      "evidence": [
+        "https://www.coingecko.com/en/coins/navi"
+      ]
+    },
+    {
+      "item_id": "M3",
+      "status": "conform",
+      "reason": "Cetus NAVX/SUI $154,110.48 liquidity.",
+      "evidence": [
+        "https://dexscreener.com/sui/0x0254747f5ca059a1972cd7f6016485d51392a3fde608107b93bbaebea550f703"
+      ]
+    },
+    {
+      "item_id": "G1",
+      "status": "nonconform",
+      "reason": "NAVI documents NAVX voting utility, but no verifiable proposal space was located on Snapshot or Tally.",
+      "evidence": [
+        "https://naviprotocol.gitbook.io/navi-protocol-docs/dao-and-token/navx-tokenomics"
+      ]
+    },
+    {
+      "item_id": "A1",
+      "status": "conform",
+      "reason": "naviprotocol.io + app/open-api/sdk subdomains corroborated via CT.",
+      "evidence": [
+        "https://naviprotocol.gitbook.io/navi-protocol-developer-docs/navi-uptime-status-page"
+      ]
+    },
+    {
+      "item_id": "A2",
+      "status": "conform",
+      "reason": "naviprotocol GitHub organization confirmed.",
+      "evidence": [
+        "https://github.com/naviprotocol"
+      ]
+    }
+  ],
+  "operator_flags": [
+    {
+      "code": "ATTACK_HISTORY",
+      "detail": "Related Apr 2026 Volo vault incident disclosed; precautionary lending pause resumed."
+    }
+  ]
+}

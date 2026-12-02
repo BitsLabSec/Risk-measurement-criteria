@@ -1,0 +1,81 @@
+{
+  "tvl_available": "yes",
+  "tvl_source": "onchain_balances",
+  "market_tvl_source": "onchain_balances",
+  "price_source": "FRAX / frxUSD 美元稳定币 1.00 记账单位（主网快照对账）",
+  "tvl_time_utc": "2026-12-02T13:29:59Z",
+  "businesses": [
+    {
+      "business_id": "BZ01",
+      "tvl_usd": 7302430.3,
+      "basis": "Ethereum 主网 Top-5 Fraxlend Pair totalAsset 美元计价之和",
+      "reading_ids": [
+        "RD009",
+        "RD015",
+        "RD021",
+        "RD027",
+        "RD033"
+      ],
+      "evidence": [
+        "file:证据/raw/registry-pairs-summary.json"
+      ]
+    }
+  ],
+  "markets": [
+    {
+      "market_id": "MK01",
+      "tvl_usd": 4635395.7,
+      "basis": "sfrxETH / frxUSD（Pair #58） totalAsset ÷ 10^18 × frxUSD ($1.00 锚定估值)",
+      "reading_ids": [
+        "RD009"
+      ],
+      "evidence": [
+        "file:证据/raw/registry-pairs-summary.json"
+      ]
+    },
+    {
+      "market_id": "MK02",
+      "tvl_usd": 1121501.98,
+      "basis": "WBTC / FRAX（Pair #1 V1） totalAsset ÷ 10^18 × FRAX ($1.00 锚定估值)",
+      "reading_ids": [
+        "RD015"
+      ],
+      "evidence": [
+        "file:证据/raw/registry-pairs-summary.json"
+      ]
+    },
+    {
+      "market_id": "MK03",
+      "tvl_usd": 924300.92,
+      "basis": "sfrxETH / FRAX（Pair #16） totalAsset ÷ 10^18 × FRAX ($1.00 锚定估值)",
+      "reading_ids": [
+        "RD021"
+      ],
+      "evidence": [
+        "file:证据/raw/registry-pairs-summary.json"
+      ]
+    },
+    {
+      "market_id": "MK04",
+      "tvl_usd": 453902.04,
+      "basis": "wFRAX / frxUSD（Pair #68） totalAsset ÷ 10^18 × frxUSD ($1.00 锚定估值)",
+      "reading_ids": [
+        "RD027"
+      ],
+      "evidence": [
+        "file:证据/raw/registry-pairs-summary.json"
+      ]
+    },
+    {
+      "market_id": "MK05",
+      "tvl_usd": 167329.66,
+      "basis": "sUSDe / frxUSD（Pair #59） totalAsset ÷ 10^18 × frxUSD ($1.00 锚定估值)",
+      "reading_ids": [
+        "RD033"
+      ],
+      "evidence": [
+        "file:证据/raw/registry-pairs-summary.json"
+      ]
+    }
+  ]
+}

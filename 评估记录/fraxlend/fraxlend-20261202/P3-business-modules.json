@@ -1,0 +1,146 @@
+{
+  "businesses": [
+    {
+      "id": "BZ01",
+      "name": "独立借贷对（Ethereum 主市场）",
+      "specialty": "lending",
+      "user_entries": [
+        "FraxlendPairCore::deposit",
+        "FraxlendPairCore::redeem",
+        "FraxlendPairCore::borrowAsset",
+        "FraxlendPairCore::repayAsset",
+        "FraxlendPairCore::liquidate"
+      ],
+      "assets_or_state": [
+        "各孤立 FraxlendPair 托管之 FRAX/frxUSD 借贷资产及 ERC20 抵押品",
+        "totalAsset / totalBorrow VaultAccount 份额账本与清算开关",
+        "VariableInterestRate 利率模型合约与 DualOracle/Chainlink 价格源"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "M01",
+      "name": "FraxlendPair",
+      "source_id": "S01",
+      "file": "FraxlendPair.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "FraxlendPair 对外只读视图、管理员配置与 ERC4626/借贷入口转发",
+      "calls_module_ids": [
+        "M02",
+        "M03",
+        "M05",
+        "M06",
+        "M07"
+      ]
+    },
+    {
+      "id": "M02",
+      "name": "FraxlendPairCore",
+      "source_id": "S01",
+      "file": "FraxlendPairCore.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "核心存取、借还、复利计息、健康因子校验与清算账本引擎",
+      "calls_module_ids": [
+        "M03",
+        "M05",
+        "M07",
+        "M08",
+        "M09"
+      ]
+    },
+    {
+      "id": "M03",
+      "name": "FraxlendPairAccessControl",
+      "source_id": "S01",
+      "file": "FraxlendPairAccessControl.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "借款/存款限额、还款/提款/清算/计息暂停开关及 CircuitBreaker 控制",
+      "calls_module_ids": [
+        "M04",
+        "M06"
+      ]
+    },
+    {
+      "id": "M04",
+      "name": "FraxlendPairAccessControlErrors",
+      "source_id": "S01",
+      "file": "FraxlendPairAccessControlErrors.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "访问控制自定义错误码定义",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M05",
+      "name": "FraxlendPairConstants",
+      "source_id": "S01",
+      "file": "FraxlendPairConstants.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "LTV / 清算费率 / 利用率与时间精度常量",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M06",
+      "name": "Timelock2Step",
+      "source_id": "S01",
+      "file": "Timelock2Step.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "两步式 Timelock 地址转移约束合约",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M07",
+      "name": "VariableInterestRate",
+      "source_id": "S01",
+      "file": "VariableInterestRate.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "动态半衰期与双段拐点利率模型合约",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M08",
+      "name": "VaultAccount",
+      "source_id": "S01",
+      "file": "libraries/VaultAccount.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "份额与资产总额双精度折算库（toShares/toAssets）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M09",
+      "name": "SafeERC20",
+      "source_id": "S01",
+      "file": "libraries/SafeERC20.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "ERC20 安全转账封装库",
+      "calls_module_ids": []
+    }
+  ]
+}

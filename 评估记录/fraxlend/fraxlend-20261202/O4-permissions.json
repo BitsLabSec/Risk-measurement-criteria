@@ -1,0 +1,309 @@
+{
+  "role_holders": [
+    {
+      "role_id": "R01",
+      "chain_id": "evm:1",
+      "credential": "FraxlendPair.timelockAddress()",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR02",
+        "PR01"
+      ],
+      "reading_ids": [
+        "RD001",
+        "RD002",
+        "RD003"
+      ],
+      "evidence": [
+        "file:证据/raw/fraxlend-top5-and-gov.json"
+      ]
+    },
+    {
+      "role_id": "R02",
+      "chain_id": "evm:1",
+      "credential": "FraxlendPair.circuitBreakerAddress()",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR03"
+      ],
+      "reading_ids": [
+        "RD005",
+        "RD006"
+      ],
+      "evidence": [
+        "file:证据/raw/fraxlend-top5-and-gov.json"
+      ]
+    }
+  ],
+  "principals": [
+    {
+      "id": "PR01",
+      "chain_id": "evm:1",
+      "address": "0x8412ebf45bac1b340bbe8f318b928c466c4e39ca",
+      "kind": "timelock",
+      "threshold": 1,
+      "members": [
+        {
+          "principal_id": "PR02",
+          "weight": 1
+        }
+      ],
+      "reading_ids": [
+        "RD001",
+        "RD002"
+      ],
+      "delay_seconds": 172800
+    },
+    {
+      "id": "PR02",
+      "chain_id": "evm:1",
+      "address": "0xb1748c79709f4ba2dd82834b8c82d4a505003f27",
+      "kind": "multisig",
+      "threshold": 3,
+      "members": [
+        {
+          "principal_id": "PR12",
+          "weight": 1
+        },
+        {
+          "principal_id": "PR15",
+          "weight": 1
+        },
+        {
+          "principal_id": "PR10",
+          "weight": 1
+        },
+        {
+          "principal_id": "PR14",
+          "weight": 1
+        },
+        {
+          "principal_id": "PR13",
+          "weight": 1
+        }
+      ],
+      "reading_ids": [
+        "RD003",
+        "RD004"
+      ],
+      "delay_seconds": 0
+    },
+    {
+      "id": "PR03",
+      "chain_id": "evm:1",
+      "address": "0xfd3065c629ee890fd74f43b802c2fea4b7279b8c",
+      "kind": "multisig",
+      "threshold": 1,
+      "members": [
+        {
+          "principal_id": "PR12",
+          "weight": 1
+        },
+        {
+          "principal_id": "PR13",
+          "weight": 1
+        },
+        {
+          "principal_id": "PR15",
+          "weight": 1
+        },
+        {
+          "principal_id": "PR10",
+          "weight": 1
+        },
+        {
+          "principal_id": "PR11",
+          "weight": 1
+        }
+      ],
+      "reading_ids": [
+        "RD005",
+        "RD006"
+      ],
+      "delay_seconds": 0
+    },
+    {
+      "id": "PR10",
+      "chain_id": "evm:1",
+      "address": "0x17e06ce6914e3969f7bd37d8b2a563890ca1c96e",
+      "kind": "eoa",
+      "threshold": 0,
+      "members": [],
+      "reading_ids": [
+        "RD004",
+        "RD006"
+      ],
+      "delay_seconds": 0
+    },
+    {
+      "id": "PR11",
+      "chain_id": "evm:1",
+      "address": "0x381e2495e683868f693aa5b1414f712f21d34b40",
+      "kind": "eoa",
+      "threshold": 0,
+      "members": [],
+      "reading_ids": [
+        "RD004",
+        "RD006"
+      ],
+      "delay_seconds": 0
+    },
+    {
+      "id": "PR12",
+      "chain_id": "evm:1",
+      "address": "0x6933bcc3e96f1c4d2cb73cb391d854b18ab7a4f2",
+      "kind": "eoa",
+      "threshold": 0,
+      "members": [],
+      "reading_ids": [
+        "RD004",
+        "RD006"
+      ],
+      "delay_seconds": 0
+    },
+    {
+      "id": "PR13",
+      "chain_id": "evm:1",
+      "address": "0x6e74053a3798e0fc9a9775f7995316b27f21c4d2",
+      "kind": "eoa",
+      "threshold": 0,
+      "members": [],
+      "reading_ids": [
+        "RD004",
+        "RD006"
+      ],
+      "delay_seconds": 0
+    },
+    {
+      "id": "PR14",
+      "chain_id": "evm:1",
+      "address": "0xc8de9f45601da8c76158b8caf3e56e8a037f2228",
+      "kind": "eoa",
+      "threshold": 0,
+      "members": [],
+      "reading_ids": [
+        "RD004",
+        "RD006"
+      ],
+      "delay_seconds": 0
+    },
+    {
+      "id": "PR15",
+      "chain_id": "evm:1",
+      "address": "0xcbc616d595d38483e6adc45c7e426f44bf230928",
+      "kind": "eoa",
+      "threshold": 0,
+      "members": [],
+      "reading_ids": [
+        "RD004",
+        "RD006"
+      ],
+      "delay_seconds": 0
+    }
+  ],
+  "paths": [
+    {
+      "id": "PA01",
+      "business_ids": [
+        "BZ01"
+      ],
+      "consequence": "H2",
+      "control_ids": [
+        "K01"
+      ],
+      "description": "Pair #58/#68/#59 timelockAddress 为 3/5 Safe (0xb174...) → 直接修改 maxLTV / 清算费率 / 预言机",
+      "approver_ids": [
+        "PR02"
+      ],
+      "initiator_ids": [],
+      "delay_seconds": 0,
+      "delay_public": "na",
+      "delay_bypass": "na",
+      "exit_closable_in_delay": "na",
+      "h1_rate_limited": "na",
+      "h1_covers_all_assets": "na",
+      "h3_auto_expire": "na",
+      "reading_ids": [
+        "RD003",
+        "RD004"
+      ],
+      "evidence": [
+        "file:证据/raw/fraxlend-top5-and-gov.json"
+      ]
+    },
+    {
+      "id": "PA02",
+      "business_ids": [
+        "BZ01"
+      ],
+      "consequence": "H2",
+      "control_ids": [
+        "K01"
+      ],
+      "description": "Pair #1/#16 timelockAddress 为 48h Frax Timelock (0x8412...)，admin 为 3/5 Safe → 延迟后改参数",
+      "approver_ids": [
+        "PR01"
+      ],
+      "initiator_ids": [],
+      "delay_seconds": 172800,
+      "delay_public": "yes",
+      "delay_bypass": "no",
+      "exit_closable_in_delay": "no",
+      "h1_rate_limited": "na",
+      "h1_covers_all_assets": "na",
+      "h3_auto_expire": "na",
+      "reading_ids": [
+        "RD001",
+        "RD002"
+      ],
+      "evidence": [
+        "file:证据/raw/fraxlend-top5-and-gov.json",
+        "file:证据/raw/fraxlend-extra-verified.json"
+      ]
+    },
+    {
+      "id": "PA03",
+      "business_ids": [
+        "BZ01"
+      ],
+      "consequence": "H3",
+      "control_ids": [
+        "K02"
+      ],
+      "description": "CircuitBreaker 1/5 Safe 可发起紧急暂停；Timelock 3/5 Safe 可调用 setCircuitBreaker 替换并解除暂停",
+      "approver_ids": [
+        "PR02"
+      ],
+      "initiator_ids": [
+        "PR03"
+      ],
+      "delay_seconds": 0,
+      "delay_public": "na",
+      "delay_bypass": "na",
+      "exit_closable_in_delay": "na",
+      "h1_rate_limited": "na",
+      "h1_covers_all_assets": "na",
+      "h3_auto_expire": "no",
+      "reading_ids": [
+        "RD003",
+        "RD005"
+      ],
+      "evidence": [
+        "FraxlendPairAccessControl.sol:76-218",
+        "file:证据/raw/fraxlend-top5-and-gov.json"
+      ]
+    }
+  ],
+  "absent": [
+    {
+      "business_id": "BZ01",
+      "consequence": "H1",
+      "verified": "yes",
+      "reason": "FraxlendPair 为非代理不可变部署合约，无升级入口且不存在管理员划转用户本金或抵押品函数",
+      "evidence": [
+        "FraxlendPair.sol:314-490",
+        "file:证据/raw/fraxlend-top5-and-gov.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "reports": [
+    {
+      "id": "AR01",
+      "firm": "CertiK",
+      "type": "audit",
+      "date": "2026-10-16",
+      "url": "https://raw.githubusercontent.com/CetusProtocol/Audit/e6cde26e7505281af6c7a3167fc4b18c54b85f6c/01-clmm/reports/Oct%202026-CLMM%20Audit%20by%20Certik.pdf",
+      "audited_source": {
+        "kind": "git",
+        "repo_path": "工作流/.src-cache/cetus-contracts@4e6147ed5584",
+        "commit": "ffd7345d8bb3d11023e8c119a9d056400626b284",
+        "dir_path": "无"
+      },
+      "scope_evidence": "报告 Codebase / Audit Scope 表及 01-clmm/README.md 记录：commit ffd7345d8bb3d11023e8c119a9d056400626b284，涵盖 clmm 全部 13 个 Move 源文件",
+      "scope": [
+        {
+          "audited_path": "packages/cetus_clmm/sources/acl.move",
+          "production_source_id": "S01",
+          "production_path": "sources/acl.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "packages/cetus_clmm/sources/config.move",
+          "production_source_id": "S01",
+          "production_path": "sources/config.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "packages/cetus_clmm/sources/factory.move",
+          "production_source_id": "S01",
+          "production_path": "sources/factory.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "packages/cetus_clmm/sources/math/clmm_math.move",
+          "production_source_id": "S01",
+          "production_path": "sources/math/clmm_math.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "packages/cetus_clmm/sources/math/tick_math.move",
+          "production_source_id": "S01",
+          "production_path": "sources/math/tick_math.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "packages/cetus_clmm/sources/partner.move",
+          "production_source_id": "S01",
+          "production_path": "sources/partner.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "packages/cetus_clmm/sources/pool.move",
+          "production_source_id": "S01",
+          "production_path": "sources/pool.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "packages/cetus_clmm/sources/pool_creator.move",
+          "production_source_id": "S01",
+          "production_path": "sources/pool_creator.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "packages/cetus_clmm/sources/position.move",
+          "production_source_id": "S01",
+          "production_path": "sources/position.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "packages/cetus_clmm/sources/position_snapshot.move",
+          "production_source_id": "S01",
+          "production_path": "sources/position_snapshot.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "packages/cetus_clmm/sources/rewarder.move",
+          "production_source_id": "S01",
+          "production_path": "sources/rewarder.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "packages/cetus_clmm/sources/tick.move",
+          "production_source_id": "S01",
+          "production_path": "sources/tick.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "packages/cetus_clmm/sources/utils.move",
+          "production_source_id": "S01",
+          "production_path": "sources/utils.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        }
+      ]
+    },
+    {
+      "id": "AR02",
+      "firm": "MoveBit",
+      "type": "incremental_audit",
+      "date": "2026-09-14",
+      "url": "https://raw.githubusercontent.com/CetusProtocol/Audit/e6cde26e7505281af6c7a3167fc4b18c54b85f6c/01-clmm/reports/Sep%202026-CLMM%20Audit%20by%20MoveBit.pdf",
+      "audited_source": {
+        "kind": "git",
+        "repo_path": "工作流/.src-cache/cetus-contracts@4e6147ed5584",
+        "commit": "f7f62b49b74cf4da948c325f210638d73cdefac7",
+        "dir_path": "无"
+      },
+      "scope_evidence": "01-clmm/README.md #a09 与报告 Scope 表：PR#61 v15 增量审计 packages/cetus_clmm/sources/config.move",
+      "scope": [
+        {
+          "audited_path": "packages/cetus_clmm/sources/config.move",
+          "production_source_id": "S01",
+          "production_path": "sources/config.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        }
+      ]
+    },
+    {
+      "id": "AR03",
+      "firm": "Asymptotic",
+      "type": "audit",
+      "date": "2025-09-15",
+      "url": "https://raw.githubusercontent.com/CetusProtocol/Audit/e6cde26e7505281af6c7a3167fc4b18c54b85f6c/01-clmm/reports/Sep%202025-CLMM%20Audit%20by%20Asymptotic.pdf",
+      "audited_source": {
+        "kind": "git",
+        "repo_path": "工作流/.src-cache/cetus-contracts@4e6147ed5584",
+        "commit": "a477627b92c0f0fc681d774a962e745e800607e8",
+        "dir_path": "无"
+      },
+      "scope_evidence": "01-clmm/README.md #a08：Final commit a477627b92c0f0fc681d774a962e745e800607e8 覆盖 cetus_clmm 全部源码文件",
+      "scope": [
+        {
+          "audited_path": "packages/cetus_clmm/sources/acl.move",
+          "production_source_id": "S01",
+          "production_path": "sources/acl.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "packages/cetus_clmm/sources/config.move",
+          "production_source_id": "S01",
+          "production_path": "sources/config.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "packages/cetus_clmm/sources/factory.move",
+          "production_source_id": "S01",
+          "production_path": "sources/factory.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "packages/cetus_clmm/sources/math/clmm_math.move",
+          "production_source_id": "S01",
+          "production_path": "sources/math/clmm_math.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "packages/cetus_clmm/sources/math/tick_math.move",
+          "production_source_id": "S01",
+          "production_path": "sources/math/tick_math.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "packages/cetus_clmm/sources/partner.move",
+          "production_source_id": "S01",
+          "production_path": "sources/partner.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "packages/cetus_clmm/sources/pool.move",
+          "production_source_id": "S01",
+          "production_path": "sources/pool.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "packages/cetus_clmm/sources/pool_creator.move",
+          "production_source_id": "S01",
+          "production_path": "sources/pool_creator.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "packages/cetus_clmm/sources/position.move",
+          "production_source_id": "S01",
+          "production_path": "sources/position.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "packages/cetus_clmm/sources/position_snapshot.move",
+          "production_source_id": "S01",
+          "production_path": "sources/position_snapshot.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "packages/cetus_clmm/sources/rewarder.move",
+          "production_source_id": "S01",
+          "production_path": "sources/rewarder.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "packages/cetus_clmm/sources/tick.move",
+          "production_source_id": "S01",
+          "production_path": "sources/tick.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "packages/cetus_clmm/sources/utils.move",
+          "production_source_id": "S01",
+          "production_path": "sources/utils.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        }
+      ]
+    },
+    {
+      "id": "AR04",
+      "firm": "Asymptotic",
+      "type": "formal_verification",
+      "date": "2026-06-06",
+      "url": "https://cetus.asymptotic.tech/clmm/upgrade-fv-v13-v14.html",
+      "audited_source": {
+        "kind": "git",
+        "repo_path": "工作流/.src-cache/cetus-contracts@4e6147ed5584",
+        "commit": "e2af5950cd1819cb58772b0739ba7ece3c1619f9",
+        "dir_path": "无"
+      },
+      "scope_evidence": "01-clmm/README.md #asym-clmm-fv-update-2026：针对 v13->v14 升级规范及核心入口溢出/中止边界的形式化验证",
+      "scope": [
+        {
+          "audited_path": "packages/cetus_clmm/sources/pool.move",
+          "production_source_id": "S01",
+          "production_path": "sources/pool.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "packages/cetus_clmm/sources/pool_creator.move",
+          "production_source_id": "S01",
+          "production_path": "sources/pool_creator.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "packages/cetus_clmm/sources/rewarder.move",
+          "production_source_id": "S01",
+          "production_path": "sources/rewarder.move",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        }
+      ]
+    }
+  ],
+  "search_log": [
+    {
+      "target": "Cetus CLMM 原生做市（packages/cetus_clmm）",
+      "channels": [
+        "https://github.com/CetusProtocol/Audit",
+        "https://raw.githubusercontent.com/CetusProtocol/Audit/main/01-clmm/README.md"
+      ],
+      "date": "2026-12-02",
+      "found_report_ids": [
+        "AR01",
+        "AR02",
+        "AR03",
+        "AR04"
+      ]
+    }
+  ]
+}

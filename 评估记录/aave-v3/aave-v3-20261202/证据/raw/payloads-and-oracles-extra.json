@@ -1,0 +1,147 @@
+{
+  "block": 26542583,
+  "block_ts": 1796216279,
+  "abis": {
+    "payloads_controller": {
+      "address": "0xdabad81af85554e9ae636395611c58f7ec1aaec5",
+      "fns": [
+        "admin()",
+        "changeAdmin(address)",
+        "implementation()",
+        "upgradeTo(address)",
+        "upgradeToAndCall(address,bytes)"
+      ]
+    },
+    "WETH": {
+      "address": "0x5424384b256154046e9667ddfaaa5e550145215e",
+      "fns": [
+        "acceptOwnership()",
+        "accessController()",
+        "aggregator()",
+        "confirmAggregator(address)",
+        "decimals()",
+        "description()",
+        "getAnswer(uint256)",
+        "getRoundData(uint80)",
+        "getTimestamp(uint256)",
+        "latestAnswer()",
+        "latestRound()",
+        "latestRoundData()",
+        "latestTimestamp()",
+        "owner()",
+        "phaseAggregators(uint16)",
+        "phaseId()",
+        "proposeAggregator(address)",
+        "proposedAggregator()",
+        "proposedGetRoundData(uint80)",
+        "proposedLatestRoundData()",
+        "setController(address)",
+        "transferOwnership(address)",
+        "version()"
+      ]
+    },
+    "wstETH": {
+      "address": "0xe1d97bf61901b075e9626c8a2340a7de385861ef",
+      "fns": [
+        "ACL_MANAGER()",
+        "BASE_TO_USD_AGGREGATOR()",
+        "DECIMALS()",
+        "MINIMAL_RATIO_INCREASE_LIFETIME()",
+        "MINIMUM_SNAPSHOT_DELAY()",
+        "PERCENTAGE_FACTOR()",
+        "RATIO_DECIMALS()",
+        "RATIO_PROVIDER()",
+        "SECONDS_PER_YEAR()",
+        "decimals()",
+        "description()",
+        "getMaxRatioGrowthPerSecond()",
+        "getMaxYearlyGrowthRatePercent()",
+        "getRatio()",
+        "getSnapshotRatio()",
+        "getSnapshotTimestamp()",
+        "isCapped()",
+        "latestAnswer()",
+        "setCapParameters(tuple)"
+      ]
+    },
+    "WBTC": {
+      "address": "0xdaa4b74c6bac4e25188e64ebc68db5050b690cac",
+      "fns": [
+        "ASSET_TO_PEG()",
+        "DECIMALS()",
+        "DENOMINATOR()",
+        "MAX_DECIMALS()",
+        "PEG_TO_BASE()",
+        "decimals()",
+        "description()",
+        "latestAnswer()"
+      ]
+    },
+    "USDC": {
+      "address": "0x3f73f03aa83b2a48ed27e964ed0fdb590332095b",
+      "fns": [
+        "ACL_MANAGER()",
+        "ASSET_TO_USD_AGGREGATOR()",
+        "decimals()",
+        "description()",
+        "getPriceCap()",
+        "isCapped()",
+        "latestAnswer()",
+        "setPriceCap(int256)"
+      ]
+    },
+    "USDT": {
+      "address": "0x260326c220e469358846b187ee53328303efe19c",
+      "fns": [
+        "ACL_MANAGER()",
+        "ASSET_TO_USD_AGGREGATOR()",
+        "decimals()",
+        "description()",
+        "getPriceCap()",
+        "isCapped()",
+        "latestAnswer()",
+        "setPriceCap(int256)"
+      ]
+    }
+  },
+  "called": {
+    "WETH": {
+      "latestRoundData()": "0x00000000000000000000000000000000000000000000000200000000000069120000000000000000000000000000000000000000000000000000002734873240000000000000000000000000000000000000000000000000000000006b10144b000000000000000000000000000000000000000000000000000000006b1014570000000000000000000000000000000000000000000000020000000000006912"
+    },
+    "wstETH": {
+      "BASE_TO_USD_AGGREGATOR()": "0x0000000000000000000000005424384b256154046e9667ddfaaa5e550145215e"
+    },
+    "WBTC": {
+      "ASSET_TO_PEG()": "0x000000000000000000000000fdfd9c85ad200c506cf9e21f1fd8dd01932fbb23"
+    },
+    "USDC": {
+      "ASSET_TO_USD_AGGREGATOR()": "0x000000000000000000000000ea674bbc33ae708bc9eb4ba348b04e4eb55b496b"
+    },
+    "USDT": {
+      "ASSET_TO_USD_AGGREGATOR()": "0x0000000000000000000000003e7d1eab13ad0104d2750b8863b489d65364e32d"
+    }
+  },
+  "feeds": {
+    "0x3e7d1eab13ad0104d2750b8863b489d65364e32d": {
+      "description": "USDT / USD",
+      "aggregator": "0x9c41663bb8d6800c8050e2fbf98e86ad01c973e3",
+      "updatedAt": 1796137235,
+      "age_s": 79044,
+      "answer": "99896755"
+    },
+    "0x5424384b256154046e9667ddfaaa5e550145215e": {
+      "description": "ETH / USD",
+      "aggregator": "0x7c7fdfca295a787ded12bb5c1a49a8d2cc20e3f8",
+      "updatedAt": 1796215895,
+      "age_s": 384,
+      "answer": "168385000000"
+    },
+    "0xea674bbc33ae708bc9eb4ba348b04e4eb55b496b": {
+      "description": "USDC / USD",
+      "aggregator": "0xcc31418a98f7afc4a9e2f8ea8fa6cbd4dbb4c9f7",
+      "updatedAt": 1796137199,
+      "age_s": 79080,
+      "answer": "99980027"
+    }
+  }
+}

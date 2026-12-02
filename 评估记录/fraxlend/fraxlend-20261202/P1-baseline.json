@@ -1,0 +1,97 @@
+{
+  "baseline_id": "B01",
+  "snapshots": [
+    {
+      "chain_id": "evm:1",
+      "block_or_checkpoint": "26542742",
+      "block_hash_or_digest": "0x44d3a182429ffb1ed3289a9ae887ff65a0954465def7ceda494feb3f606b25b4",
+      "time_utc": "2026-12-02T13:29:59Z",
+      "evidence": "file:证据/raw/snapshot.json"
+    }
+  ],
+  "deployments": [
+    {
+      "id": "I01",
+      "chain_id": "evm:1",
+      "entry": "0xab3cb84c310186b2fa4b4503624a5d90b5dcb22d",
+      "proxy_kind": "none",
+      "actual_code": "0xab3cb84c310186b2fa4b4503624a5d90b5dcb22d",
+      "version": "0xd2d3896069127a5ed9c0e064187e7778ec16a8ac5bbe24bbf9229a89b75ce8fc",
+      "how_found": "从 FraxlendPairRegistry (0xd6e9d27c...) getAllPairAddresses() 读取并在 Sourcify 验证不可变部署源码",
+      "evidence": [
+        "file:证据/raw/registry-pairs-summary.json",
+        "file:证据/raw/fraxlend-top5-and-gov.json"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "I02",
+      "chain_id": "evm:1",
+      "entry": "0x32467a5fc2d72d21e8dce990906547a2b012f382",
+      "proxy_kind": "none",
+      "actual_code": "0x32467a5fc2d72d21e8dce990906547a2b012f382",
+      "version": "0x9c47f177a717ebe95d7931942cf9df0e800c2b8654b7c75ecfb72008c0035e0f",
+      "how_found": "从 FraxlendPairRegistry (0xd6e9d27c...) getAllPairAddresses() 读取并在 Sourcify 验证不可变部署源码",
+      "evidence": [
+        "file:证据/raw/registry-pairs-summary.json",
+        "file:证据/raw/fraxlend-top5-and-gov.json"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "I03",
+      "chain_id": "evm:1",
+      "entry": "0x78bb3aec3d855431bd9289fd98da13f9ebb7ef15",
+      "proxy_kind": "none",
+      "actual_code": "0x78bb3aec3d855431bd9289fd98da13f9ebb7ef15",
+      "version": "0xe761076b1fdd88ac8db3cbe5a0a3b7a39c43d5e54a8138f12e44a6c85ece51c9",
+      "how_found": "从 FraxlendPairRegistry (0xd6e9d27c...) getAllPairAddresses() 读取并在 Sourcify 验证不可变部署源码",
+      "evidence": [
+        "file:证据/raw/registry-pairs-summary.json",
+        "file:证据/raw/fraxlend-top5-and-gov.json"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "I04",
+      "chain_id": "evm:1",
+      "entry": "0x470c677af6cce089ac38245332bfa03b22b4caed",
+      "proxy_kind": "none",
+      "actual_code": "0x470c677af6cce089ac38245332bfa03b22b4caed",
+      "version": "0xaf40921ecb671c8820e03bf81d3944f8598bd6bf7f59a09a036d9752101f963b",
+      "how_found": "从 FraxlendPairRegistry (0xd6e9d27c...) getAllPairAddresses() 读取并在 Sourcify 验证不可变部署源码",
+      "evidence": [
+        "file:证据/raw/registry-pairs-summary.json",
+        "file:证据/raw/fraxlend-top5-and-gov.json"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "I05",
+      "chain_id": "evm:1",
+      "entry": "0x28cdf6ce79702aaefbf217cf98cbd11f5639b9f1",
+      "proxy_kind": "none",
+      "actual_code": "0x28cdf6ce79702aaefbf217cf98cbd11f5639b9f1",
+      "version": "0x992035bf1751f12f98c9121d414f90ad469b8b25057614c2ee09c0d9f524b7ff",
+      "how_found": "从 FraxlendPairRegistry (0xd6e9d27c...) getAllPairAddresses() 读取并在 Sourcify 验证不可变部署源码",
+      "evidence": [
+        "file:证据/raw/registry-pairs-summary.json",
+        "file:证据/raw/fraxlend-top5-and-gov.json"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "I06",
+      "chain_id": "evm:1",
+      "entry": "0x987a96c6637cf7e7b369ba7c1110d5fb69fb2d17",
+      "proxy_kind": "none",
+      "actual_code": "0x987a96c6637cf7e7b369ba7c1110d5fb69fb2d17",
+      "version": "0xcc57ed53c8cbd8bc687bd5e5ab4d8ce1392bac7e204dc388109f83431f9ad642",
+      "how_found": "通过 Pair.rateContract() 读取并于 Sourcify 核验匹配",
+      "evidence": [
+        "file:证据/raw/fraxlend-top5-and-gov.json"
+      ],
+      "status": "confirmed"
+    }
+  ]
+}

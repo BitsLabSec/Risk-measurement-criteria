@@ -1,0 +1,43 @@
+{
+  "2026-03-26_MixBytes_Aave-v3.7.pdf": {
+    "pages": 14,
+    "commits": [
+      "75145ad021c123a14d9190c67bd30e6867e22cb7",
+      "922e2258c516aa72790c9fbfa1af41d0bfa4596f",
+      "dd1077b902ce9b990f671af3f4a4bcbf888eecd3"
+    ],
+    "head_snippet": "Aave v3.7 Security Audit Report MARCH 30, 2026 Table of Contents 2 2 2 4 7 9 10 11 11 11 11 11 11 13 1. Introduction 1.1 Disclaimer 1.2 Executive Summary 1.3 Project Overview 1.4 Security Assessment Methodology 1.5 Risk Classification 1.6 Summary of Findings 2. Findings Report 2.1 Critical 2.2 High 2.3 Medium 2.4 Low L-1 Unused Imports and using Directives Across Protocol Contracts 3. About MixBytes 1 1. Introduction 1.1 Disclaimer The audit makes no statements or warranties regarding the utility, safety, or security of the code, the suitability of the business model, investment advice, endors"
+  },
+  "2026-03-26_Sherlock_Aave-v3.7.pdf": {
+    "pages": 11,
+    "commits": [
+      "75145ad021c123a14d9190c67bd30e6867e22cb7"
+    ],
+    "head_snippet": "/burl@stx null def /BU.S /burl@stx null def def /BU.SS currentpoint /burl@lly exch def /burl@llx exch def burl@stx null ne burl@endx burl@llx ne BU.FL BU.S if if burl@stx null eq burl@llx dup /burl@stx exch def /burl@endx exch def burl@lly dup /burl@boty exch def /burl@topy exch def if burl@lly burl@boty gt /burl@boty burl@lly def if def /BU.SE currentpoint /burl@ury exch def dup /burl@urx exch def /burl@endx exch def burl@ury burl@topy lt /burl@topy burl@ury def if def /BU.E BU.FL def /BU.FL burl@stx null ne BU.DF if def /BU.DF BU.BB [ /H /I /Border [burl@border] /Color [burl@bordercolor] /Ac"
+  },
+  "2026-03-27_Pashov_Aave-v3.7.pdf": {
+    "pages": 10,
+    "commits": [
+      "1e3d70c4151a94166ebc59e2eaa4aff6e6ba6978",
+      "75145ad021c123a14d9190c67bd30e6867e22cb7"
+    ],
+    "head_snippet": "Pashov Audit Group Aave v3.7 Security Review March 8th 2026 - March 11th 2026 3 3 3 4 4 5 6 6 9 Contents 1. About Pashov Audit Group ....................................................................................................................... 2. Disclaimer ................................................................................................................................................ 3. Risk Classification .................................................................................................................................... 4. About Aave v3.7 ............."
+  },
+  "2026-03-29_Certora_Aave-v3.7.pdf": {
+    "pages": 12,
+    "commits": [],
+    "head_snippet": " Security Assessment Report AAVE V3.7 March 2026 Code developed by: Table of Contents Project Summary ................................................................................................................................................. 3 Project Scope .................................................................................................................................................. 3 Project Overview ............................................................................................................................................. 3 Protocol Overview ........"
+  },
+  "2026-03-30_Savant_Aave-v3.7.pdf": {
+    "pages": 8,
+    "commits": [
+      "75145ad021c123a14d9190c67bd30e6867e22cb7"
+    ],
+    "head_snippet": "AI-Generated Smart Contract Security Audit Report By Savant.Chat Aave V3.7 — Security Audit Report 1 Table of contents 1. Info ......................................................................... 3 2. Scope ........................................................................ 3 3. Limitations .................................................................. 3 3.1. AI Powered Audit ........................................................... 3 3.2. Human Triage Scope ......................................................... 3 3.3. Disclaimer & Non-Warranty .............................."
+  },
+  "2026-03-31_Enigma_Aave-v3.7.pdf": {
+    "pages": 8,
+    "commits": [],
+    "head_snippet": "S e c u r i t y R e v i e w A a v e v 3 . 7 U p g r a d e M a r c h , 2 0 2 6R e p o r t p r o d u c e d f o r A a v e D A O C o d e d e v e l o p e d b y B G D L a b s Contents 1 . Summary 2 . Engagement Overview 3 . Risk Classification 4 . Vulnerability Summary 5 . Findings 6 . Disclaimer Summary Enigma Dark Enigma Dark is a web3 security firm leveraging the best talent in the space to secure all kinds of blockchain protocols and decentralized apps. Our team comprises experts who have honed their skills at some of the best auditing companies in the industry. With a proven track record as hig"
+  }
+}

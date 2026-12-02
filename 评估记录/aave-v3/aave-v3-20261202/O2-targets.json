@@ -1,0 +1,323 @@
+{
+  "targets": [
+    {
+      "id": "OT01",
+      "chain_id": "evm:1",
+      "address": "0x2f39d218133afab8f2b819b1066c7e434ad94e9e",
+      "kind": "contract",
+      "fields": [
+        {
+          "name": "owner",
+          "meaning": "PoolAddressesProvider 所有者（Executor_lvl1）"
+        }
+      ],
+      "serves": [
+        "H1@BZ01"
+      ],
+      "priority": "required",
+      "reason": "最高升级管理人"
+    },
+    {
+      "id": "OT02",
+      "chain_id": "evm:1",
+      "address": "0x5300a1a15135ea4dc7ad5a167152c01efc9b192a",
+      "kind": "timelock",
+      "fields": [
+        {
+          "name": "owner",
+          "meaning": "PayloadsController 地址"
+        },
+        {
+          "name": "delay",
+          "meaning": "Executor_lvl1 公开时间锁延迟（秒）"
+        }
+      ],
+      "serves": [
+        "H1@BZ01",
+        "H2@BZ01"
+      ],
+      "priority": "required",
+      "reason": "DAO 短执行器与时间锁"
+    },
+    {
+      "id": "OT03",
+      "chain_id": "evm:1",
+      "address": "0x2cfe3ec4d5a6811f4b8067f0de7e47dfa938aa30",
+      "kind": "multisig",
+      "fields": [
+        {
+          "name": "threshold",
+          "meaning": "Protocol Guardian Safe 门限"
+        },
+        {
+          "name": "owners",
+          "meaning": "Protocol Guardian 签名成员"
+        }
+      ],
+      "serves": [
+        "H3@BZ01"
+      ],
+      "priority": "required",
+      "reason": "EMERGENCY_ADMIN_ROLE 紧急暂停多签"
+    },
+    {
+      "id": "OT04",
+      "chain_id": "evm:1",
+      "address": "0x13a9cc64344b02bacc5ad9cf38b5711f1b9ec3d4",
+      "kind": "contract",
+      "fields": [
+        {
+          "name": "owner",
+          "meaning": "RiskSteward 所有者（Executor_lvl1）"
+        }
+      ],
+      "serves": [
+        "H2@BZ01"
+      ],
+      "priority": "required",
+      "reason": "RISK_ADMIN_ROLE 受限参数风控合约"
+    },
+    {
+      "id": "OT05",
+      "chain_id": "evm:1",
+      "address": "0x54586be62e3c3580375ae3723c145253060ca0c2",
+      "kind": "oracle_feed",
+      "fields": [
+        {
+          "name": "fallbackOracle",
+          "meaning": "备用预言机地址"
+        }
+      ],
+      "serves": [
+        "OR-1@BZ01"
+      ],
+      "priority": "required",
+      "reason": "AaveOracle 全局状态"
+    },
+    {
+      "id": "OT06",
+      "chain_id": "evm:1",
+      "address": "0x4d5f47fa6a74757f35c14fd3a6ef8e3c9bc514e8",
+      "kind": "vault_or_reserve",
+      "fields": [
+        {
+          "name": "ltv_bps",
+          "meaning": "最大可借比例 (bps)"
+        },
+        {
+          "name": "lt_bps",
+          "meaning": "清算线 (bps)"
+        },
+        {
+          "name": "lb_bps",
+          "meaning": "清算扣押倍率 (bps)"
+        },
+        {
+          "name": "paused",
+          "meaning": "储备暂停标志"
+        },
+        {
+          "name": "borrow_cap",
+          "meaning": "借款上限"
+        },
+        {
+          "name": "supply_cap",
+          "meaning": "存款上限"
+        },
+        {
+          "name": "u_kink_ray",
+          "meaning": "最佳利用率拐点"
+        },
+        {
+          "name": "underlying_balance_of_aToken",
+          "meaning": "aToken 底层可用余额"
+        }
+      ],
+      "serves": [
+        "MK01@BZ01"
+      ],
+      "priority": "required",
+      "reason": "WETH 核心储备参数、利率与资金核对"
+    },
+    {
+      "id": "OT07",
+      "chain_id": "evm:1",
+      "address": "0x0b925ed163218f6662a35e0f0371ac234f9e9371",
+      "kind": "vault_or_reserve",
+      "fields": [
+        {
+          "name": "ltv_bps",
+          "meaning": "最大可借比例 (bps)"
+        },
+        {
+          "name": "lt_bps",
+          "meaning": "清算线 (bps)"
+        },
+        {
+          "name": "lb_bps",
+          "meaning": "清算扣押倍率 (bps)"
+        },
+        {
+          "name": "paused",
+          "meaning": "储备暂停标志"
+        },
+        {
+          "name": "borrow_cap",
+          "meaning": "借款上限"
+        },
+        {
+          "name": "supply_cap",
+          "meaning": "存款上限"
+        },
+        {
+          "name": "u_kink_ray",
+          "meaning": "最佳利用率拐点"
+        },
+        {
+          "name": "underlying_balance_of_aToken",
+          "meaning": "aToken 底层可用余额"
+        }
+      ],
+      "serves": [
+        "MK02@BZ01"
+      ],
+      "priority": "required",
+      "reason": "wstETH 核心储备参数、利率与资金核对"
+    },
+    {
+      "id": "OT08",
+      "chain_id": "evm:1",
+      "address": "0x5ee5bf7ae06d1be5997a1a72006fe6c607ec6de8",
+      "kind": "vault_or_reserve",
+      "fields": [
+        {
+          "name": "ltv_bps",
+          "meaning": "最大可借比例 (bps)"
+        },
+        {
+          "name": "lt_bps",
+          "meaning": "清算线 (bps)"
+        },
+        {
+          "name": "lb_bps",
+          "meaning": "清算扣押倍率 (bps)"
+        },
+        {
+          "name": "paused",
+          "meaning": "储备暂停标志"
+        },
+        {
+          "name": "borrow_cap",
+          "meaning": "借款上限"
+        },
+        {
+          "name": "supply_cap",
+          "meaning": "存款上限"
+        },
+        {
+          "name": "u_kink_ray",
+          "meaning": "最佳利用率拐点"
+        },
+        {
+          "name": "underlying_balance_of_aToken",
+          "meaning": "aToken 底层可用余额"
+        }
+      ],
+      "serves": [
+        "MK03@BZ01"
+      ],
+      "priority": "required",
+      "reason": "WBTC 核心储备参数、利率与资金核对"
+    },
+    {
+      "id": "OT09",
+      "chain_id": "evm:1",
+      "address": "0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c",
+      "kind": "vault_or_reserve",
+      "fields": [
+        {
+          "name": "ltv_bps",
+          "meaning": "最大可借比例 (bps)"
+        },
+        {
+          "name": "lt_bps",
+          "meaning": "清算线 (bps)"
+        },
+        {
+          "name": "lb_bps",
+          "meaning": "清算扣押倍率 (bps)"
+        },
+        {
+          "name": "paused",
+          "meaning": "储备暂停标志"
+        },
+        {
+          "name": "borrow_cap",
+          "meaning": "借款上限"
+        },
+        {
+          "name": "supply_cap",
+          "meaning": "存款上限"
+        },
+        {
+          "name": "u_kink_ray",
+          "meaning": "最佳利用率拐点"
+        },
+        {
+          "name": "underlying_balance_of_aToken",
+          "meaning": "aToken 底层可用余额"
+        }
+      ],
+      "serves": [
+        "MK04@BZ01"
+      ],
+      "priority": "required",
+      "reason": "USDC 核心储备参数、利率与资金核对"
+    },
+    {
+      "id": "OT10",
+      "chain_id": "evm:1",
+      "address": "0x23878914efe38d27c4d67ab83ed1b93a74d4086a",
+      "kind": "vault_or_reserve",
+      "fields": [
+        {
+          "name": "ltv_bps",
+          "meaning": "最大可借比例 (bps)"
+        },
+        {
+          "name": "lt_bps",
+          "meaning": "清算线 (bps)"
+        },
+        {
+          "name": "lb_bps",
+          "meaning": "清算扣押倍率 (bps)"
+        },
+        {
+          "name": "paused",
+          "meaning": "储备暂停标志"
+        },
+        {
+          "name": "borrow_cap",
+          "meaning": "借款上限"
+        },
+        {
+          "name": "supply_cap",
+          "meaning": "存款上限"
+        },
+        {
+          "name": "u_kink_ray",
+          "meaning": "最佳利用率拐点"
+        },
+        {
+          "name": "underlying_balance_of_aToken",
+          "meaning": "aToken 底层可用余额"
+        }
+      ],
+      "serves": [
+        "MK05@BZ01"
+      ],
+      "priority": "required",
+      "reason": "USDT 核心储备参数、利率与资金核对"
+    }
+  ]
+}

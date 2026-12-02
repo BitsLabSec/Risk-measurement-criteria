@@ -1,0 +1,32 @@
+{
+  "assessment_id": "aave-v3-20261202",
+  "previous_assessment_id": "aave-v3-20261125",
+  "reason": "scheduled",
+  "project": "Aave V3",
+  "dimensions": [
+    "code_security",
+    "onchain",
+    "business_security",
+    "intelligence"
+  ],
+  "chains": [
+    {
+      "chain_id": "evm:1",
+      "name": "Ethereum Mainnet"
+    }
+  ],
+  "scope_statement": "Aave V3 Ethereum Mainnet 核心借贷市场（Pool / PoolConfigurator / PoolAddressesProvider / ACLManager / AaveOracle / DefaultReserveInterestRateStrategyV2 / AaveProtocolDataProvider）四维完整评估",
+  "known_entries": [
+    "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+    "0x2f39d218133afab8f2b819b1066c7e434ad94e9e"
+  ],
+  "known_repos": [
+    "https://github.com/aave-dao/aave-v3-origin"
+  ],
+  "out_of_scope": [
+    "GHO 稳定币铸造模块、Umbrella 风险保护伞模块、非以太坊主网 L2 实例及 Aave V4 代码库：本次仅评估 Ethereum Mainnet Aave V3 Core 借贷市场",
+    "Aave Accounts 嵌入式钱包独立产品（Aave Accounts 审计仅针对嵌入式账户系统）"
+  ],
+  "assessor": "Antigravity",
+  "date": "2026-12-02"
+}

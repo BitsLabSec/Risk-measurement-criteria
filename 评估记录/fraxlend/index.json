@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T04:42:50Z",
+  "generatedAt": "2026-12-02T13:56:35Z",
   "assessments": [
     {
       "assessmentId": "fraxlend-20261125",
@@ -36,6 +36,63 @@
         "specialties": {}
       },
       "deliverable": "fraxlend-20261125/deliverable.json"
+    },
+    {
+      "assessmentId": "fraxlend-20261202",
+      "directory": "fraxlend-20261202",
+      "date": "2026-12-02",
+      "previousAssessmentId": "fraxlend-20261125",
+      "reason": "scheduled",
+      "dimensions": {
+        "code_security": {
+          "status": "rated",
+          "score": 26.99
+        },
+        "onchain": {
+          "status": "rated",
+          "score": 91.73
+        },
+        "business_security": {
+          "status": "rated",
+          "score": 17.36
+        },
+        "intelligence": {
+          "status": "rated",
+          "score": 96.43
+        }
+      },
+      "snapshots": [
+        {
+          "dimension": "code_security",
+          "purpose": "部署基线：代码安全评估的是这个时点实际执行的代码",
+          "purposeEn": "Deployment baseline: code security assesses the code actually running at this point",
+          "chainId": "evm:1",
+          "blockOrCheckpoint": "26542742",
+          "hash": "0x44d3a182429ffb1ed3289a9ae887ff65a0954465def7ceda494feb3f606b25b4",
+          "timeUtc": "2026-12-02T13:29:59Z"
+        },
+        {
+          "dimension": "onchain",
+          "purpose": "链上快照：权限、参数、资金都按这个时点读取",
+          "purposeEn": "On-chain snapshot: permissions, parameters and funds are all read at this point",
+          "chainId": "evm:1",
+          "blockOrCheckpoint": "26542742",
+          "hash": "0x44d3a182429ffb1ed3289a9ae887ff65a0954465def7ceda494feb3f606b25b4",
+          "timeUtc": "2026-12-02T13:29:59Z"
+        }
+      ],
+      "ruleVersions": {
+        "skeleton": "1.2",
+        "codeSecurity": "1.1",
+        "onchain": "1.1",
+        "businessSecurity": "0.8",
+        "intelligence": "0.1",
+        "workflow": "1.0",
+        "specialties": {
+          "lending": "1.2"
+        }
+      },
+      "deliverable": "fraxlend-20261202/deliverable.json"
     }
   ],
   "problems": []

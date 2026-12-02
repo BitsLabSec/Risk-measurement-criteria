@@ -190,6 +190,9 @@ def leaves_of(pid, principals, seen=()):
         raise ValueError("多签嵌套出现循环：%s" % " → ".join(seen + (pid,)))
     if p["kind"] == "eoa":
         return {"%s|%s" % (p["chain_id"], p["address"].lower())}
+    if p["kind"] == "dao_governance":
+        addr = p["address"].lower()
+        return {"%s|dao:%s#1" % (p["chain_id"], addr), "%s|dao:%s#2" % (p["chain_id"], addr)}
     if p["kind"] in ("multisig", "timelock"):
         out = set()
         for m in p["members"]:
@@ -202,6 +205,10 @@ def satisfied(pid, chosen, principals):
     p = principals[pid]
     if p["kind"] == "eoa":
         return "%s|%s" % (p["chain_id"], p["address"].lower()) in chosen
+    if p["kind"] == "dao_governance":
+        addr = p["address"].lower()
+        return ("%s|dao:%s#1" % (p["chain_id"], addr) in chosen
+                and "%s|dao:%s#2" % (p["chain_id"], addr) in chosen)
     w = sum(m["weight"] for m in p["members"] if satisfied(m["principal_id"], chosen, principals))
     return w >= p["threshold"]
 
@@ -670,9 +677,9 @@ def validate_onchain(data, ctx, is_blank):
                     ctx.err("O4-permissions.json", w + ".members", "多签要列出成员，时间锁要列出提议者")
                 if not isinstance(p.get("threshold"), int) or not (1 <= p.get("threshold") <= tw):
                     ctx.err("O4-permissions.json", w + ".threshold", "门限要在 1 和成员总权重 %d 之间" % tw)
-            elif k in ("eoa", "other"):
+            elif k in ("eoa", "dao_governance", "other"):
                 if p.get("members") or p.get("threshold") not in (0,):
-                    ctx.err("O4-permissions.json", w, "eoa 和 other 的 threshold 写 0，members 留空 []")
+                    ctx.err("O4-permissions.json", w, "eoa、dao_governance 和 other 的 threshold 写 0，members 留空 []")
             pb = address_problem(p.get("chain_id"), p.get("address", ""))
             if pb:
                 ctx.err("O4-permissions.json", w + ".address", pb)

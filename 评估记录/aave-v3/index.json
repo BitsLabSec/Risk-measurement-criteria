@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T04:42:50Z",
+  "generatedAt": "2026-12-02T13:41:30Z",
   "assessments": [
     {
       "assessmentId": "aave-v3-20261125",
@@ -36,6 +36,63 @@
         "specialties": {}
       },
       "deliverable": "aave-v3-20261125/deliverable.json"
+    },
+    {
+      "assessmentId": "aave-v3-20261202",
+      "directory": "aave-v3-20261202",
+      "date": "2026-12-02",
+      "previousAssessmentId": "aave-v3-20261125",
+      "reason": "scheduled",
+      "dimensions": {
+        "code_security": {
+          "status": "rated",
+          "score": 82.15
+        },
+        "onchain": {
+          "status": "rated",
+          "score": 87.31
+        },
+        "business_security": {
+          "status": "rated",
+          "score": 8.7
+        },
+        "intelligence": {
+          "status": "rated",
+          "score": 100.0
+        }
+      },
+      "snapshots": [
+        {
+          "dimension": "code_security",
+          "purpose": "部署基线：代码安全评估的是这个时点实际执行的代码",
+          "purposeEn": "Deployment baseline: code security assesses the code actually running at this point",
+          "chainId": "evm:1",
+          "blockOrCheckpoint": "26542551",
+          "hash": "0xa004f11814d8361115fc472ebf4325e3a3ec6cf0696ddcb14ec73aa946367f6a",
+          "timeUtc": "2026-12-02T12:51:35Z"
+        },
+        {
+          "dimension": "onchain",
+          "purpose": "链上快照：权限、参数、资金都按这个时点读取",
+          "purposeEn": "On-chain snapshot: permissions, parameters and funds are all read at this point",
+          "chainId": "evm:1",
+          "blockOrCheckpoint": "26542551",
+          "hash": "0xa004f11814d8361115fc472ebf4325e3a3ec6cf0696ddcb14ec73aa946367f6a",
+          "timeUtc": "2026-12-02T12:51:35Z"
+        }
+      ],
+      "ruleVersions": {
+        "skeleton": "1.2",
+        "codeSecurity": "1.1",
+        "onchain": "1.1",
+        "businessSecurity": "0.8",
+        "intelligence": "0.1",
+        "workflow": "1.0",
+        "specialties": {
+          "lending": "1.2"
+        }
+      },
+      "deliverable": "aave-v3-20261202/deliverable.json"
     }
   ],
   "problems": []

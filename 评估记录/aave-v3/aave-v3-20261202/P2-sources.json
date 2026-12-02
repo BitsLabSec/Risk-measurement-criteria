@@ -1,0 +1,33 @@
+{
+  "sources": [
+    {
+      "id": "S01",
+      "deployment_ids": [
+        "I01",
+        "I02",
+        "I03",
+        "I04",
+        "I05",
+        "I06",
+        "I07"
+      ],
+      "language": "solidity",
+      "repo_url": "https://github.com/aave-dao/aave-v3-origin",
+      "commit": "8305565ae342f1773c42cd2e4593f175fe5968a0",
+      "local_path": "工作流/.src-cache/aave-v3-prod-clean/src/contracts",
+      "in_scope_globs": [
+        "**/*.sol"
+      ],
+      "excluded_globs": [
+        "misc/aave-upgradeability/**",
+        "protocol/libraries/aave-upgradeability/**"
+      ],
+      "verify_method": "sourcify_exact",
+      "verify_result": "match",
+      "verify_evidence": [
+        "file:证据/raw/sourcify-summary.json",
+        "https://sourcify.dev/server/v2/contract/1/0x4295fe69b3e978eb511e4558b4407ad871612fcb"
+      ]
+    }
+  ]
+}

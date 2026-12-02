@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T04:42:50Z",
+  "generatedAt": "2026-12-02T13:06:01Z",
   "assessments": [
     {
       "assessmentId": "cetus-20261126",
@@ -29,6 +29,7 @@
         {
           "dimension": "onchain",
           "purpose": "链上快照：权限、参数、资金都按这个时点读取",
+          "purposeEn": "On-chain snapshot: permissions, parameters and funds are all read at this point",
           "chainId": "sui:mainnet",
           "blockOrCheckpoint": "349316550",
           "hash": "GHyg51XmgbRCYzz2ty4o2TN3Gspa65ad4LCFVfPFktub",
@@ -47,6 +48,63 @@
         }
       },
       "deliverable": "cetus-20261126/deliverable.json"
+    },
+    {
+      "assessmentId": "cetus-20261202",
+      "directory": "cetus-20261202",
+      "date": "2026-12-02",
+      "previousAssessmentId": "cetus-20261126",
+      "reason": "correction",
+      "dimensions": {
+        "code_security": {
+          "status": "rated",
+          "score": 100.0
+        },
+        "onchain": {
+          "status": "rated",
+          "score": 92.0
+        },
+        "business_security": {
+          "status": "rated",
+          "score": 44.64
+        },
+        "intelligence": {
+          "status": "rated",
+          "score": 92.86
+        }
+      },
+      "snapshots": [
+        {
+          "dimension": "code_security",
+          "purpose": "部署基线：代码安全评估的是这个时点实际执行的代码",
+          "purposeEn": "Deployment baseline: code security assesses the code actually running at this point",
+          "chainId": "sui:mainnet",
+          "blockOrCheckpoint": "349316550",
+          "hash": "GHyg51XmgbRCYzz2ty4o2TN3Gspa65ad4LCFVfPFktub",
+          "timeUtc": "2026-11-26T05:59:34.620Z"
+        },
+        {
+          "dimension": "onchain",
+          "purpose": "链上快照：权限、参数、资金都按这个时点读取",
+          "purposeEn": "On-chain snapshot: permissions, parameters and funds are all read at this point",
+          "chainId": "sui:mainnet",
+          "blockOrCheckpoint": "349316550",
+          "hash": "GHyg51XmgbRCYzz2ty4o2TN3Gspa65ad4LCFVfPFktub",
+          "timeUtc": "2026-11-26T05:59:34.620Z"
+        }
+      ],
+      "ruleVersions": {
+        "skeleton": "1.2",
+        "codeSecurity": "1.1",
+        "onchain": "1.1",
+        "businessSecurity": "0.8",
+        "intelligence": "0.1",
+        "workflow": "1.0",
+        "specialties": {
+          "dex_amm": "1.1"
+        }
+      },
+      "deliverable": "cetus-20261202/deliverable.json"
     }
   ],
   "problems": []

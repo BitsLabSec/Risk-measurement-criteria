@@ -1,0 +1,66 @@
+{
+  "variables": {
+    "storage": "0xbb4e2f4b6205c2e2a2db47aeb4f830796ec7c005f88537ee775986639bc442fe",
+    "capLending": "0xdba1b40f3537441b51d2848fc0a149610e48e67c1cc48c6ad641767622000623",
+    "capOracle": "0x436d774dedebb6300c35ef99307a315e4c313fe79cdec326678a5c5ef574f0e0"
+  },
+  "response": {
+    "data": {
+      "checkpoint": {
+        "sequenceNumber": 351556698,
+        "digest": "38Ctvk97iPQN8GE1ZddnXYhZg11QwYpLv2YVdhdZSmiS",
+        "timestamp": "2026-12-02T12:35:39.668Z"
+      },
+      "storage": {
+        "version": 1121014646,
+        "asMoveObject": {
+          "contents": {
+            "json": {
+              "id": "0xbb4e2f4b6205c2e2a2db47aeb4f830796ec7c005f88537ee775986639bc442fe",
+              "version": "17",
+              "paused": false,
+              "reserves": {
+                "id": "0xe6d4c6610b86ce7735ea754596d71d72d10c7980b5052fc3c8cdf8d09fea9b4b",
+                "size": "35"
+              },
+              "reserves_count": 35,
+              "users": [
+                "0x440b63f667b85a3f3555868ffafe0d4682ab063dc25209035356ab89047ff431"
+              ],
+              "user_info": {
+                "id": "0xabc6c3fbc89b96e3351fdbeb5730bcc5398648367260c6a4e201779e34694e04",
+                "size": "1000103"
+              }
+            }
+          }
+        }
+      },
+      "capLending": {
+        "version": 657446990,
+        "asMoveObject": {
+          "contents": {
+            "json": {
+              "id": "0xdba1b40f3537441b51d2848fc0a149610e48e67c1cc48c6ad641767622000623",
+              "package": "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089",
+              "version": "27",
+              "policy": 0
+            }
+          }
+        }
+      },
+      "capOracle": {
+        "version": 1111742749,
+        "asMoveObject": {
+          "contents": {
+            "json": {
+              "id": "0x436d774dedebb6300c35ef99307a315e4c313fe79cdec326678a5c5ef574f0e0",
+              "package": "0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
+              "version": "6",
+              "policy": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

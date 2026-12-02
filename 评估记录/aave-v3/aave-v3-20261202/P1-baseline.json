@@ -1,0 +1,112 @@
+{
+  "baseline_id": "B01",
+  "snapshots": [
+    {
+      "chain_id": "evm:1",
+      "block_or_checkpoint": "26542551",
+      "block_hash_or_digest": "0xa004f11814d8361115fc472ebf4325e3a3ec6cf0696ddcb14ec73aa946367f6a",
+      "time_utc": "2026-12-02T12:51:35Z",
+      "evidence": "file:证据/raw/snapshot.json"
+    }
+  ],
+  "deployments": [
+    {
+      "id": "I01",
+      "chain_id": "evm:1",
+      "entry": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+      "proxy_kind": "eip1967_proxy",
+      "actual_code": "0x4295fe69b3e978eb511e4558b4407ad871612fcb",
+      "version": "0xc802f1479fcf09c573e9c571048b7c661766e34a3134bb2d8b356d2afdfc15f8",
+      "how_found": "读取 PoolAddressesProvider.getPool() 及 EIP-1967 implementation 槽位",
+      "evidence": [
+        "file:证据/raw/core-addresses-and-proxies.json",
+        "file:证据/raw/sourcify-summary.json"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "I02",
+      "chain_id": "evm:1",
+      "entry": "0x64b761d848206f447fe2dd461b0c635ec39ebb27",
+      "proxy_kind": "eip1967_proxy",
+      "actual_code": "0xff42ce30054dce7dc7c1282a9a497aa58eabce99",
+      "version": "0x94114aa2a45a6613308bfe0f28e62c975c32a7847325ebaac320f63c1d21bb87",
+      "how_found": "读取 PoolAddressesProvider.getPoolConfigurator() 及 EIP-1967 implementation 槽位",
+      "evidence": [
+        "file:证据/raw/core-addresses-and-proxies.json",
+        "file:证据/raw/sourcify-summary.json"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "I03",
+      "chain_id": "evm:1",
+      "entry": "0x2f39d218133afab8f2b819b1066c7e434ad94e9e",
+      "proxy_kind": "none",
+      "actual_code": "0x2f39d218133afab8f2b819b1066c7e434ad94e9e",
+      "version": "0x75fb6e6be55226712f896ae81bbfc86005b2521adb7555d28ce6fe8ab495ef73",
+      "how_found": "PoolAddressesProvider 核心地址注册表非代理合约（Sourcify exact_match）",
+      "evidence": [
+        "file:证据/raw/core-addresses-and-proxies.json",
+        "file:证据/raw/sourcify-summary.json"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "I04",
+      "chain_id": "evm:1",
+      "entry": "0xc2aacf6553d20d1e9d78e365aaba8032af9c85b0",
+      "proxy_kind": "none",
+      "actual_code": "0xc2aacf6553d20d1e9d78e365aaba8032af9c85b0",
+      "version": "0x1039621cd43af29c690b1b689c395a63c0eeb9de88dbd1c482d57c9c0b0bd014",
+      "how_found": "读取 PoolAddressesProvider.getACLManager()，EIP-1967 槽位全零",
+      "evidence": [
+        "file:证据/raw/core-addresses-and-proxies.json",
+        "file:证据/raw/sourcify-summary.json"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "I05",
+      "chain_id": "evm:1",
+      "entry": "0x54586be62e3c3580375ae3723c145253060ca0c2",
+      "proxy_kind": "none",
+      "actual_code": "0x54586be62e3c3580375ae3723c145253060ca0c2",
+      "version": "0x0178e8e8915ab4d028da6c79dac291e6c6541514f3eb46078e4c03739e3f1546",
+      "how_found": "读取 PoolAddressesProvider.getPriceOracle()（Sourcify exact_match）",
+      "evidence": [
+        "file:证据/raw/core-addresses-and-proxies.json",
+        "file:证据/raw/sourcify-summary.json"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "I06",
+      "chain_id": "evm:1",
+      "entry": "0x0a16f2fcc0d44fae41cc54e079281d84a363becd",
+      "proxy_kind": "none",
+      "actual_code": "0x0a16f2fcc0d44fae41cc54e079281d84a363becd",
+      "version": "0xfc2e39981d8800142e2e4d26337fe4324429c6d43e18765659f56d53480bb665",
+      "how_found": "读取 PoolAddressesProvider.getPoolDataProvider()（Sourcify match）",
+      "evidence": [
+        "file:证据/raw/core-addresses-and-proxies.json",
+        "file:证据/raw/sourcify-summary.json"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "I07",
+      "chain_id": "evm:1",
+      "entry": "0x9ec6f08190dea04a54f8afc53db96134e5e3fdfb",
+      "proxy_kind": "none",
+      "actual_code": "0x9ec6f08190dea04a54f8afc53db96134e5e3fdfb",
+      "version": "0xefcf3c57b91d919da3f2e7e8d6af041d9cb5c1a4b58e913ebc9aaeba238947eb",
+      "how_found": "读取 PoolDataProvider.getInterestRateStrategyAddress()（Sourcify exact_match）",
+      "evidence": [
+        "file:证据/raw/reserves-and-oracles.json",
+        "file:证据/raw/sourcify-summary.json"
+      ],
+      "status": "confirmed"
+    }
+  ]
+}

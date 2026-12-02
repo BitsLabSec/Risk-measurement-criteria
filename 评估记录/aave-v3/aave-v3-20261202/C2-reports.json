@@ -1,0 +1,566 @@
+{
+  "reports": [
+    {
+      "id": "AR01",
+      "firm": "MixBytes",
+      "type": "audit",
+      "date": "2026-03-26",
+      "url": "https://github.com/aave-dao/aave-v3-origin/blob/main/audits/2026-03-26_MixBytes_Aave-v3.7.pdf",
+      "audited_source": {
+        "kind": "git",
+        "repo_path": "工作流/.src-cache/_repo_aave-v3-origin",
+        "commit": "75145ad021c123a14d9190c67bd30e6867e22cb7",
+        "dir_path": "无"
+      },
+      "scope_evidence": "MixBytes Aave v3.7 Report p.5-6 Scope of Audit (06.03.2026 - 26.03.2026, commit 75145ad0)",
+      "scope": [
+        {
+          "audited_path": "src/contracts/protocol/pool/Pool.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/pool/Pool.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/pool/PoolConfigurator.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/pool/PoolConfigurator.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/pool/PoolStorage.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/pool/PoolStorage.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/logic/PoolLogic.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/logic/PoolLogic.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/logic/SupplyLogic.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/logic/SupplyLogic.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/logic/BorrowLogic.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/logic/BorrowLogic.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/logic/LiquidationLogic.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/logic/LiquidationLogic.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/logic/GenericLogic.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/logic/GenericLogic.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/logic/ValidationLogic.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/logic/ValidationLogic.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/logic/ReserveLogic.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/logic/ReserveLogic.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/logic/FlashLoanLogic.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/logic/FlashLoanLogic.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/logic/ConfiguratorLogic.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/logic/ConfiguratorLogic.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/configuration/EModeConfiguration.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/configuration/EModeConfiguration.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/configuration/ReserveConfiguration.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/configuration/ReserveConfiguration.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/configuration/UserConfiguration.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/configuration/UserConfiguration.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/helpers/TokenMath.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/helpers/TokenMath.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/math/MathUtils.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/math/MathUtils.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/math/PercentageMath.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/math/PercentageMath.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/types/DataTypes.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/types/DataTypes.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/helpers/Errors.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/helpers/Errors.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        }
+      ]
+    },
+    {
+      "id": "AR02",
+      "firm": "Pashov Audit Group",
+      "type": "audit",
+      "date": "2026-03-27",
+      "url": "https://github.com/aave-dao/aave-v3-origin/blob/main/audits/2026-03-27_Pashov_Aave-v3.7.pdf",
+      "audited_source": {
+        "kind": "git",
+        "repo_path": "工作流/.src-cache/_repo_aave-v3-origin",
+        "commit": "75145ad021c123a14d9190c67bd30e6867e22cb7",
+        "dir_path": "无"
+      },
+      "scope_evidence": "Pashov Audit Group Aave v3.7 Security Review (commit 75145ad0)",
+      "scope": [
+        {
+          "audited_path": "src/contracts/protocol/pool/Pool.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/pool/Pool.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/pool/PoolConfigurator.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/pool/PoolConfigurator.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/pool/PoolStorage.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/pool/PoolStorage.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/logic/PoolLogic.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/logic/PoolLogic.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/logic/SupplyLogic.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/logic/SupplyLogic.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/logic/BorrowLogic.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/logic/BorrowLogic.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/logic/LiquidationLogic.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/logic/LiquidationLogic.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/logic/GenericLogic.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/logic/GenericLogic.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/logic/ValidationLogic.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/logic/ValidationLogic.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/logic/ReserveLogic.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/logic/ReserveLogic.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/logic/FlashLoanLogic.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/logic/FlashLoanLogic.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/logic/ConfiguratorLogic.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/logic/ConfiguratorLogic.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/configuration/EModeConfiguration.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/configuration/EModeConfiguration.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/configuration/ReserveConfiguration.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/configuration/ReserveConfiguration.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/configuration/UserConfiguration.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/configuration/UserConfiguration.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/helpers/TokenMath.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/helpers/TokenMath.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/math/MathUtils.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/math/MathUtils.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/math/PercentageMath.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/math/PercentageMath.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/types/DataTypes.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/types/DataTypes.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/helpers/Errors.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/helpers/Errors.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        }
+      ]
+    },
+    {
+      "id": "AR03",
+      "firm": "Certora",
+      "type": "formal_verification",
+      "date": "2026-03-29",
+      "url": "https://github.com/aave-dao/aave-v3-origin/blob/main/audits/2026-03-29_Certora_Aave-v3.7.pdf",
+      "audited_source": {
+        "kind": "git",
+        "repo_path": "工作流/.src-cache/_repo_aave-v3-origin",
+        "commit": "75145ad021c123a14d9190c67bd30e6867e22cb7",
+        "dir_path": "无"
+      },
+      "scope_evidence": "Certora Aave v3.7 Formal Verification & Security Assessment Report (March 2026)",
+      "scope": [
+        {
+          "audited_path": "src/contracts/protocol/pool/Pool.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/pool/Pool.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/logic/LiquidationLogic.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/logic/LiquidationLogic.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/logic/ValidationLogic.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/logic/ValidationLogic.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/configuration/EModeConfiguration.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/configuration/EModeConfiguration.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/helpers/TokenMath.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/helpers/TokenMath.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/math/MathUtils.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/math/MathUtils.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        }
+      ]
+    },
+    {
+      "id": "AR06",
+      "firm": "MixBytes",
+      "type": "audit",
+      "date": "2025-07-18",
+      "url": "https://github.com/aave-dao/aave-v3-origin/blob/main/audits/2025-07-18_MixBytes_AaveV3.5.pdf",
+      "audited_source": {
+        "kind": "git",
+        "repo_path": "工作流/.src-cache/_repo_aave-v3-origin",
+        "commit": "547589ed5fac7a5f13fa8625d3579b64054d867d",
+        "dir_path": "无"
+      },
+      "scope_evidence": "MixBytes Aave V3.5 Security Audit Report (commit 547589ed; 100% matches ReserveConfiguration / UserConfiguration / DataTypes / Errors retained in Pool v12)",
+      "scope": [
+        {
+          "audited_path": "src/contracts/protocol/libraries/configuration/ReserveConfiguration.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/configuration/ReserveConfiguration.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/configuration/UserConfiguration.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/configuration/UserConfiguration.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/types/DataTypes.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/types/DataTypes.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/helpers/Errors.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/helpers/Errors.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        }
+      ]
+    },
+    {
+      "id": "AR04",
+      "firm": "Blackthorn",
+      "type": "audit",
+      "date": "2025-06-12",
+      "url": "https://github.com/aave-dao/aave-v3-origin/blob/main/audits/2025-06-12_Blackthorn-v3.4_Report.pdf",
+      "audited_source": {
+        "kind": "git",
+        "repo_path": "工作流/.src-cache/_repo_aave-v3-origin",
+        "commit": "d7a64127dbecb944a73670fbe6fba136329d9e15",
+        "dir_path": "无"
+      },
+      "scope_evidence": "Blackthorn Aave v3.4 Security Audit Report（对应 v3.4.0 发布标签 d7a64127；覆盖 DataProvider / InterestRateStrategyV2 / ACLManager / PoolInstance）",
+      "scope": [
+        {
+          "audited_path": "src/contracts/helpers/AaveProtocolDataProvider.sol",
+          "production_source_id": "S01",
+          "production_path": "helpers/AaveProtocolDataProvider.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/misc/DefaultReserveInterestRateStrategyV2.sol",
+          "production_source_id": "S01",
+          "production_path": "misc/DefaultReserveInterestRateStrategyV2.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/configuration/ACLManager.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/configuration/ACLManager.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/instances/PoolInstance.sol",
+          "production_source_id": "S01",
+          "production_path": "instances/PoolInstance.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/instances/PoolConfiguratorInstance.sol",
+          "production_source_id": "S01",
+          "production_path": "instances/PoolConfiguratorInstance.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/helpers/TokenMath.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/helpers/TokenMath.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/math/MathUtils.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/math/MathUtils.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/math/WadRayMath.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/math/WadRayMath.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/types/ConfiguratorInputTypes.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/types/ConfiguratorInputTypes.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        }
+      ]
+    },
+    {
+      "id": "AR05",
+      "firm": "Sherlock",
+      "type": "audit",
+      "date": "2025-01-22",
+      "url": "https://github.com/aave-dao/aave-v3-origin/blob/v3.3.0/audits/2025-01-22_Sherlock_Aave-v3.3.0.pdf",
+      "audited_source": {
+        "kind": "git",
+        "repo_path": "工作流/.src-cache/_repo_aave-v3-origin",
+        "commit": "ad00e17d3f733f22bd006fd3b4adcfa91467811d",
+        "dir_path": "无"
+      },
+      "scope_evidence": "Sherlock Aave v3.3.0 Public Contest (commit ad00e17d; DefaultReserveInterestRateStrategyV2 / DataProvider / PAP / Oracle)",
+      "scope": [
+        {
+          "audited_path": "src/contracts/helpers/AaveProtocolDataProvider.sol",
+          "production_source_id": "S01",
+          "production_path": "helpers/AaveProtocolDataProvider.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/misc/DefaultReserveInterestRateStrategyV2.sol",
+          "production_source_id": "S01",
+          "production_path": "misc/DefaultReserveInterestRateStrategyV2.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/libraries/math/WadRayMath.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/libraries/math/WadRayMath.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/protocol/configuration/PoolAddressesProvider.sol",
+          "production_source_id": "S01",
+          "production_path": "protocol/configuration/PoolAddressesProvider.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "src/contracts/misc/AaveOracle.sol",
+          "production_source_id": "S01",
+          "production_path": "misc/AaveOracle.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        }
+      ]
+    }
+  ],
+  "search_log": [
+    {
+      "target": "Aave V3 Ethereum Mainnet Core（Pool v12 + PoolConfigurator + ACLManager + PAP + AaveOracle + IRStrategyV2 + DataProvider）",
+      "channels": [
+        "https://github.com/aave-dao/aave-v3-origin/tree/main/audits",
+        "https://aave.com/security",
+        "https://sourcify.dev/server/v2/contract/1/"
+      ],
+      "date": "2026-12-02",
+      "found_report_ids": [
+        "AR01",
+        "AR02",
+        "AR03",
+        "AR04",
+        "AR05"
+      ]
+    }
+  ]
+}

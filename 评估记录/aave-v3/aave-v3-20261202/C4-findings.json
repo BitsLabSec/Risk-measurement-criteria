@@ -1,0 +1,64 @@
+{
+  "findings": [
+    {
+      "report_id": "AR01",
+      "finding_id": "L-1",
+      "title": "Unused Imports and using Directives Across Protocol Contracts",
+      "severity": "low",
+      "assessor_severity": "same",
+      "assessor_severity_reason": "无",
+      "production_applicable": "yes",
+      "applicability_evidence": "生产合约保留了相同的死 import 与 using 指令，无运行时或资金影响",
+      "applicability_refs": [
+        "https://github.com/aave-dao/aave-v3-origin/blob/main/audits/2026-03-26_MixBytes_Aave-v3.7.pdf"
+      ],
+      "fix_status": "acknowledged",
+      "fix_evidence": "MixBytes v3.7 p.13 Client Commentary 明确确认为无害死引用，留待后续清理",
+      "fix_refs": [
+        "https://github.com/aave-dao/aave-v3-origin/blob/main/audits/2026-03-26_MixBytes_Aave-v3.7.pdf"
+      ],
+      "centralization_only": false,
+      "root_cause_group": "无"
+    },
+    {
+      "report_id": "AR02",
+      "finding_id": "PASHOV-L01",
+      "title": "Pashov v3.7 Review Low Observations (2 Low findings, 0 Critical/High/Medium)",
+      "severity": "low",
+      "assessor_severity": "same",
+      "assessor_severity_reason": "无",
+      "production_applicable": "yes",
+      "applicability_evidence": "Pashov v3.7 报告记录 2 项 Low 建议，0 项 Critical/High/Medium",
+      "applicability_refs": [
+        "https://github.com/aave-dao/aave-v3-origin/blob/main/audits/2026-03-27_Pashov_Aave-v3.7.pdf"
+      ],
+      "fix_status": "acknowledged",
+      "fix_evidence": "报告统计表状态均为 Acknowledged，不影响资金或权限安全性",
+      "fix_refs": [
+        "https://github.com/aave-dao/aave-v3-origin/blob/main/audits/2026-03-27_Pashov_Aave-v3.7.pdf"
+      ],
+      "centralization_only": false,
+      "root_cause_group": "无"
+    },
+    {
+      "report_id": "AR05",
+      "finding_id": "SH-L-1",
+      "title": "Sherlock v3.3.0 Contest Low Observations (0 High / 0 Medium / 2 Low)",
+      "severity": "low",
+      "assessor_severity": "same",
+      "assessor_severity_reason": "无",
+      "production_applicable": "no",
+      "applicability_evidence": "后续 v3.4-v3.7 重构已合入对应变更，0 项高危或中危未修复",
+      "applicability_refs": [
+        "https://github.com/aave-dao/aave-v3-origin/blob/v3.3.0/audits/2025-01-22_Sherlock_Aave-v3.3.0.pdf"
+      ],
+      "fix_status": "fixed_and_reviewed",
+      "fix_evidence": "Sherlock v3.3.0 报告汇总 0 High / 0 Medium / 2 Low，后续版本已合入并复核",
+      "fix_refs": [
+        "https://github.com/aave-dao/aave-v3-origin/blob/v3.3.0/audits/2025-01-22_Sherlock_Aave-v3.3.0.pdf"
+      ],
+      "centralization_only": false,
+      "root_cause_group": "无"
+    }
+  ]
+}
