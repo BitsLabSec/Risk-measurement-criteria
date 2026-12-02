@@ -1,5 +1,7 @@
 # BitsScore 评估指南
 
+规则回归检查：`python -m unittest discover -s tests -v`。检查范围、路径兼容修复及四项目的输入完整性见[本地数据对账](./docs/local-data-reconciliation-20261202.md)。
+
 > 评分规则的上位依据是[评分骨架 v1.2](./评分骨架.md)。各标准与骨架冲突时，以骨架为准。
 > **执行评估的 agent 请直接按[工作流](./工作流/README.md)的步骤卡操作。**覆盖前期准备、代码安全、链上、业务攻防和盘外情报；agent 只填写事实，计分和总分由脚本完成。
 

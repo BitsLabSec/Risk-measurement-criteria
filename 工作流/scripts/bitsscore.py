@@ -592,7 +592,9 @@ def scope_files(src):
     for g in src["in_scope_globs"]:
         for p in glob.glob(os.path.join(root, g), recursive=True):
             if os.path.isfile(p):
-                files.add(os.path.relpath(p, root))
+                # 工作流 JSON 和 Git 路径使用 /；先规范化 Windows 的反斜杠，
+                # 让职责区间、排除规则和审计范围在 Windows/macOS/Linux 上匹配同一文件。
+                files.add(os.path.relpath(p, root).replace("\\", "/"))
     out = []
     for f in sorted(files):
         if any(fnmatch.fnmatch(f, x) for x in src.get("excluded_globs") or []):
