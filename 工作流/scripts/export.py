@@ -641,11 +641,13 @@ LOWEST_EN = "Lowest across checks (N/A, disclosure-only and references excluded)
 def build_operation_tree(b2, b1, ev):
     rep_url = {r["id"]: r["url"] for r in b1["reports"]}
     bounty_url = {b["id"]: b["url"] for b in (b1.get("bounties") or [])}
+    att_url = {at["id"]: at["url"] for at in (b1.get("attestations") or [])}
     report_map = {r["id"]: r for r in b1["reports"]}
 
     def evs(x):
         refs = ([rep_url[r] for r in x.get("report_ids", []) if rep_url.get(r, "无") != "无"]
                 + [bounty_url[b] for b in (x.get("bounty_ids") or []) if bounty_url.get(b, "无") != "无"]
+                + [att_url[at] for at in (x.get("attestation_ids") or []) if att_url.get(at, "无") != "无"]
                 + x.get("evidence", []))
         return ev.ids(refs)
     rows = []
@@ -664,6 +666,8 @@ def build_operation_tree(b2, b1, ev):
                          "reportIds": c["report_ids"]}
             if c.get("bounty_ids"):
                 cell_data["bountyIds"] = list(c["bounty_ids"])
+            if c.get("attestation_ids"):
+                cell_data["attestationIds"] = list(c["attestation_ids"])
             if c.get("coverage_sources"):
                 cell_data["coverageSources"] = list(c["coverage_sources"])
             cells.append(node("%s/%s" % (nid, c["service"]), "op_cell", operation.SERVICE_LABEL[c["service"]],
@@ -699,6 +703,8 @@ def build_operation_tree(b2, b1, ev):
                  "reportIds": k["report_ids"]}
         if k.get("bounty_ids"):
             kdata["bountyIds"] = list(k["bounty_ids"])
+        if k.get("attestation_ids"):
+            kdata["attestationIds"] = list(k["attestation_ids"])
         ksources = operation.cell_coverage_sources(k, report_map)
         if ksources:
             kdata["coverageSources"] = ksources
@@ -747,6 +753,10 @@ def build_operation_tree(b2, b1, ev):
     if b1.get("bounties"):
         dim_data["bounties"] = [dict(b) for b in b1["bounties"]]
         ev.ids([b["url"] for b in b1["bounties"] if b.get("url")] + [e for b in b1["bounties"] for e in (b.get("evidence") or [])])
+    if b1.get("attestations"):
+        dim_data["attestations"] = [dict(at) for at in b1["attestations"]]
+        ev.ids([at["url"] for at in b1["attestations"] if at.get("url") and at.get("url") != "无"]
+               + [e for at in b1["attestations"] for e in (at.get("evidence") or [])])
     return node("business_security", "dimension", "业务攻防", status, score=b2["final"],
                 weight=float(OVERALL_WEIGHTS["business_security"]), method="min", text=text, summary=summary,
                 term_key=term("dimension.business_security", "业务攻防"), en_text=en(rule=text_en, summary=summary_en),

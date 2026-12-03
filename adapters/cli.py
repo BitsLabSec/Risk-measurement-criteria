@@ -40,12 +40,13 @@ def build_parser() -> argparse.ArgumentParser:
     pi.add_argument("--out", required=True, help="输出 I1-intelligence.json 路径")
     pi.add_argument("--validate", help="可选：调用 bitsscore.py validate 的评估目录")
 
-    pb = sub.add_parser("b1", help="渗透报告 / 赏金作用域 / 外部 Web 审计 → B1-operation.json (v0.8)")
+    pb = sub.add_parser("b1", help="渗透报告 / 赏金作用域 / 外部 Web 审计 / 合规鉴证 → B1-operation.json (v0.9)")
     pb.add_argument("--base", help="已有 B1-operation.json 路径")
     pb.add_argument("--risk-run", help="RISK_Inf risk-run.json 路径")
     pb.add_argument("--bounties", help="collectors bounty 输出 JSON 路径")
     pb.add_argument("--audits", help="collectors audits 输出 JSON 路径")
-    pb.add_argument("--date", default="2026-12-02", help="默认核验日期 YYYY-MM-DD")
+    pb.add_argument("--attestations", help="collectors attestations 输出 JSON 路径")
+    pb.add_argument("--date", default="2026-12-03", help="默认核验日期 YYYY-MM-DD")
     pb.add_argument("--out", required=True, help="输出 B1-operation.json 路径")
     pb.add_argument("--validate", help="可选：调用 bitsscore.py validate 的评估目录")
 
@@ -75,15 +76,17 @@ def main(argv: list[str] | None = None) -> int:
         rr = _jload(ns.risk_run) if ns.risk_run else None
         bounties = (_jload(ns.bounties).get("bounties") or []) if ns.bounties else None
         audits = (_jload(ns.audits).get("reports") or []) if ns.audits else None
+        atts = (_jload(ns.attestations).get("attestations") or []) if ns.attestations else None
         b1 = build_b1_operation(
             base_b1=base_b1,
             risk_run=rr,
             bounties=bounties,
             external_audits=audits,
+            attestations=atts,
             verified_date=ns.date,
         )
         _jsave(ns.out, b1)
-        print(f"已生成 {ns.out}（reports={len(b1['reports'])}, bounties={len(b1.get('bounties') or [])}）")
+        print(f"已生成 {ns.out}（reports={len(b1['reports'])}, bounties={len(b1.get('bounties') or [])}, attestations={len(b1.get('attestations') or [])}）")
         return _maybe_validate(ns.validate, "B1")
 
     if ns.cmd == "c2":

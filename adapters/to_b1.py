@@ -1,4 +1,4 @@
-"""确定性适配器：合并现有渗透报告／risk-run、活跃 URL/App Bug Bounty 与公开外部 Web 审计，生成 v0.8 `B1-operation.json`。"""
+"""确定性适配器：合并现有渗透报告／risk-run、活跃 URL/App Bug Bounty、公开外部 Web 审计与 SOC 2/ISO 27001 合规鉴证，生成 v0.9 `B1-operation.json`。"""
 from __future__ import annotations
 
 import copy
@@ -11,6 +11,12 @@ SCRIPT_DIR = Path(__file__).resolve().parents[1] / "工作流" / "scripts"
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+from operation import (  # type: ignore  # noqa: E402
+    ATTESTATION_ALLOWED_ASSETS,
+    FULL_OPS_ATTESTATION_STANDARDS,
+    SOC1_STANDARDS,
+    allowed_services_for_attestation,
+)
 from schema import BLANK, OPERATION_ASSETS, OPERATION_SERVICES  # type: ignore  # noqa: E402
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -213,15 +219,103 @@ def _merge_external_web_audits(
                     cell["reason"] = f"{cell['reason']}；并经外部 Web/应用审计 {rid}（{a.get('firm', '')}）明确覆盖"
 
 
+def _normalize_attestations(raw_atts: list[dict[str, Any]], verified_date: str) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for idx, at in enumerate(raw_atts):
+        if not isinstance(at, dict):
+            continue
+        std = str(at.get("standard") or "soc2_type1")
+        trust_criteria = list(dict.fromkeys(at.get("trust_criteria") or ["security"]))
+        opinion = str(at.get("opinion") or "unknown")
+        vlevel = str(at.get("verification_level") or "public_disclosure_only")
+        vdate = str(at.get("verified_date") or verified_date)[:10]
+        if not DATE_RE.match(vdate):
+            vdate = verified_date
+        if std in SOC1_STANDARDS:
+            covered_assets: list[str] = []
+            covered_services: list[str] = []
+        else:
+            raw_assets = list(dict.fromkeys(at.get("covered_asset_ids") or ["ops", "backend"]))
+            covered_assets = [x for x in raw_assets if x in ATTESTATION_ALLOWED_ASSETS]
+            allowed_union: set[str] = set()
+            for aid in covered_assets:
+                allowed_union |= allowed_services_for_attestation({"trust_criteria": trust_criteria}, aid)
+            raw_svcs = list(dict.fromkeys(at.get("covered_services") or sorted(allowed_union)))
+            covered_services = [x for x in raw_svcs if x in allowed_union]
+        out.append(
+            {
+                "id": f"AT{idx + 1:02d}",
+                "standard": std,
+                "trust_criteria": trust_criteria,
+                "issuer": str(at.get("issuer") or "未公开"),
+                "entity_scope": str(at.get("entity_scope") or "未公开"),
+                "system_scope": str(at.get("system_scope") or "未公开"),
+                "period_start": str(at.get("period_start") or "未公开"),
+                "period_end": str(at.get("period_end") or "未公开"),
+                "active": bool(at.get("active", True)),
+                "opinion": opinion,
+                "verification_level": vlevel,
+                "covered_asset_ids": covered_assets,
+                "covered_services": covered_services,
+                "verified_date": vdate,
+                "url": str(at.get("url") or "无"),
+                "evidence": list(at.get("evidence") or ([str(at["url"])] if at.get("url") else ["file:attestations.json"])),
+            }
+        )
+    return out
+
+
+def _apply_attestation_coverage(b1: dict[str, Any], att: dict[str, Any]) -> None:
+    if not att.get("active") or att["standard"] in SOC1_STANDARDS or att["opinion"] in ("adverse", "disclaimer"):
+        return
+    cov_assets = set(att.get("covered_asset_ids") or []) & ATTESTATION_ALLOWED_ASSETS
+    if not cov_assets:
+        return
+    is_full_ops = (
+        att["standard"] in FULL_OPS_ATTESTATION_STANDARDS
+        and att["verification_level"] in ("full_report_reviewed", "bridge_or_letter_verified")
+        and att["opinion"] == "unqualified"
+    )
+    criteria_str = "/".join(att.get("trust_criteria") or [])
+    for asset in b1["assets"]:
+        aid = asset["asset_id"]
+        if aid not in cov_assets:
+            continue
+        allowed = allowed_services_for_attestation(att, aid) & set(att.get("covered_services") or [])
+        target_status = "covered" if (aid == "ops" and is_full_ops) else "partial"
+        for cell in asset["cells"]:
+            svc = cell["service"]
+            if svc not in allowed or cell["status"] == "na":
+                continue
+            if cell["status"] in ("unknown", "uncovered") or (cell["status"] == "partial" and target_status == "covered"):
+                cell["status"] = target_status
+                cell["sub_covered"] = 0
+                cell["sub_total"] = 0
+                at_ids = list(cell.get("attestation_ids") or [])
+                if att["id"] not in at_ids:
+                    at_ids.append(att["id"])
+                cell["attestation_ids"] = at_ids
+                evs = list(cell.get("evidence") or [])
+                if att["url"] != "无" and att["url"] not in evs:
+                    evs.append(att["url"])
+                cell["evidence"] = evs
+                note = f"合规鉴证 {att['id']}（{att['standard']}，{criteria_str}，{att['verification_level']}）覆盖 {aid}/{svc}"
+                if cell.get("reason") and not str(cell["reason"]).startswith("待渗透报告"):
+                    cell["reason"] = f"{cell['reason']}；{note}"
+                else:
+                    cell["reason"] = note
+
+
 def build_b1_operation(
     *,
     base_b1: dict[str, Any] | None = None,
     risk_run: dict[str, Any] | None = None,
     bounties: list[dict[str, Any]] | None = None,
     external_audits: list[dict[str, Any]] | None = None,
-    verified_date: str = "2026-12-02",
+    attestations: list[dict[str, Any]] | None = None,
+    verified_date: str = "2026-12-03",
 ) -> dict[str, Any]:
-    """合并现有渗透记录、活跃赏金计划与公开 Web 审计，确定性输出 v0.8 B1-operation.json。"""
+    """合并现有渗透记录、活跃赏金计划、公开 Web 审计与 SOC 2/ISO 27001 鉴证，确定性输出 v0.9 B1-operation.json。"""
     if base_b1 is not None:
         b1 = copy.deepcopy(base_b1)
     elif risk_run is not None:
@@ -277,5 +371,11 @@ def build_b1_operation(
                         evs.append(bounty["url"])
                     kc["evidence"] = evs
                     kc["reason"] = f"{kc.get('reason', '')}；活跃赏金 {bounty['id']}（{bounty['platform']}）明确覆盖相关交互域名与奖励范围".lstrip("；")
+
+    norm_atts = _normalize_attestations(attestations or [], verified_date)
+    if norm_atts:
+        b1["attestations"] = norm_atts
+        for att in norm_atts:
+            _apply_attestation_coverage(b1, att)
 
     return b1

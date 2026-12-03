@@ -29,6 +29,7 @@ ID_PATTERNS = {
     "fatal": r"^XF\d{2,}$",
     "pentest_report": r"^PT\d{2,}$",
     "bounty_program": r"^BB\d{2,}$",
+    "attestation": r"^AT\d{2,}$",
 }
 
 
@@ -587,6 +588,19 @@ REPORT_KINDS = ["internal_pentest", "external_pentest", "external_web_audit"]
 BOUNTY_SCOPE_KINDS = [
     "web_app", "api", "sdk", "mobile_app", "plugin", "full_stack", "smart_contract_only",
 ]
+ATTESTATION_STANDARDS = [
+    "soc2_type2", "soc2_type1", "soc2_plus_type2", "soc2_plus_type1",
+    "soc3", "soc1_type2", "soc1_type1", "iso27001",
+]
+TRUST_CRITERIA = [
+    "security", "availability", "processing_integrity", "confidentiality", "privacy",
+]
+ATTESTATION_VERIFICATION_LEVELS = [
+    "full_report_reviewed", "bridge_or_letter_verified", "public_disclosure_only",
+]
+ATTESTATION_OPINIONS = [
+    "unqualified", "qualified", "adverse", "disclaimer", "unknown",
+]
 INTEL_ITEMS = [
     ("I1", "identity", "官网"), ("I2", "identity", "官方 Twitter／X"), ("I3", "identity", "社区入口"),
     ("S1", "security_disclosure", "公开审计索引"), ("S2", "security_disclosure", "Bug bounty／contest"),
@@ -624,6 +638,24 @@ FILES["B1-operation.json"] = {
             "verified_date": S("核验日期 YYYY-MM-DD", pattern=r"^\d{4}-\d{2}-\d{2}$"),
             "evidence": L("范围核验证据（URL 或原始抓取文件）", EV, min_items=1),
         }), optional=True),
+        "attestations": L("第三方合规与运营安全鉴证（SOC 2 各变体 / ISO 27001；仅限 ops 与 backend 控制域）", O("合规鉴证", {
+            "id": S("鉴证 ID，格式 AT01", id="attestation"),
+            "standard": E("鉴证标准变体；soc1_* 不可用于业务攻防矩阵", ATTESTATION_STANDARDS),
+            "trust_criteria": L("AICPA Trust Services Criteria（ISO 27001 通常对应 security / availability）", E("控制域", TRUST_CRITERIA), min_items=1),
+            "issuer": S("CPA 出具方或认证机构；未公开写 未公开"),
+            "entity_scope": S("受审法律实体或组织范围"),
+            "system_scope": S("受审系统、产品或基础设施边界说明"),
+            "period_start": S("观测期起始 YYYY-MM-DD（Type I 填评估日；未公开写 未公开）"),
+            "period_end": S("观测期结束 YYYY-MM-DD（未公开写 未公开）"),
+            "active": B("当前是否处于有效期内"),
+            "opinion": E("审计/认证意见结论", ATTESTATION_OPINIONS),
+            "verification_level": E("我方核验深度；public_disclosure_only 最高封顶 partial", ATTESTATION_VERIFICATION_LEVELS),
+            "covered_asset_ids": L("实际支撑的矩阵资产 ID（仅允许 ops / backend）", E("资产类型", [a for a, _, _ in OPERATION_ASSETS])),
+            "covered_services": L("实际支撑的安全服务 ID（按标准变体与 TSC 约束）", E("安全服务", [x for x, _ in OPERATION_SERVICES])),
+            "verified_date": S("核验日期 YYYY-MM-DD", pattern=r"^\d{4}-\d{2}-\d{2}$"),
+            "url": S("官方信任中心或安全披露链接"),
+            "evidence": L("核验证据（URL 或原始抓取文件）", EV, min_items=1),
+        }), optional=True),
         "assets": L("九类资产，必须按固定顺序列全：%s" % "、".join(a for a, _, _ in OPERATION_ASSETS), O("一类资产", {
             "asset_id": E("资产类型", [a for a, _, _ in OPERATION_ASSETS]),
             "weight": E("权重：默认 API／App／插件／前端／硬件／后端／运维 5，SDK／依赖 3；改了要写依据", [5, 3, 1]),
@@ -634,10 +666,11 @@ FILES["B1-operation.json"] = {
                 "status": E("covered 已覆盖；partial 部分覆盖；uncovered 明确未覆盖；unknown 无法确认（暂按 N/A 计）；na 不适用", CELL_STATUS),
                 "sub_covered": I("部分覆盖时已测的子项数；不拆子项填 0（按 0.5 计）", min=0),
                 "sub_total": I("部分覆盖时的子项总数；不拆子项填 0", min=0),
-                "reason": S("依据：报告或赏金范围怎么写的，为什么落在这个状态"),
+                "reason": S("依据：报告、赏金范围或合规鉴证怎么写的，为什么落在这个状态"),
                 "report_ids": REFS("pentest_report", "依据的报告 ID"),
                 "bounty_ids": REFS("bounty_program", "依据的活跃赏金 ID（范围必须覆盖当前资产与服务）", optional=True),
-                "evidence": L("证据：报告章节、页面、赏金范围链接或文件", EV),
+                "attestation_ids": REFS("attestation", "依据的合规鉴证 ID（仅限 ops/backend）", optional=True),
+                "evidence": L("证据：报告章节、页面、赏金或鉴证链接或文件", EV),
             }), min_items=6),
         }), min_items=9),
         "critical_checks": L("关键验证项（按项目确定）", O("关键验证项", {
@@ -648,6 +681,7 @@ FILES["B1-operation.json"] = {
             "reason": S("依据"),
             "report_ids": REFS("pentest_report", "依据的报告 ID"),
             "bounty_ids": REFS("bounty_program", "依据的活跃赏金 ID", optional=True),
+            "attestation_ids": REFS("attestation", "依据的合规鉴证 ID（仅限特权/发布控制项）", optional=True),
             "evidence": L("证据", EV),
         }), min_items=1),
         "findings": L("终审报告里的发现（只列仍保留的和中心化问题；已关闭的不列）", O("发现", {

@@ -5,7 +5,7 @@
     "previousAssessmentId": "aave-v3-20261125",
     "reason": "scheduled"
   },
-  "generatedAt": "2026-12-02T13:41:28Z",
+  "generatedAt": "2026-12-03T03:48:39Z",
   "project": {
     "name": "Aave V3",
     "chains": [
@@ -19,7 +19,7 @@
     "skeleton": "1.2",
     "codeSecurity": "1.1",
     "onchain": "1.1",
-    "businessSecurity": "0.8",
+    "businessSecurity": "0.9",
     "intelligence": "0.1",
     "workflow": "1.0",
     "specialties": {
@@ -63,27 +63,27 @@
     "kind": "root",
     "label": "Aave V3",
     "status": "rated",
-    "score": 63.45,
-    "scoreExact": "17652501522023241509/278220411058537250",
-    "scoreText": "63.45",
+    "score": 67.67,
+    "scoreExact": "45839783450844482723/677406218229482000",
+    "scoreText": "67.67",
     "weight": null,
     "rule": {
       "method": "weighted_mean",
       "text": "0.3 × 代码安全 + 0.3 × 业务攻防 + 0.3 × 链上安全 + 0.1 × 盘外情报；任一维度没有分数时总分待定"
     },
-    "summary": "总分 63.45，评级 CC。",
+    "summary": "总分 67.67，评级 CCC。",
     "refId": null,
     "term": null,
     "en": {
       "label": null,
       "rule": "0.3 × code security + 0.3 × operation security + 0.3 × on-chain security + 0.1 × off-chain intelligence; pending if any dimension has no score",
-      "summary": "Overall score 63.45, rating CC."
+      "summary": "Overall score 67.67, rating CCC."
     },
     "data": {
       "overall": {
         "status": "rated",
         "missingDimensions": [],
-        "grade": "CC",
+        "grade": "CCC",
         "band": "C"
       },
       "weights": {
@@ -77665,24 +77665,24 @@
         "kind": "dimension",
         "label": "业务攻防",
         "status": "rated",
-        "score": 8.7,
-        "scoreExact": "200/23",
-        "scoreText": "8.70",
+        "score": 22.77,
+        "scoreExact": "1275/56",
+        "scoreText": "22.77",
         "weight": 0.3,
         "rule": {
           "method": "min",
-          "text": "min(覆盖 8.70, 关键验证项 59, 封顶 100)"
+          "text": "min(覆盖 22.77, 关键验证项 59, 封顶 100)"
         },
-        "summary": "8.70 分：测试覆盖 8.70，关键验证项 59，保留风险封顶 100。",
+        "summary": "22.77 分：测试覆盖 22.77，关键验证项 59，保留风险封顶 100。",
         "refId": null,
         "term": "dimension.business_security",
         "en": {
           "label": null,
-          "rule": "min(coverage 8.70, critical checks 59, cap 100)",
-          "summary": "8.70: test coverage 8.70, critical checks 59, retained-risk cap 100."
+          "rule": "min(coverage 22.77, critical checks 59, cap 100)",
+          "summary": "22.77: test coverage 22.77, critical checks 59, retained-risk cap 100."
         },
         "data": {
-          "ruleVersion": "0.8",
+          "ruleVersion": "0.9",
           "reports": [
             {
               "id": "PT01",
@@ -77765,6 +77765,40 @@
                 "https://aave.com/security"
               ]
             }
+          ],
+          "attestations": [
+            {
+              "id": "AT01",
+              "standard": "soc2_type2",
+              "trust_criteria": [
+                "security",
+                "availability",
+                "confidentiality"
+              ],
+              "issuer": "Independent CPA Firm (attestation letter supplied on demand per aave.com/security)",
+              "entity_scope": "Aave Labs",
+              "system_scope": "Aave Labs organizational controls, SDLC, and product operational infrastructure (app.aave.com, Aave Pro, Aave Kit)",
+              "period_start": "未公开",
+              "period_end": "未公开",
+              "active": true,
+              "opinion": "unknown",
+              "verification_level": "public_disclosure_only",
+              "covered_asset_ids": [
+                "ops",
+                "backend"
+              ],
+              "covered_services": [
+                "auth",
+                "privileged",
+                "resilience"
+              ],
+              "verified_date": "2026-12-03",
+              "url": "https://aave.com/security",
+              "evidence": [
+                "https://aave.com/security",
+                "file:证据/raw/aave-security.html"
+              ]
+            }
           ]
         },
         "evidenceIds": [],
@@ -77774,9 +77808,9 @@
             "kind": "op_coverage",
             "label": "测试覆盖",
             "status": "rated",
-            "score": 8.7,
-            "scoreExact": "200/23",
-            "scoreText": "8.70",
+            "score": 22.77,
+            "scoreExact": "1275/56",
+            "scoreText": "22.77",
             "weight": null,
             "rule": {
               "method": "weighted_mean",
@@ -77793,12 +77827,12 @@
             "data": {
               "counts": {
                 "covered": 0,
-                "partial": 4,
+                "partial": 10,
                 "uncovered": 8,
-                "unknown": 19,
+                "unknown": 13,
                 "na": 23
               },
-              "totalWeight": 23
+              "totalWeight": 28
             },
             "evidenceIds": [],
             "children": [
@@ -77810,7 +77844,7 @@
                 "score": 40.0,
                 "scoreExact": "40",
                 "scoreText": "40.00",
-                "weight": 0.217391,
+                "weight": 0.178571,
                 "rule": {
                   "method": "weighted_mean",
                   "text": "适用格子等权平均（5 格适用）"
@@ -78084,7 +78118,7 @@
                 "score": 0.0,
                 "scoreExact": "0",
                 "scoreText": "0.00",
-                "weight": 0.130435,
+                "weight": 0.107143,
                 "rule": {
                   "method": "weighted_mean",
                   "text": "适用格子等权平均（2 格适用）"
@@ -78616,7 +78650,7 @@
                 "score": 0.0,
                 "scoreExact": "0",
                 "scoreText": "0.00",
-                "weight": 0.217391,
+                "weight": 0.178571,
                 "rule": {
                   "method": "weighted_mean",
                   "text": "适用格子等权平均（2 格适用）"
@@ -78882,7 +78916,7 @@
                 "score": 0.0,
                 "scoreExact": "0",
                 "scoreText": "0.00",
-                "weight": 0.217391,
+                "weight": 0.178571,
                 "rule": {
                   "method": "weighted_mean",
                   "text": "适用格子等权平均（2 格适用）"
@@ -79411,20 +79445,20 @@
                 "kind": "asset",
                 "label": "后端",
                 "status": "rated",
-                "score": 0.0,
-                "scoreExact": "0",
-                "scoreText": "0.00",
-                "weight": 0.217391,
+                "score": 37.5,
+                "scoreExact": "75/2",
+                "scoreText": "37.50",
+                "weight": 0.178571,
                 "rule": {
                   "method": "weighted_mean",
-                  "text": "适用格子等权平均（1 格适用）"
+                  "text": "适用格子等权平均（4 格适用）"
                 },
                 "summary": null,
                 "refId": null,
                 "term": "business.asset.backend",
                 "en": {
                   "label": null,
-                  "rule": "Equal-weight mean of applicable cells (1 applicable)",
+                  "rule": "Equal-weight mean of applicable cells (4 applicable)",
                   "summary": null
                 },
                 "data": {
@@ -79432,7 +79466,7 @@
                   "assetWeight": 5,
                   "weightBasis": "默认",
                   "scope": "Backend",
-                  "applicableCells": 1
+                  "applicableCells": 4
                 },
                 "evidenceIds": [],
                 "children": [
@@ -79440,38 +79474,45 @@
                     "id": "business_security/coverage/backend/auth",
                     "kind": "op_cell",
                     "label": "身份认证与账户权限",
-                    "status": "unknown",
-                    "score": null,
-                    "scoreExact": null,
-                    "scoreText": null,
-                    "weight": null,
+                    "status": "rated",
+                    "score": 50.0,
+                    "scoreExact": "50",
+                    "scoreText": "50.00",
+                    "weight": 0.25,
                     "rule": {
                       "method": "none",
-                      "text": "未知（暂按 N/A 计）"
+                      "text": "部分覆盖：不拆子项，按 0.5 计"
                     },
                     "summary": null,
                     "refId": null,
                     "term": "business.service.auth",
                     "en": {
                       "label": null,
-                      "rule": "Unknown (treated as N/A for now)",
+                      "rule": "Partly covered: not split into sub-items; counted as 0.5",
                       "summary": null
                     },
                     "data": {
                       "service": "auth",
-                      "coverage": "unknown",
-                      "reason": "The signed report records observations at the public API boundary. Independent evidence for the corresponding underlying backend control has not been established.",
+                      "coverage": "partial",
+                      "reason": "Aave Labs discloses SOC 2 Type II attestation covering Security, Availability, and Confidentiality controls (backing backend operational access control); application-layer pentesting beyond public API boundaries remains capped at partial until the on-demand attestation letter and backend tests are reviewed.",
                       "subCovered": 0,
                       "subTotal": 0,
                       "reportIds": [
-                        "PT02"
+                        "PT02",
+                        "PT04"
+                      ],
+                      "attestationIds": [
+                        "AT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "pentest",
+                        "compliance_attestation"
                       ]
                     },
                     "evidenceIds": [
-                      "EV-22912f79aa"
+                      "EV-22912f79aa",
+                      "EV-efabe22f52",
+                      "EV-3036aac423"
                     ],
                     "children": []
                   },
@@ -79522,7 +79563,7 @@
                     "score": 0.0,
                     "scoreExact": "0",
                     "scoreText": "0.00",
-                    "weight": 1.0,
+                    "weight": 0.25,
                     "rule": {
                       "method": "none",
                       "text": "明确未覆盖"
@@ -79596,38 +79637,45 @@
                     "id": "business_security/coverage/backend/privileged",
                     "kind": "op_cell",
                     "label": "特权操作与生产发布完整性",
-                    "status": "unknown",
-                    "score": null,
-                    "scoreExact": null,
-                    "scoreText": null,
-                    "weight": null,
+                    "status": "rated",
+                    "score": 50.0,
+                    "scoreExact": "50",
+                    "scoreText": "50.00",
+                    "weight": 0.25,
                     "rule": {
                       "method": "none",
-                      "text": "未知（暂按 N/A 计）"
+                      "text": "部分覆盖：不拆子项，按 0.5 计"
                     },
                     "summary": null,
                     "refId": null,
                     "term": "business.service.privileged",
                     "en": {
                       "label": null,
-                      "rule": "Unknown (treated as N/A for now)",
+                      "rule": "Partly covered: not split into sub-items; counted as 0.5",
                       "summary": null
                     },
                     "data": {
                       "service": "privileged",
-                      "coverage": "unknown",
-                      "reason": "The signed report records observations at the public API boundary. Independent evidence for the corresponding underlying backend control has not been established.",
+                      "coverage": "partial",
+                      "reason": "Aave Labs discloses SOC 2 Type II attestation covering Security organizational and SDLC controls across backend services; capped at partial because compliance attestation does not replace application-level backend privileged pentesting.",
                       "subCovered": 0,
                       "subTotal": 0,
                       "reportIds": [
-                        "PT02"
+                        "PT02",
+                        "PT04"
+                      ],
+                      "attestationIds": [
+                        "AT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "pentest",
+                        "compliance_attestation"
                       ]
                     },
                     "evidenceIds": [
-                      "EV-22912f79aa"
+                      "EV-22912f79aa",
+                      "EV-efabe22f52",
+                      "EV-3036aac423"
                     ],
                     "children": []
                   },
@@ -79635,38 +79683,45 @@
                     "id": "business_security/coverage/backend/resilience",
                     "kind": "op_cell",
                     "label": "异常处理、资源滥用与恢复",
-                    "status": "unknown",
-                    "score": null,
-                    "scoreExact": null,
-                    "scoreText": null,
-                    "weight": null,
+                    "status": "rated",
+                    "score": 50.0,
+                    "scoreExact": "50",
+                    "scoreText": "50.00",
+                    "weight": 0.25,
                     "rule": {
                       "method": "none",
-                      "text": "未知（暂按 N/A 计）"
+                      "text": "部分覆盖：不拆子项，按 0.5 计"
                     },
                     "summary": null,
                     "refId": null,
                     "term": "business.service.resilience",
                     "en": {
                       "label": null,
-                      "rule": "Unknown (treated as N/A for now)",
+                      "rule": "Partly covered: not split into sub-items; counted as 0.5",
                       "summary": null
                     },
                     "data": {
                       "service": "resilience",
-                      "coverage": "unknown",
-                      "reason": "The signed report records observations at the public API boundary. Independent evidence for the corresponding underlying backend control has not been established.",
+                      "coverage": "partial",
+                      "reason": "Aave Labs discloses SOC 2 Type II attestation covering Availability criteria and annual/quarterly Fire Drills; capped at partial pending full SOC 2 report inspection and backend load/failover testing.",
                       "subCovered": 0,
                       "subTotal": 0,
                       "reportIds": [
-                        "PT02"
+                        "PT02",
+                        "PT04"
+                      ],
+                      "attestationIds": [
+                        "AT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "pentest",
+                        "compliance_attestation"
                       ]
                     },
                     "evidenceIds": [
-                      "EV-22912f79aa"
+                      "EV-22912f79aa",
+                      "EV-efabe22f52",
+                      "EV-3036aac423"
                     ],
                     "children": []
                   }
@@ -79676,21 +79731,21 @@
                 "id": "business_security/coverage/ops",
                 "kind": "asset",
                 "label": "运维与基础设施",
-                "status": "not_applicable",
-                "score": null,
-                "scoreExact": null,
-                "scoreText": null,
-                "weight": null,
+                "status": "rated",
+                "score": 50.0,
+                "scoreExact": "50",
+                "scoreText": "50.00",
+                "weight": 0.178571,
                 "rule": {
                   "method": "weighted_mean",
-                  "text": "没有适用格子，不计入"
+                  "text": "适用格子等权平均（3 格适用）"
                 },
                 "summary": null,
                 "refId": null,
                 "term": "business.asset.ops",
                 "en": {
                   "label": null,
-                  "rule": "No applicable cells; excluded",
+                  "rule": "Equal-weight mean of applicable cells (3 applicable)",
                   "summary": null
                 },
                 "data": {
@@ -79698,7 +79753,7 @@
                   "assetWeight": 5,
                   "weightBasis": "默认",
                   "scope": "Operations & Infrastructure",
-                  "applicableCells": 0
+                  "applicableCells": 3
                 },
                 "evidenceIds": [],
                 "children": [
@@ -79706,38 +79761,45 @@
                     "id": "business_security/coverage/ops/auth",
                     "kind": "op_cell",
                     "label": "身份认证与账户权限",
-                    "status": "unknown",
-                    "score": null,
-                    "scoreExact": null,
-                    "scoreText": null,
-                    "weight": null,
+                    "status": "rated",
+                    "score": 50.0,
+                    "scoreExact": "50",
+                    "scoreText": "50.00",
+                    "weight": 0.333333,
                     "rule": {
                       "method": "none",
-                      "text": "未知（暂按 N/A 计）"
+                      "text": "部分覆盖：不拆子项，按 0.5 计"
                     },
                     "summary": null,
                     "refId": null,
                     "term": "business.service.auth",
                     "en": {
                       "label": null,
-                      "rule": "Unknown (treated as N/A for now)",
+                      "rule": "Partly covered: not split into sub-items; counted as 0.5",
                       "summary": null
                     },
                     "data": {
                       "service": "auth",
-                      "coverage": "unknown",
-                      "reason": "Vercel organization SSO, GitHub repository permissions, and cloud IAM policies were not audited.",
+                      "coverage": "partial",
+                      "reason": "Aave Labs discloses SOC 2 Type II attestation covering Security organizational access and SDLC controls; capped at partial because only public security page disclosures were reviewed while the CPA attestation letter is supplied on demand.",
                       "subCovered": 0,
                       "subTotal": 0,
                       "reportIds": [
-                        "PT02"
+                        "PT02",
+                        "PT04"
+                      ],
+                      "attestationIds": [
+                        "AT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "pentest",
+                        "compliance_attestation"
                       ]
                     },
                     "evidenceIds": [
-                      "EV-22912f79aa"
+                      "EV-22912f79aa",
+                      "EV-efabe22f52",
+                      "EV-3036aac423"
                     ],
                     "children": []
                   },
@@ -79862,38 +79924,45 @@
                     "id": "business_security/coverage/ops/privileged",
                     "kind": "op_cell",
                     "label": "特权操作与生产发布完整性",
-                    "status": "unknown",
-                    "score": null,
-                    "scoreExact": null,
-                    "scoreText": null,
-                    "weight": null,
+                    "status": "rated",
+                    "score": 50.0,
+                    "scoreExact": "50",
+                    "scoreText": "50.00",
+                    "weight": 0.333333,
                     "rule": {
                       "method": "none",
-                      "text": "未知（暂按 N/A 计）"
+                      "text": "部分覆盖：不拆子项，按 0.5 计"
                     },
                     "summary": null,
                     "refId": null,
                     "term": "business.service.privileged",
                     "en": {
                       "label": null,
-                      "rule": "Unknown (treated as N/A for now)",
+                      "rule": "Partly covered: not split into sub-items; counted as 0.5",
                       "summary": null
                     },
                     "data": {
                       "service": "privileged",
-                      "coverage": "unknown",
-                      "reason": "Production release pipelines, CI/CD credentials, and privileged operator deployment workflows were not evidenced.",
+                      "coverage": "partial",
+                      "reason": "Aave Labs discloses SOC 2 Type II attestation covering Security organizational and release controls alongside IPFS/DNSLink and DNSSEC frontend deployment safeguards; capped at partial pending full SOC 2 report verification.",
                       "subCovered": 0,
                       "subTotal": 0,
                       "reportIds": [
-                        "PT02"
+                        "PT02",
+                        "PT04"
+                      ],
+                      "attestationIds": [
+                        "AT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "pentest",
+                        "compliance_attestation"
                       ]
                     },
                     "evidenceIds": [
-                      "EV-22912f79aa"
+                      "EV-22912f79aa",
+                      "EV-efabe22f52",
+                      "EV-3036aac423"
                     ],
                     "children": []
                   },
@@ -79901,38 +79970,45 @@
                     "id": "business_security/coverage/ops/resilience",
                     "kind": "op_cell",
                     "label": "异常处理、资源滥用与恢复",
-                    "status": "unknown",
-                    "score": null,
-                    "scoreExact": null,
-                    "scoreText": null,
-                    "weight": null,
+                    "status": "rated",
+                    "score": 50.0,
+                    "scoreExact": "50",
+                    "scoreText": "50.00",
+                    "weight": 0.333333,
                     "rule": {
                       "method": "none",
-                      "text": "未知（暂按 N/A 计）"
+                      "text": "部分覆盖：不拆子项，按 0.5 计"
                     },
                     "summary": null,
                     "refId": null,
                     "term": "business.service.resilience",
                     "en": {
                       "label": null,
-                      "rule": "Unknown (treated as N/A for now)",
+                      "rule": "Partly covered: not split into sub-items; counted as 0.5",
                       "summary": null
                     },
                     "data": {
                       "service": "resilience",
-                      "coverage": "unknown",
-                      "reason": "Production failover drills, CDN/origin outage recovery, and operational log retention records were not provided.",
+                      "coverage": "partial",
+                      "reason": "Aave Labs discloses SOC 2 Type II attestation covering Availability criteria, DDoS/IDS monitoring, and annual/quarterly Fire Drills; capped at partial pending full CPA report verification.",
                       "subCovered": 0,
                       "subTotal": 0,
                       "reportIds": [
-                        "PT02"
+                        "PT02",
+                        "PT04"
+                      ],
+                      "attestationIds": [
+                        "AT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "pentest",
+                        "compliance_attestation"
                       ]
                     },
                     "evidenceIds": [
-                      "EV-22912f79aa"
+                      "EV-22912f79aa",
+                      "EV-efabe22f52",
+                      "EV-3036aac423"
                     ],
                     "children": []
                   }
@@ -80232,11 +80308,10 @@
                 "account-boundary",
                 "wallet-intent",
                 "submission-integrity",
-                "served-state"
-              ],
-              "skippedUnknown": [
+                "served-state",
                 "production-control"
-              ]
+              ],
+              "skippedUnknown": []
             },
             "evidenceIds": [],
             "children": [
@@ -80411,31 +80486,38 @@
                 "weight": null,
                 "rule": {
                   "method": "none",
-                  "text": "未知（暂按 N/A 计）"
+                  "text": "部分覆盖，触发 G = 59"
                 },
                 "summary": null,
                 "refId": null,
                 "term": null,
                 "en": {
                   "label": null,
-                  "rule": "Unknown (treated as N/A for now)",
+                  "rule": "Partly covered, triggers G = 59",
                   "summary": null
                 },
                 "data": {
                   "checkId": "production-control",
                   "applicable": true,
-                  "coverage": "unknown",
-                  "reason": "Privileged operator workflows and production deployment permissions were not tested or supported by operational evidence.",
-                  "triggers": false,
+                  "coverage": "partial",
+                  "reason": "Aave Labs discloses SOC 2 Type II attestation covering organizational Security controls alongside IPFS/DNSLink and DNSSEC frontend deployment controls; capped at partial until the on-demand CPA attestation letter is verified.",
+                  "triggers": true,
                   "reportIds": [
-                    "PT02"
+                    "PT02",
+                    "PT04"
+                  ],
+                  "attestationIds": [
+                    "AT01"
                   ],
                   "coverageSources": [
-                    "pentest"
+                    "pentest",
+                    "compliance_attestation"
                   ]
                 },
                 "evidenceIds": [
-                  "EV-22912f79aa"
+                  "EV-22912f79aa",
+                  "EV-efabe22f52",
+                  "EV-3036aac423"
                 ],
                 "children": []
               }
@@ -83837,6 +83919,11 @@
     "EV-3022d47d81": {
       "kind": "code",
       "ref": "protocol/libraries/configuration/UserConfiguration.sol:117-126",
+      "url": null
+    },
+    "EV-3036aac423": {
+      "kind": "file",
+      "ref": "file:证据/raw/aave-security.html",
       "url": null
     },
     "EV-30883017b6": {

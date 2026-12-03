@@ -490,14 +490,21 @@
       "cells": [
         {
           "service": "auth",
-          "status": "unknown",
+          "status": "partial",
           "sub_covered": 0,
           "sub_total": 0,
-          "reason": "The signed report records observations at the public API boundary. Independent evidence for the corresponding underlying backend control has not been established.",
+          "reason": "Aave Labs discloses SOC 2 Type II attestation covering Security, Availability, and Confidentiality controls (backing backend operational access control); application-layer pentesting beyond public API boundaries remains capped at partial until the on-demand attestation letter and backend tests are reviewed.",
           "report_ids": [
-            "PT02"
+            "PT02",
+            "PT04"
           ],
-          "evidence": []
+          "attestation_ids": [
+            "AT01"
+          ],
+          "evidence": [
+            "https://aave.com/security",
+            "file:证据/raw/aave-security.html"
+          ]
         },
         {
           "service": "signing",
@@ -534,25 +541,39 @@
         },
         {
           "service": "privileged",
-          "status": "unknown",
+          "status": "partial",
           "sub_covered": 0,
           "sub_total": 0,
-          "reason": "The signed report records observations at the public API boundary. Independent evidence for the corresponding underlying backend control has not been established.",
+          "reason": "Aave Labs discloses SOC 2 Type II attestation covering Security organizational and SDLC controls across backend services; capped at partial because compliance attestation does not replace application-level backend privileged pentesting.",
           "report_ids": [
-            "PT02"
+            "PT02",
+            "PT04"
           ],
-          "evidence": []
+          "attestation_ids": [
+            "AT01"
+          ],
+          "evidence": [
+            "https://aave.com/security",
+            "file:证据/raw/aave-security.html"
+          ]
         },
         {
           "service": "resilience",
-          "status": "unknown",
+          "status": "partial",
           "sub_covered": 0,
           "sub_total": 0,
-          "reason": "The signed report records observations at the public API boundary. Independent evidence for the corresponding underlying backend control has not been established.",
+          "reason": "Aave Labs discloses SOC 2 Type II attestation covering Availability criteria and annual/quarterly Fire Drills; capped at partial pending full SOC 2 report inspection and backend load/failover testing.",
           "report_ids": [
-            "PT02"
+            "PT02",
+            "PT04"
           ],
-          "evidence": []
+          "attestation_ids": [
+            "AT01"
+          ],
+          "evidence": [
+            "https://aave.com/security",
+            "file:证据/raw/aave-security.html"
+          ]
         }
       ]
     },
@@ -564,14 +585,21 @@
       "cells": [
         {
           "service": "auth",
-          "status": "unknown",
+          "status": "partial",
           "sub_covered": 0,
           "sub_total": 0,
-          "reason": "Vercel organization SSO, GitHub repository permissions, and cloud IAM policies were not audited.",
+          "reason": "Aave Labs discloses SOC 2 Type II attestation covering Security organizational access and SDLC controls; capped at partial because only public security page disclosures were reviewed while the CPA attestation letter is supplied on demand.",
           "report_ids": [
-            "PT02"
+            "PT02",
+            "PT04"
           ],
-          "evidence": []
+          "attestation_ids": [
+            "AT01"
+          ],
+          "evidence": [
+            "https://aave.com/security",
+            "file:证据/raw/aave-security.html"
+          ]
         },
         {
           "service": "signing",
@@ -608,25 +636,39 @@
         },
         {
           "service": "privileged",
-          "status": "unknown",
+          "status": "partial",
           "sub_covered": 0,
           "sub_total": 0,
-          "reason": "Production release pipelines, CI/CD credentials, and privileged operator deployment workflows were not evidenced.",
+          "reason": "Aave Labs discloses SOC 2 Type II attestation covering Security organizational and release controls alongside IPFS/DNSLink and DNSSEC frontend deployment safeguards; capped at partial pending full SOC 2 report verification.",
           "report_ids": [
-            "PT02"
+            "PT02",
+            "PT04"
           ],
-          "evidence": []
+          "attestation_ids": [
+            "AT01"
+          ],
+          "evidence": [
+            "https://aave.com/security",
+            "file:证据/raw/aave-security.html"
+          ]
         },
         {
           "service": "resilience",
-          "status": "unknown",
+          "status": "partial",
           "sub_covered": 0,
           "sub_total": 0,
-          "reason": "Production failover drills, CDN/origin outage recovery, and operational log retention records were not provided.",
+          "reason": "Aave Labs discloses SOC 2 Type II attestation covering Availability criteria, DDoS/IDS monitoring, and annual/quarterly Fire Drills; capped at partial pending full CPA report verification.",
           "report_ids": [
-            "PT02"
+            "PT02",
+            "PT04"
           ],
-          "evidence": []
+          "attestation_ids": [
+            "AT01"
+          ],
+          "evidence": [
+            "https://aave.com/security",
+            "file:证据/raw/aave-security.html"
+          ]
         }
       ]
     },
@@ -756,15 +798,56 @@
       "id": "production-control",
       "label": "Privileged operations and production release",
       "applicable": true,
-      "status": "unknown",
-      "reason": "Privileged operator workflows and production deployment permissions were not tested or supported by operational evidence.",
+      "status": "partial",
+      "reason": "Aave Labs discloses SOC 2 Type II attestation covering organizational Security controls alongside IPFS/DNSLink and DNSSEC frontend deployment controls; capped at partial until the on-demand CPA attestation letter is verified.",
       "report_ids": [
-        "PT02"
+        "PT02",
+        "PT04"
       ],
-      "evidence": []
+      "attestation_ids": [
+        "AT01"
+      ],
+      "evidence": [
+        "https://aave.com/security",
+        "file:证据/raw/aave-security.html"
+      ]
     }
   ],
   "findings": [],
+  "attestations": [
+    {
+      "id": "AT01",
+      "standard": "soc2_type2",
+      "trust_criteria": [
+        "security",
+        "availability",
+        "confidentiality"
+      ],
+      "issuer": "Independent CPA Firm (attestation letter supplied on demand per aave.com/security)",
+      "entity_scope": "Aave Labs",
+      "system_scope": "Aave Labs organizational controls, SDLC, and product operational infrastructure (app.aave.com, Aave Pro, Aave Kit)",
+      "period_start": "未公开",
+      "period_end": "未公开",
+      "active": true,
+      "opinion": "unknown",
+      "verification_level": "public_disclosure_only",
+      "covered_asset_ids": [
+        "ops",
+        "backend"
+      ],
+      "covered_services": [
+        "auth",
+        "privileged",
+        "resilience"
+      ],
+      "verified_date": "2026-12-03",
+      "url": "https://aave.com/security",
+      "evidence": [
+        "https://aave.com/security",
+        "file:证据/raw/aave-security.html"
+      ]
+    }
+  ],
   "bounties": [
     {
       "id": "BB01",

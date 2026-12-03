@@ -5,6 +5,7 @@ import argparse
 from pathlib import Path
 from typing import Any
 
+from .attestations import collect_attestations
 from .audit_reports import collect_audit_reports
 from .bounty_scope import collect_bounties
 from .common import save_json
@@ -27,6 +28,11 @@ def build_parser() -> argparse.ArgumentParser:
     pa.add_argument("--page", action="append", default=[], help="官方安全页面 URL")
     pa.add_argument("--extra-url", action="append", default=[], help="直接补充的报告 URL")
     pa.add_argument("--out", required=True, help="输出 JSON 路径")
+
+    pat = sub.add_parser("attestations", help="从安全披露页与信任中心解析 SOC 2 各变体与 ISO 27001 鉴证")
+    pat.add_argument("--page", action="append", default=[], required=True, help="安全页或 Trust Center URL")
+    pat.add_argument("--entity", default="未公开", help="受审组织/实体名称")
+    pat.add_argument("--out", required=True, help="输出 JSON 路径")
 
     pi = sub.add_parser("intel", help="聚合全部 14 项盘外情报与 Bounty/Audits")
     pi.add_argument("query", help="项目名称")
@@ -70,6 +76,11 @@ def main(argv: list[str] | None = None) -> int:
         data = collect_audit_reports(repos=ns.repo, page_urls=ns.page, extra_urls=ns.extra_url)
         save_json(ns.out, data)
         print(f"已写入 {ns.out}（共 {len(data['reports'])} 份审计报告）")
+        return 0
+    if ns.cmd == "attestations":
+        data = collect_attestations(page_urls=ns.page, entity_scope=ns.entity)
+        save_json(ns.out, data)
+        print(f"已写入 {ns.out}（共 {len(data['attestations'])} 条合规鉴证记录）")
         return 0
     if ns.cmd == "intel":
         data = collect_offchain_intel(

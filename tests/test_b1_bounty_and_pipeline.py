@@ -19,6 +19,7 @@ delivery = importlib.import_module("export")
 operation = importlib.import_module("operation")
 
 from collectors.audit_reports import parse_audit_entry, parse_github_tree_html  # noqa: E402
+from collectors.attestations import parse_attestation_html  # noqa: E402
 from collectors.bounty_scope import parse_bounty_document  # noqa: E402
 from adapters.to_b1 import build_b1_operation  # noqa: E402
 from adapters.to_c2 import convert_audits_to_c2  # noqa: E402
@@ -94,7 +95,7 @@ class B1V08EngineTests(unittest.TestCase):
             doc = delivery.build(data, None, None, b2=new_res, i2=None)
             self.assertEqual(delivery.self_check(doc), [])
             biz_dim = next(d for d in doc["tree"]["children"] if d["id"] == "business_security")
-            self.assertEqual(biz_dim["data"]["ruleVersion"], "0.8")
+            self.assertEqual(biz_dim["data"]["ruleVersion"], "0.9")
             self.assertEqual(len(biz_dim["data"]["bounties"]), 1)
             fe_sign = next(
                 c for r in biz_dim["children"][0]["children"] if r["id"].endswith("/frontend")
@@ -374,6 +375,158 @@ class CollectorsAndAdaptersTests(unittest.TestCase):
         self.assertEqual(res[0]["keys"], 2)
         self.assertEqual(res[0]["effective_delay_s"], 86400)
         self.assertEqual(res[0]["score"], 85)
+
+    def test_soc2_variants_tsc_caps_and_collector_adapter_export(self):
+        base = _load_cetus_b1()
+
+        # 1. Full SOC 2 Type II + Security/Availability/ProcessingIntegrity -> ops covered, backend partial
+        att_full = {
+            "standard": "soc2_type2",
+            "trust_criteria": ["security", "availability", "processing_integrity"],
+            "issuer": "BigFour CPA LLP",
+            "entity_scope": "Protocol Labs Inc.",
+            "system_scope": "Production Web & Backend Infrastructure",
+            "period_start": "2026-01-01",
+            "period_end": "2026-11-30",
+            "active": True,
+            "opinion": "unqualified",
+            "verification_level": "full_report_reviewed",
+            "covered_asset_ids": ["ops", "backend"],
+            "covered_services": ["auth", "privileged", "resilience", "business"],
+            "verified_date": "2026-12-03",
+            "url": "https://example.org/trust",
+            "evidence": ["https://example.org/trust"],
+        }
+        b1_full = build_b1_operation(base_b1=base, attestations=[att_full], verified_date="2026-12-03")
+        with tempfile.TemporaryDirectory() as tmp:
+            case = _write_minimal_case(Path(tmp), b1_full)
+            errs, _ = code.validate(str(case), quiet=True)
+            self.assertEqual(errs, [])
+            b2_full = operation.score_operation(b1_full)
+            ops_row = next(r for r in b2_full["rows"] if r["asset_id"] == "ops")
+            be_row = next(r for r in b2_full["rows"] if r["asset_id"] == "backend")
+            ops_priv = next(c for c in ops_row["cells"] if c["service"] == "privileged")
+            be_biz = next(c for c in be_row["cells"] if c["service"] == "business")
+            self.assertEqual(ops_priv["status"], "covered")
+            self.assertIn("compliance_attestation", ops_priv["coverage_sources"])
+            self.assertEqual(be_biz["status"], "partial")
+            data = {
+                "T0-task.json": json.loads((case / "T0-task.json").read_text(encoding="utf-8")),
+                "B1-operation.json": b1_full,
+                "I1-intelligence.json": {},
+                "gaps.json": {"gaps": []},
+            }
+            doc = delivery.build(data, None, None, b2=b2_full, i2=None)
+            self.assertEqual(delivery.self_check(doc), [])
+            biz_dim = next(d for d in doc["tree"]["children"] if d["id"] == "business_security")
+            self.assertEqual(len(biz_dim["data"]["attestations"]), 1)
+
+            # backend 不能因为 SOC 2 被强行记为 covered
+            bad_be = copy.deepcopy(b1_full)
+            for row in bad_be["assets"]:
+                if row["asset_id"] == "backend":
+                    row["cells"][0]["status"] = "covered"
+            (case / "B1-operation.json").write_text(json.dumps(bad_be, ensure_ascii=False, indent=2), encoding="utf-8")
+            errs_be, _ = code.validate(str(case), quiet=True)
+            self.assertTrue(any("partial" in e for e in errs_be), errs_be)
+
+        # 2. Type I / SOC 3 / public_disclosure_only / qualified opinion 都必须封顶 partial
+        for std, vlevel, opinion in [
+            ("soc2_type1", "full_report_reviewed", "unqualified"),
+            ("soc2_plus_type1", "full_report_reviewed", "unqualified"),
+            ("soc3", "full_report_reviewed", "unqualified"),
+            ("soc2_type2", "public_disclosure_only", "unqualified"),
+            ("soc2_plus_type2", "full_report_reviewed", "qualified"),
+            ("iso27001", "public_disclosure_only", "unqualified"),
+        ]:
+            merged = build_b1_operation(
+                base_b1=base,
+                attestations=[{
+                    "standard": std,
+                    "trust_criteria": ["security", "availability"],
+                    "active": True,
+                    "opinion": opinion,
+                    "verification_level": vlevel,
+                    "covered_asset_ids": ["ops"],
+                    "covered_services": ["auth", "privileged", "resilience"],
+                    "url": "https://example.org/trust",
+                }],
+            )
+            b2_var = operation.score_operation(merged)
+            ops_auth = next(c for r in b2_var["rows"] if r["asset_id"] == "ops" for c in r["cells"] if c["service"] == "auth")
+            self.assertEqual(ops_auth["status"], "partial", (std, vlevel, opinion))
+
+            bad_var = copy.deepcopy(merged)
+            for row in bad_var["assets"]:
+                if row["asset_id"] == "ops":
+                    row["cells"][0]["status"] = "covered"
+            with tempfile.TemporaryDirectory() as tmp:
+                case = _write_minimal_case(Path(tmp), bad_var)
+                errs_v, _ = code.validate(str(case), quiet=True)
+                self.assertTrue(any("partial" in e for e in errs_v), (std, vlevel, opinion, errs_v))
+
+        # 3. 缺 availability 时拒绝 resilience；SOC 1 与跨界 frontend/signing 严格拦截
+        with tempfile.TemporaryDirectory() as tmp:
+            no_avail = build_b1_operation(
+                base_b1=base,
+                attestations=[{
+                    "standard": "soc2_type2",
+                    "trust_criteria": ["security"],
+                    "active": True,
+                    "opinion": "unqualified",
+                    "verification_level": "full_report_reviewed",
+                    "covered_asset_ids": ["ops"],
+                    "covered_services": ["auth", "privileged"],
+                    "url": "https://example.org/trust",
+                }],
+            )
+            no_avail["attestations"][0]["covered_services"].append("resilience")
+            no_avail["assets"][7]["cells"][5]["status"] = "covered"
+            no_avail["assets"][7]["cells"][5]["attestation_ids"] = ["AT01"]
+            case = _write_minimal_case(Path(tmp), no_avail)
+            errs_av, _ = code.validate(str(case), quiet=True)
+            self.assertTrue(any("Trust Services Criteria" in e for e in errs_av), errs_av)
+
+            soc1 = copy.deepcopy(base)
+            soc1["attestations"] = [{
+                "id": "AT01",
+                "standard": "soc1_type2",
+                "trust_criteria": ["security"],
+                "issuer": "CPA",
+                "entity_scope": "Entity",
+                "system_scope": "Financial Controls",
+                "period_start": "2026-01-01",
+                "period_end": "2026-11-01",
+                "active": True,
+                "opinion": "unqualified",
+                "verification_level": "full_report_reviewed",
+                "covered_asset_ids": ["ops"],
+                "covered_services": ["auth"],
+                "verified_date": "2026-12-03",
+                "url": "https://example.org/soc1",
+                "evidence": ["https://example.org/soc1"],
+            }]
+            soc1["assets"][7]["cells"][0]["status"] = "partial"
+            soc1["assets"][7]["cells"][0]["attestation_ids"] = ["AT01"]
+            (case / "B1-operation.json").write_text(json.dumps(soc1, ensure_ascii=False, indent=2), encoding="utf-8")
+            errs_s1, _ = code.validate(str(case), quiet=True)
+            self.assertTrue(any("soc1_type2" in e for e in errs_s1), errs_s1)
+
+        # 4. Collector 解析 HTML 提取多个 SOC 2 / ISO 27001 变体与 TSC
+        html = """
+        <html><body>
+          <p>Aave Labs maintains SOC 2 Type II attestation covering Security, Availability, and Confidentiality.</p>
+          <p>Also certified under ISO/IEC 27001:2022 and publishes SOC 3 summary.</p>
+        </body></html>
+        """
+        parsed = parse_attestation_html(html, source_url="https://aave.com/security", entity_scope="Aave Labs")
+        stds = {x["standard"] for x in parsed}
+        self.assertIn("soc2_type2", stds)
+        self.assertIn("iso27001", stds)
+        self.assertIn("soc3", stds)
+        soc2 = next(x for x in parsed if x["standard"] == "soc2_type2")
+        self.assertEqual(soc2["trust_criteria"], ["security", "availability", "confidentiality"])
+        self.assertEqual(soc2["verification_level"], "public_disclosure_only")
 
 
 if __name__ == "__main__":

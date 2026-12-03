@@ -1,11 +1,11 @@
 # BitsScore Web3 业务攻防评级标准
 
 - 记录日期：2026-11-06
-- 文档版本：v0.8。
-- 更新日期：2026-12-02。
+- 文档版本：v0.9。
+- 更新日期：2026-12-03。
 - 所属范围：Web3 项目的业务流程与支撑系统安全能力评估。计分单元是「资产类型 × 安全服务」矩阵。
 - 核验方式：以渗透测试为核心，结合适用的架构、配置及受控故障验证；不以“链下”限定业务交互边界。
-- 证据基础：我们交付的最终渗透测试报告、可明确对应资产范围与结论的公开外部 Web／应用安全审计／渗透报告，以及活跃且范围经核验涵盖对应 URL 或业务资产的 Bug Bounty 计划。
+- 证据基础：我们交付的最终渗透测试报告、可明确对应资产范围与结论的公开外部 Web／应用安全审计／渗透报告、活跃且范围经核验涵盖对应 URL 或业务资产的 Bug Bounty 计划，以及经核验范围、标准变体与信托服务原则（TSC）的第三方合规与运营安全鉴证（SOC 2 各变体 / ISO 27001）。
 - 职责：评级侧独立读取最终渗透报告及已有项目资料，完成范围映射、关键验证项、适用性和分数判断；渗透服务按自身规范执行和交付，不承担评分工作。
 - 规则性质：权重、分值和封顶条件为初始政策规则，尚未经样本统计校准，不是外部标准规定的分数，不代表攻击或损失概率。
 - 上位规则：[评分骨架](../评分骨架.md)。本维度的最终分按骨架第 4 节参与总分。
@@ -158,6 +158,25 @@
    - **排除项校验**：页面未排除网站、前端 UI、API 或服务端代码；明确标注“仅限智能合约，排除网站／前端／API／服务器”的赏金（记为 `smart_contract_only`），**严格禁止**用于 `frontend`、`api`、`plugin`、`backend`、`app`、`hardware`、`ops` 格子与对应关键验证项，由 `validate` 直接拦截；
    - **精确绑定**：仅提升 `covered_asset_ids` 与 `covered_services` 同时匹配且此前因缺少测试而记为 `uncovered`（或 `partial`）的适用格子，不把 `na` 或 `unknown` 改判为 `covered`。
 
+### 5.5 第三方合规与运营安全鉴证（SOC 2 各变体／ISO 27001）确定性采信规则（v0.9）
+
+针对组织与运营控制（`ops`）及后端基础设施控制（`backend`），在满足边界与鉴证级别约束时，允许将独立第三方合规与运营安全鉴证（`attestations[]` / `attestation_ids`）作为确定性覆盖证据（交付数据记录 `attestationIds` 与 `coverageSources: ["compliance_attestation"]`）：
+
+1. **受支持的鉴证标准与变体**：
+   - `soc2_type2`（AICPA SOC 2 Type II，覆盖连续观测期内的控制设计及运行有效性）与 `soc2_plus_type2`（SOC 2 Type II 附加 HIPAA / GDPR / ISO 等映射控制）：满足 `active = true`、`opinion = "unqualified"` 且通过 `full_report_reviewed` 或 `bridge_or_letter_verified` 核验报告范围/签名信函时，可将匹配 Trust Services Criteria 的 `ops` 格子评为 `covered`；若仅可公开页披露（`verification_level = "public_disclosure_only"`），最高封顶为 `partial`（`0.5`）。
+   - `soc2_type1` / `soc2_plus_type1`（SOC 2 Type I，仅评价单一时点控制设计，不含长期运行有效性）与 `soc3`（SOC 3 公开摘要报告，无完整控制矩阵与例外明细）：**只能作为 `partial`（`0.5`）依据**，不可单独支撑 `covered`。
+   - `iso27001`（ISO/IEC 27001 信息安全管理体系认证，须对应 `security` / `availability` 等有效认证声明范围）：有效且通过完整证书/声明核验时可支撑 `ops`（`public_disclosure_only` 或仅局部边界仍封顶 `partial`）。
+   - `soc1_type1` / `soc1_type2`（ICFR 财务报告内控鉴证，不面向通用信息安全与可用性控制）：**严格禁止**用于任何业务攻防矩阵格子或关键验证项。
+2. **AICPA Trust Services Criteria（TSC）与资产／服务映射**：
+   - 仅允许映射到 `ops` 与 `backend`：
+     - `ops`：`security` 对应 `auth` 与 `privileged`；`availability` 对应 `resilience`；
+     - `backend`：对应后端基础设施运行的控制证据，`security`（`auth`、`privileged`）、`availability`（`resilience`）、`processing_integrity`（`business`），且 `backend` **严格封顶 `partial`（0.5）**（不可单独使 `backend` 成为 `covered`，不能替代应用层渗透测试）。
+   - `confidentiality` 与 `privacy` 可辅助支撑治理与数据保护披露，但**不单独赋予 `resilience`（可用性/恢复）或任何前端/签名/交易覆盖权**。
+   - **严格禁止跨界**：任何 SOC 2 / ISO 27001 鉴证均**不得**用于 `frontend`、`api`、`sdk`、`app`、`plugin`、`hardware`、`dependencies`，也**不得**用于任何资产的 `signing`（钱包签名绑定）与 `transaction`（交易构造提交），违反时由 `validate` 直接报错拦截。
+3. **结论意见与关键验证项约束**：
+   - `opinion` 为 `adverse` 或 `disclaimer` 或 `active != true` 时，**严格禁止**用于任何格子或关键验证项；`opinion = "qualified"` 时最高封顶 `partial`。
+   - 关键验证项仅 `privileged` / `production-control` / `deploy` 类条目可引用有效 `attestation_ids`，且仅当 `soc2_type2` / `soc2_plus_type2` / `iso27001` + 含 `security` TSC + `opinion = "unqualified"` + 核验深度为 `full_report_reviewed` 或 `bridge_or_letter_verified` 时方可支持 `covered`；若仅为 `public_disclosure_only`、Type I 或 SOC 3，则最高支持 `partial`（仍按 G 规则触发 59 分封顶）。
+
 ## 6. 封顶规则
 
 ### 6.1 关键遗漏封顶 G
@@ -270,3 +289,4 @@ C = 100 × (5×0.5 + 5×0.75) ÷ (5+5) = 62.5
 | — | v0.6 | 前端实现中将十项服务归并为计分列（`ten_service_skeleton`）；正文未入库 |
 | 2026-11-29 | v0.7 | 计分单元改为九类资产 × 六项安全服务的固定矩阵，资产默认权重 5／3；部分覆盖无子项拆分时取 0.5；关键验证项按项目确定，部分覆盖也触发 G = 59；未知项临时按 N/A 处理（5.3）；R 不变。正文按前端评分实现整理入库，v0.5 移入 archive/ |
 | 2026-12-02 | v0.8 | 新增第 5.4 节：支持经范围核验的公开外部 Web／应用安全审计（`report_kind`）及明确覆盖具体 URL／API／应用目标的活跃 Bug Bounty（`bounties[]` / `bounty_ids`）作为确定性覆盖依据；`smart_contract_only` 赏金在校验层严格禁止跨界覆盖非合约业务资产；向后兼容既有 v0.7 记录 |
+| 2026-12-03 | v0.9 | 新增第 5.5 节：支持 SOC 2 全系列变体（Type II / Type I / SOC 2+ / SOC 3，拒绝 SOC 1）及 ISO 27001 合规鉴证（`attestations[]` / `attestation_ids`）按 AICPA Trust Services Criteria 与核验深度精确映射到 `ops` 与 `backend`（`backend` 与公开摘要/Type I/保留意见严格封顶 `partial`），禁止越界覆盖 `frontend`/`signing`/`transaction` |

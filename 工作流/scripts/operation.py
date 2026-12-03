@@ -2,22 +2,107 @@
 """业务攻防（B1）和盘外情报（I1）的校验与计分。
 
 规则依据：
-- 业务攻防评级标准 v0.8：九类资产 × 六项安全服务；S = min(C, G, R)；unknown 暂按 N/A（第 5.3 节，临时规则）；
-  支持活跃且范围明确覆盖对应资产/服务的 Bug Bounty 计划与公开第三方 Web/应用安全审计作为确定性覆盖依据（第 5.4 节）。
+- 业务攻防评级标准 v0.9：九类资产 × 六项安全服务；S = min(C, G, R)；unknown 暂按 N/A（第 5.3 节，临时规则）；
+  支持活跃且范围明确覆盖对应资产/服务的 Bug Bounty 计划与公开第三方 Web/应用安全审计（第 5.4 节），
+  以及经核验标准变体、AICPA Trust Services Criteria 与核验深度的第三方合规鉴证（第 5.5 节：SOC 2 各变体 / ISO 27001）。
 - 盘外情报评级标准 v0.1：14 个固定小项，O = 得分 ÷ (2 × 适用项数) × 100。
 所有分数按精确分数（Fraction）计算。
 """
 from fractions import Fraction
+import re
 
 from schema import CELL_STATUS, INTEL_ITEMS, OPERATION_ASSETS, OPERATION_SERVICES
 
-OPERATION_VERSION = "0.8"
+OPERATION_VERSION = "0.9"
 INTEL_VERSION = "0.1"
 SEVERITY_CAP = {"critical": 0, "high": 49, "medium": 79, "low": 94}
 CRITICAL_CAP = 59
 INTEL_POINTS = {"conform": 2, "partial": 1, "nonconform": 0}
 NON_CONTRACT_ASSETS = {"api", "app", "plugin", "frontend", "hardware", "backend", "ops"}
-CANONICAL_COVERAGE_SOURCES = ("pentest", "external_audit", "bug_bounty")
+CANONICAL_COVERAGE_SOURCES = ("pentest", "external_audit", "bug_bounty", "compliance_attestation")
+
+ATTESTATION_ALLOWED_ASSETS = {"ops", "backend"}
+SOC1_STANDARDS = {"soc1_type1", "soc1_type2"}
+PARTIAL_ONLY_ATTESTATION_STANDARDS = {"soc2_type1", "soc2_plus_type1", "soc3"}
+FULL_OPS_ATTESTATION_STANDARDS = {"soc2_type2", "soc2_plus_type2", "iso27001"}
+TSC_SERVICE_MAP = {
+    "security": {"auth", "privileged"},
+    "availability": {"resilience"},
+    "processing_integrity": {"business"},
+    "confidentiality": set(),
+    "privacy": set(),
+}
+CRITICAL_ATTESTATION_RE = re.compile(r"privileged|production-control|deploy", re.I)
+
+
+def allowed_services_for_attestation(att, asset_id):
+    """按鉴证的 Trust Services Criteria 与资产类型返回可合法映射的安全服务集合。"""
+    if asset_id not in ATTESTATION_ALLOWED_ASSETS:
+        return set()
+    allowed = set()
+    for tc in (att.get("trust_criteria") or []):
+        allowed |= TSC_SERVICE_MAP.get(tc, set())
+    if asset_id != "backend":
+        allowed.discard("business")
+    return allowed
+
+
+def _can_support_full_covered(att, asset_id):
+    return (
+        asset_id == "ops"
+        and att.get("active") is True
+        and att.get("standard") in FULL_OPS_ATTESTATION_STANDARDS
+        and att.get("verification_level") in ("full_report_reviewed", "bridge_or_letter_verified")
+        and att.get("opinion") == "unqualified"
+    )
+
+
+def _validate_attestation_refs(ctx, f, path, item, asset_id, service, att_map, report_map):
+    aids = item.get("attestation_ids") or []
+    if not aids:
+        return
+    if asset_id not in ATTESTATION_ALLOWED_ASSETS:
+        ctx.err(f, path + ".attestation_ids",
+                "第三方合规鉴证（SOC 2 / ISO 27001）仅允许用于 ops 或 backend，禁止跨界用于 %s" % asset_id)
+        return
+    if service in ("signing", "transaction"):
+        ctx.err(f, path + ".attestation_ids",
+                "第三方合规鉴证不可用于 %s（Web3 签名绑定与交易提交仍需实测或专项审计）" % service)
+        return
+    can_full = False
+    for aid in aids:
+        att = att_map.get(aid)
+        if not att:
+            continue
+        std = att.get("standard")
+        if std in SOC1_STANDARDS:
+            ctx.err(f, path + ".attestation_ids",
+                    "鉴证 %s 为 %s（ICFR 财务报告内控），严禁用于业务攻防矩阵" % (aid, std))
+            continue
+        if att.get("active") is not True:
+            ctx.err(f, path + ".attestation_ids", "引用的鉴证 %s 已失效，不能作为覆盖依据" % aid)
+        opinion = att.get("opinion")
+        if opinion in ("adverse", "disclaimer"):
+            ctx.err(f, path + ".attestation_ids",
+                    "鉴证 %s 结论意见为 %s，不能作为正面覆盖依据" % (aid, opinion))
+        if asset_id not in (att.get("covered_asset_ids") or []):
+            ctx.err(f, path + ".attestation_ids", "鉴证 %s 未声明覆盖资产 %s" % (aid, asset_id))
+        if service not in (att.get("covered_services") or []):
+            ctx.err(f, path + ".attestation_ids", "鉴证 %s 未声明覆盖服务 %s" % (aid, service))
+        allowed_svcs = allowed_services_for_attestation(att, asset_id)
+        if service not in allowed_svcs:
+            ctx.err(f, path + ".attestation_ids",
+                    "鉴证 %s 的 Trust Services Criteria（%s）不支持 %s/%s"
+                    % (aid, ", ".join(att.get("trust_criteria") or []), asset_id, service))
+        if _can_support_full_covered(att, asset_id) and service in allowed_svcs:
+            can_full = True
+    has_independent_covered = bool(item.get("bounty_ids")) or any(
+        (report_map.get(r) or {}).get("report_kind") == "external_web_audit"
+        for r in (item.get("report_ids") or [])
+    )
+    if item.get("status") == "covered" and not has_independent_covered and not can_full:
+        ctx.err(f, path + ".status",
+                "该处仅依赖合规鉴证，因属 %s、Type I / SOC 3、非无保留意见或仅公开披露，最高封顶为 partial" % asset_id)
 
 ASSET_LABEL = {a: l for a, l, _ in OPERATION_ASSETS}
 SERVICE_LABEL = dict(OPERATION_SERVICES)
@@ -47,6 +132,31 @@ def validate(data, ctx, is_blank):
                 if bad:
                     ctx.err(f, "$.bounties[%d].covered_asset_ids" % bi,
                             "smart_contract_only 赏金不可声明覆盖非合约业务资产：%s" % ", ".join(bad))
+        report_map = {r["id"]: r for r in (b1.get("reports") or []) if isinstance(r, dict) and isinstance(r.get("id"), str)}
+        att_map = {}
+        for ai, at in enumerate(b1.get("attestations", []) or []):
+            if not isinstance(at, dict):
+                continue
+            aid = at.get("id")
+            if isinstance(aid, str):
+                att_map[aid] = at
+            std = at.get("standard")
+            cov_assets = at.get("covered_asset_ids") or []
+            cov_svcs = at.get("covered_services") or []
+            if std in SOC1_STANDARDS and (cov_assets or cov_svcs):
+                ctx.err(f, "$.attestations[%d].covered_asset_ids" % ai,
+                        "%s 为 ICFR 财务报告内控鉴证，不可声明覆盖业务攻防资产或服务" % std)
+            bad_assets = [x for x in cov_assets if x not in ATTESTATION_ALLOWED_ASSETS]
+            if bad_assets:
+                ctx.err(f, "$.attestations[%d].covered_asset_ids" % ai,
+                        "合规鉴证仅允许覆盖 ops 或 backend，禁止覆盖：%s" % ", ".join(bad_assets))
+            bad_svcs = [x for x in cov_svcs if x in ("signing", "transaction")]
+            if bad_svcs:
+                ctx.err(f, "$.attestations[%d].covered_services" % ai,
+                        "合规鉴证禁止声明覆盖：%s" % ", ".join(bad_svcs))
+            if "business" in cov_svcs and "backend" not in cov_assets:
+                ctx.err(f, "$.attestations[%d].covered_services" % ai,
+                        "仅 backend + processing_integrity 可映射 business 服务")
         want = [a for a, _, _ in OPERATION_ASSETS]
         got = [a.get("asset_id") for a in b1.get("assets", []) if isinstance(a, dict)]
         if got != want:
@@ -73,8 +183,13 @@ def validate(data, ctx, is_blank):
                         ctx.err(f, p, "只有 partial 才拆子项，且 sub_covered 不能大于 sub_total")
                 has_reports = bool(c.get("report_ids"))
                 has_bounties = bool(c.get("bounty_ids"))
-                if c.get("status") in ("covered", "partial") and not (has_reports or has_bounties):
-                    ctx.err(f, p + ".report_ids", "covered／partial 要写依据的报告 ID 或活跃赏金 ID")
+                has_atts = bool(c.get("attestation_ids"))
+                if c.get("status") in ("covered", "partial") and not (has_reports or has_bounties or has_atts):
+                    ctx.err(f, p + ".report_ids", "covered／partial 要写依据的报告 ID、活跃赏金 ID 或合规鉴证 ID")
+                _validate_attestation_refs(
+                    ctx, f, p, c, a.get("asset_id"), c.get("service"),
+                    att_map, report_map,
+                )
                 for bid in (c.get("bounty_ids") or []):
                     b = bounty_map.get(bid)
                     if not b:
@@ -97,8 +212,18 @@ def validate(data, ctx, is_blank):
                 if k.get("applicable") is False and k.get("status") != "na":
                     ctx.err(f, kp + ".status", "不适用的关键验证项，status 填 na")
                 if k.get("applicable") is True and k.get("status") in ("covered", "partial") \
-                        and not (k.get("report_ids") or k.get("bounty_ids")):
-                    ctx.err(f, kp + ".report_ids", "已覆盖的关键验证项要写依据的报告 ID 或活跃赏金 ID")
+                        and not (k.get("report_ids") or k.get("bounty_ids") or k.get("attestation_ids")):
+                    ctx.err(f, kp + ".report_ids", "已覆盖的关键验证项要写依据的报告 ID、活跃赏金 ID 或合规鉴证 ID")
+                if k.get("attestation_ids"):
+                    kid = str(k.get("id") or "")
+                    if not CRITICAL_ATTESTATION_RE.search(kid):
+                        ctx.err(f, kp + ".attestation_ids",
+                                "关键验证项 %s 涉及客户端/交易/业务口径，禁止使用合规鉴证支撑" % kid)
+                    else:
+                        _validate_attestation_refs(
+                            ctx, f, kp, k, "ops", "privileged", att_map,
+                            report_map,
+                        )
                 for bid in (k.get("bounty_ids") or []):
                     b = bounty_map.get(bid)
                     if not b:
@@ -137,6 +262,8 @@ def cell_coverage_sources(item, report_map):
             found.add("pentest")
     if item.get("bounty_ids"):
         found.add("bug_bounty")
+    if item.get("attestation_ids"):
+        found.add("compliance_attestation")
     return [src for src in CANONICAL_COVERAGE_SOURCES if src in found]
 
 
@@ -190,6 +317,7 @@ def score_operation(b1):
             "gate": gate, "gate_triggers": triggers, "gate_skipped_unknown": skipped,
             "cap": cap, "capping": capping, "centralization": central,
             "bounties": list(b1.get("bounties") or []),
+            "attestations": list(b1.get("attestations") or []),
             "counts": counts, "total_weight": total_w, "rows": rows}
 
 

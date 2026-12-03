@@ -1253,6 +1253,9 @@
         "bounties": {
           "type": "array"
         },
+        "attestations": {
+          "type": "array"
+        },
         "temporaryRules": {
           "type": "array"
         },
@@ -1925,13 +1928,21 @@
             "pattern": "^BB\\d{2,}$"
           }
         },
+        "attestationIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^AT\\d{2,}$"
+          }
+        },
         "coverageSources": {
           "type": "array",
           "items": {
             "enum": [
               "pentest",
               "external_audit",
-              "bug_bounty"
+              "bug_bounty",
+              "compliance_attestation"
             ]
           }
         }
@@ -1996,13 +2007,21 @@
             "pattern": "^BB\\d{2,}$"
           }
         },
+        "attestationIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^AT\\d{2,}$"
+          }
+        },
         "coverageSources": {
           "type": "array",
           "items": {
             "enum": [
               "pentest",
               "external_audit",
-              "bug_bounty"
+              "bug_bounty",
+              "compliance_attestation"
             ]
           }
         }
