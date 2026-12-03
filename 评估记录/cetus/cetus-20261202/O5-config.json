@@ -212,6 +212,673 @@
         "file:证据/raw/pool-usdc-sui.json",
         "file:证据/raw/pool-usdc-sui-dynfields.json"
       ]
+    },
+    {
+      "id": "CK16",
+      "business_id": "BZ02",
+      "market_id": "ALL",
+      "check_id": "DX-C1.2",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "aggregator 已签名 PTB 绑定指定路径/池地址与最小净输出保护",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK17",
+      "business_id": "BZ02",
+      "market_id": "ALL",
+      "check_id": "DX-C2.2",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "confirm_swap_v3 扣费后校验非零最小净输出与空 Bag 退还",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK18",
+      "business_id": "BZ02",
+      "market_id": "ALL",
+      "check_id": "DX-C3.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "普通单笔聚合兑换操作配置完整且无内部卡死约束",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK19",
+      "business_id": "BZ03",
+      "market_id": "ALL",
+      "check_id": "DX-C1.3",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "Tide RFQ 挂单信封/签名域、过期时间与做市商约束绑定明确",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK20",
+      "business_id": "BZ03",
+      "market_id": "ALL",
+      "check_id": "DX-C2.3",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "Tide RFQ 成交金额边界与做市库存退回校验生效",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK21",
+      "business_id": "BZ03",
+      "market_id": "ALL",
+      "check_id": "DX-C3.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "Tide 正常报价成交及做市库存提取路径畅通",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK22",
+      "business_id": "BZ04",
+      "market_id": "ALL",
+      "check_id": "O-C1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "Limit 限价挂单按目标兑换价/数量约束结算且支持随时撤单",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK23",
+      "business_id": "BZ04",
+      "market_id": "ALL",
+      "check_id": "O-C2.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "DCA 定期定额订单绑定周期区间与授权门槛配置",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK24",
+      "business_id": "BZ04",
+      "market_id": "ALL",
+      "check_id": "O-C2.2",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "DCA 单次执行检验滑点净输出与委托余额边界",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK25",
+      "business_id": "BZ04",
+      "market_id": "ALL",
+      "check_id": "O-C3.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "条件订单撤单退回剩余余额路径不依赖 keeper，操作畅通",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK26",
+      "business_id": "BZ05",
+      "market_id": "ALL",
+      "check_id": "M-C1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "Margin ETH/USDC 借贷利率曲线后段斜率递增（USDC 尾段斜率 45.0），无利率反馈反向",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK27",
+      "business_id": "BZ05",
+      "market_id": "ALL",
+      "check_id": "M-C2.1",
+      "inputs": [
+        {
+          "name": "b",
+          "reading_id": "RD069",
+          "constant": "无",
+          "divide_by": 100,
+          "note": "ETH open_ltv_pct=70 换算为 0.70",
+          "group": "无"
+        },
+        {
+          "name": "lambda",
+          "reading_id": "RD070",
+          "constant": "无",
+          "divide_by": 100,
+          "note": "ETH close_ltv_pct=75 换算为 0.75",
+          "group": "无"
+        },
+        {
+          "name": "beta",
+          "reading_id": "RD071",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "清算折价系数 1.0599",
+          "group": "无"
+        },
+        {
+          "name": "same_underlying",
+          "reading_id": "无",
+          "constant": "no",
+          "divide_by": 1,
+          "note": "ETH 抵押借 USDC 非同底层",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD069",
+        "RD070",
+        "RD071"
+      ],
+      "reason": "ETH/USDC 市场 ETH 侧开仓 LTV 70%、清算 LTV 75%（b=0.70, lambda=0.75, beta=1.0599），开仓与清算缓冲充足",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK28",
+      "business_id": "BZ05",
+      "market_id": "ALL",
+      "check_id": "M-C2.2",
+      "inputs": [
+        {
+          "name": "lambda",
+          "reading_id": "RD070",
+          "constant": "无",
+          "divide_by": 100,
+          "note": "ETH close_ltv_pct=75 -> 0.75",
+          "group": "无"
+        },
+        {
+          "name": "b",
+          "reading_id": "RD069",
+          "constant": "无",
+          "divide_by": 100,
+          "note": "ETH open_ltv_pct=70 -> 0.70",
+          "group": "无"
+        },
+        {
+          "name": "eps_c",
+          "reading_id": "无",
+          "constant": "0.1",
+          "divide_by": 1,
+          "note": "较宽置信比 eps_c=0.10（来源 colleague margin-price-uncertainty）",
+          "group": "无"
+        },
+        {
+          "name": "eps_d",
+          "reading_id": "无",
+          "constant": "0",
+          "divide_by": 1,
+          "note": "债务端置信贡献取 0 复现单向缓冲区挤压",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD069",
+        "RD070"
+      ],
+      "reason": "允许 Pyth 较宽置信输入（eps_c=0.10），在 b=0.70 / lambda=0.75 下 H = 27/28 < 1 可吞没开仓缓冲（触发 -40 警戒）",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK29",
+      "business_id": "BZ05",
+      "market_id": "ALL",
+      "check_id": "M-C3.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "Margin 双重存款/借款限额及共享每小时 500 万美元流出上限生效，普通还款与无债撤回不受过期预言机阻断",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK30",
+      "business_id": "BZ06",
+      "market_id": "ALL",
+      "check_id": "V-C1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "Strategy Vault 份额发行与赎回按绑定 CLMM 头寸流动性比例精确记账",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK31",
+      "business_id": "BZ06",
+      "market_id": "ALL",
+      "check_id": "V-C2.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "净退出滑点保护及费用分配约束生效，管理费披露完整",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK32",
+      "business_id": "BZ06",
+      "market_id": "ALL",
+      "check_id": "V-C2.2",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "复投（reinvest）后生成资产与 LP 权限仍归属金库 Vault 自身",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK33",
+      "business_id": "BZ06",
+      "market_id": "ALL",
+      "check_id": "V-C2.3",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "调仓（rebalance）残余与价格区间边界仅作为策略特性披露",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK34",
+      "business_id": "BZ06",
+      "market_id": "ALL",
+      "check_id": "V-C3.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "Strategy Vault 保留用户按份额赎回净退出路径，未发现配置阻断",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK35",
+      "business_id": "BZ07",
+      "market_id": "ALL",
+      "check_id": "FA-C1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "Stable Farming 质押份额权重与池子分配系数绑定明确",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK36",
+      "business_id": "BZ07",
+      "market_id": "ALL",
+      "check_id": "FA-C2.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "奖励累积与 global_harvested 账本一致（误差已核 0）",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK37",
+      "business_id": "BZ07",
+      "market_id": "ALL",
+      "check_id": "FA-C3.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "领奖及不先付款奖励的部分本金直接移除流动性退出路径均可用",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK38",
+      "business_id": "BZ08",
+      "market_id": "ALL",
+      "check_id": "LB-C1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "LP Burn 永久锁仓凭证所有权与不可赎回本金属性明确",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK39",
+      "business_id": "BZ08",
+      "market_id": "ALL",
+      "check_id": "LB-C2.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "封存头寸产生的手续费与奖励仍归凭证持有人可领",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK40",
+      "business_id": "BZ08",
+      "market_id": "ALL",
+      "check_id": "LB-C3.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "已选池领费领奖及 Vester 第 13 期 CETUS 补偿领取配置畅通",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK41",
+      "business_id": "BZ09",
+      "market_id": "ALL",
+      "check_id": "S-C1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "xCETUS 锁仓转换与按期赎回折扣比例及周期登记明确",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK42",
+      "business_id": "BZ09",
+      "market_id": "ALL",
+      "check_id": "S-C2.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "xCETUS 提前取消/赎回队列退出规则清楚",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK43",
+      "business_id": "BZ09",
+      "market_id": "ALL",
+      "check_id": "S-C2.2",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "yes",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "xCETUS 分红净利润派发基数（xcetus-profit-distribution）缺少链下会计核算印证（按同事 U 缺口保守触发警戒 -40）",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK44",
+      "business_id": "BZ09",
+      "market_id": "ALL",
+      "check_id": "S-C3.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "xCETUS 兑换、取消与第 184 期已结算分红领取路径均可用",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK45",
+      "business_id": "BZ10",
+      "market_id": "ALL",
+      "check_id": "LA-C1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "Launchpad 具名 early 与 oversubscribed 历史池发行定价与参与规则明确",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK46",
+      "business_id": "BZ10",
+      "market_id": "ALL",
+      "check_id": "LA-C2.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "两结束池已按规则完成配额锁定与超募退款结算",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK47",
+      "business_id": "BZ10",
+      "market_id": "ALL",
+      "check_id": "LA-C2.2",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "历史池管理员与用户存量领取资产分账清晰",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK48",
+      "business_id": "BZ10",
+      "market_id": "ALL",
+      "check_id": "LA-C3.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "已结束历史发行池领币与退款操作未见配置阻断",
+      "evidence": [
+        "file:证据/raw/configuration-review-346896130.json"
+      ]
     }
   ]
 }

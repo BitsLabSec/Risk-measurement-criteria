@@ -1,16 +1,16 @@
 {
   "rule_version": "onchain-v1.1 / skeleton-v1.2 / workflow-v1.0",
   "status": "已评分",
-  "project_score": 92.0,
-  "project_score_exact": "92",
+  "project_score": 80.89959970991734,
+  "project_score_exact": "18225334697/225283373",
   "dimension_view": {
-    "permissions": 80.0,
-    "configuration": 100.0,
+    "permissions": 56.89537609595361,
+    "configuration": 93.80483090511966,
     "funds_dependencies": 100.0
   },
   "dimension_view_exact": {
-    "permissions": "80",
-    "configuration": "100",
+    "permissions": "12817582235/225283373",
+    "configuration": "21132668710/225283373",
     "funds_dependencies": "100"
   },
   "weight_note": "max(TVL 占比, 5%) 后归一",
@@ -432,22 +432,1719 @@
       "zero_markets": [],
       "notes": [
         "市场 MK01、MK02、MK03 的清单取自官方列表（链上无法枚举），可能不完整",
-        "选定的 3 个市场 TVL 合计 6183294.17 美元，占业务 TVL 的 34.9%（市场和业务的 TVL 口径不同，比例仅供参考）；配置和资金两个大项只代表这部分资金"
+        "选定的 3 个市场 TVL 合计 6183294.17 美元，占业务 TVL 的 37.8%（市场和业务的 TVL 口径不同，比例仅供参考）；配置和资金两个大项只代表这部分资金"
       ],
       "fatal": [],
       "raw_score": 92.0,
       "score": 92.0,
       "status": "已评分",
       "score_exact": "92",
-      "tvl_usd": 17730390.46,
-      "weight": 1.0,
-      "weight_exact": "1",
+      "tvl_usd": 16356639.43,
+      "weight": 0.5951207726279915,
+      "weight_exact": "134070815/225283373",
       "market_coverage": {
         "selected_tvl_usd": 6183294.17,
-        "business_tvl_usd": 17730390.46,
-        "ratio": 0.348739875974508,
+        "business_tvl_usd": 16356639.43,
+        "ratio": 0.3780296188873071,
         "same_source": false
       }
+    },
+    {
+      "business_id": "BZ02",
+      "specialty": "dex_aggregator",
+      "dimensions": {
+        "permissions": {
+          "score": 100,
+          "by_consequence": {
+            "H1": 100,
+            "H2": 100,
+            "H3": 100
+          },
+          "paths": [],
+          "key_concentration": null,
+          "temporary_block": null,
+          "score_exact": "100"
+        },
+        "configuration": {
+          "score": 100.0,
+          "markets": [
+            {
+              "market_id": "ALL",
+              "score": 100,
+              "tvl_usd": 0
+            }
+          ],
+          "checks": [
+            {
+              "check": "CK16",
+              "check_id": "DX-C1.2",
+              "business_id": "BZ02",
+              "market_id": "ALL",
+              "reason": "aggregator 已签名 PTB 绑定指定路径/池地址与最小净输出保护",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK17",
+              "check_id": "DX-C2.2",
+              "business_id": "BZ02",
+              "market_id": "ALL",
+              "reason": "confirm_swap_v3 扣费后校验非零最小净输出与空 Bag 退还",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK18",
+              "check_id": "DX-C3.1",
+              "business_id": "BZ02",
+              "market_id": "ALL",
+              "reason": "普通单笔聚合兑换操作配置完整且无内部卡死约束",
+              "result": 100,
+              "dimension": "configuration"
+            }
+          ],
+          "disclosures": [],
+          "score_exact": "100"
+        },
+        "funds_dependencies": {
+          "score": 100.0,
+          "markets": [
+            {
+              "market_id": "ALL",
+              "score": 100,
+              "tvl_usd": 0
+            }
+          ],
+          "checks": [
+            {
+              "check": "CK49",
+              "check_id": "DX-D2.1",
+              "business_id": "BZ02",
+              "market_id": "ALL",
+              "reason": "已核 Aggregator V3 路线（1 SUI->USDC 单跳等）资金交接依赖可用且失败整笔回滚",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            }
+          ],
+          "disclosures": [],
+          "score_exact": "100"
+        }
+      },
+      "incomplete": [],
+      "zero_markets": [],
+      "notes": [],
+      "fatal": [],
+      "raw_score": 100.0,
+      "score": 100.0,
+      "status": "已评分",
+      "score_exact": "100",
+      "tvl_usd": 0,
+      "weight": 0.03571428571428571,
+      "weight_exact": "1/28"
+    },
+    {
+      "business_id": "BZ03",
+      "specialty": "dex_rfq",
+      "dimensions": {
+        "permissions": {
+          "score": 0,
+          "by_consequence": {
+            "H1": 0,
+            "H2": 100,
+            "H3": 100
+          },
+          "paths": [
+            {
+              "path_id": "PA09",
+              "business_ids": [
+                "BZ03"
+              ],
+              "declared": "H1",
+              "consequence": "H1",
+              "description": "PR05 单签持有 Tide SuperAdminCap 与 UpgradeCap（无时间锁）",
+              "keys": 1,
+              "effective_delay_s": 0,
+              "score": 0,
+              "x1_candidate": false
+            }
+          ],
+          "key_concentration": {
+            "paths_considered": 1,
+            "levels": [
+              {
+                "keys": 1,
+                "addresses": [
+                  "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580"
+                ],
+                "controlled_paths": [
+                  "PA09"
+                ],
+                "uncontrolled_paths": [],
+                "member_of": {
+                  "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580": [
+                    "PR07 5/10",
+                    "PR08 2/3"
+                  ]
+                }
+              }
+            ],
+            "all_paths_keys": 1
+          },
+          "temporary_block": null,
+          "score_exact": "0"
+        },
+        "configuration": {
+          "score": 100.0,
+          "markets": [
+            {
+              "market_id": "ALL",
+              "score": 100,
+              "tvl_usd": 0
+            }
+          ],
+          "checks": [
+            {
+              "check": "CK19",
+              "check_id": "DX-C1.3",
+              "business_id": "BZ03",
+              "market_id": "ALL",
+              "reason": "Tide RFQ 挂单信封/签名域、过期时间与做市商约束绑定明确",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK20",
+              "check_id": "DX-C2.3",
+              "business_id": "BZ03",
+              "market_id": "ALL",
+              "reason": "Tide RFQ 成交金额边界与做市库存退回校验生效",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK21",
+              "check_id": "DX-C3.1",
+              "business_id": "BZ03",
+              "market_id": "ALL",
+              "reason": "Tide 正常报价成交及做市库存提取路径畅通",
+              "result": 100,
+              "dimension": "configuration"
+            }
+          ],
+          "disclosures": [],
+          "score_exact": "100"
+        },
+        "funds_dependencies": {
+          "score": 100.0,
+          "markets": [
+            {
+              "market_id": "ALL",
+              "score": 100,
+              "tvl_usd": 0
+            }
+          ],
+          "checks": [
+            {
+              "check": "CK50",
+              "check_id": "DX-F1.2",
+              "business_id": "BZ03",
+              "market_id": "ALL",
+              "reason": "Tide 样板簿实测持有 36,932.83 SUI 与 42,763.94 USDC 做市库存，库存提款可用",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK51",
+              "check_id": "DX-D1.2",
+              "business_id": "BZ03",
+              "market_id": "ALL",
+              "reason": "Tide 签名报价消费与库存退回可用（旧反向缓存失效不影响主服务及提款）",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            }
+          ],
+          "disclosures": [],
+          "score_exact": "100"
+        }
+      },
+      "incomplete": [],
+      "zero_markets": [],
+      "notes": [],
+      "fatal": [],
+      "raw_score": 60.0,
+      "score": 60.0,
+      "status": "已评分",
+      "score_exact": "60",
+      "tvl_usd": 0,
+      "weight": 0.03571428571428571,
+      "weight_exact": "1/28"
+    },
+    {
+      "business_id": "BZ04",
+      "specialty": "order_limit",
+      "dimensions": {
+        "permissions": {
+          "score": 80,
+          "by_consequence": {
+            "H1": 80,
+            "H2": 80,
+            "H3": 100
+          },
+          "paths": [
+            {
+              "path_id": "PA10",
+              "business_ids": [
+                "BZ04"
+              ],
+              "declared": "H1",
+              "consequence": "H1",
+              "description": "PR07（5/10 多签）持有 Limit/DCA UpgradeCap",
+              "keys": 2,
+              "effective_delay_s": 0,
+              "score": 80,
+              "x1_candidate": false
+            },
+            {
+              "path_id": "PA11",
+              "business_ids": [
+                "BZ04"
+              ],
+              "declared": "H2",
+              "consequence": "H2",
+              "description": "PR08（2/3 多签）持有 Limit/DCA AdminCap",
+              "keys": 2,
+              "effective_delay_s": 0,
+              "score": 80,
+              "x1_candidate": false
+            }
+          ],
+          "key_concentration": {
+            "paths_considered": 2,
+            "levels": [
+              {
+                "keys": 2,
+                "addresses": [
+                  "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee",
+                  "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580"
+                ],
+                "controlled_paths": [
+                  "PA11"
+                ],
+                "uncontrolled_paths": [
+                  "PA10"
+                ],
+                "member_of": {
+                  "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee": [
+                    "PR07 5/10",
+                    "PR08 2/3"
+                  ],
+                  "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580": [
+                    "PR07 5/10",
+                    "PR08 2/3"
+                  ]
+                }
+              },
+              {
+                "keys": 3,
+                "addresses": [
+                  "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee",
+                  "0x94718229b8b79c06e81ea7d32a9c226cd20c905ab493fabab28998ab4cd0ab9c",
+                  "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580"
+                ],
+                "controlled_paths": [
+                  "PA10",
+                  "PA11"
+                ],
+                "uncontrolled_paths": [],
+                "member_of": {
+                  "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee": [
+                    "PR07 5/10",
+                    "PR08 2/3"
+                  ],
+                  "0x94718229b8b79c06e81ea7d32a9c226cd20c905ab493fabab28998ab4cd0ab9c": [
+                    "PR07 5/10"
+                  ],
+                  "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580": [
+                    "PR07 5/10",
+                    "PR08 2/3"
+                  ]
+                }
+              }
+            ],
+            "all_paths_keys": 3
+          },
+          "temporary_block": null,
+          "score_exact": "80"
+        },
+        "configuration": {
+          "score": 100.0,
+          "markets": [
+            {
+              "market_id": "ALL",
+              "score": 100,
+              "tvl_usd": 0
+            }
+          ],
+          "checks": [
+            {
+              "check": "CK22",
+              "check_id": "O-C1.1",
+              "business_id": "BZ04",
+              "market_id": "ALL",
+              "reason": "Limit 限价挂单按目标兑换价/数量约束结算且支持随时撤单",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK23",
+              "check_id": "O-C2.1",
+              "business_id": "BZ04",
+              "market_id": "ALL",
+              "reason": "DCA 定期定额订单绑定周期区间与授权门槛配置",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK24",
+              "check_id": "O-C2.2",
+              "business_id": "BZ04",
+              "market_id": "ALL",
+              "reason": "DCA 单次执行检验滑点净输出与委托余额边界",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK25",
+              "check_id": "O-C3.1",
+              "business_id": "BZ04",
+              "market_id": "ALL",
+              "reason": "条件订单撤单退回剩余余额路径不依赖 keeper，操作畅通",
+              "result": 100,
+              "dimension": "configuration"
+            }
+          ],
+          "disclosures": [],
+          "score_exact": "100"
+        },
+        "funds_dependencies": {
+          "score": 100.0,
+          "markets": [
+            {
+              "market_id": "ALL",
+              "score": 100,
+              "tvl_usd": 0
+            }
+          ],
+          "checks": [
+            {
+              "check": "CK52",
+              "check_id": "O-F1.1",
+              "business_id": "BZ04",
+              "market_id": "ALL",
+              "reason": "Limit/DCA 用户资产逐单托管（含 5e13 最小单位 BUT 样本订单），与 0x8c82... 费用库隔离",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK53",
+              "check_id": "O-D1.1",
+              "business_id": "BZ04",
+              "market_id": "ALL",
+              "reason": "Limit 授权 keeper 有效，DCA 3 个授权地址门槛 2 的临时签名链上执行条件已核",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK54",
+              "check_id": "O-D2.1",
+              "business_id": "BZ04",
+              "market_id": "ALL",
+              "reason": "两类订单持有人撤单退回剩余余额均不依赖 keeper 或外部报价",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            }
+          ],
+          "disclosures": [],
+          "score_exact": "100"
+        }
+      },
+      "incomplete": [],
+      "zero_markets": [],
+      "notes": [],
+      "fatal": [],
+      "raw_score": 92.0,
+      "score": 92.0,
+      "status": "已评分",
+      "score_exact": "92",
+      "tvl_usd": 0,
+      "weight": 0.03571428571428571,
+      "weight_exact": "1/28"
+    },
+    {
+      "business_id": "BZ05",
+      "specialty": "margin",
+      "dimensions": {
+        "permissions": {
+          "score": 0,
+          "by_consequence": {
+            "H1": 80,
+            "H2": 0,
+            "H3": 100
+          },
+          "paths": [
+            {
+              "path_id": "PA12",
+              "business_ids": [
+                "BZ05"
+              ],
+              "declared": "H1",
+              "consequence": "H1",
+              "description": "PR08（2/3 多签）持有 Margin UpgradeCap",
+              "keys": 2,
+              "effective_delay_s": 0,
+              "score": 80,
+              "x1_candidate": false
+            },
+            {
+              "path_id": "PA13",
+              "business_ids": [
+                "BZ05"
+              ],
+              "declared": "H2",
+              "consequence": "H2",
+              "description": "PR04（EOA 单签）持有 role_margin AdminCap 可调整 Margin 存量参数",
+              "keys": 1,
+              "effective_delay_s": 0,
+              "score": 0,
+              "x1_candidate": false
+            }
+          ],
+          "key_concentration": {
+            "paths_considered": 2,
+            "levels": [
+              {
+                "keys": 1,
+                "addresses": [
+                  "0xf5c5735651726d57dab28f32d2e62c0821e5448ac4a597db94cc1adc92025f9f"
+                ],
+                "controlled_paths": [
+                  "PA13"
+                ],
+                "uncontrolled_paths": [
+                  "PA12"
+                ],
+                "member_of": {
+                  "0xf5c5735651726d57dab28f32d2e62c0821e5448ac4a597db94cc1adc92025f9f": [
+                    "PR07 5/10",
+                    "PR08 2/3"
+                  ]
+                }
+              },
+              {
+                "keys": 2,
+                "addresses": [
+                  "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee",
+                  "0xf5c5735651726d57dab28f32d2e62c0821e5448ac4a597db94cc1adc92025f9f"
+                ],
+                "controlled_paths": [
+                  "PA12",
+                  "PA13"
+                ],
+                "uncontrolled_paths": [],
+                "member_of": {
+                  "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee": [
+                    "PR07 5/10",
+                    "PR08 2/3"
+                  ],
+                  "0xf5c5735651726d57dab28f32d2e62c0821e5448ac4a597db94cc1adc92025f9f": [
+                    "PR07 5/10",
+                    "PR08 2/3"
+                  ]
+                }
+              }
+            ],
+            "all_paths_keys": 2
+          },
+          "temporary_block": null,
+          "score_exact": "0"
+        },
+        "configuration": {
+          "score": 60.0,
+          "markets": [
+            {
+              "market_id": "ALL",
+              "score": 60,
+              "tvl_usd": 0
+            }
+          ],
+          "checks": [
+            {
+              "check": "CK26",
+              "check_id": "M-C1.1",
+              "business_id": "BZ05",
+              "market_id": "ALL",
+              "reason": "Margin ETH/USDC 借贷利率曲线后段斜率递增（USDC 尾段斜率 45.0），无利率反馈反向",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK27",
+              "check_id": "M-C2.1",
+              "business_id": "BZ05",
+              "market_id": "ALL",
+              "reason": "ETH/USDC 市场 ETH 侧开仓 LTV 70%、清算 LTV 75%（b=0.70, lambda=0.75, beta=1.0599），开仓与清算缓冲充足",
+              "formula": "lending_buffer",
+              "calc": {
+                "D_open": "0.066667",
+                "M": "0.205075",
+                "B_buf": "0.066667",
+                "d1": "0.05"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK28",
+              "check_id": "M-C2.2",
+              "business_id": "BZ05",
+              "market_id": "ALL",
+              "reason": "允许 Pyth 较宽置信输入（eps_c=0.10），在 b=0.70 / lambda=0.75 下 H = 27/28 < 1 可吞没开仓缓冲（触发 -40 警戒）",
+              "formula": "margin_h",
+              "calc": {
+                "H_scenario": "0.964286"
+              },
+              "result": 60,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK29",
+              "check_id": "M-C3.1",
+              "business_id": "BZ05",
+              "market_id": "ALL",
+              "reason": "Margin 双重存款/借款限额及共享每小时 500 万美元流出上限生效，普通还款与无债撤回不受过期预言机阻断",
+              "result": 100,
+              "dimension": "configuration"
+            }
+          ],
+          "disclosures": [],
+          "score_exact": "60"
+        },
+        "funds_dependencies": {
+          "score": 100.0,
+          "markets": [
+            {
+              "market_id": "ALL",
+              "score": 100,
+              "tvl_usd": 0
+            }
+          ],
+          "checks": [
+            {
+              "check": "CK55",
+              "check_id": "M-F1.1",
+              "business_id": "BZ05",
+              "market_id": "ALL",
+              "reason": "Suilend 共享外部储备保有 1,159.92 ETH 与 6,012,995.46 USDC 可用现金（现金覆盖率 90.97% / 22.01%），覆盖 5%–15% 提现压力",
+              "formula": "interval_cover",
+              "calc": {
+                "result": "覆盖"
+              },
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK56",
+              "check_id": "M-F2.1",
+              "business_id": "BZ05",
+              "market_id": "ALL",
+              "reason": "两笔 Suilend 外部储备可正常刷新且流出限额每小时 500 万美元有余量（同时披露抵押品全额市场处置容量 K 尚未验证）",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK57",
+              "check_id": "M-D1.1",
+              "business_id": "BZ05",
+              "market_id": "ALL",
+              "reason": "Suilend 外部 ETH/USDC 共享储备与 Pyth 价格输入均处于活跃可刷新状态",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK58",
+              "check_id": "M-D2.1",
+              "business_id": "BZ05",
+              "market_id": "ALL",
+              "reason": "普通小额还款不依赖 Pyth，最终无效或非正价格均被拒绝",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK59",
+              "check_id": "OR-1",
+              "business_id": "BZ05",
+              "market_id": "ALL",
+              "reason": "ETH/USDC Margin 市场统一绑定对应 Pyth 喂价源，无未经校验的自研混价",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK60",
+              "check_id": "OR-2",
+              "business_id": "BZ05",
+              "market_id": "ALL",
+              "reason": "两币 Pyth 拉取式喂价输入均满足 60 秒时效窗口要求",
+              "formula": "oracle_age",
+              "calc": {
+                "limit_s": "300"
+              },
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK61",
+              "check_id": "OR-3",
+              "business_id": "BZ05",
+              "market_id": "ALL",
+              "reason": "披露：已核 Pyth 预言机路径尚无独立备用喂价源（仅作风险披露）",
+              "result": "disclosure",
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK62",
+              "check_id": "OR-4",
+              "business_id": "BZ05",
+              "market_id": "ALL",
+              "reason": "最终无效或非正 Pyth 价格输入在合约层面被显式拒绝",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            }
+          ],
+          "disclosures": [
+            {
+              "check": "CK61",
+              "check_id": "OR-3",
+              "business_id": "BZ05",
+              "market_id": "ALL",
+              "reason": "披露：已核 Pyth 预言机路径尚无独立备用喂价源（仅作风险披露）",
+              "result": "disclosure",
+              "dimension": "funds_dependencies"
+            }
+          ],
+          "score_exact": "100"
+        }
+      },
+      "incomplete": [],
+      "zero_markets": [],
+      "notes": [],
+      "fatal": [],
+      "raw_score": 48.0,
+      "score": 48.0,
+      "status": "已评分",
+      "score_exact": "48",
+      "tvl_usd": 0,
+      "weight": 0.03571428571428571,
+      "weight_exact": "1/28"
+    },
+    {
+      "business_id": "BZ06",
+      "specialty": "yield_vault",
+      "dimensions": {
+        "permissions": {
+          "score": 0,
+          "by_consequence": {
+            "H1": 80,
+            "H2": 0,
+            "H3": 100
+          },
+          "paths": [
+            {
+              "path_id": "PA14",
+              "business_ids": [
+                "BZ06"
+              ],
+              "declared": "H1",
+              "consequence": "H1",
+              "description": "PR07（5/10 多签）持有 Strategy Vault AdminCap 与 UpgradeCap",
+              "keys": 2,
+              "effective_delay_s": 0,
+              "score": 80,
+              "x1_candidate": false
+            },
+            {
+              "path_id": "PA15",
+              "business_ids": [
+                "BZ06"
+              ],
+              "declared": "H2",
+              "consequence": "H2",
+              "description": "PR05（EOA 单签池经理）可即时更新运行中策略金库费率",
+              "keys": 1,
+              "effective_delay_s": 0,
+              "score": 0,
+              "x1_candidate": false
+            }
+          ],
+          "key_concentration": {
+            "paths_considered": 2,
+            "levels": [
+              {
+                "keys": 1,
+                "addresses": [
+                  "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580"
+                ],
+                "controlled_paths": [
+                  "PA15"
+                ],
+                "uncontrolled_paths": [
+                  "PA14"
+                ],
+                "member_of": {
+                  "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580": [
+                    "PR07 5/10",
+                    "PR08 2/3"
+                  ]
+                }
+              },
+              {
+                "keys": 3,
+                "addresses": [
+                  "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee",
+                  "0x94718229b8b79c06e81ea7d32a9c226cd20c905ab493fabab28998ab4cd0ab9c",
+                  "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580"
+                ],
+                "controlled_paths": [
+                  "PA14",
+                  "PA15"
+                ],
+                "uncontrolled_paths": [],
+                "member_of": {
+                  "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee": [
+                    "PR07 5/10",
+                    "PR08 2/3"
+                  ],
+                  "0x94718229b8b79c06e81ea7d32a9c226cd20c905ab493fabab28998ab4cd0ab9c": [
+                    "PR07 5/10"
+                  ],
+                  "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580": [
+                    "PR07 5/10",
+                    "PR08 2/3"
+                  ]
+                }
+              }
+            ],
+            "all_paths_keys": 3
+          },
+          "temporary_block": null,
+          "score_exact": "0"
+        },
+        "configuration": {
+          "score": 100.0,
+          "markets": [
+            {
+              "market_id": "ALL",
+              "score": 100,
+              "tvl_usd": 0
+            }
+          ],
+          "checks": [
+            {
+              "check": "CK30",
+              "check_id": "V-C1.1",
+              "business_id": "BZ06",
+              "market_id": "ALL",
+              "reason": "Strategy Vault 份额发行与赎回按绑定 CLMM 头寸流动性比例精确记账",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK31",
+              "check_id": "V-C2.1",
+              "business_id": "BZ06",
+              "market_id": "ALL",
+              "reason": "净退出滑点保护及费用分配约束生效，管理费披露完整",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK32",
+              "check_id": "V-C2.2",
+              "business_id": "BZ06",
+              "market_id": "ALL",
+              "reason": "复投（reinvest）后生成资产与 LP 权限仍归属金库 Vault 自身",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK33",
+              "check_id": "V-C2.3",
+              "business_id": "BZ06",
+              "market_id": "ALL",
+              "reason": "调仓（rebalance）残余与价格区间边界仅作为策略特性披露",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK34",
+              "check_id": "V-C3.1",
+              "business_id": "BZ06",
+              "market_id": "ALL",
+              "reason": "Strategy Vault 保留用户按份额赎回净退出路径，未发现配置阻断",
+              "result": 100,
+              "dimension": "configuration"
+            }
+          ],
+          "disclosures": [],
+          "score_exact": "100"
+        },
+        "funds_dependencies": {
+          "score": 100.0,
+          "markets": [
+            {
+              "market_id": "ALL",
+              "score": 100,
+              "tvl_usd": 0
+            }
+          ],
+          "checks": [
+            {
+              "check": "CK63",
+              "check_id": "V-F1.1",
+              "business_id": "BZ06",
+              "market_id": "ALL",
+              "reason": "策略金库采用比例份额对应绑定 CLMM 头寸本金（haSUI/SUI 样本约 952,374 haSUI + 1,717,193 SUI），无固定金额到期债务",
+              "result": "N/A",
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK64",
+              "check_id": "V-F1.2",
+              "business_id": "BZ06",
+              "market_id": "ALL",
+              "reason": "未将未并入的待收费用与奖励计入本金储备，边界划分清晰",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK65",
+              "check_id": "V-F2.1",
+              "business_id": "BZ06",
+              "market_id": "ALL",
+              "reason": "样本金库流动性直接托管于对应 CLMM 池头寸，不存在悬空未托底份额",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK66",
+              "check_id": "V-D1.1",
+              "business_id": "BZ06",
+              "market_id": "ALL",
+              "reason": "金库复投与按份额退出依赖对应 CLMM 池实时状态，当前状态正常",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK67",
+              "check_id": "V-D2.1",
+              "business_id": "BZ06",
+              "market_id": "ALL",
+              "reason": "净退出与紧急撤出操作不依赖单一链下 keeper 服务",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            }
+          ],
+          "disclosures": [],
+          "score_exact": "100"
+        }
+      },
+      "incomplete": [],
+      "zero_markets": [],
+      "notes": [],
+      "fatal": [],
+      "raw_score": 60.0,
+      "score": 60.0,
+      "status": "已评分",
+      "score_exact": "60",
+      "tvl_usd": 0,
+      "weight": 0.03571428571428571,
+      "weight_exact": "1/28"
+    },
+    {
+      "business_id": "BZ07",
+      "specialty": "farm",
+      "dimensions": {
+        "permissions": {
+          "score": 0,
+          "by_consequence": {
+            "H1": 80,
+            "H2": 0,
+            "H3": 100
+          },
+          "paths": [
+            {
+              "path_id": "PA16",
+              "business_ids": [
+                "BZ07"
+              ],
+              "declared": "H1",
+              "consequence": "H1",
+              "description": "PR07（5/10 多签）持有 Stable Farming UpgradeCap",
+              "keys": 2,
+              "effective_delay_s": 0,
+              "score": 80,
+              "x1_candidate": false
+            },
+            {
+              "path_id": "PA17",
+              "business_ids": [
+                "BZ07"
+              ],
+              "declared": "H2",
+              "consequence": "H2",
+              "description": "PR05（EOA 单签）持有 Farm OperatorCap 可调整存量仓位奖励分发",
+              "keys": 1,
+              "effective_delay_s": 0,
+              "score": 0,
+              "x1_candidate": false
+            }
+          ],
+          "key_concentration": {
+            "paths_considered": 2,
+            "levels": [
+              {
+                "keys": 1,
+                "addresses": [
+                  "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580"
+                ],
+                "controlled_paths": [
+                  "PA17"
+                ],
+                "uncontrolled_paths": [
+                  "PA16"
+                ],
+                "member_of": {
+                  "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580": [
+                    "PR07 5/10",
+                    "PR08 2/3"
+                  ]
+                }
+              },
+              {
+                "keys": 3,
+                "addresses": [
+                  "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee",
+                  "0x94718229b8b79c06e81ea7d32a9c226cd20c905ab493fabab28998ab4cd0ab9c",
+                  "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580"
+                ],
+                "controlled_paths": [
+                  "PA16",
+                  "PA17"
+                ],
+                "uncontrolled_paths": [],
+                "member_of": {
+                  "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee": [
+                    "PR07 5/10",
+                    "PR08 2/3"
+                  ],
+                  "0x94718229b8b79c06e81ea7d32a9c226cd20c905ab493fabab28998ab4cd0ab9c": [
+                    "PR07 5/10"
+                  ],
+                  "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580": [
+                    "PR07 5/10",
+                    "PR08 2/3"
+                  ]
+                }
+              }
+            ],
+            "all_paths_keys": 3
+          },
+          "temporary_block": null,
+          "score_exact": "0"
+        },
+        "configuration": {
+          "score": 100.0,
+          "markets": [
+            {
+              "market_id": "ALL",
+              "score": 100,
+              "tvl_usd": 0
+            }
+          ],
+          "checks": [
+            {
+              "check": "CK35",
+              "check_id": "FA-C1.1",
+              "business_id": "BZ07",
+              "market_id": "ALL",
+              "reason": "Stable Farming 质押份额权重与池子分配系数绑定明确",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK36",
+              "check_id": "FA-C2.1",
+              "business_id": "BZ07",
+              "market_id": "ALL",
+              "reason": "奖励累积与 global_harvested 账本一致（误差已核 0）",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK37",
+              "check_id": "FA-C3.1",
+              "business_id": "BZ07",
+              "market_id": "ALL",
+              "reason": "领奖及不先付款奖励的部分本金直接移除流动性退出路径均可用",
+              "result": 100,
+              "dimension": "configuration"
+            }
+          ],
+          "disclosures": [],
+          "score_exact": "100"
+        },
+        "funds_dependencies": {
+          "score": 100.0,
+          "markets": [
+            {
+              "market_id": "ALL",
+              "score": 100,
+              "tvl_usd": 0
+            }
+          ],
+          "checks": [
+            {
+              "check": "CK68",
+              "check_id": "FA-F1.1",
+              "business_id": "BZ07",
+              "market_id": "ALL",
+              "reason": "共享奖励库 SUI 实际余额 28,442.04 SUI 完整覆盖已释放奖励预算上界 12,204.68 SUI（另 WAL/HAEDAL/haSUI 亦全部覆盖）",
+              "formula": "interval_cover",
+              "calc": {
+                "result": "覆盖"
+              },
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK69",
+              "check_id": "FA-F1.2",
+              "business_id": "BZ07",
+              "market_id": "ALL",
+              "reason": "四币 12 条奖励会计记录全部核对且实物现金结余均为正，不挪用本金 LP",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK70",
+              "check_id": "FA-D2.1",
+              "business_id": "BZ07",
+              "market_id": "ALL",
+              "reason": "领奖使用同币内部现金；另保留无需先结算奖励即可部分撤出本金 LP 的独立路径",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            }
+          ],
+          "disclosures": [],
+          "score_exact": "100"
+        }
+      },
+      "incomplete": [],
+      "zero_markets": [],
+      "notes": [],
+      "fatal": [],
+      "raw_score": 60.0,
+      "score": 60.0,
+      "status": "已评分",
+      "score_exact": "60",
+      "tvl_usd": 0,
+      "weight": 0.03571428571428571,
+      "weight_exact": "1/28"
+    },
+    {
+      "business_id": "BZ08",
+      "specialty": "lp_burn",
+      "dimensions": {
+        "permissions": {
+          "score": 80,
+          "by_consequence": {
+            "H1": 80,
+            "H2": 80,
+            "H3": 100
+          },
+          "paths": [
+            {
+              "path_id": "PA18",
+              "business_ids": [
+                "BZ08"
+              ],
+              "declared": "H1",
+              "consequence": "H1",
+              "description": "PR07（5/10 多签）持有 LP Burn UpgradeCap 与 LockAdminCap",
+              "keys": 2,
+              "effective_delay_s": 0,
+              "score": 80,
+              "x1_candidate": false
+            },
+            {
+              "path_id": "PA19",
+              "business_ids": [
+                "BZ08"
+              ],
+              "declared": "H2",
+              "consequence": "H2",
+              "description": "PR08（2/3 多签）持有 LP Burn AdminCap",
+              "keys": 2,
+              "effective_delay_s": 0,
+              "score": 80,
+              "x1_candidate": false
+            }
+          ],
+          "key_concentration": {
+            "paths_considered": 2,
+            "levels": [
+              {
+                "keys": 2,
+                "addresses": [
+                  "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee",
+                  "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580"
+                ],
+                "controlled_paths": [
+                  "PA19"
+                ],
+                "uncontrolled_paths": [
+                  "PA18"
+                ],
+                "member_of": {
+                  "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee": [
+                    "PR07 5/10",
+                    "PR08 2/3"
+                  ],
+                  "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580": [
+                    "PR07 5/10",
+                    "PR08 2/3"
+                  ]
+                }
+              },
+              {
+                "keys": 3,
+                "addresses": [
+                  "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee",
+                  "0x94718229b8b79c06e81ea7d32a9c226cd20c905ab493fabab28998ab4cd0ab9c",
+                  "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580"
+                ],
+                "controlled_paths": [
+                  "PA18",
+                  "PA19"
+                ],
+                "uncontrolled_paths": [],
+                "member_of": {
+                  "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee": [
+                    "PR07 5/10",
+                    "PR08 2/3"
+                  ],
+                  "0x94718229b8b79c06e81ea7d32a9c226cd20c905ab493fabab28998ab4cd0ab9c": [
+                    "PR07 5/10"
+                  ],
+                  "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580": [
+                    "PR07 5/10",
+                    "PR08 2/3"
+                  ]
+                }
+              }
+            ],
+            "all_paths_keys": 3
+          },
+          "temporary_block": null,
+          "score_exact": "80"
+        },
+        "configuration": {
+          "score": 100.0,
+          "markets": [
+            {
+              "market_id": "ALL",
+              "score": 100,
+              "tvl_usd": 0
+            }
+          ],
+          "checks": [
+            {
+              "check": "CK38",
+              "check_id": "LB-C1.1",
+              "business_id": "BZ08",
+              "market_id": "ALL",
+              "reason": "LP Burn 永久锁仓凭证所有权与不可赎回本金属性明确",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK39",
+              "check_id": "LB-C2.1",
+              "business_id": "BZ08",
+              "market_id": "ALL",
+              "reason": "封存头寸产生的手续费与奖励仍归凭证持有人可领",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK40",
+              "check_id": "LB-C3.1",
+              "business_id": "BZ08",
+              "market_id": "ALL",
+              "reason": "已选池领费领奖及 Vester 第 13 期 CETUS 补偿领取配置畅通",
+              "result": 100,
+              "dimension": "configuration"
+            }
+          ],
+          "disclosures": [],
+          "score_exact": "100"
+        },
+        "funds_dependencies": {
+          "score": 100.0,
+          "markets": [
+            {
+              "market_id": "ALL",
+              "score": 100,
+              "tvl_usd": 0
+            }
+          ],
+          "checks": [
+            {
+              "check": "CK71",
+              "check_id": "LB-F1.1",
+              "business_id": "BZ08",
+              "market_id": "ALL",
+              "reason": "CLMM 共享奖励金库（6,296,937.77 CETUS、131,128.24 SUI）与单凭证可领资格独立核对，不混淆为 LP Burn 本金",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK72",
+              "check_id": "LB-F1.2",
+              "business_id": "BZ08",
+              "market_id": "ALL",
+              "reason": "Vester 公共金库余额 20,275,688.08 CETUS 足额覆盖剩余补偿承诺 20,275,687.43 CETUS（富余 0.65 CETUS）",
+              "formula": "interval_cover",
+              "calc": {
+                "result": "覆盖"
+              },
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK73",
+              "check_id": "LB-F2.1",
+              "business_id": "BZ08",
+              "market_id": "ALL",
+              "reason": "已核样本池手续费及两种奖励支付容器余额与释放账本匹配",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK74",
+              "check_id": "LB-D1.1",
+              "business_id": "BZ08",
+              "market_id": "ALL",
+              "reason": "已选池费奖组件与 Vester 第 13 期公开释放计划按期可用",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            }
+          ],
+          "disclosures": [],
+          "score_exact": "100"
+        }
+      },
+      "incomplete": [],
+      "zero_markets": [],
+      "notes": [],
+      "fatal": [],
+      "raw_score": 92.0,
+      "score": 92.0,
+      "status": "已评分",
+      "score_exact": "92",
+      "tvl_usd": 0,
+      "weight": 0.03571428571428571,
+      "weight_exact": "1/28"
+    },
+    {
+      "business_id": "BZ09",
+      "specialty": "staking_redemption",
+      "dimensions": {
+        "permissions": {
+          "score": 0,
+          "by_consequence": {
+            "H1": 80,
+            "H2": 0,
+            "H3": 100
+          },
+          "paths": [
+            {
+              "path_id": "PA20",
+              "business_ids": [
+                "BZ09"
+              ],
+              "declared": "H1",
+              "consequence": "H1",
+              "description": "PR07（5/10 多签）持有 xCETUS/Dividends UpgradeCap，PR08 持有 AdminCap",
+              "keys": 2,
+              "effective_delay_s": 0,
+              "score": 80,
+              "x1_candidate": false
+            },
+            {
+              "path_id": "PA21",
+              "business_ids": [
+                "BZ09"
+              ],
+              "declared": "H2",
+              "consequence": "H2",
+              "description": "PR05（EOA 单签）可独立执行分红结算修正",
+              "keys": 1,
+              "effective_delay_s": 0,
+              "score": 0,
+              "x1_candidate": false
+            },
+            {
+              "path_id": "PA22",
+              "business_ids": [
+                "BZ09"
+              ],
+              "declared": "H2",
+              "consequence": "H2",
+              "description": "PR06（EOA 单签 OR 路径）可独立执行分红结算修正",
+              "keys": 1,
+              "effective_delay_s": 0,
+              "score": 0,
+              "x1_candidate": false
+            }
+          ],
+          "key_concentration": {
+            "paths_considered": 3,
+            "levels": [
+              {
+                "keys": 1,
+                "addresses": [
+                  "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee"
+                ],
+                "controlled_paths": [
+                  "PA22"
+                ],
+                "uncontrolled_paths": [
+                  "PA20",
+                  "PA21"
+                ],
+                "member_of": {
+                  "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee": [
+                    "PR07 5/10",
+                    "PR08 2/3"
+                  ]
+                }
+              },
+              {
+                "keys": 2,
+                "addresses": [
+                  "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee",
+                  "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580"
+                ],
+                "controlled_paths": [
+                  "PA21",
+                  "PA22"
+                ],
+                "uncontrolled_paths": [
+                  "PA20"
+                ],
+                "member_of": {
+                  "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee": [
+                    "PR07 5/10",
+                    "PR08 2/3"
+                  ],
+                  "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580": [
+                    "PR07 5/10",
+                    "PR08 2/3"
+                  ]
+                }
+              },
+              {
+                "keys": 3,
+                "addresses": [
+                  "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee",
+                  "0x94718229b8b79c06e81ea7d32a9c226cd20c905ab493fabab28998ab4cd0ab9c",
+                  "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580"
+                ],
+                "controlled_paths": [
+                  "PA20",
+                  "PA21",
+                  "PA22"
+                ],
+                "uncontrolled_paths": [],
+                "member_of": {
+                  "0x69d3948e0324e8c2f05faa0fccaaaca92ce5875025bea4611a7e1399801b18ee": [
+                    "PR07 5/10",
+                    "PR08 2/3"
+                  ],
+                  "0x94718229b8b79c06e81ea7d32a9c226cd20c905ab493fabab28998ab4cd0ab9c": [
+                    "PR07 5/10"
+                  ],
+                  "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580": [
+                    "PR07 5/10",
+                    "PR08 2/3"
+                  ]
+                }
+              }
+            ],
+            "all_paths_keys": 3
+          },
+          "temporary_block": null,
+          "score_exact": "0"
+        },
+        "configuration": {
+          "score": 60.0,
+          "markets": [
+            {
+              "market_id": "ALL",
+              "score": 60,
+              "tvl_usd": 0
+            }
+          ],
+          "checks": [
+            {
+              "check": "CK41",
+              "check_id": "S-C1.1",
+              "business_id": "BZ09",
+              "market_id": "ALL",
+              "reason": "xCETUS 锁仓转换与按期赎回折扣比例及周期登记明确",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK42",
+              "check_id": "S-C2.1",
+              "business_id": "BZ09",
+              "market_id": "ALL",
+              "reason": "xCETUS 提前取消/赎回队列退出规则清楚",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK43",
+              "check_id": "S-C2.2",
+              "business_id": "BZ09",
+              "market_id": "ALL",
+              "reason": "xCETUS 分红净利润派发基数（xcetus-profit-distribution）缺少链下会计核算印证（按同事 U 缺口保守触发警戒 -40）",
+              "result": 60,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK44",
+              "check_id": "S-C3.1",
+              "business_id": "BZ09",
+              "market_id": "ALL",
+              "reason": "xCETUS 兑换、取消与第 184 期已结算分红领取路径均可用",
+              "result": 100,
+              "dimension": "configuration"
+            }
+          ],
+          "disclosures": [],
+          "score_exact": "60"
+        },
+        "funds_dependencies": {
+          "score": 100.0,
+          "markets": [
+            {
+              "market_id": "ALL",
+              "score": 100,
+              "tvl_usd": 0
+            }
+          ],
+          "checks": [
+            {
+              "check": "CK75",
+              "check_id": "S-F1.1",
+              "business_id": "BZ09",
+              "market_id": "ALL",
+              "reason": "锁仓管理器主库实持 25,228,351.21 CETUS（另额外库 5,156,969.83 CETUS），完整覆盖 25,066,353.79 尚未请求赎回的 xCETUS 额度",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK76",
+              "check_id": "S-F1.2",
+              "business_id": "BZ09",
+              "market_id": "ALL",
+              "reason": "分红金库第 184 期已完成结算并记账可领，第 185 期尚未到应领日；V1/V2 锁币实物与请求金额一致",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK77",
+              "check_id": "S-D2.1",
+              "business_id": "BZ09",
+              "market_id": "ALL",
+              "reason": "xCETUS 正常兑换与取消赎回均不需要外部 keeper 或外部预言机报价",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            }
+          ],
+          "disclosures": [],
+          "score_exact": "100"
+        }
+      },
+      "incomplete": [],
+      "zero_markets": [],
+      "notes": [],
+      "fatal": [],
+      "raw_score": 48.0,
+      "score": 48.0,
+      "status": "已评分",
+      "score_exact": "48",
+      "tvl_usd": 3275197.36,
+      "weight": 0.11916494165772279,
+      "weight_exact": "26845880/225283373"
+    },
+    {
+      "business_id": "BZ10",
+      "specialty": "launchpad",
+      "dimensions": {
+        "permissions": {
+          "score": 0,
+          "by_consequence": {
+            "H1": 0,
+            "H2": 100,
+            "H3": 100
+          },
+          "paths": [
+            {
+              "path_id": "PA23",
+              "business_ids": [
+                "BZ10"
+              ],
+              "declared": "H1",
+              "consequence": "H1",
+              "description": "PR05（EOA 单签）持有 Launchpad over 池 AdminCap 与 UpgradeCap（early 池由 PR08 控制）",
+              "keys": 1,
+              "effective_delay_s": 0,
+              "score": 0,
+              "x1_candidate": false
+            }
+          ],
+          "key_concentration": {
+            "paths_considered": 1,
+            "levels": [
+              {
+                "keys": 1,
+                "addresses": [
+                  "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580"
+                ],
+                "controlled_paths": [
+                  "PA23"
+                ],
+                "uncontrolled_paths": [],
+                "member_of": {
+                  "0xaabf2fedcb36146db164bec930b74a47969c4df98216e049342a3c49b6d11580": [
+                    "PR07 5/10",
+                    "PR08 2/3"
+                  ]
+                }
+              }
+            ],
+            "all_paths_keys": 1
+          },
+          "temporary_block": null,
+          "score_exact": "0"
+        },
+        "configuration": {
+          "score": 100.0,
+          "markets": [
+            {
+              "market_id": "ALL",
+              "score": 100,
+              "tvl_usd": 0
+            }
+          ],
+          "checks": [
+            {
+              "check": "CK45",
+              "check_id": "LA-C1.1",
+              "business_id": "BZ10",
+              "market_id": "ALL",
+              "reason": "Launchpad 具名 early 与 oversubscribed 历史池发行定价与参与规则明确",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK46",
+              "check_id": "LA-C2.1",
+              "business_id": "BZ10",
+              "market_id": "ALL",
+              "reason": "两结束池已按规则完成配额锁定与超募退款结算",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK47",
+              "check_id": "LA-C2.2",
+              "business_id": "BZ10",
+              "market_id": "ALL",
+              "reason": "历史池管理员与用户存量领取资产分账清晰",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK48",
+              "check_id": "LA-C3.1",
+              "business_id": "BZ10",
+              "market_id": "ALL",
+              "reason": "已结束历史发行池领币与退款操作未见配置阻断",
+              "result": 100,
+              "dimension": "configuration"
+            }
+          ],
+          "disclosures": [],
+          "score_exact": "100"
+        },
+        "funds_dependencies": {
+          "score": 100.0,
+          "markets": [
+            {
+              "market_id": "ALL",
+              "score": 100,
+              "tvl_usd": 0
+            }
+          ],
+          "checks": [
+            {
+              "check": "CK78",
+              "check_id": "LA-F1.1",
+              "business_id": "BZ10",
+              "market_id": "ALL",
+              "reason": "early 历史池（34,518.76 CETUS、41,216.79 SUI）与 oversubscribed 历史池（86,067.98 NAVX、37,616.34 SUI）预留余额均覆盖剩余合约领取与退款义务",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK79",
+              "check_id": "LA-D2.1",
+              "business_id": "BZ10",
+              "market_id": "ALL",
+              "reason": "两历史发行池已结束，存量领取/退款仅核对链上时钟与用户凭证余额，无需实时预言机或再次注入 CLMM",
+              "result": "N/A",
+              "dimension": "funds_dependencies"
+            }
+          ],
+          "disclosures": [],
+          "score_exact": "100"
+        }
+      },
+      "incomplete": [],
+      "zero_markets": [],
+      "notes": [],
+      "fatal": [],
+      "raw_score": 60.0,
+      "score": 60.0,
+      "status": "已评分",
+      "score_exact": "60",
+      "tvl_usd": 0,
+      "weight": 0.03571428571428571,
+      "weight_exact": "1/28"
     }
   ],
   "snapshots": [
@@ -460,5 +2157,5 @@
     }
   ],
   "validity": "分数只代表快照时点的状态。权限持有人或门限变更、合约升级、核心参数改动后，结果过期，需要重评。",
-  "budget": 45
+  "budget": 180
 }

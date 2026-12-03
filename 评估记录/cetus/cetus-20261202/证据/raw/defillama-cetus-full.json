@@ -1,0 +1,17 @@
+{
+  "cetus-amm": {
+    "name": "Cetus CLMM",
+    "currentChainTvls": {
+      "Sui-staking": 3275197.36313,
+      "Aptos": 36345.38129,
+      "Sui": 16133888.96247,
+      "staking": 3275197.36313
+    }
+  },
+  "cetus-dlmm": {
+    "name": "Cetus DLMM",
+    "currentChainTvls": {
+      "Sui": 222750.46619
+    }
+  }
+}

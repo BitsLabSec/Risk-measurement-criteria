@@ -144,6 +144,178 @@
       "evidence": [
         "file:证据/raw/acl-members.json"
       ]
+    },
+    {
+      "role_id": "R10",
+      "chain_id": "sui:mainnet",
+      "credential": "0x492d465fe3e4cedee73fb98685e68df11578084edfa66aac2c6bd295ba4a396e",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR08"
+      ],
+      "reading_ids": [],
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "role_id": "R11",
+      "chain_id": "sui:mainnet",
+      "credential": "0x2c5d3d7ce8a3022353da87290cbedce2880661877f735c70eba7199672d54ade",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR05"
+      ],
+      "reading_ids": [
+        "RD063",
+        "RD064"
+      ],
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "role_id": "R12",
+      "chain_id": "sui:mainnet",
+      "credential": "0xe7b3e90e5dc020a89815a56e5415985e25e05f6e8325dbc7cabd1af198e18733",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR08"
+      ],
+      "reading_ids": [
+        "RD065"
+      ],
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "role_id": "R13",
+      "chain_id": "sui:mainnet",
+      "credential": "0xf9d1546dc68e70301b4e6ad73d26659b3a03c4b0a030f6f2e98ebdb7541a30d4",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR07"
+      ],
+      "reading_ids": [
+        "RD066"
+      ],
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "role_id": "R14",
+      "chain_id": "sui:mainnet",
+      "credential": "0x37727c2a5135bdf5b0d02f58dc119d3f3f3a778603690f8ecbb9ca9ecb2f0699",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR04"
+      ],
+      "reading_ids": [
+        "RD067"
+      ],
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "role_id": "R15",
+      "chain_id": "sui:mainnet",
+      "credential": "0x492a7cb4ee184ed00600b91344466bba0baa9f68ab495030a9b9d2b40cf4c85e",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR08"
+      ],
+      "reading_ids": [
+        "RD068"
+      ],
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "role_id": "R16",
+      "chain_id": "sui:mainnet",
+      "credential": "0x78a42978709c4032fab7b33b782b5bcef64c1c6603250bf23644650b72144375",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR07",
+        "PR05"
+      ],
+      "reading_ids": [
+        "RD075"
+      ],
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "role_id": "R17",
+      "chain_id": "sui:mainnet",
+      "credential": "0xf10fbf1fea5b7aeaa524b87769461a28c5c977613046360093673991f26d886c",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR08",
+        "PR07",
+        "PR05"
+      ],
+      "reading_ids": [
+        "RD076"
+      ],
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "role_id": "R18",
+      "chain_id": "sui:mainnet",
+      "credential": "0x0edd746ce4ab92cadd7cb8a17c6fe017e0ed8e920b3e32a0a0cc5c3c54e37d91",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR08",
+        "PR07"
+      ],
+      "reading_ids": [
+        "RD078"
+      ],
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "role_id": "R19",
+      "chain_id": "sui:mainnet",
+      "credential": "0x6897cb3d8e022aa225c6013585a8f74d6d91562f4293b7005bc357977239a834",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR08",
+        "PR07",
+        "PR05",
+        "PR06"
+      ],
+      "reading_ids": [
+        "RD080"
+      ],
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "role_id": "R20",
+      "chain_id": "sui:mainnet",
+      "credential": "0xf63fa18a659046a8ba916ea5cc96ddd10ed6b26adb61d6bfca57879c03c4cac4",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR05",
+        "PR08"
+      ],
+      "reading_ids": [
+        "RD081"
+      ],
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
     }
   ],
   "principals": [
@@ -540,7 +712,547 @@
       "evidence": [
         "sources/config.move:575-583"
       ]
+    },
+    {
+      "id": "PA09",
+      "business_ids": [
+        "BZ03"
+      ],
+      "consequence": "H1",
+      "control_ids": [
+        "K16"
+      ],
+      "description": "PR05 单签持有 Tide SuperAdminCap 与 UpgradeCap（无时间锁）",
+      "approver_ids": [
+        "PR05"
+      ],
+      "initiator_ids": [],
+      "delay_seconds": 0,
+      "delay_public": "na",
+      "delay_bypass": "na",
+      "exit_closable_in_delay": "na",
+      "h1_rate_limited": "no",
+      "h1_covers_all_assets": "no",
+      "h3_auto_expire": "na",
+      "reading_ids": [
+        "RD063",
+        "RD064"
+      ],
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "id": "PA10",
+      "business_ids": [
+        "BZ04"
+      ],
+      "consequence": "H1",
+      "control_ids": [
+        "K17"
+      ],
+      "description": "PR07（5/10 多签）持有 Limit/DCA UpgradeCap",
+      "approver_ids": [
+        "PR07"
+      ],
+      "initiator_ids": [],
+      "delay_seconds": 0,
+      "delay_public": "na",
+      "delay_bypass": "na",
+      "exit_closable_in_delay": "na",
+      "h1_rate_limited": "no",
+      "h1_covers_all_assets": "yes",
+      "h3_auto_expire": "na",
+      "reading_ids": [
+        "RD065",
+        "RD066"
+      ],
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "id": "PA11",
+      "business_ids": [
+        "BZ04"
+      ],
+      "consequence": "H2",
+      "control_ids": [
+        "K18"
+      ],
+      "description": "PR08（2/3 多签）持有 Limit/DCA AdminCap",
+      "approver_ids": [
+        "PR08"
+      ],
+      "initiator_ids": [],
+      "delay_seconds": 0,
+      "delay_public": "na",
+      "delay_bypass": "na",
+      "exit_closable_in_delay": "na",
+      "h1_rate_limited": "na",
+      "h1_covers_all_assets": "na",
+      "h3_auto_expire": "na",
+      "reading_ids": [
+        "RD065"
+      ],
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "id": "PA12",
+      "business_ids": [
+        "BZ05"
+      ],
+      "consequence": "H1",
+      "control_ids": [
+        "K19"
+      ],
+      "description": "PR08（2/3 多签）持有 Margin UpgradeCap",
+      "approver_ids": [
+        "PR08"
+      ],
+      "initiator_ids": [],
+      "delay_seconds": 0,
+      "delay_public": "na",
+      "delay_bypass": "na",
+      "exit_closable_in_delay": "na",
+      "h1_rate_limited": "no",
+      "h1_covers_all_assets": "yes",
+      "h3_auto_expire": "na",
+      "reading_ids": [
+        "RD068"
+      ],
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "id": "PA13",
+      "business_ids": [
+        "BZ05"
+      ],
+      "consequence": "H2",
+      "control_ids": [
+        "K20"
+      ],
+      "description": "PR04（EOA 单签）持有 role_margin AdminCap 可调整 Margin 存量参数",
+      "approver_ids": [
+        "PR04"
+      ],
+      "initiator_ids": [],
+      "delay_seconds": 0,
+      "delay_public": "na",
+      "delay_bypass": "na",
+      "exit_closable_in_delay": "na",
+      "h1_rate_limited": "na",
+      "h1_covers_all_assets": "na",
+      "h3_auto_expire": "na",
+      "reading_ids": [
+        "RD067"
+      ],
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "id": "PA14",
+      "business_ids": [
+        "BZ06"
+      ],
+      "consequence": "H1",
+      "control_ids": [
+        "K21"
+      ],
+      "description": "PR07（5/10 多签）持有 Strategy Vault AdminCap 与 UpgradeCap",
+      "approver_ids": [
+        "PR07"
+      ],
+      "initiator_ids": [],
+      "delay_seconds": 0,
+      "delay_public": "na",
+      "delay_bypass": "na",
+      "exit_closable_in_delay": "na",
+      "h1_rate_limited": "no",
+      "h1_covers_all_assets": "yes",
+      "h3_auto_expire": "na",
+      "reading_ids": [
+        "RD075"
+      ],
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "id": "PA15",
+      "business_ids": [
+        "BZ06"
+      ],
+      "consequence": "H2",
+      "control_ids": [
+        "K22"
+      ],
+      "description": "PR05（EOA 单签池经理）可即时更新运行中策略金库费率",
+      "approver_ids": [
+        "PR05"
+      ],
+      "initiator_ids": [],
+      "delay_seconds": 0,
+      "delay_public": "na",
+      "delay_bypass": "na",
+      "exit_closable_in_delay": "na",
+      "h1_rate_limited": "na",
+      "h1_covers_all_assets": "na",
+      "h3_auto_expire": "na",
+      "reading_ids": [
+        "RD075"
+      ],
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "id": "PA16",
+      "business_ids": [
+        "BZ07"
+      ],
+      "consequence": "H1",
+      "control_ids": [
+        "K23"
+      ],
+      "description": "PR07（5/10 多签）持有 Stable Farming UpgradeCap",
+      "approver_ids": [
+        "PR07"
+      ],
+      "initiator_ids": [],
+      "delay_seconds": 0,
+      "delay_public": "na",
+      "delay_bypass": "na",
+      "exit_closable_in_delay": "na",
+      "h1_rate_limited": "no",
+      "h1_covers_all_assets": "yes",
+      "h3_auto_expire": "na",
+      "reading_ids": [
+        "RD076"
+      ],
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "id": "PA17",
+      "business_ids": [
+        "BZ07"
+      ],
+      "consequence": "H2",
+      "control_ids": [
+        "K24"
+      ],
+      "description": "PR05（EOA 单签）持有 Farm OperatorCap 可调整存量仓位奖励分发",
+      "approver_ids": [
+        "PR05"
+      ],
+      "initiator_ids": [],
+      "delay_seconds": 0,
+      "delay_public": "na",
+      "delay_bypass": "na",
+      "exit_closable_in_delay": "na",
+      "h1_rate_limited": "na",
+      "h1_covers_all_assets": "na",
+      "h3_auto_expire": "na",
+      "reading_ids": [
+        "RD076"
+      ],
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "id": "PA18",
+      "business_ids": [
+        "BZ08"
+      ],
+      "consequence": "H1",
+      "control_ids": [
+        "K25"
+      ],
+      "description": "PR07（5/10 多签）持有 LP Burn UpgradeCap 与 LockAdminCap",
+      "approver_ids": [
+        "PR07"
+      ],
+      "initiator_ids": [],
+      "delay_seconds": 0,
+      "delay_public": "na",
+      "delay_bypass": "na",
+      "exit_closable_in_delay": "na",
+      "h1_rate_limited": "no",
+      "h1_covers_all_assets": "yes",
+      "h3_auto_expire": "na",
+      "reading_ids": [
+        "RD078"
+      ],
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "id": "PA19",
+      "business_ids": [
+        "BZ08"
+      ],
+      "consequence": "H2",
+      "control_ids": [
+        "K25"
+      ],
+      "description": "PR08（2/3 多签）持有 LP Burn AdminCap",
+      "approver_ids": [
+        "PR08"
+      ],
+      "initiator_ids": [],
+      "delay_seconds": 0,
+      "delay_public": "na",
+      "delay_bypass": "na",
+      "exit_closable_in_delay": "na",
+      "h1_rate_limited": "na",
+      "h1_covers_all_assets": "na",
+      "h3_auto_expire": "na",
+      "reading_ids": [
+        "RD078"
+      ],
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "id": "PA20",
+      "business_ids": [
+        "BZ09"
+      ],
+      "consequence": "H1",
+      "control_ids": [
+        "K26"
+      ],
+      "description": "PR07（5/10 多签）持有 xCETUS/Dividends UpgradeCap，PR08 持有 AdminCap",
+      "approver_ids": [
+        "PR07"
+      ],
+      "initiator_ids": [],
+      "delay_seconds": 0,
+      "delay_public": "na",
+      "delay_bypass": "na",
+      "exit_closable_in_delay": "na",
+      "h1_rate_limited": "no",
+      "h1_covers_all_assets": "yes",
+      "h3_auto_expire": "na",
+      "reading_ids": [
+        "RD080"
+      ],
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "id": "PA21",
+      "business_ids": [
+        "BZ09"
+      ],
+      "consequence": "H2",
+      "control_ids": [
+        "K27"
+      ],
+      "description": "PR05（EOA 单签）可独立执行分红结算修正",
+      "approver_ids": [
+        "PR05"
+      ],
+      "initiator_ids": [],
+      "delay_seconds": 0,
+      "delay_public": "na",
+      "delay_bypass": "na",
+      "exit_closable_in_delay": "na",
+      "h1_rate_limited": "na",
+      "h1_covers_all_assets": "na",
+      "h3_auto_expire": "na",
+      "reading_ids": [
+        "RD080"
+      ],
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "id": "PA22",
+      "business_ids": [
+        "BZ09"
+      ],
+      "consequence": "H2",
+      "control_ids": [
+        "K27"
+      ],
+      "description": "PR06（EOA 单签 OR 路径）可独立执行分红结算修正",
+      "approver_ids": [
+        "PR06"
+      ],
+      "initiator_ids": [],
+      "delay_seconds": 0,
+      "delay_public": "na",
+      "delay_bypass": "na",
+      "exit_closable_in_delay": "na",
+      "h1_rate_limited": "na",
+      "h1_covers_all_assets": "na",
+      "h3_auto_expire": "na",
+      "reading_ids": [
+        "RD080"
+      ],
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "id": "PA23",
+      "business_ids": [
+        "BZ10"
+      ],
+      "consequence": "H1",
+      "control_ids": [
+        "K28"
+      ],
+      "description": "PR05（EOA 单签）持有 Launchpad over 池 AdminCap 与 UpgradeCap（early 池由 PR08 控制）",
+      "approver_ids": [
+        "PR05"
+      ],
+      "initiator_ids": [],
+      "delay_seconds": 0,
+      "delay_public": "na",
+      "delay_bypass": "na",
+      "exit_closable_in_delay": "na",
+      "h1_rate_limited": "no",
+      "h1_covers_all_assets": "no",
+      "h3_auto_expire": "na",
+      "reading_ids": [
+        "RD081"
+      ],
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
     }
   ],
-  "absent": []
+  "absent": [
+    {
+      "business_id": "BZ02",
+      "consequence": "H1",
+      "verified": "yes",
+      "reason": "SwapContext 无 store/key/drop 能力且不托管用户存量资金；用户自签 PTB 指定包地址，confirm_swap_v3 强校验最小净输出与空 Bag",
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "business_id": "BZ02",
+      "consequence": "H2",
+      "verified": "yes",
+      "reason": "SwapContext 无 store/key/drop 能力且不托管用户存量资金；用户自签 PTB 指定包地址，confirm_swap_v3 强校验最小净输出与空 Bag",
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "business_id": "BZ02",
+      "consequence": "H3",
+      "verified": "yes",
+      "reason": "SwapContext 无 store/key/drop 能力且不托管用户存量资金；用户自签 PTB 指定包地址，confirm_swap_v3 强校验最小净输出与空 Bag",
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "business_id": "BZ03",
+      "consequence": "H2",
+      "verified": "yes",
+      "reason": "PR05 同时掌握 SuperAdminCap（见 PA09），Tide 无独立次级 H2 路径",
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "business_id": "BZ03",
+      "consequence": "H3",
+      "verified": "yes",
+      "reason": "checkpoint 346896130 核验 Tide 做市库存取回不受单独管理员暂停阻断",
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "business_id": "BZ04",
+      "consequence": "H3",
+      "verified": "yes",
+      "reason": "Limit/DCA 用户按所有人身份随时撤单退款（不依赖 keeper 或独立冻结），无持久 H3 阻断",
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "business_id": "BZ05",
+      "consequence": "H3",
+      "verified": "yes",
+      "reason": "Cetus Margin 普通还款不依赖 Pyth 且无债务提款保留过期放行分支，未见独立 H3 永久锁死",
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "business_id": "BZ06",
+      "consequence": "H3",
+      "verified": "yes",
+      "reason": "Strategy Vault 赎回保留直接退出基础头寸路径，未见独立 H3 阻断",
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "business_id": "BZ07",
+      "consequence": "H3",
+      "verified": "yes",
+      "reason": "Stable Farming 提供不先付款奖励的部分本金直接移除流动性退出路径",
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "business_id": "BZ08",
+      "consequence": "H3",
+      "verified": "yes",
+      "reason": "LP Burn 封存头寸费用与 Vester 领取无独立管理员暂停阻断路径",
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "business_id": "BZ09",
+      "consequence": "H3",
+      "verified": "yes",
+      "reason": "xCETUS 兑换/取消不依赖管理员或 keeper，无独立 H3 阻断",
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "business_id": "BZ10",
+      "consequence": "H2",
+      "verified": "yes",
+      "reason": "over 池已包含在 PA23 H1；历史池已结束发行，无独立 H2 费率改写影响",
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "business_id": "BZ10",
+      "consequence": "H3",
+      "verified": "yes",
+      "reason": "历史已结束发行池保留合约内余额领取与退款路径，无单独 H3 暂停",
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    }
+  ]
 }

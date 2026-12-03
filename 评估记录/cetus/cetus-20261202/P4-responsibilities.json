@@ -230,6 +230,424 @@
       ],
       "impact_object": "受影响头寸",
       "failure_consequence": "受影响头寸的关闭受限"
+    },
+    {
+      "id": "D07",
+      "result": "Aggregator V2/V3 全部 26 个 DEX/LST/借贷协议路由适配器与资产交接",
+      "business_ids": [
+        "BZ02"
+      ],
+      "module_ids": [
+        "M14"
+      ],
+      "ranges": [
+        {
+          "source_id": "S02",
+          "file": "cetus-aggregator-v2/mainnet/sources/afsui.move",
+          "start": 1,
+          "end": 32
+        },
+        {
+          "source_id": "S02",
+          "file": "cetus-aggregator-v2/mainnet/sources/aftermath.move",
+          "start": 1,
+          "end": 53
+        },
+        {
+          "source_id": "S02",
+          "file": "cetus-aggregator-v2/mainnet/sources/bluemove.move",
+          "start": 1,
+          "end": 32
+        },
+        {
+          "source_id": "S02",
+          "file": "cetus-aggregator-v2/mainnet/sources/cetus.move",
+          "start": 1,
+          "end": 47
+        },
+        {
+          "source_id": "S02",
+          "file": "cetus-aggregator-v2/mainnet/sources/deepbook.move",
+          "start": 1,
+          "end": 104
+        },
+        {
+          "source_id": "S02",
+          "file": "cetus-aggregator-v2/mainnet/sources/deepbookv3.move",
+          "start": 1,
+          "end": 148
+        },
+        {
+          "source_id": "S02",
+          "file": "cetus-aggregator-v2/mainnet/sources/flowx_amm.move",
+          "start": 1,
+          "end": 33
+        },
+        {
+          "source_id": "S02",
+          "file": "cetus-aggregator-v2/mainnet/sources/flowx_clmm.move",
+          "start": 1,
+          "end": 43
+        },
+        {
+          "source_id": "S02",
+          "file": "cetus-aggregator-v2/mainnet/sources/haedal.move",
+          "start": 1,
+          "end": 47
+        },
+        {
+          "source_id": "S02",
+          "file": "cetus-aggregator-v2/mainnet/sources/kriya_amm.move",
+          "start": 1,
+          "end": 34
+        },
+        {
+          "source_id": "S02",
+          "file": "cetus-aggregator-v2/mainnet/sources/kriya_clmm.move",
+          "start": 1,
+          "end": 41
+        },
+        {
+          "source_id": "S02",
+          "file": "cetus-aggregator-v2/mainnet/sources/turbos.move",
+          "start": 1,
+          "end": 40
+        },
+        {
+          "source_id": "S02",
+          "file": "cetus-aggregator-v2/mainnet/sources/volo.move",
+          "start": 1,
+          "end": 28
+        },
+        {
+          "source_id": "S02",
+          "file": "cetus-aggregator-v2-extended-v1/sources/alphafi.move",
+          "start": 1,
+          "end": 38
+        },
+        {
+          "source_id": "S02",
+          "file": "cetus-aggregator-v2-extended-v1/sources/bluefin.move",
+          "start": 1,
+          "end": 39
+        },
+        {
+          "source_id": "S02",
+          "file": "cetus-aggregator-v2-extended-v1/sources/deepbookv3.move",
+          "start": 1,
+          "end": 44
+        },
+        {
+          "source_id": "S02",
+          "file": "cetus-aggregator-v2-extended-v1/sources/haedalpmm.move",
+          "start": 1,
+          "end": 41
+        },
+        {
+          "source_id": "S02",
+          "file": "cetus-aggregator-v2-extended-v1/sources/hawal.move",
+          "start": 1,
+          "end": 30
+        },
+        {
+          "source_id": "S02",
+          "file": "cetus-aggregator-v2-extended-v1/sources/metastable.move",
+          "start": 1,
+          "end": 40
+        },
+        {
+          "source_id": "S02",
+          "file": "cetus-aggregator-v2-extended-v1/sources/obric.move",
+          "start": 1,
+          "end": 44
+        },
+        {
+          "source_id": "S02",
+          "file": "cetus-aggregator-v2-extended-v1/sources/scallop.move",
+          "start": 1,
+          "end": 43
+        },
+        {
+          "source_id": "S02",
+          "file": "cetus-aggregator-v2-extended-v1/sources/steamm.move",
+          "start": 1,
+          "end": 44
+        },
+        {
+          "source_id": "S02",
+          "file": "cetus-aggregator-v2-extended-v1/sources/suilend.move",
+          "start": 1,
+          "end": 39
+        },
+        {
+          "source_id": "S02",
+          "file": "cetus-aggregator-v2-extended-v2/sources/momentum.move",
+          "start": 1,
+          "end": 40
+        },
+        {
+          "source_id": "S02",
+          "file": "cetus-aggregator-v2-extended-v2/sources/steamm_cpmm.move",
+          "start": 1,
+          "end": 47
+        },
+        {
+          "source_id": "S02",
+          "file": "cetus-aggregator-v2-extended-v2/sources/steamm_omm.move",
+          "start": 1,
+          "end": 51
+        }
+      ],
+      "q1_assets_or_authority": "yes",
+      "q1_evidence": "适配器接收用户单笔 SwapContext 代币输入，调用对应 DEX/池子兑换并按最小净输出交接代币",
+      "q1_locations": [
+        "cetus-aggregator-v2/mainnet/sources/cetus.move:1-46"
+      ],
+      "q2_preconditions_or_availability": "no",
+      "q2_evidence": "无",
+      "q2_locations": [],
+      "impact_object": "单笔交易 SwapContext 兑换输入/输出代币",
+      "failure_consequence": "兑换失败或未达滑点下限则整笔回滚"
+    },
+    {
+      "id": "D16",
+      "result": "Aggregator 路由辅助校验与事件/类型转换工具函数",
+      "business_ids": [
+        "BZ02"
+      ],
+      "module_ids": [
+        "M14"
+      ],
+      "ranges": [
+        {
+          "source_id": "S02",
+          "file": "cetus-aggregator-v2/mainnet/sources/utils.move",
+          "start": 1,
+          "end": 32
+        },
+        {
+          "source_id": "S02",
+          "file": "cetus-aggregator-v2-extended-v2/sources/utils.move",
+          "start": 1,
+          "end": 43
+        }
+      ],
+      "q1_assets_or_authority": "no",
+      "q1_evidence": "无",
+      "q1_locations": [],
+      "q2_preconditions_or_availability": "no",
+      "q2_evidence": "无",
+      "q2_locations": [],
+      "impact_object": "路由适配器辅助工具",
+      "failure_consequence": "辅助计算或类型转换异常导致路由调用中止"
+    },
+    {
+      "id": "D08",
+      "result": "Tide RFQ 做市报价成交、SuperAdmin 配置及包升级",
+      "business_ids": [
+        "BZ03"
+      ],
+      "module_ids": [
+        "M15"
+      ],
+      "ranges": [
+        {
+          "source_id": "外部",
+          "file": "外部",
+          "start": 1,
+          "end": 1
+        }
+      ],
+      "q1_assets_or_authority": "no",
+      "q1_evidence": "无",
+      "q1_locations": [],
+      "q2_preconditions_or_availability": "no",
+      "q2_evidence": "无",
+      "q2_locations": [],
+      "impact_object": "Tide 做市商库存簿与合约实现",
+      "failure_consequence": "未开源包；权限与配置状态在 O4–O6 核验"
+    },
+    {
+      "id": "D09",
+      "result": "Limit / DCA 条件订单托管余额、keeper 成交与撤单退出",
+      "business_ids": [
+        "BZ04"
+      ],
+      "module_ids": [
+        "M16"
+      ],
+      "ranges": [
+        {
+          "source_id": "外部",
+          "file": "外部",
+          "start": 1,
+          "end": 1
+        }
+      ],
+      "q1_assets_or_authority": "no",
+      "q1_evidence": "无",
+      "q1_locations": [],
+      "q2_preconditions_or_availability": "no",
+      "q2_evidence": "无",
+      "q2_locations": [],
+      "impact_object": "逐单托管挂单余额",
+      "failure_consequence": "未开源包；权限与配置状态在 O4–O6 核验"
+    },
+    {
+      "id": "D10",
+      "result": "Margin 杠杆开仓、还款、清算参数与外部 Suilend 适配",
+      "business_ids": [
+        "BZ05"
+      ],
+      "module_ids": [
+        "M17"
+      ],
+      "ranges": [
+        {
+          "source_id": "外部",
+          "file": "外部",
+          "start": 1,
+          "end": 1
+        }
+      ],
+      "q1_assets_or_authority": "no",
+      "q1_evidence": "无",
+      "q1_locations": [],
+      "q2_preconditions_or_availability": "no",
+      "q2_evidence": "无",
+      "q2_locations": [],
+      "impact_object": "ETH/USDC 杠杆仓位权益",
+      "failure_consequence": "未开源包；权限与配置状态在 O4–O6 核验"
+    },
+    {
+      "id": "D11",
+      "result": "Strategy Vault 份额记账、净退出及池经理费率管理",
+      "business_ids": [
+        "BZ06"
+      ],
+      "module_ids": [
+        "M18"
+      ],
+      "ranges": [
+        {
+          "source_id": "外部",
+          "file": "外部",
+          "start": 1,
+          "end": 1
+        }
+      ],
+      "q1_assets_or_authority": "no",
+      "q1_evidence": "无",
+      "q1_locations": [],
+      "q2_preconditions_or_availability": "no",
+      "q2_evidence": "无",
+      "q2_locations": [],
+      "impact_object": "策略金库 LP 份额与费率配置",
+      "failure_consequence": "未开源包；权限与配置状态在 O4–O6 核验"
+    },
+    {
+      "id": "D12",
+      "result": "Stable Farming 质押凭证、四币奖励释放与领取",
+      "business_ids": [
+        "BZ07"
+      ],
+      "module_ids": [
+        "M19"
+      ],
+      "ranges": [
+        {
+          "source_id": "外部",
+          "file": "外部",
+          "start": 1,
+          "end": 1
+        }
+      ],
+      "q1_assets_or_authority": "no",
+      "q1_evidence": "无",
+      "q1_locations": [],
+      "q2_preconditions_or_availability": "no",
+      "q2_evidence": "无",
+      "q2_locations": [],
+      "impact_object": "共享激励金库四币奖励发放",
+      "failure_consequence": "未开源包；权限与配置状态在 O4–O6 核验"
+    },
+    {
+      "id": "D13",
+      "result": "LP Burn 费用/奖励领取与 Vester CETUS 公共释放",
+      "business_ids": [
+        "BZ08"
+      ],
+      "module_ids": [
+        "M20"
+      ],
+      "ranges": [
+        {
+          "source_id": "外部",
+          "file": "外部",
+          "start": 1,
+          "end": 1
+        }
+      ],
+      "q1_assets_or_authority": "no",
+      "q1_evidence": "无",
+      "q1_locations": [],
+      "q2_preconditions_or_availability": "no",
+      "q2_evidence": "无",
+      "q2_locations": [],
+      "impact_object": "Vester CETUS 释放金库与封存头寸费用",
+      "failure_consequence": "未开源包；权限与配置状态在 O4–O6 核验"
+    },
+    {
+      "id": "D14",
+      "result": "xCETUS 转换/赎回、分红期次结算及分红修正入口",
+      "business_ids": [
+        "BZ09"
+      ],
+      "module_ids": [
+        "M21"
+      ],
+      "ranges": [
+        {
+          "source_id": "外部",
+          "file": "外部",
+          "start": 1,
+          "end": 1
+        }
+      ],
+      "q1_assets_or_authority": "no",
+      "q1_evidence": "无",
+      "q1_locations": [],
+      "q2_preconditions_or_availability": "no",
+      "q2_evidence": "无",
+      "q2_locations": [],
+      "impact_object": "锁仓管理器 CETUS 储备与分红分配",
+      "failure_consequence": "未开源包；权限与配置状态在 O4–O6 核验"
+    },
+    {
+      "id": "D15",
+      "result": "Launchpad 历史 early/oversubscribed 池余款领取与退款",
+      "business_ids": [
+        "BZ10"
+      ],
+      "module_ids": [
+        "M22"
+      ],
+      "ranges": [
+        {
+          "source_id": "外部",
+          "file": "外部",
+          "start": 1,
+          "end": 1
+        }
+      ],
+      "q1_assets_or_authority": "no",
+      "q1_evidence": "无",
+      "q1_locations": [],
+      "q2_preconditions_or_availability": "no",
+      "q2_evidence": "无",
+      "q2_locations": [],
+      "impact_object": "两具名历史池用户剩余领币/退款额度",
+      "failure_consequence": "未开源包；权限与配置状态在 O4–O6 核验"
     }
   ]
 }

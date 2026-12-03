@@ -20,6 +20,6 @@
   "b1_observations": [],
   "b1_human_decision": "not_applicable",
   "b1_human_reviewer": "无",
-  "b3_unaudited_cross_module": "no",
-  "b3_evidence": "无"
+  "b3_unaudited_cross_module": "yes",
+  "b3_evidence": "S02（CetusProtocol/aggregator V2/V3 路由及 28 个生产适配器文件）尚无公开审计报告覆盖；此外 BZ03–BZ10 主网模块未公开完整源码仓库，不纳入代码行覆盖分母但通过链上状态（O1–O8）全量评估。"
 }

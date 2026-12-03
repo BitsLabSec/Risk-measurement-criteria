@@ -1,3 +1,21 @@
 {
-  "gaps": []
+  "gaps": [
+    {
+      "id": "G01",
+      "step": "P2",
+      "object_ids": [
+        "M15",
+        "M16",
+        "M17",
+        "M18",
+        "M19",
+        "M20",
+        "M21",
+        "M22"
+      ],
+      "missing": "Tide RFQ、Limit/DCA、Margin、Strategy Vault、Stable Farming、LP Burn、xCETUS、Launchpad 共 8 个业务模块的完整 Move 源码仓库未公开，未纳入 P2 代码行覆盖分母",
+      "searched": "https://github.com/CetusProtocol；file:证据/raw/permission-review-346896130.json；file:证据/raw/configuration-review-346896130.json",
+      "blocks_denominator": false
+    }
+  ]
 }

@@ -2,7 +2,7 @@
   "businesses": [
     {
       "id": "BZ01",
-      "name": "CLMM 原生做市与兑换",
+      "name": "CLMM / DLMM 原生做市与兑换",
       "specialty": "dex_amm",
       "user_entries": [
         "pool::remove_liquidity",
@@ -16,6 +16,129 @@
         "各池的两种币余额（coin_a、coin_b）",
         "LP 头寸的流动性和未领手续费",
         "协议费（fee_protocol_coin_a/b）"
+      ]
+    },
+    {
+      "id": "BZ02",
+      "name": "Aggregator V3 聚合路由",
+      "specialty": "dex_aggregator",
+      "user_entries": [
+        "cetus::swap_a2b",
+        "cetus::swap_b2a",
+        "deepbookv3::swap_a2b",
+        "router::confirm_swap_v3"
+      ],
+      "assets_or_state": [
+        "瞬态 SwapContext（无 store/key/drop 能力，单笔 PTB 交接，不托管用户存量余额）"
+      ]
+    },
+    {
+      "id": "BZ03",
+      "name": "Tide RFQ 做市报价",
+      "specialty": "dex_rfq",
+      "user_entries": [
+        "tide::fill_rfq",
+        "tide::deposit_inventory",
+        "tide::withdraw_inventory"
+      ],
+      "assets_or_state": [
+        "Tide RFQ 做市商库存簿（SUI、USDC）与挂单签名校验状态"
+      ]
+    },
+    {
+      "id": "BZ04",
+      "name": "条件订单（Limit / DCA）",
+      "specialty": "order_limit",
+      "user_entries": [
+        "limit_order::place_limit_order",
+        "limit_order::cancel_order",
+        "dca::open_dca",
+        "dca::close_dca"
+      ],
+      "assets_or_state": [
+        "逐单托管的用户挂单余额（Limit Order、DCA Vault）与 keeper 执行状态"
+      ]
+    },
+    {
+      "id": "BZ05",
+      "name": "Cetus Margin 杠杆交易",
+      "specialty": "margin",
+      "user_entries": [
+        "margin::open_position",
+        "margin::repay",
+        "margin::withdraw",
+        "margin::liquidate"
+      ],
+      "assets_or_state": [
+        "ETH/USDC 杠杆仓位及共享 Suilend 外部借贷储备状态（Pyth 预言机估值）"
+      ]
+    },
+    {
+      "id": "BZ06",
+      "name": "策略金库（Strategy Vault）",
+      "specialty": "yield_vault",
+      "user_entries": [
+        "vault::deposit",
+        "vault::withdraw",
+        "vault::rebalance",
+        "vault::reinvest"
+      ],
+      "assets_or_state": [
+        "自动做市策略金库份额（LP 凭证）及绑定 CLMM 头寸底层双币本金"
+      ]
+    },
+    {
+      "id": "BZ07",
+      "name": "Stable Farming 激励农场",
+      "specialty": "farm",
+      "user_entries": [
+        "stable_farm::stake",
+        "stable_farm::unstake",
+        "stable_farm::harvest"
+      ],
+      "assets_or_state": [
+        "质押 LP 凭证与共享激励金库四币奖励余额（SUI、WAL、HAEDAL、haSUI）"
+      ]
+    },
+    {
+      "id": "BZ08",
+      "name": "LP Burn 与 Vester 补偿",
+      "specialty": "lp_burn",
+      "user_entries": [
+        "lp_burn::burn_lp",
+        "lp_burn::collect_fee",
+        "lp_burn::collect_reward",
+        "vester::claim"
+      ],
+      "assets_or_state": [
+        "永久锁仓凭证应收手续费/奖励及 Vester CETUS 公共释放金库"
+      ]
+    },
+    {
+      "id": "BZ09",
+      "name": "xCETUS 质押与分红",
+      "specialty": "staking_redemption",
+      "user_entries": [
+        "xcetus::convert",
+        "xcetus::redeem",
+        "xcetus::cancel_redeem",
+        "dividends::claim"
+      ],
+      "assets_or_state": [
+        "锁仓管理器主/额外 CETUS 储备、解锁队列及分红金库"
+      ]
+    },
+    {
+      "id": "BZ10",
+      "name": "Launchpad 历史发行池",
+      "specialty": "launchpad",
+      "user_entries": [
+        "early::claim",
+        "oversubscribed::claim",
+        "oversubscribed::refund"
+      ],
+      "assets_or_state": [
+        "已结束 CETUS/SUI 早期池与 NAVX/SUI 超募池的存量领取/退款储备"
       ]
     }
   ],
@@ -199,6 +322,120 @@
         "BZ01"
       ],
       "purpose": "tick 与价格换算",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M14",
+      "name": "cetus_aggregator::cetus",
+      "source_id": "S02",
+      "file": "cetus-aggregator-v2/mainnet/sources/cetus.move",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "Aggregator V2/V3 聚合路由与 CLMM 适配器调用入口",
+      "calls_module_ids": [
+        "M05"
+      ]
+    },
+    {
+      "id": "M15",
+      "name": "cetus_tide_rfq",
+      "source_id": "外部",
+      "file": "外部",
+      "is_external": true,
+      "business_ids": [
+        "BZ03"
+      ],
+      "purpose": "Sui 主网 Tide RFQ 做市合约（未公开源码仓库，按链上对象与反汇编状态核验）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M16",
+      "name": "cetus_limit_dca",
+      "source_id": "外部",
+      "file": "外部",
+      "is_external": true,
+      "business_ids": [
+        "BZ04"
+      ],
+      "purpose": "Sui 主网 Limit 与 DCA 条件订单合约（未公开源码仓库）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M17",
+      "name": "cetus_margin",
+      "source_id": "外部",
+      "file": "外部",
+      "is_external": true,
+      "business_ids": [
+        "BZ05"
+      ],
+      "purpose": "Sui 主网 Cetus Margin 与 Suilend 适配模块（未公开源码仓库）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M18",
+      "name": "cetus_strategy_vault",
+      "source_id": "外部",
+      "file": "外部",
+      "is_external": true,
+      "business_ids": [
+        "BZ06"
+      ],
+      "purpose": "Sui 主网策略金库模块（未公开源码仓库）",
+      "calls_module_ids": [
+        "M05"
+      ]
+    },
+    {
+      "id": "M19",
+      "name": "cetus_stable_farming",
+      "source_id": "外部",
+      "file": "外部",
+      "is_external": true,
+      "business_ids": [
+        "BZ07"
+      ],
+      "purpose": "Sui 主网 Stable Farming 模块（未公开源码仓库）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M20",
+      "name": "cetus_lp_burn_vester",
+      "source_id": "外部",
+      "file": "外部",
+      "is_external": true,
+      "business_ids": [
+        "BZ08"
+      ],
+      "purpose": "Sui 主网 LP Burn 与 Vester 补偿模块（未公开源码仓库）",
+      "calls_module_ids": [
+        "M05"
+      ]
+    },
+    {
+      "id": "M21",
+      "name": "cetus_xcetus_dividends",
+      "source_id": "外部",
+      "file": "外部",
+      "is_external": true,
+      "business_ids": [
+        "BZ09"
+      ],
+      "purpose": "Sui 主网 xCETUS 锁仓与分红模块（未公开源码仓库）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M22",
+      "name": "cetus_launchpad",
+      "source_id": "外部",
+      "file": "外部",
+      "is_external": true,
+      "business_ids": [
+        "BZ10"
+      ],
+      "purpose": "Sui 主网 Launchpad early/over 发行池模块（未公开源码仓库）",
       "calls_module_ids": []
     }
   ]

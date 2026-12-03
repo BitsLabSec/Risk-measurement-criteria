@@ -22,6 +22,36 @@
         "file:证据/raw/bytecode-cetus-clmm-v15.json",
         "https://github.com/CetusProtocol/cetus-contracts/blob/4e6147ed5584def9eb6b8e36ef7e62ccb7551fd3/packages/cetus_clmm/Published.toml"
       ]
+    },
+    {
+      "id": "S02",
+      "deployment_ids": [
+        "I02"
+      ],
+      "language": "move",
+      "repo_url": "https://github.com/CetusProtocol/aggregator",
+      "commit": "961aacd149c00cc155c06ae18e07c33de14aab82",
+      "local_path": "cache:packages",
+      "in_scope_globs": [
+        "cetus-aggregator-v2/mainnet/sources/*.move",
+        "cetus-aggregator-v2-extended-v1/sources/*.move",
+        "cetus-aggregator-v2-extended-v2/sources/*.move"
+      ],
+      "excluded_globs": [
+        "**/tests/**",
+        "test/**",
+        "externals/**",
+        "internals/**",
+        "cetus-aggregator-v2/simple-mainnet/**",
+        "cetus-aggregator-v2/testnet/**",
+        "cetus-aggregator-v2/utils.move"
+      ],
+      "verify_method": "explorer_verified",
+      "verify_result": "match",
+      "verify_evidence": [
+        "https://github.com/CetusProtocol/aggregator/blob/961aacd149c00cc155c06ae18e07c33de14aab82/packages/cetus-aggregator-v2/mainnet/Published.toml",
+        "file:证据/raw/permission-review-346896130.json"
+      ]
     }
   ]
 }

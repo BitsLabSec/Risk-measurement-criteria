@@ -12,7 +12,12 @@
     {
       "deployment_id": "I01",
       "unchanged": "yes",
-      "evidence": "file:证据/raw/upgradecap-clmm.json"
+      "evidence": "file:证据/raw/permission-review-346896130.json"
+    },
+    {
+      "deployment_id": "I02",
+      "unchanged": "yes",
+      "evidence": "https://github.com/CetusProtocol/aggregator/blob/961aacd149c00cc155c06ae18e07c33de14aab82/packages/cetus-aggregator-v2/mainnet/Published.toml"
     }
   ],
   "businesses": [
@@ -58,6 +63,124 @@
           "discovery_evidence": "https://api-sui.cetus.zone/v2/sui/stats_pools?is_vaults=false&display_all_pools=true&has_mining=true&has_farming=true&no_incentives=true&order_by=-tvl&limit=10&offset=0"
         }
       ]
+    },
+    {
+      "business_id": "BZ02",
+      "necessary_ops": [
+        {
+          "op": "单笔 PTB 原子兑换",
+          "entry": "cetus::swap_a2b"
+        },
+        {
+          "op": "净输出校验确认",
+          "entry": "router::confirm_swap_v3"
+        }
+      ],
+      "markets": []
+    },
+    {
+      "business_id": "BZ03",
+      "necessary_ops": [
+        {
+          "op": "RFQ 报价成交",
+          "entry": "tide::fill_rfq"
+        },
+        {
+          "op": "做市库存提取",
+          "entry": "tide::withdraw_inventory"
+        }
+      ],
+      "markets": []
+    },
+    {
+      "business_id": "BZ04",
+      "necessary_ops": [
+        {
+          "op": "Limit 撤单退款",
+          "entry": "limit_order::cancel_order"
+        },
+        {
+          "op": "DCA 关单退款",
+          "entry": "dca::close_dca"
+        }
+      ],
+      "markets": []
+    },
+    {
+      "business_id": "BZ05",
+      "necessary_ops": [
+        {
+          "op": "普通小额还款",
+          "entry": "margin::repay"
+        },
+        {
+          "op": "合资格提取抵押物",
+          "entry": "margin::withdraw"
+        }
+      ],
+      "markets": []
+    },
+    {
+      "business_id": "BZ06",
+      "necessary_ops": [
+        {
+          "op": "按份额赎回净退出",
+          "entry": "vault::withdraw"
+        }
+      ],
+      "markets": []
+    },
+    {
+      "business_id": "BZ07",
+      "necessary_ops": [
+        {
+          "op": "领取已释放奖励",
+          "entry": "stable_farm::harvest"
+        },
+        {
+          "op": "退出质押 LP",
+          "entry": "stable_farm::unstake"
+        }
+      ],
+      "markets": []
+    },
+    {
+      "business_id": "BZ08",
+      "necessary_ops": [
+        {
+          "op": "领取封存头寸手续费与奖励",
+          "entry": "lp_burn::collect_fee"
+        },
+        {
+          "op": "Vester 到期领取 CETUS",
+          "entry": "vester::claim"
+        }
+      ],
+      "markets": []
+    },
+    {
+      "business_id": "BZ09",
+      "necessary_ops": [
+        {
+          "op": "发起或取消赎回",
+          "entry": "xcetus::cancel_redeem"
+        },
+        {
+          "op": "领取到期分红",
+          "entry": "dividends::claim"
+        }
+      ],
+      "markets": []
+    },
+    {
+      "business_id": "BZ10",
+      "necessary_ops": [
+        {
+          "op": "历史池领币或退款",
+          "entry": "oversubscribed::refund"
+        }
+      ],
+      "markets": []
     }
   ],
   "module_objects": [
@@ -109,10 +232,73 @@
       "object": "0x4462a572640227717cb8c60b6dd337f022743de6bc13f1fe0b7adb182d1fa274",
       "object_kind": "capability",
       "evidence": "file:证据/raw/upgradecap-clmm.json"
+    },
+    {
+      "module_id": "M14",
+      "chain_id": "sui:mainnet",
+      "object": "0x37dd9bf4d6a8f879768f0712a3cdf45c017a2b08d36cfefcf02cef730fa18eba",
+      "object_kind": "package",
+      "evidence": "https://github.com/CetusProtocol/aggregator/blob/961aacd149c00cc155c06ae18e07c33de14aab82/packages/cetus-aggregator-v2/mainnet/Published.toml"
+    },
+    {
+      "module_id": "M15",
+      "chain_id": "sui:mainnet",
+      "object": "0x33436bbab699b563d5e4951cd10e2e26c4b0ba69bbdf0136707a7367a7cd5a74",
+      "object_kind": "package",
+      "evidence": "file:证据/raw/permission-review-346896130.json"
+    },
+    {
+      "module_id": "M16",
+      "chain_id": "sui:mainnet",
+      "object": "0xd364848574d24c3413579b36ed073c38d4b6118138bbb345caf792430f94f7dd",
+      "object_kind": "package",
+      "evidence": "file:证据/raw/permission-review-346896130.json"
+    },
+    {
+      "module_id": "M17",
+      "chain_id": "sui:mainnet",
+      "object": "0x1a16d655919281a33b6294545286334d8995f38e254c3abcc16f99aa9520ec2a",
+      "object_kind": "package",
+      "evidence": "file:证据/raw/permission-review-346896130.json"
+    },
+    {
+      "module_id": "M18",
+      "chain_id": "sui:mainnet",
+      "object": "0x252df1ef1d40e3345bfa1bc52e4626164215eb8b6a8a0f73bd792b2bc8afbe23",
+      "object_kind": "package",
+      "evidence": "file:证据/raw/permission-review-346896130.json"
+    },
+    {
+      "module_id": "M19",
+      "chain_id": "sui:mainnet",
+      "object": "0xb82b201315c2fec604e55f48cc83959e509322d123b85bc918f34f12994eaecd",
+      "object_kind": "package",
+      "evidence": "file:证据/raw/permission-review-346896130.json"
+    },
+    {
+      "module_id": "M20",
+      "chain_id": "sui:mainnet",
+      "object": "0xc4aabc874f5060d3147d8f74c14e3a8a1f9f8d92edea138a51635395ed167cd9",
+      "object_kind": "package",
+      "evidence": "file:证据/raw/permission-review-346896130.json"
+    },
+    {
+      "module_id": "M21",
+      "chain_id": "sui:mainnet",
+      "object": "0xa0e7ccad08e09657e294e7cbbd609d26dbd0020b9b894684702a115d5ae1a1cf",
+      "object_kind": "package",
+      "evidence": "file:证据/raw/permission-review-346896130.json"
+    },
+    {
+      "module_id": "M22",
+      "chain_id": "sui:mainnet",
+      "object": "0x8d848a44c4199652abf1a634e562158af2072283148b3d77ba728738599b202e",
+      "object_kind": "package",
+      "evidence": "file:证据/raw/permission-review-346896130.json"
     }
   ],
   "out_of_scope": [
-    "其余 45464 个 CLMM 池：按 DEX 专项第 0 节不全量扫池，只选了官方 dapp 按 TVL 排名前三的池",
-    "奖励领取（collect_reward）：属于 Farming 专项，本次不评"
+    "Aptos 链部署（非本次 Sui 主网评估范围）",
+    "被聚合调用的第三方协议（DeepBook、Scallop、Suilend 原生核心池权限另计，仅对 Cetus Margin 直接依赖的两笔 Suilend 储备作流动性与风控参数核验）"
   ]
 }

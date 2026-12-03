@@ -3,17 +3,98 @@
   "tvl_source": "defillama",
   "market_tvl_source": "official_dapp",
   "price_source": "无",
-  "tvl_time_utc": "2026-11-26T00:21:11Z",
+  "tvl_time_utc": "2026-12-03T04:00:00Z",
   "businesses": [
     {
       "business_id": "BZ01",
-      "tvl_usd": 17730390.46,
-      "basis": "DefiLlama「Cetus CLMM」的 currentChainTvls.Sui（不含 Aptos 和 staking）",
+      "tvl_usd": 16356639.43,
+      "basis": "DefiLlama cetus-amm (Sui=$16,133,888.96) + cetus-dlmm (Sui=$222,750.47)",
       "reading_ids": [],
       "evidence": [
-        "https://api.llama.fi/protocol/cetus-amm",
-        "https://defillama.com/protocol/cetus-amm",
-        "file:证据/web/defillama-cetus-amm.json"
+        "file:证据/raw/defillama-cetus-full.json",
+        "https://defillama.com/protocol/cetus"
+      ]
+    },
+    {
+      "business_id": "BZ02",
+      "tvl_usd": 0,
+      "basis": "Aggregator V3 仅单笔 PTB 原子路由，不托管用户存量 TVL（脚本按 MIN_BUSINESS_WEIGHT=5% 赋权）",
+      "reading_ids": [],
+      "evidence": [
+        "file:证据/raw/permission-review-346896130.json"
+      ]
+    },
+    {
+      "business_id": "BZ03",
+      "tvl_usd": 0,
+      "basis": "Tide RFQ 独立做市库存未计入 DefiLlama AMM 主 TVL（脚本按 5% 下限赋权）",
+      "reading_ids": [],
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "business_id": "BZ04",
+      "tvl_usd": 0,
+      "basis": "Limit/DCA 逐单托管无全量聚合统计（脚本按 5% 下限赋权）",
+      "reading_ids": [],
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "business_id": "BZ05",
+      "tvl_usd": 0,
+      "basis": "Margin 未在 DefiLlama 单列 TVL，共享流动性位于 Suilend（脚本按 5% 下限赋权）",
+      "reading_ids": [],
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "business_id": "BZ06",
+      "tvl_usd": 0,
+      "basis": "Strategy Vault 底层流动性已折叠在 CLMM 池 TVL 内（为免重复计入写 0，脚本按 5% 下限赋权）",
+      "reading_ids": [],
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "business_id": "BZ07",
+      "tvl_usd": 0,
+      "basis": "Stable Farming 仅单列四币激励库，质押 LP 计在池内（脚本按 5% 下限赋权）",
+      "reading_ids": [],
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "business_id": "BZ08",
+      "tvl_usd": 0,
+      "basis": "LP Burn 永久锁仓及 Vester CETUS 未单列于 DefiLlama（脚本按 5% 下限赋权）",
+      "reading_ids": [],
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "business_id": "BZ09",
+      "tvl_usd": 3275197.36,
+      "basis": "DefiLlama cetus-amm currentChainTvls.Sui-staking（xCETUS 质押 TVL $3,275,197.36）",
+      "reading_ids": [],
+      "evidence": [
+        "file:证据/raw/defillama-cetus-full.json",
+        "https://defillama.com/protocol/cetus"
+      ]
+    },
+    {
+      "business_id": "BZ10",
+      "tvl_usd": 0,
+      "basis": "Launchpad 历史已结束池仅含剩余未领余额（脚本按 5% 下限赋权）",
+      "reading_ids": [],
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
       ]
     }
   ],

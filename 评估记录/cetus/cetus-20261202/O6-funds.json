@@ -278,6 +278,703 @@
       "evidence": [
         "sources/pool.move:758-843"
       ]
+    },
+    {
+      "id": "CK49",
+      "business_id": "BZ02",
+      "market_id": "ALL",
+      "check_id": "DX-D2.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "已核 Aggregator V3 路线（1 SUI->USDC 单跳等）资金交接依赖可用且失败整笔回滚",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK50",
+      "business_id": "BZ03",
+      "market_id": "ALL",
+      "check_id": "DX-F1.2",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "Tide 样板簿实测持有 36,932.83 SUI 与 42,763.94 USDC 做市库存，库存提款可用",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK51",
+      "business_id": "BZ03",
+      "market_id": "ALL",
+      "check_id": "DX-D1.2",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "Tide 签名报价消费与库存退回可用（旧反向缓存失效不影响主服务及提款）",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK52",
+      "business_id": "BZ04",
+      "market_id": "ALL",
+      "check_id": "O-F1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "Limit/DCA 用户资产逐单托管（含 5e13 最小单位 BUT 样本订单），与 0x8c82... 费用库隔离",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK53",
+      "business_id": "BZ04",
+      "market_id": "ALL",
+      "check_id": "O-D1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "Limit 授权 keeper 有效，DCA 3 个授权地址门槛 2 的临时签名链上执行条件已核",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK54",
+      "business_id": "BZ04",
+      "market_id": "ALL",
+      "check_id": "O-D2.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "两类订单持有人撤单退回剩余余额均不依赖 keeper 或外部报价",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK55",
+      "business_id": "BZ05",
+      "market_id": "ALL",
+      "check_id": "M-F1.1",
+      "inputs": [
+        {
+          "name": "due_low",
+          "reading_id": "RD074",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "5% 提现压力下界 63.75497392 ETH",
+          "group": "无"
+        },
+        {
+          "name": "due_high",
+          "reading_id": "RD074",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "同点估值",
+          "group": "无"
+        },
+        {
+          "name": "avail_low",
+          "reading_id": "RD073",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "Suilend ETH 储备可用现金 1,159.92022273 ETH",
+          "group": "无"
+        },
+        {
+          "name": "avail_high",
+          "reading_id": "RD073",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "同点估值",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD073",
+        "RD074"
+      ],
+      "reason": "Suilend 共享外部储备保有 1,159.92 ETH 与 6,012,995.46 USDC 可用现金（现金覆盖率 90.97% / 22.01%），覆盖 5%–15% 提现压力",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK56",
+      "business_id": "BZ05",
+      "market_id": "ALL",
+      "check_id": "M-F2.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "两笔 Suilend 外部储备可正常刷新且流出限额每小时 500 万美元有余量（同时披露抵押品全额市场处置容量 K 尚未验证）",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK57",
+      "business_id": "BZ05",
+      "market_id": "ALL",
+      "check_id": "M-D1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "Suilend 外部 ETH/USDC 共享储备与 Pyth 价格输入均处于活跃可刷新状态",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK58",
+      "business_id": "BZ05",
+      "market_id": "ALL",
+      "check_id": "M-D2.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "普通小额还款不依赖 Pyth，最终无效或非正价格均被拒绝",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK59",
+      "business_id": "BZ05",
+      "market_id": "ALL",
+      "check_id": "OR-1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "ETH/USDC Margin 市场统一绑定对应 Pyth 喂价源，无未经校验的自研混价",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK60",
+      "business_id": "BZ05",
+      "market_id": "ALL",
+      "check_id": "OR-2",
+      "inputs": [
+        {
+          "name": "oracle_type",
+          "reading_id": "无",
+          "constant": "pull",
+          "divide_by": 1,
+          "note": "Pyth 拉取式预言机",
+          "group": "无"
+        },
+        {
+          "name": "max_age_s",
+          "reading_id": "RD072",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "最大允许价格账龄 60 秒",
+          "group": "无"
+        },
+        {
+          "name": "heartbeat_s",
+          "reading_id": "无",
+          "constant": "none",
+          "divide_by": 1,
+          "note": "pull 型填 none",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD072"
+      ],
+      "reason": "两币 Pyth 拉取式喂价输入均满足 60 秒时效窗口要求",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK61",
+      "business_id": "BZ05",
+      "market_id": "ALL",
+      "check_id": "OR-3",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "披露：已核 Pyth 预言机路径尚无独立备用喂价源（仅作风险披露）",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK62",
+      "business_id": "BZ05",
+      "market_id": "ALL",
+      "check_id": "OR-4",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "最终无效或非正 Pyth 价格输入在合约层面被显式拒绝",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK63",
+      "business_id": "BZ06",
+      "market_id": "ALL",
+      "check_id": "V-F1.1",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "策略金库采用比例份额对应绑定 CLMM 头寸本金（haSUI/SUI 样本约 952,374 haSUI + 1,717,193 SUI），无固定金额到期债务",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK64",
+      "business_id": "BZ06",
+      "market_id": "ALL",
+      "check_id": "V-F1.2",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "未将未并入的待收费用与奖励计入本金储备，边界划分清晰",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK65",
+      "business_id": "BZ06",
+      "market_id": "ALL",
+      "check_id": "V-F2.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "样本金库流动性直接托管于对应 CLMM 池头寸，不存在悬空未托底份额",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK66",
+      "business_id": "BZ06",
+      "market_id": "ALL",
+      "check_id": "V-D1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "金库复投与按份额退出依赖对应 CLMM 池实时状态，当前状态正常",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK67",
+      "business_id": "BZ06",
+      "market_id": "ALL",
+      "check_id": "V-D2.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "净退出与紧急撤出操作不依赖单一链下 keeper 服务",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK68",
+      "business_id": "BZ07",
+      "market_id": "ALL",
+      "check_id": "FA-F1.1",
+      "inputs": [
+        {
+          "name": "due_low",
+          "reading_id": "RD076",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "SUI 已释放未领奖励上界 12,204.682227732 SUI",
+          "group": "无"
+        },
+        {
+          "name": "due_high",
+          "reading_id": "RD076",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "同点估值",
+          "group": "无"
+        },
+        {
+          "name": "avail_low",
+          "reading_id": "RD077",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "共享奖励库 SUI 实存 28,442.039222684 SUI",
+          "group": "无"
+        },
+        {
+          "name": "avail_high",
+          "reading_id": "RD077",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "同点估值",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD076",
+        "RD077"
+      ],
+      "reason": "共享奖励库 SUI 实际余额 28,442.04 SUI 完整覆盖已释放奖励预算上界 12,204.68 SUI（另 WAL/HAEDAL/haSUI 亦全部覆盖）",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK69",
+      "business_id": "BZ07",
+      "market_id": "ALL",
+      "check_id": "FA-F1.2",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "四币 12 条奖励会计记录全部核对且实物现金结余均为正，不挪用本金 LP",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK70",
+      "business_id": "BZ07",
+      "market_id": "ALL",
+      "check_id": "FA-D2.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "领奖使用同币内部现金；另保留无需先结算奖励即可部分撤出本金 LP 的独立路径",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK71",
+      "business_id": "BZ08",
+      "market_id": "ALL",
+      "check_id": "LB-F1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "CLMM 共享奖励金库（6,296,937.77 CETUS、131,128.24 SUI）与单凭证可领资格独立核对，不混淆为 LP Burn 本金",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK72",
+      "business_id": "BZ08",
+      "market_id": "ALL",
+      "check_id": "LB-F1.2",
+      "inputs": [
+        {
+          "name": "due_low",
+          "reading_id": "RD078",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "Vester 剩余承诺 20,275,687.425706734 CETUS",
+          "group": "无"
+        },
+        {
+          "name": "due_high",
+          "reading_id": "RD078",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "同点估值",
+          "group": "无"
+        },
+        {
+          "name": "avail_low",
+          "reading_id": "RD079",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "Vester 公共余额 20,275,688.075706734 CETUS",
+          "group": "无"
+        },
+        {
+          "name": "avail_high",
+          "reading_id": "RD079",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "同点估值",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD078",
+        "RD079"
+      ],
+      "reason": "Vester 公共金库余额 20,275,688.08 CETUS 足额覆盖剩余补偿承诺 20,275,687.43 CETUS（富余 0.65 CETUS）",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK73",
+      "business_id": "BZ08",
+      "market_id": "ALL",
+      "check_id": "LB-F2.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "已核样本池手续费及两种奖励支付容器余额与释放账本匹配",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK74",
+      "business_id": "BZ08",
+      "market_id": "ALL",
+      "check_id": "LB-D1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "已选池费奖组件与 Vester 第 13 期公开释放计划按期可用",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK75",
+      "business_id": "BZ09",
+      "market_id": "ALL",
+      "check_id": "S-F1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD080"
+      ],
+      "reason": "锁仓管理器主库实持 25,228,351.21 CETUS（另额外库 5,156,969.83 CETUS），完整覆盖 25,066,353.79 尚未请求赎回的 xCETUS 额度",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK76",
+      "business_id": "BZ09",
+      "market_id": "ALL",
+      "check_id": "S-F1.2",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "分红金库第 184 期已完成结算并记账可领，第 185 期尚未到应领日；V1/V2 锁币实物与请求金额一致",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK77",
+      "business_id": "BZ09",
+      "market_id": "ALL",
+      "check_id": "S-D2.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "xCETUS 正常兑换与取消赎回均不需要外部 keeper 或外部预言机报价",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK78",
+      "business_id": "BZ10",
+      "market_id": "ALL",
+      "check_id": "LA-F1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD081"
+      ],
+      "reason": "early 历史池（34,518.76 CETUS、41,216.79 SUI）与 oversubscribed 历史池（86,067.98 NAVX、37,616.34 SUI）预留余额均覆盖剩余合约领取与退款义务",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
+    },
+    {
+      "id": "CK79",
+      "business_id": "BZ10",
+      "market_id": "ALL",
+      "check_id": "LA-D2.1",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "两历史发行池已结束，存量领取/退款仅核对链上时钟与用户凭证余额，无需实时预言机或再次注入 CLMM",
+      "evidence": [
+        "file:证据/raw/funds-dependencies-review-346896130.json"
+      ]
     }
   ]
 }

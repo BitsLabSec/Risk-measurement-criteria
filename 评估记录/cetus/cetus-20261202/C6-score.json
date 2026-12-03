@@ -10,15 +10,17 @@
       "tier": 5,
       "name": "核心",
       "status": "适用",
-      "lines": 5866,
+      "lines": 6923,
       "covered": 5866,
       "covered_direct": 5866,
       "covered_carried": 0,
-      "uncovered_by_reason": {},
-      "rate": 1.0,
+      "uncovered_by_reason": {
+        "no-report": 1057
+      },
+      "rate": 0.8473205257836198,
       "full": 75.0,
-      "score": 75.0,
-      "score_exact": "75"
+      "score": 63.54903943377148,
+      "score_exact": "62850/989"
     },
     {
       "tier": 3,
@@ -29,20 +31,22 @@
       "tier": 1,
       "name": "辅助",
       "status": "适用",
-      "lines": 868,
+      "lines": 926,
       "covered": 868,
       "covered_direct": 868,
       "covered_carried": 0,
-      "uncovered_by_reason": {},
-      "rate": 1.0,
+      "uncovered_by_reason": {
+        "no-report": 58
+      },
+      "rate": 0.937365010799136,
       "full": 15.0,
-      "score": 15.0,
-      "score_exact": "15"
+      "score": 14.060475161987041,
+      "score_exact": "6510/463"
     }
   ],
-  "coverage_score": 90.0,
-  "coverage_score_exact": "90",
-  "overall_score": 10,
+  "coverage_score": 77.60951459575853,
+  "coverage_score_exact": "35537940/457907",
+  "overall_score": 6,
   "overall_items": [
     {
       "code": "A1",
@@ -60,16 +64,18 @@
       "fact": "Asymptotic 完成 CLMM v14 升级不变量与算术/中止边界形式化验证（AR04）"
     },
     {
-      "code": "A4",
-      "points": 2,
-      "fact": "核心档未覆盖的行全部来自审计后的小改动（脚本判定）"
+      "code": "B3",
+      "points": -2,
+      "fact": "S02（CetusProtocol/aggregator V2/V3 路由及 28 个生产适配器文件）尚无公开审计报告覆盖；此外 BZ03–BZ10 主网模块未公开完整源码仓库，不纳入代码行覆盖分母但通过链上状态（O1–O8）全量评估。"
     }
   ],
-  "a4_failed_because": [],
+  "a4_failed_because": [
+    "核心档有未覆盖行的原因不是改动：['no-report']"
+  ],
   "b1_observations": [],
   "cap": 100,
   "capping_findings": [],
   "applicability_unknown_findings": [],
-  "final_score": 100.0,
-  "final_score_exact": "100"
+  "final_score": 83.60951459575853,
+  "final_score_exact": "38285382/457907"
 }

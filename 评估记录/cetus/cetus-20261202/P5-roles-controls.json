@@ -95,6 +95,105 @@
       "granted_by_role_ids": [
         "R01"
       ]
+    },
+    {
+      "id": "R10",
+      "credential": "UpgradeCap（cetus_aggregator::0x492d...396e，外部/发布者升级新包ID；不托管用户存量）",
+      "check_locations": [
+        "cetus-aggregator-v2/mainnet/Published.toml:1-9"
+      ],
+      "how_obtained": "发布包时转予部署多签 PR08（2/3）；Sui 兼容升级只产出新包 ID，不改已签旧包调用",
+      "granted_by_role_ids": []
+    },
+    {
+      "id": "R11",
+      "credential": "tide::SuperAdminCap & UpgradeCap（未开源外部包；checkpoint 346896130 实测）",
+      "check_locations": [
+        "Published.toml:1-1"
+      ],
+      "how_obtained": "init 转予 PR05 单签地址（未公开源码仓库，以 O1/O4 链上对象为准）",
+      "granted_by_role_ids": []
+    },
+    {
+      "id": "R12",
+      "credential": "limit_order / dca AdminCap（未开源外部包；PR08 持有）",
+      "check_locations": [
+        "Published.toml:1-1"
+      ],
+      "how_obtained": "init 转予多签 PR08（2/3）",
+      "granted_by_role_ids": []
+    },
+    {
+      "id": "R13",
+      "credential": "limit_order / dca UpgradeCap（未开源外部包；PR07 持有）",
+      "check_locations": [
+        "Published.toml:1-1"
+      ],
+      "how_obtained": "发布时转予加权多签 PR07（5/10）",
+      "granted_by_role_ids": []
+    },
+    {
+      "id": "R14",
+      "credential": "margin::AdminCap（role_margin，未开源外部包；PR04 单签持有）",
+      "check_locations": [
+        "Published.toml:1-1"
+      ],
+      "how_obtained": "单签 EOA PR04 持有 0x3772...0699",
+      "granted_by_role_ids": []
+    },
+    {
+      "id": "R15",
+      "credential": "margin::UpgradeCap（未开源外部包；PR08 2/3 多签持有）",
+      "check_locations": [
+        "Published.toml:1-1"
+      ],
+      "how_obtained": "2/3 多签 PR08 持有 0x492a...c85e",
+      "granted_by_role_ids": []
+    },
+    {
+      "id": "R16",
+      "credential": "strategy_vault::PoolManager / AdminCap & UpgradeCap（PR05 单签池经理 + PR07 5/10 Admin/UpgradeCap）",
+      "check_locations": [
+        "Published.toml:1-1"
+      ],
+      "how_obtained": "PR05 为策略金库池经理单签，PR07 持有全局 AdminCap 与 UpgradeCap",
+      "granted_by_role_ids": []
+    },
+    {
+      "id": "R17",
+      "credential": "stable_farming::OperatorCap（PR05 单签）+ AdminCap（PR08）+ UpgradeCap（PR07）",
+      "check_locations": [
+        "Published.toml:1-1"
+      ],
+      "how_obtained": "OperatorCap 由 PR05 单签持有，全局 AdminCap/UpgradeCap 由 PR08/PR07 持有",
+      "granted_by_role_ids": []
+    },
+    {
+      "id": "R18",
+      "credential": "lp_burn::AdminCap（PR08）+ UpgradeCap & LockAdminCap（PR07）",
+      "check_locations": [
+        "Published.toml:1-1"
+      ],
+      "how_obtained": "多签 PR08 与 PR07 分别持有 AdminCap 与 UpgradeCap/LockAdminCap",
+      "granted_by_role_ids": []
+    },
+    {
+      "id": "R19",
+      "credential": "xcetus / dividends 分红修正权限（PR05 / PR06 单签 OR 路径）+ AdminCap（PR08）+ UpgradeCap（PR07）",
+      "check_locations": [
+        "Published.toml:1-1"
+      ],
+      "how_obtained": "分红修正路径存在 PR05/PR06 单签 OR 控制，Admin/Upgrade 由 PR08/PR07 持有",
+      "granted_by_role_ids": []
+    },
+    {
+      "id": "R20",
+      "credential": "launchpad::OverAdminCap & UpgradeCap（PR05 单签）+ EarlyAdminCap & UpgradeCap（PR08 2/3）",
+      "check_locations": [
+        "Published.toml:1-1"
+      ],
+      "how_obtained": "over 池由 PR05 单签持有 AdminCap/UpgradeCap，early 池由 PR08 多签持有",
+      "granted_by_role_ids": []
     }
   ],
   "controls": [
@@ -345,6 +444,244 @@
         "D06"
       ],
       "consequence": "none",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K15",
+      "role_ids": [
+        "R10"
+      ],
+      "entry": "0x2::package::authorize_upgrade（aggregator）",
+      "conditions": "policy=0；Sui 兼容升级发布新包 ID，用户已签 PTB 指定原包地址不受影响，且聚合器无存量用户托管",
+      "what_changes": "发布新的聚合器包版本",
+      "effect_locations": [
+        "cetus-aggregator-v2/mainnet/Published.toml:1-9"
+      ],
+      "affected_responsibility_ids": [
+        "D07"
+      ],
+      "consequence": "none",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K16",
+      "role_ids": [
+        "R11"
+      ],
+      "entry": "tide::super_admin_and_upgrade（未开源外部包）",
+      "conditions": "SuperAdminCap / UpgradeCap 无链上延时锁",
+      "what_changes": "调整 Tide RFQ 费率/做市配置及升级 Tide 逻辑",
+      "effect_locations": [
+        "Published.toml:1-1"
+      ],
+      "affected_responsibility_ids": [
+        "D08"
+      ],
+      "consequence": "H1",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K17",
+      "role_ids": [
+        "R13"
+      ],
+      "entry": "0x2::package::authorize_upgrade（limit_dca）",
+      "conditions": "PR07 5/10 多签授权，无时间锁",
+      "what_changes": "升级 Limit/DCA 合约逻辑",
+      "effect_locations": [
+        "Published.toml:1-1"
+      ],
+      "affected_responsibility_ids": [
+        "D09"
+      ],
+      "consequence": "H1",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K18",
+      "role_ids": [
+        "R12"
+      ],
+      "entry": "limit_dca::admin_ops（未开源外部包）",
+      "conditions": "PR08 2/3 多签授权",
+      "what_changes": "修改条件订单管理配置",
+      "effect_locations": [
+        "Published.toml:1-1"
+      ],
+      "affected_responsibility_ids": [
+        "D09"
+      ],
+      "consequence": "H2",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K19",
+      "role_ids": [
+        "R15"
+      ],
+      "entry": "0x2::package::authorize_upgrade（margin）",
+      "conditions": "PR08 2/3 多签授权，无时间锁",
+      "what_changes": "升级 Margin 合约逻辑",
+      "effect_locations": [
+        "Published.toml:1-1"
+      ],
+      "affected_responsibility_ids": [
+        "D10"
+      ],
+      "consequence": "H1",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K20",
+      "role_ids": [
+        "R14"
+      ],
+      "entry": "margin::admin_config（role_margin 单签）",
+      "conditions": "PR04 单签 EOA 即时可调，无时间锁",
+      "what_changes": "调整 Margin 风险参数、开关/管理配置",
+      "effect_locations": [
+        "Published.toml:1-1"
+      ],
+      "affected_responsibility_ids": [
+        "D10"
+      ],
+      "consequence": "H2",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K21",
+      "role_ids": [
+        "R16"
+      ],
+      "entry": "strategy_vault::admin_upgrade（PR07）",
+      "conditions": "PR07 5/10 多签授权",
+      "what_changes": "升级 Strategy Vault 或全局配置",
+      "effect_locations": [
+        "Published.toml:1-1"
+      ],
+      "affected_responsibility_ids": [
+        "D11"
+      ],
+      "consequence": "H1",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K22",
+      "role_ids": [
+        "R16"
+      ],
+      "entry": "strategy_vault::update_live_fee（PR05 单签池经理）",
+      "conditions": "PR05 单签池经理即时调整存量金库费率",
+      "what_changes": "修改运行中策略金库的分成/管理费率",
+      "effect_locations": [
+        "Published.toml:1-1"
+      ],
+      "affected_responsibility_ids": [
+        "D11"
+      ],
+      "consequence": "H2",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K23",
+      "role_ids": [
+        "R17"
+      ],
+      "entry": "stable_farming::admin_upgrade（PR07/PR08）",
+      "conditions": "PR07 5/10 升级 + PR08 2/3 管理",
+      "what_changes": "升级或管理 Stable Farming 全局配置",
+      "effect_locations": [
+        "Published.toml:1-1"
+      ],
+      "affected_responsibility_ids": [
+        "D12"
+      ],
+      "consequence": "H1",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K24",
+      "role_ids": [
+        "R17"
+      ],
+      "entry": "stable_farming::operator_update_rewards（PR05 单签）",
+      "conditions": "PR05 单签持 OperatorCap 修改存量仓位奖励分配参数",
+      "what_changes": "改变已质押头寸实时奖励分发",
+      "effect_locations": [
+        "Published.toml:1-1"
+      ],
+      "affected_responsibility_ids": [
+        "D12"
+      ],
+      "consequence": "H2",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K25",
+      "role_ids": [
+        "R18"
+      ],
+      "entry": "lp_burn::admin_and_upgrade（PR07/PR08）",
+      "conditions": "PR07 5/10 升级及 Lock 管理 + PR08 2/3 AdminCap",
+      "what_changes": "升级或管理 LP Burn 与锁仓合约",
+      "effect_locations": [
+        "Published.toml:1-1"
+      ],
+      "affected_responsibility_ids": [
+        "D13"
+      ],
+      "consequence": "H1",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K26",
+      "role_ids": [
+        "R19"
+      ],
+      "entry": "xcetus_dividends::admin_upgrade（PR07/PR08）",
+      "conditions": "PR07 5/10 升级 + PR08 2/3 AdminCap",
+      "what_changes": "升级 xCETUS/分红逻辑与管理",
+      "effect_locations": [
+        "Published.toml:1-1"
+      ],
+      "affected_responsibility_ids": [
+        "D14"
+      ],
+      "consequence": "H1",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K27",
+      "role_ids": [
+        "R19"
+      ],
+      "entry": "dividends::correct_settlement（PR05/PR06 单签 OR）",
+      "conditions": "PR05 或 PR06 单签 EOA 即时触发分红结算修正（min_keys=1）",
+      "what_changes": "修改存量分红期次结算金额与可领权益",
+      "effect_locations": [
+        "Published.toml:1-1"
+      ],
+      "affected_responsibility_ids": [
+        "D14"
+      ],
+      "consequence": "H2",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K28",
+      "role_ids": [
+        "R20"
+      ],
+      "entry": "launchpad::over_admin_and_upgrade（PR05 单签）",
+      "conditions": "PR05 单签 EOA 控制 over 历史池 AdminCap/UpgradeCap（early 池另由 PR08 控制）",
+      "what_changes": "修改或升级 Launchpad over 池合约及存量余款逻辑",
+      "effect_locations": [
+        "Published.toml:1-1"
+      ],
+      "affected_responsibility_ids": [
+        "D15"
+      ],
+      "consequence": "H1",
       "reachability": "source_closed"
     }
   ]

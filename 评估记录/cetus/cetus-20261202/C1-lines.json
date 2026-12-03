@@ -10,15 +10,44 @@
           967
         ]
       ]
+    },
+    {
+      "source_id": "S02",
+      "file": "cetus-aggregator-v2-extended-v2/sources/utils.move",
+      "ranges": [
+        [
+          21,
+          21
+        ]
+      ]
+    },
+    {
+      "source_id": "S02",
+      "file": "cetus-aggregator-v2/mainnet/sources/utils.move",
+      "ranges": [
+        [
+          10,
+          10
+        ]
+      ]
     }
   ],
-  "total_effective_lines": 6734,
+  "total_effective_lines": 7849,
   "lines_by_tier": {
-    "5": 5866,
+    "5": 6923,
     "3": 0,
-    "1": 868
+    "1": 926
   },
   "unassigned_lines": 0,
   "unassigned_detail": [],
-  "ranges_outside_scope": []
+  "ranges_outside_scope": [
+    "D08 的区间 外部:1-1 不在纳入统计的文件里，或者全是空行和注释",
+    "D09 的区间 外部:1-1 不在纳入统计的文件里，或者全是空行和注释",
+    "D10 的区间 外部:1-1 不在纳入统计的文件里，或者全是空行和注释",
+    "D11 的区间 外部:1-1 不在纳入统计的文件里，或者全是空行和注释",
+    "D12 的区间 外部:1-1 不在纳入统计的文件里，或者全是空行和注释",
+    "D13 的区间 外部:1-1 不在纳入统计的文件里，或者全是空行和注释",
+    "D14 的区间 外部:1-1 不在纳入统计的文件里，或者全是空行和注释",
+    "D15 的区间 外部:1-1 不在纳入统计的文件里，或者全是空行和注释"
+  ]
 }

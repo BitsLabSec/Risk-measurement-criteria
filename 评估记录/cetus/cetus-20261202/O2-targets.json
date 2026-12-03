@@ -506,6 +506,214 @@
       ],
       "priority": "disclosure",
       "reason": "池注册表，只读池数量（不枚举）"
+    },
+    {
+      "id": "OT19",
+      "chain_id": "sui:mainnet",
+      "address": "0x2c5d3d7ce8a3022353da87290cbedce2880661877f735c70eba7199672d54ade",
+      "kind": "capability",
+      "fields": [
+        {
+          "name": "role_tide.owner",
+          "meaning": "SuperAdminCap 持有人地址（EOA 单签 PR05）"
+        },
+        {
+          "name": "upgrade_tide.owner",
+          "meaning": "UpgradeCap 持有人地址（EOA 单签 PR05）"
+        }
+      ],
+      "serves": [
+        "H1@BZ03",
+        "H2@BZ03"
+      ],
+      "priority": "required",
+      "reason": "Tide RFQ SuperAdminCap 及 UpgradeCap 持有人核验"
+    },
+    {
+      "id": "OT20",
+      "chain_id": "sui:mainnet",
+      "address": "0xe7b3e90e5dc020a89815a56e5415985e25e05f6e8325dbc7cabd1af198e18733",
+      "kind": "capability",
+      "fields": [
+        {
+          "name": "role_limit.owner",
+          "meaning": "Limit AdminCap 持有人地址（PR08 2/3）"
+        },
+        {
+          "name": "upgrade_limit.owner",
+          "meaning": "Limit UpgradeCap 持有人地址（PR07 5/10）"
+        }
+      ],
+      "serves": [
+        "H1@BZ04",
+        "H2@BZ04"
+      ],
+      "priority": "required",
+      "reason": "Limit / DCA AdminCap（PR08）与 UpgradeCap（PR07）持有人核验"
+    },
+    {
+      "id": "OT21",
+      "chain_id": "sui:mainnet",
+      "address": "0x37727c2a5135bdf5b0d02f58dc119d3f3f3a778603690f8ecbb9ca9ecb2f0699",
+      "kind": "capability",
+      "fields": [
+        {
+          "name": "role_margin.owner",
+          "meaning": "Margin AdminCap 持有人（PR04 EOA 单签）"
+        },
+        {
+          "name": "upgrade_margin.owner",
+          "meaning": "Margin UpgradeCap 持有人（PR08 2/3）"
+        }
+      ],
+      "serves": [
+        "H1@BZ05",
+        "H2@BZ05"
+      ],
+      "priority": "required",
+      "reason": "Margin AdminCap（PR04 单签）与 UpgradeCap（PR08 2/3）持有人核验"
+    },
+    {
+      "id": "OT22",
+      "chain_id": "sui:mainnet",
+      "address": "0x1a16d655919281a33b6294545286334d8995f38e254c3abcc16f99aa9520ec2a",
+      "kind": "config",
+      "fields": [
+        {
+          "name": "eth_open_ltv",
+          "meaning": "ETH 初始开仓抵押率 b（70%）"
+        },
+        {
+          "name": "eth_close_ltv",
+          "meaning": "ETH 清算线 lambda（75%）"
+        },
+        {
+          "name": "eth_liq_factor",
+          "meaning": "ETH 清算折扣/激励折价系数 beta（1.0599）"
+        },
+        {
+          "name": "pyth_max_age_s",
+          "meaning": "Pyth 拉取式预言机最大容忍账龄（秒）"
+        },
+        {
+          "name": "eth_reserve_avail",
+          "meaning": "Suilend 外部 ETH 储备可用现金余额"
+        },
+        {
+          "name": "eth_stress_5pct",
+          "meaning": "Suilend 外部 ETH 储备 5% 提现压力需付基准（63.75497392 ETH）"
+        }
+      ],
+      "serves": [
+        "M-C2.1@BZ05",
+        "M-C2.2@BZ05",
+        "M-F1.1@BZ05",
+        "OR-2@BZ05"
+      ],
+      "priority": "required",
+      "reason": "Margin ETH/USDC 风险参数、Pyth 喂价时效与 Suilend 外部储备现金状态"
+    },
+    {
+      "id": "OT23",
+      "chain_id": "sui:mainnet",
+      "address": "0x78a42978709c4032fab7b33b782b5bcef64c1c6603250bf23644650b72144375",
+      "kind": "capability",
+      "fields": [
+        {
+          "name": "role_strategy.owner",
+          "meaning": "Strategy AdminCap/UpgradeCap（PR07）与池经理（PR05 单签）"
+        }
+      ],
+      "serves": [
+        "H1@BZ06",
+        "H2@BZ06"
+      ],
+      "priority": "required",
+      "reason": "Strategy Vault Admin/UpgradeCap（PR07）与单签池经理（PR05）"
+    },
+    {
+      "id": "OT24",
+      "chain_id": "sui:mainnet",
+      "address": "0xf10fbf1fea5b7aeaa524b87769461a28c5c977613046360093673991f26d886c",
+      "kind": "vault_or_reserve",
+      "fields": [
+        {
+          "name": "farm_sui_due",
+          "meaning": "SUI 已释放未领奖励付款预算上界"
+        },
+        {
+          "name": "farm_sui_avail",
+          "meaning": "Stable Farming 共享奖励金库 SUI 实际余额"
+        }
+      ],
+      "serves": [
+        "H1@BZ07",
+        "H2@BZ07",
+        "FA-F1.1@BZ07"
+      ],
+      "priority": "required",
+      "reason": "Stable Farming 权限凭证与四币已释放奖励覆盖读数"
+    },
+    {
+      "id": "OT25",
+      "chain_id": "sui:mainnet",
+      "address": "0x0edd746ce4ab92cadd7cb8a17c6fe017e0ed8e920b3e32a0a0cc5c3c54e37d91",
+      "kind": "vault_or_reserve",
+      "fields": [
+        {
+          "name": "vester_due_cetus",
+          "meaning": "Vester 剩余承诺需兑付 CETUS 总额"
+        },
+        {
+          "name": "vester_avail_cetus",
+          "meaning": "Vester 公共金库实际 CETUS 余额"
+        }
+      ],
+      "serves": [
+        "H1@BZ08",
+        "H2@BZ08",
+        "LB-F1.2@BZ08"
+      ],
+      "priority": "required",
+      "reason": "LP Burn 权限（PR07/PR08）与 Vester CETUS 公共释放覆盖读数"
+    },
+    {
+      "id": "OT26",
+      "chain_id": "sui:mainnet",
+      "address": "0x6897cb3d8e022aa225c6013585a8f74d6d91562f4293b7005bc357977239a834",
+      "kind": "vault_or_reserve",
+      "fields": [
+        {
+          "name": "xcetus_main_cetus",
+          "meaning": "锁仓管理器主库实际持有 CETUS（覆盖 25,066,353.79 未请求赎回额）"
+        }
+      ],
+      "serves": [
+        "H1@BZ09",
+        "H2@BZ09",
+        "S-F1.1@BZ09"
+      ],
+      "priority": "required",
+      "reason": "xCETUS 分红修正权限（PR05/PR06 OR）与主锁仓 CETUS 实物覆盖"
+    },
+    {
+      "id": "OT27",
+      "chain_id": "sui:mainnet",
+      "address": "0xf63fa18a659046a8ba916ea5cc96ddd10ed6b26adb61d6bfca57879c03c4cac4",
+      "kind": "capability",
+      "fields": [
+        {
+          "name": "role_over.owner",
+          "meaning": "Launchpad over AdminCap/UpgradeCap 持有人（PR05 单签）"
+        }
+      ],
+      "serves": [
+        "H1@BZ10",
+        "H2@BZ10",
+        "LA-F1.1@BZ10"
+      ],
+      "priority": "required",
+      "reason": "Launchpad over 池 PR05 单签权限与历史池存量储备核验"
     }
   ]
 }

@@ -25,6 +25,20 @@
         "tx:sui:mainnet:7ZF5T1br6sWfyWtSs9U6qHt5WWyc8LUXKvoNXbxHCU1d"
       ],
       "status": "confirmed"
+    },
+    {
+      "id": "I02",
+      "chain_id": "sui:mainnet",
+      "entry": "0xeffc8ae61f439bb34c9b905ff8f29ec56873dcedf81c7123ff2f1f67c45ec302",
+      "proxy_kind": "sui_package",
+      "actual_code": "0x37dd9bf4d6a8f879768f0712a3cdf45c017a2b08d36cfefcf02cef730fa18eba",
+      "version": "23",
+      "how_found": "读取 CetusProtocol/aggregator 仓库 packages/cetus-aggregator-v2/mainnet/Published.toml（version=23）并对照链上对象复核",
+      "evidence": [
+        "https://github.com/CetusProtocol/aggregator/blob/961aacd149c00cc155c06ae18e07c33de14aab82/packages/cetus-aggregator-v2/mainnet/Published.toml",
+        "file:证据/raw/permission-review-346896130.json"
+      ],
+      "status": "confirmed"
     }
   ]
 }
