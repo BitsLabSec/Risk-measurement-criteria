@@ -10,11 +10,7 @@
       "diff_preview": "+ import {ReentrancyGuardTransient} from 'openzeppelin-contracts/contracts/utils/ReentrancyGuardTransient.sol';",
       "semantic_change": "yes",
       "identifiers": [
-        "ReentrancyGuardTransient",
-        "openzeppelin",
-        "contracts",
-        "utils",
-        "sol"
+        "ReentrancyGuardTransient"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
     },
@@ -28,12 +24,7 @@
       "diff_preview": "- abstract contract Pool is VersionedInitializable, PoolStorage, IPool, Multicall { / + abstract contract Pool is / + VersionedInitializable, / + ReentrancyGuardTransient, / + PoolStorage,",
       "semantic_change": "yes",
       "identifiers": [
-        "abstract",
-        "Pool",
-        "VersionedInitializable",
-        "PoolStorage",
-        "IPool",
-        "Multicall"
+        "ReentrancyGuardTransient"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
     },
@@ -47,7 +38,6 @@
       "diff_preview": "+ modifier onlyNotReentrant() { / + require(!_reentrancyGuardEntered(), ReentrancyGuardReentrantCall()); / + _; / + }",
       "semantic_change": "yes",
       "identifiers": [
-        "modifier",
         "onlyNotReentrant",
         "_reentrancyGuardEntered",
         "ReentrancyGuardReentrantCall"
@@ -188,9 +178,11 @@
       "production_lines": "398-398",
       "enclosing_symbol": "function flashLoan",
       "diff_preview": "- ) public virtual override { / + ) public virtual override onlyNotReentrant {",
-      "semantic_change": "no",
-      "identifiers": [],
-      "reason": "代码行包装或签名换行格式调整，无语义变更"
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyNotReentrant"
+      ],
+      "reason": "主网 Pool_v12 新增 onlyNotReentrant 瞬态重入保护修饰符，改变函数入口控制流"
     },
     {
       "change_id": "CH-f989e23d01",
@@ -200,9 +192,11 @@
       "production_lines": "433-433",
       "enclosing_symbol": "function flashLoanSimple",
       "diff_preview": "- ) public virtual override { / + ) public virtual override onlyNotReentrant {",
-      "semantic_change": "no",
-      "identifiers": [],
-      "reason": "代码行包装或签名换行格式调整，无语义变更"
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyNotReentrant"
+      ],
+      "reason": "主网 Pool_v12 新增 onlyNotReentrant 瞬态重入保护修饰符，改变函数入口控制流"
     },
     {
       "change_id": "CH-40e4d52b5f",
@@ -214,8 +208,6 @@
       "diff_preview": "- function mintToTreasury(address[] calldata assets) external virtual override { / + function mintToTreasury(address[] calldata assets) external virtual override nonReentrant {",
       "semantic_change": "yes",
       "identifiers": [
-        "mintToTreasury",
-        "assets",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -244,7 +236,6 @@
       "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -259,9 +250,6 @@
       "diff_preview": "- function syncIndexesState(address asset) external virtual override onlyPoolConfigurator { / + function syncIndexesState( / + address asset / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "syncIndexesState",
-        "asset",
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -276,9 +264,6 @@
       "diff_preview": "- function syncRatesState(address asset) external virtual override onlyPoolConfigurator { / + function syncRatesState( / + address asset / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "syncRatesState",
-        "asset",
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -293,7 +278,6 @@
       "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -308,7 +292,6 @@
       "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -323,7 +306,6 @@
       "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -338,7 +320,6 @@
       "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -353,7 +334,6 @@
       "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -368,7 +348,6 @@
       "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -383,7 +362,6 @@
       "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -398,8 +376,6 @@
       "diff_preview": "- function setUserEMode(uint8 categoryId) external virtual override { / + function setUserEMode(uint8 categoryId) external virtual override nonReentrant {",
       "semantic_change": "yes",
       "identifiers": [
-        "setUserEMode",
-        "categoryId",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -414,7 +390,6 @@
       "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -427,9 +402,11 @@
       "production_lines": "812-812",
       "enclosing_symbol": "function rescueTokens",
       "diff_preview": "- ) external virtual override onlyPoolAdmin { / + ) external virtual override onlyNotReentrant onlyPoolAdmin {",
-      "semantic_change": "no",
-      "identifiers": [],
-      "reason": "代码行包装或签名换行格式调整，无语义变更"
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyNotReentrant"
+      ],
+      "reason": "主网 Pool_v12 新增 onlyNotReentrant 瞬态重入保护修饰符，改变函数入口控制流"
     },
     {
       "change_id": "CH-e925ec7403",
@@ -455,7 +432,6 @@
       "diff_preview": "- ) external override onlyUmbrella returns (uint256) { / + ) external override nonReentrant onlyUmbrella returns (uint256) {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyUmbrella",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -470,8 +446,6 @@
       "diff_preview": "- ) external override onlyPositionManager(onBehalfOf) { / + ) external override nonReentrant onlyPositionManager(onBehalfOf) {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPositionManager",
-        "onBehalfOf",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -486,8 +460,6 @@
       "diff_preview": "- ) external override onlyPositionManager(onBehalfOf) { / + ) external override nonReentrant onlyPositionManager(onBehalfOf) {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPositionManager",
-        "onBehalfOf",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -562,11 +534,7 @@
       "diff_preview": "+ function setBorrowableInIsolation( / + DataTypes.ReserveConfigurationMap memory self, / + bool borrowable / + ) internal pure {",
       "semantic_change": "yes",
       "identifiers": [
-        "setBorrowableInIsolation",
-        "DataTypes",
-        "ReserveConfigurationMap",
-        "self",
-        "borrowable"
+        "setBorrowableInIsolation"
       ],
       "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
     },
@@ -580,11 +548,7 @@
       "diff_preview": "+ } / + function setDebtCeiling( / + DataTypes.ReserveConfigurationMap memory self, / + uint256 ceiling",
       "semantic_change": "yes",
       "identifiers": [
-        "setDebtCeiling",
-        "DataTypes",
-        "ReserveConfigurationMap",
-        "self",
-        "ceiling"
+        "setDebtCeiling"
       ],
       "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
     },
@@ -598,11 +562,7 @@
       "diff_preview": "+ function isUsingAsCollateralOrBorrowing( / + DataTypes.UserConfigurationMap memory self, / + uint256 reserveIndex / + ) internal pure returns (bool) {",
       "semantic_change": "yes",
       "identifiers": [
-        "isUsingAsCollateralOrBorrowing",
-        "DataTypes",
-        "UserConfigurationMap",
-        "self",
-        "reserveIndex"
+        "isUsingAsCollateralOrBorrowing"
       ],
       "reason": "主网合约保留 UserConfiguration.getIsolationModeState 等兼容查询辅助函数"
     },
@@ -616,12 +576,7 @@
       "diff_preview": "+ function getIsolationModeState( / + DataTypes.UserConfigurationMap memory self, / + mapping(address => DataTypes.ReserveData) storage reservesData, / + mapping(uint256 => address) storage reservesList",
       "semantic_change": "yes",
       "identifiers": [
-        "getIsolationModeState",
-        "DataTypes",
-        "UserConfigurationMap",
-        "self",
-        "mapping",
-        "ReserveData"
+        "getIsolationModeState"
       ],
       "reason": "主网合约保留 UserConfiguration.getIsolationModeState 等兼容查询辅助函数"
     },
@@ -661,12 +616,7 @@
       "diff_preview": "- bool isolated; // if true, only assets in collateralBitmap can be used as collateral, and all others will have ltv0 rules applying",
       "semantic_change": "yes",
       "identifiers": [
-        "isolated",
-        "true",
-        "only",
-        "assets",
-        "collateralBitmap",
-        "can"
+        "isolated"
       ],
       "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
     },
@@ -680,12 +630,7 @@
       "diff_preview": "- uint128 ltvzeroBitmap; // if true, the asset will be treated as ltv0 and ltv0 rules apply",
       "semantic_change": "yes",
       "identifiers": [
-        "ltvzeroBitmap",
-        "true",
-        "the",
-        "asset",
-        "will",
-        "treated"
+        "ltvzeroBitmap"
       ],
       "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
     },
@@ -741,7 +686,6 @@
       "diff_preview": "- address oracle; / - uint8 userEModeCategory;",
       "semantic_change": "yes",
       "identifiers": [
-        "oracle",
         "userEModeCategory"
       ],
       "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
@@ -758,7 +702,6 @@
       "identifiers": [
         "scaledAmount",
         "scaledBalanceFromBefore",
-        "amount",
         "balanceFromBefore",
         "balanceToBefore"
       ],
@@ -786,12 +729,9 @@
       "production_lines": "293-293",
       "enclosing_symbol": "struct ValidateBorrowParams",
       "diff_preview": "+ UserConfigurationMap userConfig;",
-      "semantic_change": "yes",
-      "identifiers": [
-        "UserConfigurationMap",
-        "userConfig"
-      ],
-      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "ValidateBorrowParams 结构字段重构（内部参数传参拆分，未改外部接口或状态不变量）"
     },
     {
       "change_id": "CH-0a6292cd54",
@@ -803,9 +743,7 @@
       "diff_preview": "- uint256 amountScaled; / + address userAddress; / + uint256 amount;",
       "semantic_change": "yes",
       "identifiers": [
-        "amountScaled",
-        "userAddress",
-        "amount"
+        "amountScaled"
       ],
       "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
     },
@@ -817,11 +755,9 @@
       "production_lines": "298-298",
       "enclosing_symbol": "struct ValidateBorrowParams",
       "diff_preview": "+ address oracle;",
-      "semantic_change": "yes",
-      "identifiers": [
-        "oracle"
-      ],
-      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "ValidateBorrowParams 结构字段重构（内部参数传参拆分，未改外部接口或状态不变量）"
     },
     {
       "change_id": "CH-43a42a641f",
@@ -969,11 +905,7 @@
       "diff_preview": "+ import {ReentrancyGuardTransient} from 'openzeppelin-contracts/contracts/utils/ReentrancyGuardTransient.sol';",
       "semantic_change": "yes",
       "identifiers": [
-        "ReentrancyGuardTransient",
-        "openzeppelin",
-        "contracts",
-        "utils",
-        "sol"
+        "ReentrancyGuardTransient"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
     },
@@ -987,12 +919,7 @@
       "diff_preview": "- abstract contract Pool is VersionedInitializable, PoolStorage, IPool, Multicall { / + abstract contract Pool is / + VersionedInitializable, / + ReentrancyGuardTransient, / + PoolStorage,",
       "semantic_change": "yes",
       "identifiers": [
-        "abstract",
-        "Pool",
-        "VersionedInitializable",
-        "PoolStorage",
-        "IPool",
-        "Multicall"
+        "ReentrancyGuardTransient"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
     },
@@ -1006,7 +933,6 @@
       "diff_preview": "+ modifier onlyNotReentrant() { / + require(!_reentrancyGuardEntered(), ReentrancyGuardReentrantCall()); / + _; / + }",
       "semantic_change": "yes",
       "identifiers": [
-        "modifier",
         "onlyNotReentrant",
         "_reentrancyGuardEntered",
         "ReentrancyGuardReentrantCall"
@@ -1147,9 +1073,11 @@
       "production_lines": "398-398",
       "enclosing_symbol": "function flashLoan",
       "diff_preview": "- ) public virtual override { / + ) public virtual override onlyNotReentrant {",
-      "semantic_change": "no",
-      "identifiers": [],
-      "reason": "代码行包装或签名换行格式调整，无语义变更"
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyNotReentrant"
+      ],
+      "reason": "主网 Pool_v12 新增 onlyNotReentrant 瞬态重入保护修饰符，改变函数入口控制流"
     },
     {
       "change_id": "CH-00fc9341c3",
@@ -1159,9 +1087,11 @@
       "production_lines": "433-433",
       "enclosing_symbol": "function flashLoanSimple",
       "diff_preview": "- ) public virtual override { / + ) public virtual override onlyNotReentrant {",
-      "semantic_change": "no",
-      "identifiers": [],
-      "reason": "代码行包装或签名换行格式调整，无语义变更"
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyNotReentrant"
+      ],
+      "reason": "主网 Pool_v12 新增 onlyNotReentrant 瞬态重入保护修饰符，改变函数入口控制流"
     },
     {
       "change_id": "CH-4f03357cd1",
@@ -1173,8 +1103,6 @@
       "diff_preview": "- function mintToTreasury(address[] calldata assets) external virtual override { / + function mintToTreasury(address[] calldata assets) external virtual override nonReentrant {",
       "semantic_change": "yes",
       "identifiers": [
-        "mintToTreasury",
-        "assets",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -1203,7 +1131,6 @@
       "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -1218,9 +1145,6 @@
       "diff_preview": "- function syncIndexesState(address asset) external virtual override onlyPoolConfigurator { / + function syncIndexesState( / + address asset / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "syncIndexesState",
-        "asset",
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -1235,9 +1159,6 @@
       "diff_preview": "- function syncRatesState(address asset) external virtual override onlyPoolConfigurator { / + function syncRatesState( / + address asset / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "syncRatesState",
-        "asset",
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -1252,7 +1173,6 @@
       "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -1267,7 +1187,6 @@
       "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -1282,7 +1201,6 @@
       "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -1297,7 +1215,6 @@
       "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -1312,7 +1229,6 @@
       "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -1327,7 +1243,6 @@
       "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -1342,7 +1257,6 @@
       "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -1357,8 +1271,6 @@
       "diff_preview": "- function setUserEMode(uint8 categoryId) external virtual override { / + function setUserEMode(uint8 categoryId) external virtual override nonReentrant {",
       "semantic_change": "yes",
       "identifiers": [
-        "setUserEMode",
-        "categoryId",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -1373,7 +1285,6 @@
       "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -1386,9 +1297,11 @@
       "production_lines": "812-812",
       "enclosing_symbol": "function rescueTokens",
       "diff_preview": "- ) external virtual override onlyPoolAdmin { / + ) external virtual override onlyNotReentrant onlyPoolAdmin {",
-      "semantic_change": "no",
-      "identifiers": [],
-      "reason": "代码行包装或签名换行格式调整，无语义变更"
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyNotReentrant"
+      ],
+      "reason": "主网 Pool_v12 新增 onlyNotReentrant 瞬态重入保护修饰符，改变函数入口控制流"
     },
     {
       "change_id": "CH-ee575c4f23",
@@ -1414,7 +1327,6 @@
       "diff_preview": "- ) external override onlyUmbrella returns (uint256) { / + ) external override nonReentrant onlyUmbrella returns (uint256) {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyUmbrella",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -1429,8 +1341,6 @@
       "diff_preview": "- ) external override onlyPositionManager(onBehalfOf) { / + ) external override nonReentrant onlyPositionManager(onBehalfOf) {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPositionManager",
-        "onBehalfOf",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -1445,8 +1355,6 @@
       "diff_preview": "- ) external override onlyPositionManager(onBehalfOf) { / + ) external override nonReentrant onlyPositionManager(onBehalfOf) {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPositionManager",
-        "onBehalfOf",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -1521,11 +1429,7 @@
       "diff_preview": "+ function setBorrowableInIsolation( / + DataTypes.ReserveConfigurationMap memory self, / + bool borrowable / + ) internal pure {",
       "semantic_change": "yes",
       "identifiers": [
-        "setBorrowableInIsolation",
-        "DataTypes",
-        "ReserveConfigurationMap",
-        "self",
-        "borrowable"
+        "setBorrowableInIsolation"
       ],
       "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
     },
@@ -1539,11 +1443,7 @@
       "diff_preview": "+ } / + function setDebtCeiling( / + DataTypes.ReserveConfigurationMap memory self, / + uint256 ceiling",
       "semantic_change": "yes",
       "identifiers": [
-        "setDebtCeiling",
-        "DataTypes",
-        "ReserveConfigurationMap",
-        "self",
-        "ceiling"
+        "setDebtCeiling"
       ],
       "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
     },
@@ -1557,11 +1457,7 @@
       "diff_preview": "+ function isUsingAsCollateralOrBorrowing( / + DataTypes.UserConfigurationMap memory self, / + uint256 reserveIndex / + ) internal pure returns (bool) {",
       "semantic_change": "yes",
       "identifiers": [
-        "isUsingAsCollateralOrBorrowing",
-        "DataTypes",
-        "UserConfigurationMap",
-        "self",
-        "reserveIndex"
+        "isUsingAsCollateralOrBorrowing"
       ],
       "reason": "主网合约保留 UserConfiguration.getIsolationModeState 等兼容查询辅助函数"
     },
@@ -1575,12 +1471,7 @@
       "diff_preview": "+ function getIsolationModeState( / + DataTypes.UserConfigurationMap memory self, / + mapping(address => DataTypes.ReserveData) storage reservesData, / + mapping(uint256 => address) storage reservesList",
       "semantic_change": "yes",
       "identifiers": [
-        "getIsolationModeState",
-        "DataTypes",
-        "UserConfigurationMap",
-        "self",
-        "mapping",
-        "ReserveData"
+        "getIsolationModeState"
       ],
       "reason": "主网合约保留 UserConfiguration.getIsolationModeState 等兼容查询辅助函数"
     },
@@ -1620,12 +1511,7 @@
       "diff_preview": "- bool isolated; // if true, only assets in collateralBitmap can be used as collateral, and all others will have ltv0 rules applying",
       "semantic_change": "yes",
       "identifiers": [
-        "isolated",
-        "true",
-        "only",
-        "assets",
-        "collateralBitmap",
-        "can"
+        "isolated"
       ],
       "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
     },
@@ -1639,12 +1525,7 @@
       "diff_preview": "- uint128 ltvzeroBitmap; // if true, the asset will be treated as ltv0 and ltv0 rules apply",
       "semantic_change": "yes",
       "identifiers": [
-        "ltvzeroBitmap",
-        "true",
-        "the",
-        "asset",
-        "will",
-        "treated"
+        "ltvzeroBitmap"
       ],
       "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
     },
@@ -1700,7 +1581,6 @@
       "diff_preview": "- address oracle; / - uint8 userEModeCategory;",
       "semantic_change": "yes",
       "identifiers": [
-        "oracle",
         "userEModeCategory"
       ],
       "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
@@ -1717,7 +1597,6 @@
       "identifiers": [
         "scaledAmount",
         "scaledBalanceFromBefore",
-        "amount",
         "balanceFromBefore",
         "balanceToBefore"
       ],
@@ -1745,12 +1624,9 @@
       "production_lines": "293-293",
       "enclosing_symbol": "struct ValidateBorrowParams",
       "diff_preview": "+ UserConfigurationMap userConfig;",
-      "semantic_change": "yes",
-      "identifiers": [
-        "UserConfigurationMap",
-        "userConfig"
-      ],
-      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "ValidateBorrowParams 结构字段重构（内部参数传参拆分，未改外部接口或状态不变量）"
     },
     {
       "change_id": "CH-e99c07bc48",
@@ -1762,9 +1638,7 @@
       "diff_preview": "- uint256 amountScaled; / + address userAddress; / + uint256 amount;",
       "semantic_change": "yes",
       "identifiers": [
-        "amountScaled",
-        "userAddress",
-        "amount"
+        "amountScaled"
       ],
       "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
     },
@@ -1776,11 +1650,9 @@
       "production_lines": "298-298",
       "enclosing_symbol": "struct ValidateBorrowParams",
       "diff_preview": "+ address oracle;",
-      "semantic_change": "yes",
-      "identifiers": [
-        "oracle"
-      ],
-      "reason": "DataTypes / ReserveConfiguration 结构体字段或掩码位扩展（向后兼容旧版主网储备布局）"
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "ValidateBorrowParams 结构字段重构（内部参数传参拆分，未改外部接口或状态不变量）"
     },
     {
       "change_id": "CH-7a37b51591",
@@ -1928,11 +1800,7 @@
       "diff_preview": "+ import {ReentrancyGuardTransient} from 'openzeppelin-contracts/contracts/utils/ReentrancyGuardTransient.sol';",
       "semantic_change": "yes",
       "identifiers": [
-        "ReentrancyGuardTransient",
-        "openzeppelin",
-        "contracts",
-        "utils",
-        "sol"
+        "ReentrancyGuardTransient"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
     },
@@ -1946,12 +1814,7 @@
       "diff_preview": "- abstract contract Pool is VersionedInitializable, PoolStorage, IPool, Multicall { / + abstract contract Pool is / + VersionedInitializable, / + ReentrancyGuardTransient, / + PoolStorage,",
       "semantic_change": "yes",
       "identifiers": [
-        "abstract",
-        "Pool",
-        "VersionedInitializable",
-        "PoolStorage",
-        "IPool",
-        "Multicall"
+        "ReentrancyGuardTransient"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
     },
@@ -1965,7 +1828,6 @@
       "diff_preview": "+ modifier onlyNotReentrant() { / + require(!_reentrancyGuardEntered(), ReentrancyGuardReentrantCall()); / + _; / + }",
       "semantic_change": "yes",
       "identifiers": [
-        "modifier",
         "onlyNotReentrant",
         "_reentrancyGuardEntered",
         "ReentrancyGuardReentrantCall"
@@ -2106,9 +1968,11 @@
       "production_lines": "398-398",
       "enclosing_symbol": "function flashLoan",
       "diff_preview": "- ) public virtual override { / + ) public virtual override onlyNotReentrant {",
-      "semantic_change": "no",
-      "identifiers": [],
-      "reason": "代码行包装或签名换行格式调整，无语义变更"
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyNotReentrant"
+      ],
+      "reason": "主网 Pool_v12 新增 onlyNotReentrant 瞬态重入保护修饰符，改变函数入口控制流"
     },
     {
       "change_id": "CH-fdc4dd698e",
@@ -2118,9 +1982,11 @@
       "production_lines": "433-433",
       "enclosing_symbol": "function flashLoanSimple",
       "diff_preview": "- ) public virtual override { / + ) public virtual override onlyNotReentrant {",
-      "semantic_change": "no",
-      "identifiers": [],
-      "reason": "代码行包装或签名换行格式调整，无语义变更"
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyNotReentrant"
+      ],
+      "reason": "主网 Pool_v12 新增 onlyNotReentrant 瞬态重入保护修饰符，改变函数入口控制流"
     },
     {
       "change_id": "CH-2dad14ff53",
@@ -2132,8 +1998,6 @@
       "diff_preview": "- function mintToTreasury(address[] calldata assets) external virtual override { / + function mintToTreasury(address[] calldata assets) external virtual override nonReentrant {",
       "semantic_change": "yes",
       "identifiers": [
-        "mintToTreasury",
-        "assets",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -2162,7 +2026,6 @@
       "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -2177,9 +2040,6 @@
       "diff_preview": "- function syncIndexesState(address asset) external virtual override onlyPoolConfigurator { / + function syncIndexesState( / + address asset / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "syncIndexesState",
-        "asset",
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -2194,9 +2054,6 @@
       "diff_preview": "- function syncRatesState(address asset) external virtual override onlyPoolConfigurator { / + function syncRatesState( / + address asset / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "syncRatesState",
-        "asset",
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -2211,7 +2068,6 @@
       "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -2226,7 +2082,6 @@
       "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -2241,7 +2096,6 @@
       "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -2256,7 +2110,6 @@
       "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -2271,7 +2124,6 @@
       "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -2286,7 +2138,6 @@
       "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -2301,7 +2152,6 @@
       "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -2316,8 +2166,6 @@
       "diff_preview": "- function setUserEMode(uint8 categoryId) external virtual override { / + function setUserEMode(uint8 categoryId) external virtual override nonReentrant {",
       "semantic_change": "yes",
       "identifiers": [
-        "setUserEMode",
-        "categoryId",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -2332,7 +2180,6 @@
       "diff_preview": "- ) external virtual override onlyPoolConfigurator { / + ) external virtual override nonReentrant onlyPoolConfigurator {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPoolConfigurator",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -2345,9 +2192,11 @@
       "production_lines": "812-812",
       "enclosing_symbol": "function rescueTokens",
       "diff_preview": "- ) external virtual override onlyPoolAdmin { / + ) external virtual override onlyNotReentrant onlyPoolAdmin {",
-      "semantic_change": "no",
-      "identifiers": [],
-      "reason": "代码行包装或签名换行格式调整，无语义变更"
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlyNotReentrant"
+      ],
+      "reason": "主网 Pool_v12 新增 onlyNotReentrant 瞬态重入保护修饰符，改变函数入口控制流"
     },
     {
       "change_id": "CH-2ec29d502e",
@@ -2373,7 +2222,6 @@
       "diff_preview": "- ) external override onlyUmbrella returns (uint256) { / + ) external override nonReentrant onlyUmbrella returns (uint256) {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyUmbrella",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -2388,8 +2236,6 @@
       "diff_preview": "- ) external override onlyPositionManager(onBehalfOf) { / + ) external override nonReentrant onlyPositionManager(onBehalfOf) {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPositionManager",
-        "onBehalfOf",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -2404,8 +2250,6 @@
       "diff_preview": "- ) external override onlyPositionManager(onBehalfOf) { / + ) external override nonReentrant onlyPositionManager(onBehalfOf) {",
       "semantic_change": "yes",
       "identifiers": [
-        "onlyPositionManager",
-        "onBehalfOf",
         "nonReentrant"
       ],
       "reason": "主网 Pool_v12（0x4295fe69）在 v3.7（75145ad0）基础上新增 OpenZeppelin ReentrancyGuardTransient（nonReentrant / onlyNotReentrant）瞬态存储重入锁，改变函数入口控制流并增加重入回退语义"
@@ -2580,10 +2424,7 @@
       "diff_preview": "+ function mulDivCeil(uint256 a, uint256 b, uint256 c) internal pure returns (uint256 d) { / + assembly { / + if iszero(c) { / + revert(0, 0)",
       "semantic_change": "yes",
       "identifiers": [
-        "mulDivCeil",
-        "assembly",
-        "iszero",
-        "revert"
+        "mulDivCeil"
       ],
       "reason": "主网新增/保留 mulDivCeil 等高精度向上取整数学工具函数，已在 v3.5–v3.7 审计范围内复核，但相对 v3.4 基线存在函数定义新增"
     },
@@ -2597,12 +2438,7 @@
       "diff_preview": "+ if iszero(or(iszero(b), iszero(gt(a, div(not(0), b))))) { / + revert(0, 0) / + } / + let product := mul(a, b)",
       "semantic_change": "yes",
       "identifiers": [
-        "iszero",
-        "div",
-        "not",
-        "revert",
-        "let",
-        "product"
+        "mulDivCeil"
       ],
       "reason": "主网新增/保留 mulDivCeil 等高精度向上取整数学工具函数，已在 v3.5–v3.7 审计范围内复核，但相对 v3.4 基线存在函数定义新增"
     },
@@ -2798,12 +2634,7 @@
       "diff_preview": "- reserve.unbacked, / + 0, // @dev unbacked is deprecated from v3.4.0, always zero, never used",
       "semantic_change": "yes",
       "identifiers": [
-        "reserve",
-        "unbacked",
-        "dev",
-        "deprecated",
-        "always",
-        "zero"
+        "unbacked"
       ],
       "reason": "AaveProtocolDataProvider 储备视图返回字段或只读查询辅助与 v3.3.0 基线存在接口增量"
     },
@@ -2863,11 +2694,9 @@
       "production_lines": "262-262",
       "enclosing_symbol": "function getInterestRateStrategyAddress",
       "diff_preview": "- address asset / + address",
-      "semantic_change": "yes",
-      "identifiers": [
-        "asset"
-      ],
-      "reason": "AaveProtocolDataProvider 储备视图返回字段或只读查询辅助与 v3.3.0 基线存在接口增量"
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "移除未使用参数名 address asset，接口签名与行为完全一致"
     },
     {
       "change_id": "CH-05360420a8",

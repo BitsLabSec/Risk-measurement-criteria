@@ -280,6 +280,16 @@ def file_lines(path):
 
 LOC_RE = re.compile(r"^(.+):(\d+)-(\d+)$")
 
+# 语言关键字、文件路径后缀与英文停用词会随 \b...\b 正则大面积误命中未改动行，禁止作为 C3 影响标识符
+FORBIDDEN_C3_IDENTIFIERS = frozenset({
+    "sol", "move", "contracts", "utils", "openzeppelin", "abstract", "contract",
+    "interface", "library", "modifier", "function", "struct", "mapping", "public",
+    "external", "internal", "private", "virtual", "override", "memory", "storage",
+    "calldata", "view", "pure", "returns", "return", "true", "false", "assembly",
+    "revert", "iszero", "div", "not", "let", "if", "else", "for", "while", "self",
+    "the", "will", "only", "can", "dev", "deprecated", "always", "zero",
+})
+
 
 def loc_problem(loc, srcs):
     """源码位置 路径:起-止 要能在某个 P2 源码目录里找到，且行号不越界。"""
@@ -471,6 +481,15 @@ def validate(d, upto=None, quiet=False, skip=()):
                     if not os.path.isfile(pth):
                         ctx.err("C2-reports.json", "$.reports[%d].scope[%d].production_path" % (i, j),
                                 "生产版本里没有这个文件：%s（文件已删除就不用登记）" % pth)
+    c3 = data.get("C3-semantic-changes.json")
+    if c3:
+        for i, ch in enumerate(c3.get("changes", [])):
+            if not isinstance(ch, dict):
+                continue
+            bad = [x for x in (ch.get("identifiers") or []) if str(x) in FORBIDDEN_C3_IDENTIFIERS]
+            if bad:
+                ctx.err("C3-semantic-changes.json", "$.changes[%d].identifiers" % i,
+                        "不能把语言关键字、路径词或通用停用词作为影响标识符：%s" % ", ".join(bad))
     c4 = data.get("C4-findings.json")
     if c4:
         for i, x in enumerate(c4.get("findings", [])):

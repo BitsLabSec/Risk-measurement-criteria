@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T03:48:40Z",
+  "generatedAt": "2026-12-03T10:14:18Z",
   "assessments": [
     {
       "assessmentId": "aave-v3-20261125",
@@ -46,7 +46,7 @@
       "dimensions": {
         "code_security": {
           "status": "rated",
-          "score": 82.15
+          "score": 94.0
         },
         "onchain": {
           "status": "rated",
@@ -54,7 +54,7 @@
         },
         "business_security": {
           "status": "rated",
-          "score": 22.77
+          "score": 28.13
         },
         "intelligence": {
           "status": "rated",

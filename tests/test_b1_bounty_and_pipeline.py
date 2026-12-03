@@ -528,6 +528,28 @@ class CollectorsAndAdaptersTests(unittest.TestCase):
         self.assertEqual(soc2["trust_criteria"], ["security", "availability", "confidentiality"])
         self.assertEqual(soc2["verification_level"], "public_disclosure_only")
 
+    def test_c3_forbidden_identifier_rejected_by_validate(self):
+        import shutil
+        with tempfile.TemporaryDirectory() as tmp:
+            case = Path(tmp) / "cetus-20261202"
+            shutil.copytree(ROOT / "评估记录" / "cetus" / "cetus-20261202", case)
+            c3 = json.loads((case / "C3-semantic-changes.json").read_text(encoding="utf-8"))
+            c3["changes"].append({
+                "change_id": "CH-deadbeef01",
+                "report_id": "AR01",
+                "production_path": "sources/pool.move",
+                "audited_lines": "1-1",
+                "production_lines": "1-1",
+                "enclosing_symbol": "dummy",
+                "diff_preview": "+ mapping(address => uint256)",
+                "semantic_change": "yes",
+                "identifiers": ["sol", "mapping"],
+                "reason": "test forbidden C3 identifiers",
+            })
+            (case / "C3-semantic-changes.json").write_text(json.dumps(c3, ensure_ascii=False, indent=2), encoding="utf-8")
+            errs, _ = code.validate(str(case), quiet=True)
+            self.assertTrue(any("C3-semantic-changes.json" in e and "sol, mapping" in e for e in errs), errs)
+
 
 if __name__ == "__main__":
     unittest.main()

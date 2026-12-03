@@ -11,17 +11,17 @@
       "name": "核心",
       "status": "适用",
       "lines": 5001,
-      "covered": 4176,
-      "covered_direct": 3267,
-      "covered_carried": 909,
+      "covered": 4877,
+      "covered_direct": 3862,
+      "covered_carried": 1015,
       "uncovered_by_reason": {
         "changed": 79,
-        "dependency-changed": 746
+        "dependency-changed": 45
       },
-      "rate": 0.8350329934013198,
+      "rate": 0.9752049590081984,
       "full": 90.0,
-      "score": 75.15296940611877,
-      "score_exact": "125280/1667"
+      "score": 87.76844631073786,
+      "score_exact": "146310/1667"
     },
     {
       "tier": 3,
@@ -34,8 +34,8 @@
       "status": "不适用"
     }
   ],
-  "coverage_score": 75.15296940611877,
-  "coverage_score_exact": "125280/1667",
+  "coverage_score": 87.76844631073786,
+  "coverage_score_exact": "146310/1667",
   "overall_score": 7,
   "overall_items": [
     {
@@ -83,6 +83,6 @@
     }
   ],
   "applicability_unknown_findings": [],
-  "final_score": 82.15296940611877,
-  "final_score_exact": "136949/1667"
+  "final_score": 94,
+  "final_score_exact": "94"
 }

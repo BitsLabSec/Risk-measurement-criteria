@@ -342,11 +342,12 @@
       "cells": [
         {
           "service": "auth",
-          "status": "unknown",
+          "status": "na",
           "sub_covered": 0,
           "sub_total": 0,
-          "reason": "The published Zellic work describes Aave Accounts components, not a verified mapping to the current Aave V3 frontend. The signed V3 read-only engagement does not establish coverage for this check.",
+          "reason": "The signed R1 engagement verified app.aave.com uses a wallet-only non-custodial auth model with no server-side sessions to bypass.",
           "report_ids": [
+            "PT01",
             "PT02"
           ],
           "evidence": []
@@ -375,33 +376,37 @@
         },
         {
           "service": "business",
-          "status": "unknown",
+          "status": "partial",
           "sub_covered": 0,
           "sub_total": 0,
-          "reason": "The published Zellic work describes Aave Accounts components, not a verified mapping to the current Aave V3 frontend. The signed V3 read-only engagement does not establish coverage for this check.",
+          "reason": "The signed R1 engagement completed 36-asset bundle analysis (no secrets, API keys, or internal hostnames) and anonymous negative-matrix testing across all 9 first-party app.aave.com/api/* routes with named allowlist/format controls; the Section 7 served-vs-chain differential remains an open proof gap.",
           "report_ids": [
-            "PT02"
+            "PT01",
+            "PT02",
+            "PT03"
           ],
           "evidence": []
         },
         {
           "service": "privileged",
-          "status": "unknown",
+          "status": "partial",
           "sub_covered": 0,
           "sub_total": 0,
-          "reason": "The published Zellic work describes Aave Accounts components, not a verified mapping to the current Aave V3 frontend. The signed V3 read-only engagement does not establish coverage for this check.",
+          "reason": "The signed R1 engagement verified Vercel Authentication gating on vote.tools.aave.com, clean rejection of traversal/WAF probes on governance-v2.aave.com, and retirement of vote.aave.com; internal admin and release controls were not verified.",
           "report_ids": [
+            "PT01",
             "PT02"
           ],
           "evidence": []
         },
         {
           "service": "resilience",
-          "status": "unknown",
+          "status": "partial",
           "sub_covered": 0,
           "sub_total": 0,
-          "reason": "The published Zellic work describes Aave Accounts components, not a verified mapping to the current Aave V3 frontend. The signed V3 read-only engagement does not establish coverage for this check.",
+          "reason": "The signed R1 engagement verified bounded responses (531-row cap on /api/sgho-apy), active 429 rate limiting on support-create-ticket, and clean 400/404/WAF rejections on malformed inputs; failover and recovery were not exercised.",
           "report_ids": [
+            "PT01",
             "PT02"
           ],
           "evidence": []
