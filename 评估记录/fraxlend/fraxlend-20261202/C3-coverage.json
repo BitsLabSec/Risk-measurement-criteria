@@ -3,12 +3,12 @@
   "by_tier": {
     "5": {
       "lines": 1385,
-      "covered": 323,
-      "covered_direct": 23,
-      "covered_carried": 300,
+      "covered": 417,
+      "covered_direct": 24,
+      "covered_carried": 393,
       "uncovered_by_reason": {
         "changed": 602,
-        "dependency-changed": 281,
+        "dependency-changed": 187,
         "no-report": 179
       }
     }
@@ -72,7 +72,20 @@
       "source_id": "S01",
       "file": "FraxlendPair.sol",
       "start": 28,
-      "end": 34,
+      "end": 28,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
+      "report_ids": [
+        "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPair.sol",
+      "start": 29,
+      "end": 29,
       "tier": 5,
       "status": "uncovered",
       "reason": "dependency-changed",
@@ -84,7 +97,58 @@
     {
       "source_id": "S01",
       "file": "FraxlendPair.sol",
+      "start": 30,
+      "end": 30,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
+      "report_ids": [
+        "AR01"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPair.sol",
+      "start": 31,
+      "end": 34,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
+      "report_ids": [
+        "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPair.sol",
       "start": 39,
+      "end": 39,
+      "tier": 5,
+      "status": "uncovered",
+      "reason": "dependency-changed",
+      "report_ids": [
+        "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPair.sol",
+      "start": 40,
+      "end": 40,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
+      "report_ids": [
+        "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPair.sol",
+      "start": 41,
       "end": 41,
       "tier": 5,
       "status": "uncovered",
@@ -254,6 +318,19 @@
       "source_id": "S01",
       "file": "FraxlendPair.sol",
       "start": 70,
+      "end": 70,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
+      "report_ids": [
+        "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPair.sol",
+      "start": 71,
       "end": 71,
       "tier": 5,
       "status": "uncovered",
@@ -306,19 +383,6 @@
       "source_id": "S01",
       "file": "FraxlendPair.sol",
       "start": 82,
-      "end": 82,
-      "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "FraxlendPair.sol",
-      "start": 83,
       "end": 90,
       "tier": 5,
       "status": "covered-carried",
@@ -449,19 +513,6 @@
       "source_id": "S01",
       "file": "FraxlendPair.sol",
       "start": 125,
-      "end": 125,
-      "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "FraxlendPair.sol",
-      "start": 126,
       "end": 135,
       "tier": 5,
       "status": "covered-carried",
@@ -1081,19 +1132,6 @@
       "source_id": "S01",
       "file": "FraxlendPair.sol",
       "start": 441,
-      "end": 441,
-      "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "FraxlendPair.sol",
-      "start": 442,
       "end": 443,
       "tier": 5,
       "status": "covered-carried",
@@ -1148,10 +1186,9 @@
       "start": 459,
       "end": 459,
       "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
+      "status": "covered-carried",
+      "reason": null,
       "report_ids": [
-        "AR01",
         "AR02"
       ]
     },
@@ -1187,8 +1224,8 @@
       "start": 466,
       "end": 466,
       "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
+      "status": "covered-carried",
+      "reason": null,
       "report_ids": [
         "AR01",
         "AR02"
@@ -1250,6 +1287,18 @@
       "source_id": "S01",
       "file": "FraxlendPair.sol",
       "start": 487,
+      "end": 488,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
+      "report_ids": [
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPair.sol",
+      "start": 489,
       "end": 489,
       "tier": 5,
       "status": "uncovered",
@@ -2053,8 +2102,8 @@
       "start": 31,
       "end": 31,
       "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
+      "status": "covered-carried",
+      "reason": null,
       "report_ids": [
         "AR01",
         "AR02"
@@ -2181,6 +2230,31 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 28,
+      "end": 29,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
+      "report_ids": [
+        "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPairCore.sol",
+      "start": 30,
+      "end": 30,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
+      "report_ids": [
+        "AR01"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPairCore.sol",
+      "start": 31,
       "end": 31,
       "tier": 5,
       "status": "uncovered",
@@ -2207,6 +2281,19 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 33,
+      "end": 34,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
+      "report_ids": [
+        "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPairCore.sol",
+      "start": 35,
       "end": 35,
       "tier": 5,
       "status": "uncovered",
@@ -2235,8 +2322,8 @@
       "start": 38,
       "end": 38,
       "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
+      "status": "covered-carried",
+      "reason": null,
       "report_ids": [
         "AR01",
         "AR02"
@@ -2259,6 +2346,19 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 44,
+      "end": 44,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
+      "report_ids": [
+        "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPairCore.sol",
+      "start": 45,
       "end": 46,
       "tier": 5,
       "status": "uncovered",
@@ -2378,10 +2478,9 @@
       "start": 82,
       "end": 82,
       "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
+      "status": "covered-carried",
+      "reason": null,
       "report_ids": [
-        "AR01",
         "AR02"
       ]
     },
@@ -2560,8 +2659,8 @@
       "start": 122,
       "end": 122,
       "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
+      "status": "covered-carried",
+      "reason": null,
       "report_ids": [
         "AR01",
         "AR02"
@@ -2573,8 +2672,8 @@
       "start": 124,
       "end": 124,
       "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
+      "status": "covered-carried",
+      "reason": null,
       "report_ids": [
         "AR01",
         "AR02"
@@ -3065,10 +3164,23 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 240,
-      "end": 241,
+      "end": 240,
       "tier": 5,
       "status": "uncovered",
       "reason": "dependency-changed",
+      "report_ids": [
+        "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPairCore.sol",
+      "start": 241,
+      "end": 241,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
       "report_ids": [
         "AR01",
         "AR02"
@@ -3195,6 +3307,32 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 283,
+      "end": 283,
+      "tier": 5,
+      "status": "uncovered",
+      "reason": "dependency-changed",
+      "report_ids": [
+        "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPairCore.sol",
+      "start": 284,
+      "end": 284,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
+      "report_ids": [
+        "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPairCore.sol",
+      "start": 285,
       "end": 285,
       "tier": 5,
       "status": "uncovered",
@@ -3533,6 +3671,32 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 418,
+      "end": 418,
+      "tier": 5,
+      "status": "uncovered",
+      "reason": "dependency-changed",
+      "report_ids": [
+        "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPairCore.sol",
+      "start": 419,
+      "end": 419,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
+      "report_ids": [
+        "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPairCore.sol",
+      "start": 420,
       "end": 420,
       "tier": 5,
       "status": "uncovered",
@@ -3923,6 +4087,19 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 551,
+      "end": 551,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
+      "report_ids": [
+        "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPairCore.sol",
+      "start": 552,
       "end": 552,
       "tier": 5,
       "status": "uncovered",
@@ -3936,12 +4113,24 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 555,
-      "end": 556,
+      "end": 555,
       "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
+      "status": "covered-carried",
+      "reason": null,
       "report_ids": [
         "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPairCore.sol",
+      "start": 556,
+      "end": 556,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
+      "report_ids": [
         "AR02"
       ]
     },
@@ -4194,31 +4383,6 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 622,
-      "end": 622,
-      "tier": 5,
-      "status": "covered-carried",
-      "reason": null,
-      "report_ids": [
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "FraxlendPairCore.sol",
-      "start": 623,
-      "end": 623,
-      "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "FraxlendPairCore.sol",
-      "start": 624,
       "end": 624,
       "tier": 5,
       "status": "covered-carried",
@@ -4256,32 +4420,6 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 635,
-      "end": 635,
-      "tier": 5,
-      "status": "covered-carried",
-      "reason": null,
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "FraxlendPairCore.sol",
-      "start": 636,
-      "end": 637,
-      "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "FraxlendPairCore.sol",
-      "start": 638,
       "end": 639,
       "tier": 5,
       "status": "covered-carried",
@@ -4308,19 +4446,6 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 644,
-      "end": 644,
-      "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "FraxlendPairCore.sol",
-      "start": 645,
       "end": 645,
       "tier": 5,
       "status": "covered-carried",
@@ -4334,7 +4459,7 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 648,
-      "end": 650,
+      "end": 648,
       "tier": 5,
       "status": "uncovered",
       "reason": "dependency-changed",
@@ -4346,7 +4471,7 @@
     {
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
-      "start": 651,
+      "start": 649,
       "end": 651,
       "tier": 5,
       "status": "covered-carried",
@@ -4373,7 +4498,7 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 658,
-      "end": 659,
+      "end": 658,
       "tier": 5,
       "status": "uncovered",
       "reason": "dependency-changed",
@@ -4385,13 +4510,38 @@
     {
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
-      "start": 662,
-      "end": 663,
+      "start": 659,
+      "end": 659,
       "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
+      "status": "covered-carried",
+      "reason": null,
       "report_ids": [
         "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPairCore.sol",
+      "start": 662,
+      "end": 662,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
+      "report_ids": [
+        "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPairCore.sol",
+      "start": 663,
+      "end": 663,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
+      "report_ids": [
         "AR02"
       ]
     },
@@ -4425,19 +4575,6 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 676,
-      "end": 678,
-      "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "FraxlendPairCore.sol",
-      "start": 679,
       "end": 679,
       "tier": 5,
       "status": "covered-carried",
@@ -4567,19 +4704,6 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 712,
-      "end": 714,
-      "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "FraxlendPairCore.sol",
-      "start": 715,
       "end": 715,
       "tier": 5,
       "status": "covered-carried",
@@ -4683,7 +4807,7 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 744,
-      "end": 744,
+      "end": 746,
       "tier": 5,
       "status": "covered-carried",
       "reason": null,
@@ -4695,7 +4819,7 @@
     {
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
-      "start": 745,
+      "start": 747,
       "end": 747,
       "tier": 5,
       "status": "uncovered",
@@ -4826,6 +4950,19 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 778,
+      "end": 778,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
+      "report_ids": [
+        "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPairCore.sol",
+      "start": 779,
       "end": 779,
       "tier": 5,
       "status": "uncovered",
@@ -4878,10 +5015,36 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 790,
-      "end": 793,
+      "end": 790,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
+      "report_ids": [
+        "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPairCore.sol",
+      "start": 791,
+      "end": 792,
       "tier": 5,
       "status": "uncovered",
       "reason": "dependency-changed",
+      "report_ids": [
+        "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPairCore.sol",
+      "start": 793,
+      "end": 793,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
       "report_ids": [
         "AR01",
         "AR02"
@@ -5138,7 +5301,7 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 854,
-      "end": 857,
+      "end": 855,
       "tier": 5,
       "status": "uncovered",
       "reason": "dependency-changed",
@@ -5150,7 +5313,7 @@
     {
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
-      "start": 858,
+      "start": 856,
       "end": 858,
       "tier": 5,
       "status": "covered-carried",
@@ -5203,6 +5366,19 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 872,
+      "end": 872,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
+      "report_ids": [
+        "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPairCore.sol",
+      "start": 873,
       "end": 873,
       "tier": 5,
       "status": "uncovered",
@@ -5398,8 +5574,8 @@
       "start": 914,
       "end": 914,
       "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
+      "status": "covered-carried",
+      "reason": null,
       "report_ids": [
         "AR01",
         "AR02"
@@ -5421,19 +5597,6 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 916,
-      "end": 916,
-      "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "FraxlendPairCore.sol",
-      "start": 917,
       "end": 917,
       "tier": 5,
       "status": "covered-carried",
@@ -5460,6 +5623,19 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 923,
+      "end": 923,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
+      "report_ids": [
+        "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPairCore.sol",
+      "start": 924,
       "end": 924,
       "tier": 5,
       "status": "uncovered",
@@ -5500,10 +5676,9 @@
       "start": 930,
       "end": 930,
       "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
+      "status": "covered-carried",
+      "reason": null,
       "report_ids": [
-        "AR01",
         "AR02"
       ]
     },
@@ -5615,6 +5790,32 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 963,
+      "end": 963,
+      "tier": 5,
+      "status": "uncovered",
+      "reason": "dependency-changed",
+      "report_ids": [
+        "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPairCore.sol",
+      "start": 964,
+      "end": 964,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
+      "report_ids": [
+        "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPairCore.sol",
+      "start": 965,
       "end": 965,
       "tier": 5,
       "status": "uncovered",
@@ -5628,11 +5829,24 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 966,
+      "end": 966,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
+      "report_ids": [
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPairCore.sol",
+      "start": 967,
       "end": 967,
       "tier": 5,
       "status": "covered-carried",
       "reason": null,
       "report_ids": [
+        "AR01",
         "AR02"
       ]
     },
@@ -5653,19 +5867,6 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 969,
-      "end": 970,
-      "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "FraxlendPairCore.sol",
-      "start": 971,
       "end": 971,
       "tier": 5,
       "status": "covered-carried",
@@ -5704,23 +5905,10 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 981,
-      "end": 981,
+      "end": 982,
       "tier": 5,
       "status": "covered-carried",
       "reason": null,
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "FraxlendPairCore.sol",
-      "start": 982,
-      "end": 982,
-      "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
       "report_ids": [
         "AR01",
         "AR02"
@@ -5821,12 +6009,36 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 1004,
-      "end": 1006,
+      "end": 1004,
       "tier": 5,
       "status": "uncovered",
       "reason": "dependency-changed",
       "report_ids": [
         "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPairCore.sol",
+      "start": 1005,
+      "end": 1005,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
+      "report_ids": [
+        "AR01"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPairCore.sol",
+      "start": 1006,
+      "end": 1006,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
+      "report_ids": [
         "AR02"
       ]
     },
@@ -6055,10 +6267,9 @@
       "start": 1047,
       "end": 1048,
       "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
+      "status": "covered-carried",
+      "reason": null,
       "report_ids": [
-        "AR01",
         "AR02"
       ]
     },
@@ -6118,6 +6329,32 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 1059,
+      "end": 1059,
+      "tier": 5,
+      "status": "uncovered",
+      "reason": "dependency-changed",
+      "report_ids": [
+        "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPairCore.sol",
+      "start": 1060,
+      "end": 1060,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
+      "report_ids": [
+        "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPairCore.sol",
+      "start": 1061,
       "end": 1061,
       "tier": 5,
       "status": "uncovered",
@@ -6131,11 +6368,24 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 1062,
+      "end": 1062,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
+      "report_ids": [
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "FraxlendPairCore.sol",
+      "start": 1063,
       "end": 1063,
       "tier": 5,
       "status": "covered-carried",
       "reason": null,
       "report_ids": [
+        "AR01",
         "AR02"
       ]
     },
@@ -6156,19 +6406,6 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 1065,
-      "end": 1066,
-      "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "FraxlendPairCore.sol",
-      "start": 1067,
       "end": 1067,
       "tier": 5,
       "status": "covered-carried",
@@ -6219,56 +6456,6 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 1074,
-      "end": 1074,
-      "tier": 5,
-      "status": "covered-carried",
-      "reason": null,
-      "report_ids": [
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "FraxlendPairCore.sol",
-      "start": 1075,
-      "end": 1075,
-      "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "FraxlendPairCore.sol",
-      "start": 1076,
-      "end": 1076,
-      "tier": 5,
-      "status": "covered-carried",
-      "reason": null,
-      "report_ids": [
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "FraxlendPairCore.sol",
-      "start": 1077,
-      "end": 1077,
-      "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "FraxlendPairCore.sol",
-      "start": 1078,
       "end": 1078,
       "tier": 5,
       "status": "covered-carried",
@@ -6333,32 +6520,6 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 1100,
-      "end": 1100,
-      "tier": 5,
-      "status": "covered-carried",
-      "reason": null,
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "FraxlendPairCore.sol",
-      "start": 1101,
-      "end": 1101,
-      "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "FraxlendPairCore.sol",
-      "start": 1102,
       "end": 1102,
       "tier": 5,
       "status": "covered-carried",
@@ -6398,19 +6559,6 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 1117,
-      "end": 1117,
-      "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "FraxlendPairCore.sol",
-      "start": 1118,
       "end": 1118,
       "tier": 5,
       "status": "covered-carried",
@@ -6735,32 +6883,6 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 1196,
-      "end": 1196,
-      "tier": 5,
-      "status": "covered-carried",
-      "reason": null,
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "FraxlendPairCore.sol",
-      "start": 1197,
-      "end": 1197,
-      "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "FraxlendPairCore.sol",
-      "start": 1198,
       "end": 1202,
       "tier": 5,
       "status": "covered-carried",
@@ -6774,19 +6896,6 @@
       "source_id": "S01",
       "file": "FraxlendPairCore.sol",
       "start": 1210,
-      "end": 1210,
-      "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "FraxlendPairCore.sol",
-      "start": 1211,
       "end": 1214,
       "tier": 5,
       "status": "covered-carried",
@@ -7286,6 +7395,19 @@
       "source_id": "S01",
       "file": "VariableInterestRate.sol",
       "start": 52,
+      "end": 52,
+      "tier": 5,
+      "status": "covered-direct",
+      "reason": null,
+      "report_ids": [
+        "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "VariableInterestRate.sol",
+      "start": 53,
       "end": 53,
       "tier": 5,
       "status": "uncovered",
@@ -7442,6 +7564,19 @@
       "source_id": "S01",
       "file": "libraries/SafeERC20.sol",
       "start": 4,
+      "end": 4,
+      "tier": 5,
+      "status": "covered-carried",
+      "reason": null,
+      "report_ids": [
+        "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "file": "libraries/SafeERC20.sol",
+      "start": 5,
       "end": 5,
       "tier": 5,
       "status": "uncovered",
@@ -7520,7 +7655,7 @@
       "source_id": "S01",
       "file": "libraries/SafeERC20.sol",
       "start": 39,
-      "end": 40,
+      "end": 39,
       "tier": 5,
       "status": "uncovered",
       "reason": "dependency-changed",
@@ -7532,7 +7667,7 @@
     {
       "source_id": "S01",
       "file": "libraries/SafeERC20.sol",
-      "start": 41,
+      "start": 40,
       "end": 42,
       "tier": 5,
       "status": "covered-carried",
@@ -7546,32 +7681,6 @@
       "source_id": "S01",
       "file": "libraries/SafeERC20.sol",
       "start": 47,
-      "end": 47,
-      "tier": 5,
-      "status": "covered-carried",
-      "reason": null,
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "libraries/SafeERC20.sol",
-      "start": 48,
-      "end": 48,
-      "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "libraries/SafeERC20.sol",
-      "start": 49,
       "end": 50,
       "tier": 5,
       "status": "covered-carried",
@@ -7585,7 +7694,7 @@
       "source_id": "S01",
       "file": "libraries/SafeERC20.sol",
       "start": 55,
-      "end": 55,
+      "end": 56,
       "tier": 5,
       "status": "covered-carried",
       "reason": null,
@@ -7597,7 +7706,7 @@
     {
       "source_id": "S01",
       "file": "libraries/SafeERC20.sol",
-      "start": 56,
+      "start": 57,
       "end": 57,
       "tier": 5,
       "status": "uncovered",
@@ -7689,19 +7798,6 @@
       "source_id": "S01",
       "file": "libraries/VaultAccount.sol",
       "start": 4,
-      "end": 6,
-      "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "libraries/VaultAccount.sol",
-      "start": 7,
       "end": 7,
       "tier": 5,
       "status": "covered-carried",
@@ -7741,45 +7837,6 @@
       "source_id": "S01",
       "file": "libraries/VaultAccount.sol",
       "start": 17,
-      "end": 18,
-      "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "libraries/VaultAccount.sol",
-      "start": 19,
-      "end": 19,
-      "tier": 5,
-      "status": "covered-carried",
-      "reason": null,
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "libraries/VaultAccount.sol",
-      "start": 20,
-      "end": 22,
-      "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "libraries/VaultAccount.sol",
-      "start": 23,
       "end": 25,
       "tier": 5,
       "status": "covered-carried",
@@ -7806,45 +7863,6 @@
       "source_id": "S01",
       "file": "libraries/VaultAccount.sol",
       "start": 30,
-      "end": 31,
-      "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "libraries/VaultAccount.sol",
-      "start": 32,
-      "end": 32,
-      "tier": 5,
-      "status": "covered-carried",
-      "reason": null,
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "libraries/VaultAccount.sol",
-      "start": 33,
-      "end": 35,
-      "tier": 5,
-      "status": "uncovered",
-      "reason": "dependency-changed",
-      "report_ids": [
-        "AR01",
-        "AR02"
-      ]
-    },
-    {
-      "source_id": "S01",
-      "file": "libraries/VaultAccount.sol",
-      "start": 36,
       "end": 39,
       "tier": 5,
       "status": "covered-carried",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T03:48:44Z",
+  "generatedAt": "2026-12-04T06:48:12Z",
   "assessments": [
     {
       "assessmentId": "fraxlend-20261125",
@@ -46,7 +46,7 @@
       "dimensions": {
         "code_security": {
           "status": "rated",
-          "score": 26.99
+          "score": 33.1
         },
         "onchain": {
           "status": "rated",
@@ -85,7 +85,7 @@
         "skeleton": "1.2",
         "codeSecurity": "1.1",
         "onchain": "1.1",
-        "businessSecurity": "0.8",
+        "businessSecurity": "0.9",
         "intelligence": "0.1",
         "workflow": "1.0",
         "specialties": {
