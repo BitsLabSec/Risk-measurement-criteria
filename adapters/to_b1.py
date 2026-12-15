@@ -75,11 +75,12 @@ def _from_risk_run(run_doc: dict[str, Any], verified_date: str) -> dict[str, Any
         {
             "id": "PT01",
             "title": str(run_doc.get("title") or f"{target} Penetration Test Run"),
-            "firm": str(run_doc.get("firm") or "BitsLab Security"),
+            "firm": str(run_doc.get("firm") or "Automated scan"),
             "date": date_raw,
             "url": str(run_doc.get("url") or "无"),
             "environment": str(run_doc.get("environment") or target),
-            "report_kind": "internal_pentest",
+            # 工具回执没有独立复核凭据，不能沿用人工终审类型。
+            "report_kind": "automated_scan",
         }
     )
     for idx, f in enumerate(run_doc.get("findings") or []):

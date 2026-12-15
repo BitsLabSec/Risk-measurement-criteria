@@ -33,7 +33,7 @@ JSON 记录本轮范围、生产版本和适用的链上快照，以及代码安
 | --- | --- |
 | 代码安全 | 按[工作流](./工作流/README.md) C1–C6 执行，规则见[代码安全评分标准 v1.1](./code-security/code-security-rating-standard.md)。 |
 | 链上安全 | 按[工作流](./工作流/README.md) O1–O8 执行，规则见[链上安全评估标准 v1.1](./onchain/链上安全评估标准.md)；每个业务按[专项索引](./onchain/README.md#类型专项)选一个专项。结果字段见[第 10 节](./onchain/链上安全评估标准.md#10-每个结果必须带的字段)。 |
-| 业务攻防 | 按[工作流](./工作流/README.md) B1 执行，规则见[业务攻防评级标准 v0.10](./业务攻防/web3-business-security-rating-standard.md)：把终审渗透报告的覆盖和保留风险映射到八类资产 × 六项安全服务。只依赖 T0。 |
+| 业务攻防 | 按[工作流](./工作流/README.md) B1 执行，规则见[业务攻防评级标准 v0.11](./业务攻防/web3-business-security-rating-standard.md)：把终审及自动扫描的覆盖和经评审的风险映射到八类资产 × 六项安全服务。只依赖 T0。 |
 | 盘外情报 | 按[工作流](./工作流/README.md) I1 执行，规则见[盘外情报评级标准 v0.2](./盘外情报/offchain-intelligence-rating-standard.md)：逐项查公开材料并判断符合程度。只依赖 T0。按需整理[安全运营与披露](./盘外情报/security-operations-disclosure-supplement.md)，作为不计分的补充信息。 |
 
 ### 4. 生成并校验最终 JSON

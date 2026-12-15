@@ -5,7 +5,7 @@
     "previousAssessmentId": "navi-20261202",
     "reason": "rule_change"
   },
-  "generatedAt": "2026-12-15T01:43:34Z",
+  "generatedAt": "2026-12-15T02:27:46Z",
   "project": {
     "name": "NAVI Protocol",
     "chains": [
@@ -19,7 +19,7 @@
     "skeleton": "1.2",
     "codeSecurity": "1.1",
     "onchain": "1.1",
-    "businessSecurity": "0.10",
+    "businessSecurity": "0.11",
     "intelligence": "0.2",
     "workflow": "1.0",
     "specialties": {
@@ -63,29 +63,30 @@
     "kind": "root",
     "label": "NAVI Protocol",
     "status": "rated",
-    "score": 70.37,
-    "scoreExact": "37534026799480687/533399861992975",
-    "scoreText": "70.37",
+    "score": 75.88,
+    "scoreExact": "1861942117749928657/24536393651676850",
+    "scoreText": "75.88",
     "weight": null,
     "rule": {
       "method": "weighted_mean",
       "text": "0.3 × 代码安全 + 0.3 × 业务攻防 + 0.3 × 链上安全 + 0.1 × 盘外情报；任一维度没有分数时总分待定"
     },
-    "summary": "总分 70.37，评级 B。",
+    "summary": "暂评 · 总分 75.88，评级 BB。",
     "refId": null,
     "term": null,
     "en": {
       "label": null,
       "rule": "0.3 × code security + 0.3 × operation security + 0.3 × on-chain security + 0.1 × off-chain intelligence; pending if any dimension has no score",
-      "summary": "Overall score 70.37, rating B."
+      "summary": "Provisional · Overall score 75.88, rating BB."
     },
     "data": {
       "overall": {
         "status": "rated",
         "missingDimensions": [],
-        "grade": "B",
+        "grade": "BB",
         "band": "B"
       },
+      "provisional": true,
       "weights": {
         "code_security": 0.3,
         "business_security": 0.3,
@@ -103609,53 +103610,57 @@
         "kind": "dimension",
         "label": "业务攻防",
         "status": "rated",
-        "score": 49.0,
-        "scoreExact": "49",
-        "scoreText": "49.00",
+        "score": 67.39,
+        "scoreExact": "1550/23",
+        "scoreText": "67.39",
         "weight": 0.3,
         "rule": {
           "method": "min",
-          "text": "min(覆盖 67.39, 关键验证项 100, 封顶 49)"
+          "text": "min(覆盖 67.39, 关键验证项 100, 封顶 79)"
         },
-        "summary": "49.00 分：测试覆盖 67.39，关键验证项 100，保留风险封顶 49。",
+        "summary": "文档暂评 · 67.39 分：测试覆盖 67.39，关键验证项 100，保留风险封顶 79。",
         "refId": null,
         "term": "dimension.business_security",
         "en": {
           "label": null,
-          "rule": "min(coverage 67.39, critical checks 100, cap 49)",
-          "summary": "49.00: test coverage 67.39, critical checks 100, retained-risk cap 49."
+          "rule": "min(coverage 67.39, critical checks 100, cap 79)",
+          "summary": "Provisional document review · 67.39: test coverage 67.39, critical checks 100, retained-risk cap 79."
         },
         "data": {
-          "ruleVersion": "0.10",
+          "ruleVersion": "0.11",
           "reports": [
             {
               "id": "PT01",
-              "title": "NAVI Protocol Security Assessment Report (EN)",
-              "firm": "BitsLab Security NAVI Protocol Security Assessment Report",
+              "title": "NAVI Protocol · Automated scan, reviewed 2026-12-15",
+              "firm": "RISK_INF",
               "date": "2026-11-02",
               "url": "file:RISK_Report_Frontend/public/navi/NAVI_Protocol_Security_Assessment_Report_EN.pdf#NAVI-OP-R1",
-              "environment": "*.naviprotocol.io web & API estate"
+              "environment": "Web and API assessment, archived scan of 2026-11-02",
+              "report_kind": "automated_scan"
             },
             {
               "id": "PT02",
-              "title": "Post-disclosure severity revision (2026-11-03)",
-              "firm": "Post-Disclosure Severity Revision chapter",
+              "title": "Severity revision · 2026-11-03",
+              "firm": "RISK_INF",
               "date": "2026-11-03",
               "url": "file:RISK_Report_Frontend/public/navi/NAVI_Protocol_Security_Assessment_Report_EN.pdf#NAVI-OP-REV",
-              "environment": "defi-mcp sandbox escape"
+              "environment": "defi-mcp sandbox escape",
+              "report_kind": "automated_scan"
             },
             {
               "id": "PT03",
               "title": "NAVI MCP Sandbox Escape Advisory (EN)",
-              "firm": "NAVI_MCP_Sandbox_Escape_Advisory_EN.pdf",
-              "date": "2026-11-02",
+              "firm": "RISK_INF",
+              "date": "2026-11-03",
               "url": "file:RISK_Report_Frontend/public/navi/NAVI_MCP_Sandbox_Escape_Advisory_EN.pdf#NAVI-OP-ADV-EN",
-              "environment": "defi-mcp.naviprotocol.io"
+              "environment": "defi-mcp.naviprotocol.io",
+              "report_kind": "automated_scan"
             }
           ],
           "temporaryRules": [
             "unknown 格子暂按 N/A 计，不计入分母；未知的关键验证项暂时跳过（标准第 5.3 节）"
           ],
+          "provisional": true,
           "bounties": [
             {
               "id": "BB01",
@@ -103784,7 +103789,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -103823,7 +103828,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -103865,7 +103870,7 @@
                         "BB01"
                       ],
                       "coverageSources": [
-                        "pentest",
+                        "automated_scan",
                         "bug_bounty"
                       ]
                     },
@@ -103909,7 +103914,7 @@
                         "BB01"
                       ],
                       "coverageSources": [
-                        "pentest",
+                        "automated_scan",
                         "bug_bounty"
                       ]
                     },
@@ -103950,7 +103955,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -103992,7 +103997,7 @@
                         "BB01"
                       ],
                       "coverageSources": [
-                        "pentest",
+                        "automated_scan",
                         "bug_bounty"
                       ]
                     },
@@ -104065,7 +104070,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -104104,7 +104109,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -104143,7 +104148,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -104182,7 +104187,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -104221,7 +104226,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -104260,7 +104265,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -104331,7 +104336,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -104370,7 +104375,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -104409,7 +104414,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -104448,7 +104453,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -104487,7 +104492,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -104526,7 +104531,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -104597,7 +104602,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -104636,7 +104641,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -104675,7 +104680,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -104714,7 +104719,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -104755,7 +104760,7 @@
                         "PT03"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -104796,7 +104801,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -104867,7 +104872,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -104909,7 +104914,7 @@
                         "BB01"
                       ],
                       "coverageSources": [
-                        "pentest",
+                        "automated_scan",
                         "bug_bounty"
                       ]
                     },
@@ -104953,7 +104958,7 @@
                         "BB01"
                       ],
                       "coverageSources": [
-                        "pentest",
+                        "automated_scan",
                         "bug_bounty"
                       ]
                     },
@@ -104997,7 +105002,7 @@
                         "BB01"
                       ],
                       "coverageSources": [
-                        "pentest",
+                        "automated_scan",
                         "bug_bounty"
                       ]
                     },
@@ -105038,7 +105043,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -105080,7 +105085,7 @@
                         "BB01"
                       ],
                       "coverageSources": [
-                        "pentest",
+                        "automated_scan",
                         "bug_bounty"
                       ]
                     },
@@ -105153,7 +105158,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -105192,7 +105197,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -105231,7 +105236,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -105270,7 +105275,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -105309,7 +105314,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -105348,7 +105353,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -105419,7 +105424,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -105458,7 +105463,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -105497,7 +105502,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -105536,7 +105541,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -105575,7 +105580,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -105614,7 +105619,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -105685,7 +105690,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -105724,7 +105729,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -105763,7 +105768,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -105802,7 +105807,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -105841,7 +105846,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -105880,7 +105885,7 @@
                         "PT01"
                       ],
                       "coverageSources": [
-                        "pentest"
+                        "automated_scan"
                       ]
                     },
                     "evidenceIds": [
@@ -105950,7 +105955,7 @@
                     "PT01"
                   ],
                   "coverageSources": [
-                    "pentest"
+                    "automated_scan"
                   ]
                 },
                 "evidenceIds": [
@@ -105989,7 +105994,7 @@
                     "PT01"
                   ],
                   "coverageSources": [
-                    "pentest"
+                    "automated_scan"
                   ]
                 },
                 "evidenceIds": [
@@ -106031,7 +106036,7 @@
                     "BB01"
                   ],
                   "coverageSources": [
-                    "pentest",
+                    "automated_scan",
                     "bug_bounty"
                   ]
                 },
@@ -106072,7 +106077,7 @@
                     "PT01"
                   ],
                   "coverageSources": [
-                    "pentest"
+                    "automated_scan"
                   ]
                 },
                 "evidenceIds": [
@@ -106087,20 +106092,20 @@
             "kind": "cap",
             "label": "保留风险封顶",
             "status": "rated",
-            "score": 49.0,
-            "scoreExact": "49",
-            "scoreText": "49.00",
+            "score": 79.0,
+            "scoreExact": "79",
+            "scoreText": "79.00",
             "weight": null,
             "rule": {
               "method": "lookup",
-              "text": "终审仍保留的最高等级：严重 0、高 49、中 79、低 94；没有则 100（中心化问题不计）"
+              "text": "最高采信等级决定上限。严重 0、高 49、中 79、低 94、无 100。自动扫描的高危和严重等级须经独立复核。"
             },
             "summary": null,
             "refId": null,
             "term": "business.cap",
             "en": {
               "label": null,
-              "rule": "Highest severity still open after final review: critical 0, high 49, medium 79, low 94; otherwise 100 (centralization issues excluded)",
+              "rule": "Highest accepted risk sets the cap. Critical 0, High 49, Medium 79, Low 94, none 100. High and Critical scan ratings require independent review.",
               "summary": null
             },
             "data": {},
@@ -106109,7 +106114,7 @@
               {
                 "id": "business_security/cap/PT01-vuln-0005",
                 "kind": "finding",
-                "label": "Stage partner API unauthenticated mainnet data",
+                "label": "Staging data access · user attribution unconfirmed",
                 "status": "info",
                 "score": null,
                 "scoreExact": null,
@@ -106117,24 +106122,31 @@
                 "weight": null,
                 "rule": {
                   "method": "none",
-                  "text": "high，终审仍保留"
+                  "text": "扫描记录了不同环境的访问控制差异。主网记录不能证明地址属于真实用户，也不能单独证明非公开数据泄露。保留风险，暂按中危计分，未独立复测。"
                 },
                 "summary": null,
                 "refId": null,
                 "term": null,
                 "en": {
                   "label": null,
-                  "rule": "high, still open after final review",
+                  "rule": "The scan reports different access controls across environments. Mainnet activity alone proves neither end-user ownership nor disclosure of private data. Medium is provisional. No independent retest was performed.",
                   "summary": null
                 },
                 "data": {
                   "reportId": "PT01",
                   "findingId": "vuln-0005",
-                  "severity": "high",
+                  "severity": "medium",
                   "retained": true,
-                  "capping": true
+                  "capping": true,
+                  "sourceSeverity": "high",
+                  "reviewBasis": "document",
+                  "reviewer": "Codex · document review",
+                  "reviewDate": "2026-12-15"
                 },
-                "evidenceIds": [],
+                "evidenceIds": [
+                  "EV-ea28e213e0",
+                  "EV-68a212ade0"
+                ],
                 "children": []
               },
               {
@@ -106148,14 +106160,14 @@
                 "weight": null,
                 "rule": {
                   "method": "none",
-                  "text": "medium，终审仍保留"
+                  "text": "采用扫描记录中的等级，当前整改状态未核验"
                 },
                 "summary": null,
                 "refId": null,
                 "term": null,
                 "en": {
                   "label": null,
-                  "rule": "medium, still open after final review",
+                  "rule": "Scan rating retained. Current remediation status unverified.",
                   "summary": null
                 },
                 "data": {
@@ -106163,9 +106175,13 @@
                   "findingId": "vuln-0003",
                   "severity": "medium",
                   "retained": true,
-                  "capping": true
+                  "capping": true,
+                  "sourceSeverity": "medium",
+                  "reviewBasis": "scan"
                 },
-                "evidenceIds": [],
+                "evidenceIds": [
+                  "EV-a96b06379d"
+                ],
                 "children": []
               },
               {
@@ -106179,14 +106195,14 @@
                 "weight": null,
                 "rule": {
                   "method": "none",
-                  "text": "medium，终审仍保留"
+                  "text": "采用扫描记录中的等级，当前整改状态未核验"
                 },
                 "summary": null,
                 "refId": null,
                 "term": null,
                 "en": {
                   "label": null,
-                  "rule": "medium, still open after final review",
+                  "rule": "Scan rating retained. Current remediation status unverified.",
                   "summary": null
                 },
                 "data": {
@@ -106194,9 +106210,13 @@
                   "findingId": "vuln-0001",
                   "severity": "medium",
                   "retained": true,
-                  "capping": true
+                  "capping": true,
+                  "sourceSeverity": "medium",
+                  "reviewBasis": "scan"
                 },
-                "evidenceIds": [],
+                "evidenceIds": [
+                  "EV-ea28e213e0"
+                ],
                 "children": []
               },
               {
@@ -106210,14 +106230,14 @@
                 "weight": null,
                 "rule": {
                   "method": "none",
-                  "text": "medium，终审仍保留"
+                  "text": "采用扫描记录中的等级，当前整改状态未核验"
                 },
                 "summary": null,
                 "refId": null,
                 "term": null,
                 "en": {
                   "label": null,
-                  "rule": "medium, still open after final review",
+                  "rule": "Scan rating retained. Current remediation status unverified.",
                   "summary": null
                 },
                 "data": {
@@ -106225,9 +106245,13 @@
                   "findingId": "vuln-0002",
                   "severity": "medium",
                   "retained": true,
-                  "capping": true
+                  "capping": true,
+                  "sourceSeverity": "medium",
+                  "reviewBasis": "scan"
                 },
-                "evidenceIds": [],
+                "evidenceIds": [
+                  "EV-ea28e213e0"
+                ],
                 "children": []
               },
               {
@@ -106241,14 +106265,14 @@
                 "weight": null,
                 "rule": {
                   "method": "none",
-                  "text": "medium，终审仍保留"
+                  "text": "采用扫描记录中的等级，当前整改状态未核验"
                 },
                 "summary": null,
                 "refId": null,
                 "term": null,
                 "en": {
                   "label": null,
-                  "rule": "medium, still open after final review",
+                  "rule": "Scan rating retained. Current remediation status unverified.",
                   "summary": null
                 },
                 "data": {
@@ -106256,9 +106280,13 @@
                   "findingId": "vuln-0004",
                   "severity": "medium",
                   "retained": true,
-                  "capping": true
+                  "capping": true,
+                  "sourceSeverity": "medium",
+                  "reviewBasis": "scan"
                 },
-                "evidenceIds": [],
+                "evidenceIds": [
+                  "EV-ea28e213e0"
+                ],
                 "children": []
               },
               {
@@ -106272,14 +106300,14 @@
                 "weight": null,
                 "rule": {
                   "method": "none",
-                  "text": "medium，终审仍保留"
+                  "text": "采用扫描记录中的等级，当前整改状态未核验"
                 },
                 "summary": null,
                 "refId": null,
                 "term": null,
                 "en": {
                   "label": null,
-                  "rule": "medium, still open after final review",
+                  "rule": "Scan rating retained. Current remediation status unverified.",
                   "summary": null
                 },
                 "data": {
@@ -106287,9 +106315,13 @@
                   "findingId": "vuln-0006",
                   "severity": "medium",
                   "retained": true,
-                  "capping": true
+                  "capping": true,
+                  "sourceSeverity": "medium",
+                  "reviewBasis": "scan"
                 },
-                "evidenceIds": [],
+                "evidenceIds": [
+                  "EV-ea28e213e0"
+                ],
                 "children": []
               }
             ]
@@ -111415,6 +111447,11 @@
     "EV-6895a523c2": {
       "kind": "command",
       "ref": "cmd:curl https://graphql.mainnet.sui.io/graphql（查询与响应见 证据/raw/snapshot.json）",
+      "url": null
+    },
+    "EV-68a212ade0": {
+      "kind": "file",
+      "ref": "file:RISK_Report_Frontend/public/navi/NAVI_Protocol_Security_Assessment_Report_EN.pdf#page=2",
       "url": null
     },
     "EV-691372694c": {

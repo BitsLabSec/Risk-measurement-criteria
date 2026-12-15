@@ -24,7 +24,7 @@
   python3 bitsscore.py history <项目目录> 扫描项目下的各次评估，生成 index.json 和 index.md
   python3 bitsscore.py export <目录>      重新计分并生成交付 JSON deliverable.json（前端数据源）
 
-规则依据：评分骨架 v1.2（第 4 节总分），代码安全评分标准 v1.1，链上安全评估标准 v1.1，业务攻防评级标准 v0.10，盘外情报评级标准 v0.2。
+规则依据：评分骨架 v1.2（第 4 节总分），代码安全评分标准 v1.1，链上安全评估标准 v1.1，业务攻防评级标准 v0.11，盘外情报评级标准 v0.2。
 计分只在本脚本、onchain.py 和 operation.py 中实现。
 """
 import fnmatch

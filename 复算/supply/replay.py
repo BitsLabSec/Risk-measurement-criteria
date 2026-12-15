@@ -23,8 +23,27 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def operation_input(source, folder):
+    """按报告与发现编号叠加本批次的文档评审，不覆盖历史输入或修改扫描原始等级。"""
+    b1 = build_b1_operation(base_b1=read(source / "B1-operation.json"))
+    path = folder / "operation-review.json"
+    if path.exists():
+        patch = read(path)
+        reports = {r["id"]: r for r in b1["reports"]}
+        findings = {(f["report_id"], f["finding_id"]): f for f in b1["findings"]}
+        for rid, fields in patch["reports"].items():
+            reports[rid].update(fields)
+        for item in patch["reviews"]:
+            finding = findings[item["report_id"], item["finding_id"]]
+            if finding["severity"] != item["original"]:
+                raise ValueError("原始等级变化，需重新评审")
+            finding["review"] = item["review"]
+            finding["title"] = item["title"]
+    return b1
+
+
 def replay(folder):
-    """以项目名及日期定位原批次，只替换任务说明、B1 资产范围及 I1 的三个新增项。"""
+    """以项目名及日期定位原批次，载入本批次的 B1 文档复核及 I1 供应链证据。"""
     slug = folder.name.removesuffix("-20261215")
     source = ROOT / "评估记录" / slug / (slug + "-20261202")
     old = read(source / "deliverable.json")
@@ -32,7 +51,7 @@ def replay(folder):
     task.update(assessment_id=folder.name, previous_assessment_id=source.name,
                 reason="rule_change", date="2026-12-15",
                 scope_statement="按新规则复算 2026-12-02 归档材料，沿用原快照。原范围为" + task["scope_statement"])
-    b1 = build_b1_operation(base_b1=read(source / "B1-operation.json"))
+    b1 = operation_input(source, folder)
     i1 = read(source / "I1-intelligence.json")
     i1["items"].extend(read(folder / "supply.json"))
 

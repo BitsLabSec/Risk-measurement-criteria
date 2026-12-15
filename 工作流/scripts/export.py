@@ -721,21 +721,39 @@ def build_operation_tree(b2, b1, ev):
                 en_text=en(rule="59 if any applicable critical check is explicitly uncovered or partly covered, "
                                 "otherwise 100 (unknown skipped for now)"))
     finds = []
-    for x in b2["capping"] + b2["centralization"]:
+    # 自动扫描与终审分开披露。来源等级、实际采用等级、复核方式和依据均随交付物导出。
+    for x in b2["capping"] + b2["pending"] + b2["centralization"]:
         cen = x["centralization_only"]
+        report = report_map[x["report_id"]]
+        automated = report.get("report_kind") == "automated_scan"
+        pending = x in b2["pending"]
+        review = x.get("review")
+        fields = {"reportId": x["report_id"], "findingId": x["finding_id"], "severity": x["severity"],
+                  "retained": x["retained"], "capping": not cen and not pending}
+        if automated:
+            fields.update(sourceSeverity=x.get("source_severity", x["severity"]),
+                          reviewBasis="pending" if pending else review["basis"] if review else "scan")
+        if cen:
+            zh, english = "纯中心化问题，交给链上权限评价", "Centralization only. Assessed under on-chain permissions."
+        elif pending:
+            zh, english = "扫描等级待复核，暂不参与封顶", "Scan severity awaits review. No cap assigned."
+        elif automated and review:
+            fields.update(reviewer=review["reviewer"], reviewDate=review["date"])
+            zh, english = review["reason"], review["reason_en"]
+        elif automated:
+            zh, english = "采用扫描记录中的等级，当前整改状态未核验", "Scan rating retained. Current remediation status unverified."
+        else:
+            zh, english = "%s，终审仍保留" % x["severity"], "%s, still open after final review" % x["severity"]
+        refs = evs(dict(x, report_ids=[x["report_id"]], evidence=x.get("evidence", []) +
+                        ([review["reference"]] if review else [])))
         finds.append(node("business_security/cap/%s-%s" % (x["report_id"], x["finding_id"]), "finding", x["title"],
-                          "disclosure" if cen else "info",
-                          text="纯中心化问题，不参与封顶，交给链上权限评价" if cen else "%s，终审仍保留" % x["severity"],
-                          en_text=en(rule="Pure centralization issue; not used for the cap, handled by on-chain permissions" if cen
-                                     else "%s, still open after final review" % x["severity"]),
-                          data={"reportId": x["report_id"], "findingId": x["finding_id"], "severity": x["severity"],
-                                "retained": x["retained"], "capping": not cen},
-                          evidence_ids=evs(x)))
-    cap = node("business_security/cap", "cap", "保留风险封顶", "rated", score=b2["cap"], method="lookup",
-               text="终审仍保留的最高等级：严重 0、高 49、中 79、低 94；没有则 100（中心化问题不计）", children=finds,
-               term_key=term("business.cap", "保留风险封顶"),
-               en_text=en(rule="Highest severity still open after final review: critical 0, high 49, medium 79, low 94; "
-                               "otherwise 100 (centralization issues excluded)"))
+                          "disclosure" if cen else "incomplete" if pending else "info",
+                          text=zh, en_text=en(rule=english), data=fields, evidence_ids=refs))
+    cap = node("business_security/cap", "cap", "保留风险封顶", "incomplete" if b2["pending"] else "rated",
+               score=b2["cap"], method="lookup", children=finds, term_key=term("business.cap", "保留风险封顶"),
+               text="最高采信等级决定上限。严重 0、高 49、中 79、低 94、无 100。自动扫描的高危和严重等级须经独立复核。",
+               en_text=en(rule="Highest accepted risk sets the cap. Critical 0, High 49, Medium 79, Low 94, none 100. "
+                               "High and Critical scan ratings require independent review."))
     status = b2["status"]
     if status == "rated":
         summary = "%s 分：测试覆盖 %s，关键验证项 %d，保留风险封顶 %d。" % (
@@ -744,12 +762,18 @@ def build_operation_tree(b2, b1, ev):
         summary_en = "%s: test coverage %s, critical checks %d, retained-risk cap %d." % (
             half_up(b2["final"]), half_up(cov), b2["gate"], b2["cap"])
         text_en = "min(coverage %s, critical checks %d, cap %d)" % (half_up(cov), b2["gate"], b2["cap"])
+    elif b2["pending"]:
+        summary, text = "扫描高危或严重发现尚无复核结论，封顶与分数待定。", "min(C, G, R)"
+        summary_en, text_en = "High or Critical scan result awaits review. Cap and score pending.", "min(C, G, R)"
     else:
         summary, text = "评估未完成：没有任何适用格子。", "min(C, G, R)"
         summary_en, text_en = "Incomplete: no applicable cells.", "min(C, G, R)"
     dim_data = {"ruleVersion": VERSIONS["businessSecurity"],
                 "reports": [dict(r) for r in b1["reports"]],
                 "temporaryRules": ["unknown 格子暂按 N/A 计，不计入分母；未知的关键验证项暂时跳过（标准第 5.3 节）"]}
+    if b2["provisional"] and status == "rated":
+        summary, summary_en = "文档暂评 · " + summary, "Provisional document review · " + summary_en
+        dim_data["provisional"] = True
     if b1.get("bounties"):
         dim_data["bounties"] = [dict(b) for b in b1["bounties"]]
         ev.ids([b["url"] for b in b1["bounties"] if b.get("url")] + [e for b in b1["bounties"] for e in (b.get("evidence") or [])])
@@ -835,10 +859,13 @@ def build(data, c6, o8, code_lines=None, cov=None, b2=None, i2=None):
     else:
         summary = "总分 %s，评级 %s。" % (half_up(total), ov["grade"])
         summary_en = "Overall score %s, rating %s." % (half_up(total), ov["grade"])
+    provisional = bool(total is not None and biz["data"].get("provisional"))
+    if provisional:
+        summary, summary_en = "暂评 · " + summary, "Provisional · " + summary_en
     root = node("root", "root", t0["project"], "rated" if total is not None else "incomplete", score=total,
                 method="weighted_mean", summary=summary,
                 text="0.3 × 代码安全 + 0.3 × 业务攻防 + 0.3 × 链上安全 + 0.1 × 盘外情报；任一维度没有分数时总分待定",
-                data={"overall": ov, "weights": {k: float(v) for k, v in OVERALL_WEIGHTS.items()}},
+                data={"overall": ov, **({"provisional": True} if provisional else {}), "weights": {k: float(v) for k, v in OVERALL_WEIGHTS.items()}},
                 children=dims,
                 en_text=en(rule="0.3 × code security + 0.3 × operation security + 0.3 × on-chain security + "
                                 "0.1 × off-chain intelligence; pending if any dimension has no score", summary=summary_en))
@@ -1042,11 +1069,30 @@ def self_check(doc):
         # 分组是展示信息。只核对现行版本，归档报告仍按其原始维度与分母读取。
         business, intel = doc["tree"]["children"][2:]
         versions = doc["ruleVersions"]
-        if versions.get("businessSecurity") == operation.OPERATION_VERSION:
+        if versions.get("businessSecurity") in {"0.10", operation.OPERATION_VERSION}:
             rows = [r["data"].get("assetId") for n in business["children"]
                     if n["kind"] == "op_coverage" for r in n["children"]]
             if rows != list(operation.ASSET_LABEL):
                 errs.append("业务攻防资产顺序或数量不符")
+        if versions.get("businessSecurity") == operation.OPERATION_VERSION:
+            # 风险上限取所有采信记录的最小值。防止展示层把文档暂评当成独立核验。
+            cap = next((child for child in business["children"] if child["kind"] == "cap"), None)
+            if cap:
+                records = [item["data"] for item in cap["children"]]
+                pending = any(r.get("reviewBasis") == "pending" for r in records)
+                provisional = any(r.get("reviewBasis") == "document" and r["capping"] for r in records)
+                expected = min((operation.SEVERITY_CAP.get(r["severity"], 100)
+                                for r in records if r["capping"]), default=100)
+                if cap["score"] != (None if pending else expected):
+                    errs.append("保留风险上限与采信记录不符")
+                for item in records:
+                    if (item["capping"] and item.get("sourceSeverity") in {"critical", "high"}
+                            and item.get("reviewBasis") != "independent"
+                            and not (item.get("reviewBasis") == "document" and item["severity"] == "medium")):
+                        errs.append("自动扫描高危项缺少有效的复核结论")
+                for section in (business, doc["tree"]):
+                    if bool(section["data"].get("provisional")) != (provisional and section["status"] == "rated"):
+                        errs.append("文档暂评标志与复核记录不符")
         if versions.get("intelligence") == operation.INTEL_VERSION:
             items = [x["data"] for x in intel["children"]]
             if [(x.get("itemId"), x.get("group")) for x in items] != list(operation.INTEL_GROUP.items()):

@@ -1221,6 +1221,9 @@
               "type": "number"
             }
           }
+        },
+        "provisional": {
+          "type": "boolean"
         }
       }
     },
@@ -1271,14 +1274,29 @@
         "supply": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["earned", "max"],
+          "required": [
+            "earned",
+            "max"
+          ],
           "properties": {
-            "earned": { "type": "integer", "minimum": 0, "maximum": 6 },
-            "max": { "enum": [0, 6] }
+            "earned": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            },
+            "max": {
+              "enum": [
+                0,
+                6
+              ]
+            }
           }
         },
         "operatorFlags": {
           "type": "array"
+        },
+        "provisional": {
+          "type": "boolean"
         }
       }
     },
@@ -1521,6 +1539,23 @@
         },
         "retained": {
           "type": "boolean"
+        },
+        "sourceSeverity": {
+          "type": "string"
+        },
+        "reviewBasis": {
+          "enum": [
+            "independent",
+            "document",
+            "pending",
+            "scan"
+          ]
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "reviewDate": {
+          "type": "string"
         }
       }
     },
@@ -1949,6 +1984,7 @@
           "items": {
             "enum": [
               "pentest",
+              "automated_scan",
               "external_audit",
               "bug_bounty",
               "compliance_attestation"
@@ -2028,6 +2064,7 @@
           "items": {
             "enum": [
               "pentest",
+              "automated_scan",
               "external_audit",
               "bug_bounty",
               "compliance_attestation"

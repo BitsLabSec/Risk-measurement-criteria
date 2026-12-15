@@ -584,7 +584,7 @@ OPERATION_SERVICES = [
 ]
 CELL_STATUS = ["covered", "partial", "uncovered", "unknown", "na"]
 SEVERITY = ["critical", "high", "medium", "low", "informational"]
-REPORT_KINDS = ["internal_pentest", "external_pentest", "external_web_audit"]
+REPORT_KINDS = ["automated_scan", "internal_pentest", "external_pentest", "external_web_audit"]
 BOUNTY_SCOPE_KINDS = [
     "web_app", "api", "sdk", "mobile_app", "plugin", "full_stack", "smart_contract_only",
 ]
@@ -621,7 +621,7 @@ OTHER_ORDER = ["B1", "I1"]
 FILES["B1-operation.json"] = {
     "step": "B1",
     "root": O("业务攻防：终审渗透报告与核验赏金／外部审计映射到资产 × 服务矩阵", {
-        "reports": L("本轮采信的终审渗透报告或外部 Web／应用安全审计报告", O("报告", {
+        "reports": L("本轮采信的终审、自动扫描或外部 Web／应用安全审计报告", O("报告", {
             "id": S("报告 ID，格式 PT01", id="pentest_report"),
             "title": S("报告标题"),
             "firm": S("出具方"),
@@ -695,8 +695,17 @@ FILES["B1-operation.json"] = {
             "report_id": REF("pentest_report", "报告 ID"),
             "finding_id": S("报告里的编号"),
             "title": S("标题"),
-            "severity": E("终审等级", SEVERITY),
-            "retained": B("终审是否仍保留"),
+            "severity": E("原报告等级，自动扫描不得覆写原始判级", SEVERITY),
+            "retained": B("保留在评估范围内，扫描记录不代表已完成终审"),
+            "review": O("自动扫描高危以上发现的复核依据", {
+                "basis": E("文档暂评或独立复核", ["document", "independent"]),
+                "severity": E("本次用于计分的等级", SEVERITY),
+                "reviewer": S("复核人或负责团队"),
+                "date": S("复核日期 YYYY-MM-DD", pattern=r"^\d{4}-\d{2}-\d{2}$"),
+                "reference": EV,
+                "reason": S("依据、已确认范围与未证实的关键假设"),
+                "reason_en": S("英文复核说明"),
+            }, optional=True),
             "centralization_only": B("是否纯中心化问题（是则不参与封顶，交给链上权限评价）"),
             "evidence": L("证据", EV),
         })),

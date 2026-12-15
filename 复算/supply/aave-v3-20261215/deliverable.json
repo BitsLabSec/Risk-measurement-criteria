@@ -5,7 +5,7 @@
     "previousAssessmentId": "aave-v3-20261202",
     "reason": "rule_change"
   },
-  "generatedAt": "2026-12-15T01:43:19Z",
+  "generatedAt": "2026-12-15T02:27:29Z",
   "project": {
     "name": "Aave V3",
     "chains": [
@@ -19,7 +19,7 @@
     "skeleton": "1.2",
     "codeSecurity": "1.1",
     "onchain": "1.1",
-    "businessSecurity": "0.10",
+    "businessSecurity": "0.11",
     "intelligence": "0.2",
     "workflow": "1.0",
     "specialties": {
@@ -26950,7 +26950,7 @@
           "summary": "28.13: test coverage 28.13, critical checks 59, retained-risk cap 100."
         },
         "data": {
-          "ruleVersion": "0.10",
+          "ruleVersion": "0.11",
           "reports": [
             {
               "id": "PT01",
@@ -29546,14 +29546,14 @@
             "weight": null,
             "rule": {
               "method": "lookup",
-              "text": "终审仍保留的最高等级：严重 0、高 49、中 79、低 94；没有则 100（中心化问题不计）"
+              "text": "最高采信等级决定上限。严重 0、高 49、中 79、低 94、无 100。自动扫描的高危和严重等级须经独立复核。"
             },
             "summary": null,
             "refId": null,
             "term": "business.cap",
             "en": {
               "label": null,
-              "rule": "Highest severity still open after final review: critical 0, high 49, medium 79, low 94; otherwise 100 (centralization issues excluded)",
+              "rule": "Highest accepted risk sets the cap. Critical 0, High 49, Medium 79, Low 94, none 100. High and Critical scan ratings require independent review.",
               "summary": null
             },
             "data": {},

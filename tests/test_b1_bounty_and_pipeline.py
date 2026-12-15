@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "工作流" / "scripts"))
 
+from 复算.supply.replay import operation_input
+
 code = importlib.import_module("bitsscore")
 delivery = importlib.import_module("export")
 operation = importlib.import_module("operation")
@@ -98,6 +100,35 @@ class SupplyIntelTests(unittest.TestCase):
         self.assertEqual(excluded["supply"], {"earned": 0, "max": 0})
         self.assertEqual(scored["max"] - excluded["max"], 6)
 
+    def test_automated_review(self):
+        """用归档 NAVI 输入核验未复核、文档暂评和独立复核三个分支，不修改原始记录。"""
+        src = ROOT / "评估记录/navi/navi-20261202"
+        b1 = operation_input(src, ROOT / "复算/supply/navi-20261215")
+        finding = b1["findings"][0]
+        original = copy.deepcopy(b1)
+        result = operation.score_operation(b1)
+        self.assertEqual((result["cap"], result["provisional"]), (79, True))
+        self.assertEqual(b1, original)
+        self.assertEqual(operation.score_operation(b1, version="0.10")["cap"], 49)
+        review = finding.pop("review")
+        for severity, expected in [("high", 49), ("critical", 0)]:
+            finding["severity"] = severity
+            unresolved = operation.score_operation(b1)
+            self.assertIsNone(unresolved["cap"])
+            self.assertIsNone(unresolved["final"])
+            finding["review"] = dict(review, severity=severity)
+            with self.assertRaises(ValueError):
+                operation.score_operation(b1)
+            finding["review"]["basis"] = "independent"
+            with self.assertRaises(ValueError):
+                operation.score_operation(b1)
+            # 仅单元测试验证独立材料的处理，复算数据从未写入这条引用。
+            finding["review"]["reference"] = "file:tests/independent-review"
+            self.assertEqual(operation.score_operation(b1)["cap"], expected)
+            del finding["review"]
+        finding["centralization_only"] = True
+        self.assertEqual(operation.score_operation(b1)["cap"], 79)
+
     def test_recorded_supply_replays(self):
         """逐项目核对原快照、非改动维度、归档证据和新交付小计。"""
         for slug in ("navi", "aave-v3", "cetus", "fraxlend"):
@@ -109,7 +140,7 @@ class SupplyIntelTests(unittest.TestCase):
                 self.assertEqual(doc["snapshots"], old["snapshots"])
                 self.assertEqual(doc["tree"]["children"][:2], old["tree"]["children"][:2])
                 business, intel = doc["tree"]["children"][2:]
-                b1 = build_b1_operation(base_b1=code.jload(src / "B1-operation.json"))
+                b1 = operation_input(src, folder)
                 i1 = code.jload(src / "I1-intelligence.json")
                 i1["items"].extend(code.jload(folder / "supply.json"))
                 self.assertEqual(operation.score_operation(b1)["final"], Fraction(business["scoreExact"]))
@@ -158,7 +189,7 @@ class B1V08EngineTests(unittest.TestCase):
             doc = delivery.build(data, None, None, b2=new_res, i2=None)
             self.assertEqual(delivery.self_check(doc), [])
             biz_dim = next(d for d in doc["tree"]["children"] if d["id"] == "business_security")
-            self.assertEqual(biz_dim["data"]["ruleVersion"], "0.10")
+            self.assertEqual(biz_dim["data"]["ruleVersion"], "0.11")
             self.assertEqual(len(biz_dim["data"]["bounties"]), 1)
             fe_sign = next(
                 c for r in biz_dim["children"][0]["children"] if r["id"].endswith("/frontend")
