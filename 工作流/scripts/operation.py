@@ -108,6 +108,7 @@ ASSET_LABEL = {a: l for a, l, _ in OPERATION_ASSETS}
 SERVICE_LABEL = dict(OPERATION_SERVICES)
 INTEL_LABEL = {i: l for i, _, l in INTEL_ITEMS}
 INTEL_GROUP = {i: g for i, g, _ in INTEL_ITEMS}
+SUPPLY_IDS = {i for i, group in INTEL_GROUP.items() if group == "supply"}
 
 
 def exact(x):
@@ -239,19 +240,22 @@ def validate(data, ctx, is_blank):
         if got != want:
             ctx.err("I1-intelligence.json", "$.items", "17 个小项必须按固定顺序列全：%s（现在是 %s）" % (want, got))
 
+        for message in supply_issues(i1.get("items", [])):
+            ctx.err("I1-intelligence.json", "$.items", message)
 
-        # 旧数据只用于历史复算。新评估不能把没找到的证据挪出分母，也不能只提交较高的几项。
-        supply = [x for x in i1.get("items", []) if isinstance(x, dict)
-                  and INTEL_GROUP.get(x.get("item_id")) == "supply"]
-        na = [x for x in supply if x.get("status") == "not_applicable"]
-        if na and len(na) != len(supply):
-            ctx.err("I1-intelligence.json", "$.items", "供应链三项必须同时适用或同时有据不适用")
-        for item in supply:
-            sid = item["item_id"]
-            if not str(item.get("reason") or "").strip():
-                ctx.err("I1-intelligence.json", "$.items", "%s 必须说明依据或缺口" % sid)
-            if item.get("status") != "nonconform" and not item.get("evidence"):
-                ctx.err("I1-intelligence.json", "$.items", "%s 的符合、部分符合或不适用判定必须附证据" % sid)
+
+def supply_issues(items):
+    """对 I1 录入和直接计分统一检查依据，禁止只把缺证项从供应链分母中剔除。"""
+    rows = [x for x in items if isinstance(x, dict) and str(x.get("item_id")) in SUPPLY_IDS]
+    excluded = sum(x.get("status") == "not_applicable" for x in rows)
+    if 0 < excluded < len(rows):
+        yield "供应链三项必须同时适用或同时有据不适用"
+    for item in rows:
+        sid = item["item_id"]
+        if not str(item.get("reason") or "").strip():
+            yield "%s 必须说明依据或缺口" % sid
+        if item.get("status") != "nonconform" and not item.get("evidence"):
+            yield "%s 的符合、部分符合或不适用判定必须附证据" % sid
 
 
 # ---------------------------------------------------------------- 业务攻防计分
@@ -348,6 +352,10 @@ def score_intelligence(i1, *, version=INTEL_VERSION):
         raise ValueError("不支持的盘外情报规则版本")
     if version == INTEL_VERSION and [x.get("item_id") for x in i1["items"]] != list(INTEL_GROUP):
         raise ValueError("当前 Intel 必须按顺序包含全部小项（含 SC1–SC3）")
+    if version == INTEL_VERSION:
+        issue = next(supply_issues(i1["items"]), None)
+        if issue:
+            raise ValueError(issue)
     supply = {"earned": 0, "max": 0}
     earned, n, counts = 0, 0, {"conform": 0, "partial": 0, "nonconform": 0, "not_applicable": 0}
     for x in i1["items"]:
@@ -355,7 +363,7 @@ def score_intelligence(i1, *, version=INTEL_VERSION):
         if x["status"] != "not_applicable":
             n += 1
             earned += INTEL_POINTS[x["status"]]
-            if INTEL_GROUP.get(x.get("item_id")) == "supply":
+            if x.get("item_id") in SUPPLY_IDS:
                 supply["earned"] += INTEL_POINTS[x["status"]]
                 supply["max"] += 2
     final = Fraction(100 * earned, 2 * n) if n else None

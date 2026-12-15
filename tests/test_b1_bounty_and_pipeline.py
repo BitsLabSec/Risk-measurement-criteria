@@ -92,7 +92,8 @@ class SupplyIntelTests(unittest.TestCase):
                 if status == "not_applicable":
                     self.assertTrue(any("同时适用" in x for x in errors))
         for item in i1["items"][-3:]:
-            item["status"] = "not_applicable"
+            item.update(status="not_applicable", reason="单元测试验证全部有据排除",
+                        evidence=["file:unit-test/scope.json"])
         excluded = operation.score_intelligence(i1)
         self.assertEqual(excluded["supply"], {"earned": 0, "max": 0})
         self.assertEqual(scored["max"] - excluded["max"], 6)

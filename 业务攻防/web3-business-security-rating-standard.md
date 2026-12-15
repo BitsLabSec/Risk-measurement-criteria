@@ -173,7 +173,7 @@
      - `ops`：`security` 对应 `auth` 与 `privileged`；`availability` 对应 `resilience`；
      - `backend`：对应后端基础设施运行的控制证据，`security`（`auth`、`privileged`）、`availability`（`resilience`）、`processing_integrity`（`business`），且 `backend` **严格封顶 `partial`（0.5）**（不可单独使 `backend` 成为 `covered`，不能替代应用层渗透测试）。
    - `confidentiality` 与 `privacy` 可辅助支撑治理与数据保护披露，但**不单独赋予 `resilience`（可用性/恢复）或任何前端/签名/交易覆盖权**。
-   - **严格禁止跨界**：任何 SOC 2 / ISO 27001 鉴证均**不得**用于 `frontend`、`api`、`sdk`、`app`、`plugin`、`hardware`、`dependencies`，也**不得**用于任何资产的 `signing`（钱包签名绑定）与 `transaction`（交易构造提交），违反时由 `validate` 直接报错拦截。
+   - **严格禁止跨界**：任何 SOC 2 / ISO 27001 鉴证均**不得**用于 `frontend`、`api`、`sdk`、`app`、`plugin`、`hardware`，也**不得**用于任何资产的 `signing`（钱包签名绑定）与 `transaction`（交易构造提交），违反时由 `validate` 直接报错拦截。
 3. **结论意见与关键验证项约束**：
    - `opinion` 为 `adverse` 或 `disclaimer` 或 `active != true` 时，**严格禁止**用于任何格子或关键验证项；`opinion = "qualified"` 时最高封顶 `partial`。
    - 关键验证项仅 `privileged` / `production-control` / `deploy` 类条目可引用有效 `attestation_ids`，且仅当 `soc2_type2` / `soc2_plus_type2` / `iso27001` + 含 `security` TSC + `opinion = "unqualified"` + 核验深度为 `full_report_reviewed` 或 `bridge_or_letter_verified` 时方可支持 `covered`；若仅为 `public_disclosure_only`、Type I 或 SOC 3，则最高支持 `partial`（仍按 G 规则触发 59 分封顶）。

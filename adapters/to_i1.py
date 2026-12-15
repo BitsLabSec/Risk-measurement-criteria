@@ -215,6 +215,7 @@ def convert_intel_to_i1(intel: dict[str, Any]) -> dict[str, Any]:
 
     # supply 是按 SC1–SC3 编号索引的核验结论。只接收有针对性的证据，官网或旧 B1 状态不可补位。
     supply = intel.get("supply") or {}
+    supply_ids = {key for key, _, _ in SUPPLY_ITEMS}
     for iid, _, label in SUPPLY_ITEMS:
         row = supply.get(iid) or {}
         evidence = _valid_ev(row.get("evidence") or [])
@@ -226,6 +227,7 @@ def convert_intel_to_i1(intel: dict[str, Any]) -> dict[str, Any]:
             raise ValueError(f"{iid} 必须提供独立依据与证据")
         by_id[iid] = {
             "item_id": iid, "status": status, "evidence": evidence,
+            **({"reason_en": row["reason_en"]} if row.get("reason_en") else {}),
             "reason": reason or f"采集结果未提供{label}的可核实资料，技术安全性未知。",
         }
 
@@ -233,7 +235,7 @@ def convert_intel_to_i1(intel: dict[str, Any]) -> dict[str, Any]:
     ordered = []
     for iid, _, _ in INTEL_ITEMS:
         item = by_id[iid]
-        if not item["evidence"] and website and iid not in {key for key, _, _ in SUPPLY_ITEMS}:
+        if not item["evidence"] and website and iid not in supply_ids:
             item["evidence"] = [website]
         ordered.append(item)
 

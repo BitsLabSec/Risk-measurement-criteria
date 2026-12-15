@@ -629,8 +629,8 @@
     },
     "business.coverage": {
       "en": "Test coverage",
-      "zh_desc": "八类资产 × 六项安全服务的矩阵里，终审渗透报告覆盖了多少适用的格子，按资产权重汇总。",
-      "en_desc": "Share of applicable cells in the 9 asset types × 6 security services matrix covered by final penetration-test reports, weighted by asset.",
+      "zh_desc": "八类资产与六项安全服务组成矩阵，按资产权重汇总有合格证据的适用格子。",
+      "en_desc": "Share of applicable checks covered by eligible evidence across eight asset types and six security services, weighted by asset.",
       "source": "业务攻防/web3-business-security-rating-standard.md"
     },
     "business.gate": {
