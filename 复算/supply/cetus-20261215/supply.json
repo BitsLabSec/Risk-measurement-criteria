@@ -1,33 +1,35 @@
 [
   {
     "item_id": "SC1",
-    "status": "partial",
-    "reason": "CLMM 引用 IntegerMate 和 MoveSTL。保证金业务使用 Pyth 喂价与 Suilend 储备，聚合路由的第三方清单仍不完整。",
-    "reason_en": "CLMM imports IntegerMate and MoveSTL. Margin relies on Pyth prices and Suilend reserves. External routing venues remain incompletely documented.",
+    "status": "conform",
+    "reason": "按链上地址去重，5/5 个包可核实来源和用途。范围为 Sui 主网入口及其链接包，不含链下 RPC 和托管服务。",
+    "reason_en": "Identified the purpose and origin of 5/5 unique Sui entry and linked packages. Off-chain RPC and hosting services are outside this scope.",
     "evidence": [
-      "https://github.com/CetusProtocol/cetus-contracts/blob/4e6147ed5584def9eb6b8e36ef7e62ccb7551fd3/packages/cetus_clmm/Move.toml",
-      "file:评估记录/cetus/cetus-20261202/O6-funds.json#CK55",
-      "file:评估记录/cetus/cetus-20261202/O6-funds.json#CK59"
+      "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=cetus",
+      "https://suiscan.xyz/mainnet/object/0x276cc3060ce52f746c711627dcc72fb859d75f0f31f6a0ed4cfe0ff32c7fdacd"
     ]
   },
   {
     "item_id": "SC2",
-    "status": "partial",
-    "reason": "CLMM 清单与锁文件均标注两个库为 mainnet-v1.3.0。标签尚未与生产所用的不可变提交逐一对齐。",
-    "reason_en": "The CLMM manifest and lockfile specify mainnet-v1.3.0 for both libraries. The tags have not been matched to immutable production revisions.",
+    "status": "conform",
+    "reason": "检查点 356092828 上已逐项核实 5 个包的实际部署地址和版本。仓库声明与部署差异另列。",
+    "reason_en": "Verified all 5 package addresses and versions at checkpoint 356092828. Manifest differences are shown separately.",
     "evidence": [
-      "https://github.com/CetusProtocol/cetus-contracts/blob/4e6147ed5584def9eb6b8e36ef7e62ccb7551fd3/packages/cetus_clmm/Move.lock",
-      "https://github.com/CetusProtocol/cetus-contracts/blob/4e6147ed5584def9eb6b8e36ef7e62ccb7551fd3/packages/cetus_clmm/Move.toml"
+      "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=cetus",
+      "https://suiscan.xyz/mainnet/object/0x276cc3060ce52f746c711627dcc72fb859d75f0f31f6a0ed4cfe0ff32c7fdacd"
     ]
   },
   {
     "item_id": "SC3",
     "status": "partial",
-    "reason": "归档的 Cetus Web 赏金范围明确排除第三方应用，未能证明上述库或外部服务的版本覆盖。",
-    "reason_en": "The archived Cetus Web bounty explicitly excludes third-party applications. Coverage for these upstream revisions and services remains unverified.",
+    "reason": "5/5 个包有正面依据，0 个审计待完成，0 个待核实。精确版本证据覆盖 0/5 个。上游资料或历史报告只支持部分分。",
+    "reason_en": "5/5 packages have supporting evidence, 0 have a pending audit and 0 are unverified. Exact version evidence covers 0/5. Historical or provider evidence earns partial credit only.",
     "evidence": [
-      "https://hackenproof.com/programs/cetus-web",
-      "file:评估记录/cetus/cetus-20261202/B1-operation.json#dependencies/transaction"
+      "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=cetus",
+      "https://cetus.asymptotic.tech/clmm/",
+      "https://www.sui.io/security",
+      "https://github.com/sui-foundation/security-audits",
+      "https://hackenproof.com/programs/sui-protocol"
     ]
   }
 ]

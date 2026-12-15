@@ -15,6 +15,7 @@ ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT / "工作流" / "scripts"), str(ROOT)]
 
 import bitsscore
+import supply_sync
 from adapters.to_b1 import build_b1_operation
 
 
@@ -42,7 +43,7 @@ def operation_input(source, folder):
     return b1
 
 
-def replay(folder):
+def replay(folder, refresh=False):
     """以项目名及日期定位原批次，载入本批次的 B1 文档复核及 I1 供应链证据。"""
     slug = folder.name.removesuffix("-20261215")
     source = ROOT / "评估记录" / slug / (slug + "-20261202")
@@ -53,7 +54,16 @@ def replay(folder):
                 scope_statement="按新规则复算 2026-12-02 归档材料，沿用原快照。原范围为" + task["scope_statement"])
     b1 = operation_input(source, folder)
     i1 = read(source / "I1-intelligence.json")
-    i1["items"].extend(read(folder / "supply.json"))
+    # 显式同步才联网。默认按归档回执离线重放，其他链继续使用经审核的手工材料。
+    receipt = None
+    if slug in supply_sync.PROJECTS:
+        receipt = supply_sync.fetch(slug) if refresh else read(folder / "supply-check.json")
+        supply = supply_sync.items(receipt, task["project"])
+        task["scope_statement"] += "。供应链独立检查点 %s（%s），仅覆盖 Sui 入口及链接包。" % (
+            receipt["checkpoint"], receipt["checkedAt"])
+    else:
+        supply = read(folder / "supply.json")
+    i1["items"].extend(supply)
 
     # 工作流使用相邻目录核对上一批次。真实输入保留在原目录，两个副本仅存在于本次复算期间。
     with TemporaryDirectory() as scratch:
@@ -63,6 +73,8 @@ def replay(folder):
         shutil.copytree(previous, target)
         for name, data in (("T0-task.json", task), ("B1-operation.json", b1), ("I1-intelligence.json", i1)):
             bitsscore.jsave(target / name, data)
+        if receipt:
+            bitsscore.jsave(target / "supply-check.json", receipt)
         bitsscore.cmd_export(str(target))
         new = read(target / "deliverable.json")
         if new["snapshots"] != old["snapshots"]:
@@ -71,6 +83,9 @@ def replay(folder):
             if baseline != current:
                 raise ValueError(f"{slug} 的 {baseline['id']} 评分树发生变化，需复核")
         # 避免重复存储源码、原始证据和未变的输入。输出保留前端溯源所需的任务单和交付物。
+        if receipt:
+            bitsscore.jsave(folder / "supply-check.json", receipt)
+            bitsscore.jsave(folder / "supply.json", supply)
         for name in ("T0-task.json", "deliverable.json"):
             shutil.copyfile(target / name, folder / name)
         print(slug, old["tree"]["scoreText"], "→", new["tree"]["scoreText"])
@@ -79,4 +94,4 @@ def replay(folder):
 if __name__ == "__main__":
     os.chdir(ROOT)
     for source_file in sorted(HERE.glob("*-20261215/supply.json")):
-        replay(source_file.parent)
+        replay(source_file.parent, refresh="--sync" in sys.argv)

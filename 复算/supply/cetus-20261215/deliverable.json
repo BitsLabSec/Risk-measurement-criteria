@@ -5,7 +5,7 @@
     "previousAssessmentId": "cetus-20261202",
     "reason": "rule_change"
   },
-  "generatedAt": "2026-12-15T02:27:35Z",
+  "generatedAt": "2026-12-15T03:32:30Z",
   "project": {
     "name": "Cetus Protocol",
     "chains": [
@@ -20,7 +20,7 @@
     "codeSecurity": "1.1",
     "onchain": "1.1",
     "businessSecurity": "0.11",
-    "intelligence": "0.2",
+    "intelligence": "0.3",
     "workflow": "1.0",
     "specialties": {
       "dex_amm": "1.1",
@@ -72,21 +72,21 @@
     "kind": "root",
     "label": "Cetus Protocol",
     "status": "rated",
-    "score": 73.51,
-    "scoreExact": "1031275955791850367/14029601353322296",
-    "scoreText": "73.51",
+    "score": 74.1,
+    "scoreExact": "1039528662470275247/14029601353322296",
+    "scoreText": "74.10",
     "weight": null,
     "rule": {
       "method": "weighted_mean",
       "text": "0.3 × 代码安全 + 0.3 × 业务攻防 + 0.3 × 链上安全 + 0.1 × 盘外情报；任一维度没有分数时总分待定"
     },
-    "summary": "总分 73.51，评级 BB。",
+    "summary": "总分 74.10，评级 BB。",
     "refId": null,
     "term": null,
     "en": {
       "label": null,
       "rule": "0.3 × code security + 0.3 × operation security + 0.3 × on-chain security + 0.1 × off-chain intelligence; pending if any dimension has no score",
-      "summary": "Overall score 73.51, rating BB."
+      "summary": "Overall score 74.10, rating BB."
     },
     "data": {
       "overall": {
@@ -30073,35 +30073,415 @@
         "kind": "dimension",
         "label": "盘外情报",
         "status": "rated",
-        "score": 85.29,
-        "scoreExact": "1450/17",
-        "scoreText": "85.29",
+        "score": 91.18,
+        "scoreExact": "1550/17",
+        "scoreText": "91.18",
         "weight": 0.1,
         "rule": {
           "method": "weighted_mean",
-          "text": "得分 29 ÷ (2 × 适用项 17) × 100"
+          "text": "得分 31 ÷ (2 × 适用项 17) × 100"
         },
-        "summary": "85.29 分：17 个适用小项得 29／34。",
+        "summary": "91.18 分：17 个适用小项得 31／34。",
         "refId": null,
         "term": "dimension.intelligence",
         "en": {
           "label": null,
-          "rule": "Points 29 ÷ (2 × 17 applicable items) × 100",
-          "summary": "85.29: 17 applicable items scored 29 / 34."
+          "rule": "Points 31 ÷ (2 × 17 applicable items) × 100",
+          "summary": "91.18: 17 applicable items scored 31 / 34."
         },
         "data": {
-          "ruleVersion": "0.2",
+          "ruleVersion": "0.3",
           "counts": {
-            "conform": 13,
-            "partial": 3,
+            "conform": 15,
+            "partial": 1,
             "nonconform": 1,
             "not_applicable": 0
           },
-          "earned": 29,
+          "earned": 31,
           "max": 34,
           "supply": {
-            "earned": 3,
+            "earned": 5,
             "max": 6
+          },
+          "supplyCheck": {
+            "schema": 1,
+            "network": "sui:mainnet",
+            "project": "cetus",
+            "checkpoint": 356092828,
+            "checkedAt": "2026-12-15T03:32:26+00:00",
+            "packages": [
+              {
+                "address": "0x276cc3060ce52f746c711627dcc72fb859d75f0f31f6a0ed4cfe0ff32c7fdacd",
+                "original": "0x1eabed72c53feb3805120a081dc15963c204dc8d091542592abaf7a35689b2fb",
+                "version": 16,
+                "name": {
+                  "zh": "Cetus CLMM",
+                  "en": "Cetus CLMM"
+                },
+                "role": {
+                  "zh": "项目入口已登记；具体模块职责见链上模块列表",
+                  "en": "Registered entry package. See its on-chain modules for details"
+                },
+                "identified": true,
+                "state": "verified",
+                "entry": true,
+                "parents": [],
+                "verdict": "safe",
+                "level": "upstream",
+                "sources": [
+                  {
+                    "title": {
+                      "zh": "Cetus 公开验证范围",
+                      "en": "Cetus verification scope"
+                    },
+                    "url": "https://cetus.asymptotic.tech/clmm/",
+                    "kind": "source",
+                    "detail": {
+                      "zh": "提供方级公开资料，具体包的审计范围待确认。",
+                      "en": "Provider-level information. Check coverage of this specific package."
+                    },
+                    "audit": null,
+                    "bounty": null
+                  }
+                ],
+                "publishedAt": "2026-11-27T07:34:14.403Z",
+                "transaction": "rcb6qN9evdcWiJ1KjfTLbeYkmDLfPwewS13zJ462E3K",
+                "moduleDiff": null,
+                "modules": [
+                  "acl",
+                  "clmm_math",
+                  "config",
+                  "factory",
+                  "partner",
+                  "pool",
+                  "pool_creator",
+                  "position",
+                  "position_snapshot",
+                  "rewarder",
+                  "tick",
+                  "tick_math"
+                ]
+              },
+              {
+                "address": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                "original": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                "version": 26,
+                "name": {
+                  "zh": "MoveStdlib",
+                  "en": "MoveStdlib"
+                },
+                "role": {
+                  "zh": "标准类型与基础数据结构",
+                  "en": "Standard types and core data structures"
+                },
+                "identified": true,
+                "state": "verified",
+                "entry": false,
+                "parents": [
+                  "0x276cc3060ce52f746c711627dcc72fb859d75f0f31f6a0ed4cfe0ff32c7fdacd"
+                ],
+                "verdict": "safe",
+                "level": "upstream",
+                "sources": [
+                  {
+                    "title": {
+                      "zh": "Sui 官方安全与审计目录",
+                      "en": "Sui security and audit directory"
+                    },
+                    "url": "https://www.sui.io/security",
+                    "kind": "audit",
+                    "detail": {
+                      "zh": "项目级资料，包含 Sui Framework 等评估入口。",
+                      "en": "Project-level resources including Sui Framework assessments."
+                    },
+                    "audit": null,
+                    "bounty": null
+                  },
+                  {
+                    "title": {
+                      "zh": "Sui Foundation 公开审计档案",
+                      "en": "Sui Foundation public audits"
+                    },
+                    "url": "https://github.com/sui-foundation/security-audits",
+                    "kind": "audit",
+                    "detail": {
+                      "zh": "基金会发布的审计档案，报告和审计机构可在原目录核对。",
+                      "en": "Foundation archives list reports and auditors."
+                    },
+                    "audit": null,
+                    "bounty": null
+                  },
+                  {
+                    "title": {
+                      "zh": "Sui Protocol 漏洞赏金",
+                      "en": "Sui Protocol bounty"
+                    },
+                    "url": "https://hackenproof.com/programs/sui-protocol",
+                    "kind": "bounty",
+                    "detail": {
+                      "zh": "平台项目页，条款和资产范围以平台页面为准。",
+                      "en": "The platform defines terms and eligible assets."
+                    },
+                    "audit": null,
+                    "bounty": null
+                  },
+                  {
+                    "title": {
+                      "zh": "公开上游资料",
+                      "en": "Public upstream source"
+                    },
+                    "url": "https://github.com/MystenLabs/sui/tree/main/crates/sui-framework/packages/move-stdlib",
+                    "kind": "source",
+                    "detail": {
+                      "zh": "已读取并匹配公开来源",
+                      "en": "Public source matched"
+                    },
+                    "audit": null,
+                    "bounty": null
+                  }
+                ],
+                "publishedAt": "2026-11-06T00:05:44.619Z",
+                "transaction": "CAVKj6LiJ4V8YSpaSLgTYazKtNSjkXQLR4z1t28eZsR3",
+                "moduleDiff": null,
+                "modules": [
+                  "address",
+                  "ascii",
+                  "bcs",
+                  "bit_vector",
+                  "bool",
+                  "debug",
+                  "fixed_point32",
+                  "hash",
+                  "internal",
+                  "macros",
+                  "option",
+                  "string"
+                ]
+              },
+              {
+                "address": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                "original": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                "version": 62,
+                "name": {
+                  "zh": "Sui Framework",
+                  "en": "Sui Framework"
+                },
+                "role": {
+                  "zh": "对象、币、转账等 Sui 基础合约能力",
+                  "en": "Sui objects, coins and transfers"
+                },
+                "identified": true,
+                "state": "verified",
+                "entry": false,
+                "parents": [
+                  "0x276cc3060ce52f746c711627dcc72fb859d75f0f31f6a0ed4cfe0ff32c7fdacd"
+                ],
+                "verdict": "safe",
+                "level": "upstream",
+                "sources": [
+                  {
+                    "title": {
+                      "zh": "Sui 官方安全与审计目录",
+                      "en": "Sui security and audit directory"
+                    },
+                    "url": "https://www.sui.io/security",
+                    "kind": "audit",
+                    "detail": {
+                      "zh": "项目级资料，包含 Sui Framework 等评估入口。",
+                      "en": "Project-level resources including Sui Framework assessments."
+                    },
+                    "audit": null,
+                    "bounty": null
+                  },
+                  {
+                    "title": {
+                      "zh": "Sui Foundation 公开审计档案",
+                      "en": "Sui Foundation public audits"
+                    },
+                    "url": "https://github.com/sui-foundation/security-audits",
+                    "kind": "audit",
+                    "detail": {
+                      "zh": "基金会发布的审计档案，报告和审计机构可在原目录核对。",
+                      "en": "Foundation archives list reports and auditors."
+                    },
+                    "audit": null,
+                    "bounty": null
+                  },
+                  {
+                    "title": {
+                      "zh": "Sui Protocol 漏洞赏金",
+                      "en": "Sui Protocol bounty"
+                    },
+                    "url": "https://hackenproof.com/programs/sui-protocol",
+                    "kind": "bounty",
+                    "detail": {
+                      "zh": "平台项目页，条款和资产范围以平台页面为准。",
+                      "en": "The platform defines terms and eligible assets."
+                    },
+                    "audit": null,
+                    "bounty": null
+                  },
+                  {
+                    "title": {
+                      "zh": "公开上游资料",
+                      "en": "Public upstream source"
+                    },
+                    "url": "https://github.com/MystenLabs/sui/tree/main/crates/sui-framework/packages/sui-framework",
+                    "kind": "source",
+                    "detail": {
+                      "zh": "已读取并匹配公开来源",
+                      "en": "Public source matched"
+                    },
+                    "audit": null,
+                    "bounty": null
+                  }
+                ],
+                "publishedAt": "2026-11-20T00:05:45.324Z",
+                "transaction": "GhuAQWjDFNKy16JXpeGWVpZPVJaSwXrsJW9VrijSZG8C",
+                "moduleDiff": null,
+                "modules": [
+                  "accumulator",
+                  "accumulator_metadata",
+                  "accumulator_settlement",
+                  "address",
+                  "address_alias",
+                  "allowance",
+                  "authenticator_state",
+                  "bag",
+                  "balance",
+                  "bcs",
+                  "bls12381",
+                  "borrow"
+                ]
+              },
+              {
+                "address": "0xdfaadf86be9af246900d1e3f3b996cf549e7948e662a9977bdd7646d8fa3a778",
+                "original": "0x714a63a0dba6da4f017b42d5d0fb78867f18bcde904868e51d951a5a6f5b7f57",
+                "version": 7,
+                "name": {
+                  "zh": "Cetus IntegerMate",
+                  "en": "Cetus IntegerMate"
+                },
+                "role": {
+                  "zh": "定点数、有符号整数及全精度运算",
+                  "en": "Fixed-point, signed integer and full-precision arithmetic"
+                },
+                "identified": true,
+                "state": "verified",
+                "entry": false,
+                "parents": [
+                  "0x276cc3060ce52f746c711627dcc72fb859d75f0f31f6a0ed4cfe0ff32c7fdacd"
+                ],
+                "verdict": "safe",
+                "level": "upstream",
+                "sources": [
+                  {
+                    "title": {
+                      "zh": "公开上游资料",
+                      "en": "Public upstream source"
+                    },
+                    "url": "https://github.com/CetusProtocol/integer-mate",
+                    "kind": "source",
+                    "detail": {
+                      "zh": "已读取并匹配公开来源",
+                      "en": "Public source matched"
+                    },
+                    "audit": null,
+                    "bounty": null
+                  },
+                  {
+                    "title": {
+                      "zh": "Cetus 公开验证范围",
+                      "en": "Cetus verification scope"
+                    },
+                    "url": "https://cetus.asymptotic.tech/clmm/",
+                    "kind": "source",
+                    "detail": {
+                      "zh": "提供方级公开资料，具体包的审计范围待确认。",
+                      "en": "Provider-level information. Check coverage of this specific package."
+                    },
+                    "audit": null,
+                    "bounty": null
+                  }
+                ],
+                "publishedAt": "2025-09-12T10:42:37.018Z",
+                "transaction": "FzmkKxeiwFgu6kDupWEZjmVgLkznXhK2bLk447o8cJ2u",
+                "moduleDiff": null,
+                "modules": [
+                  "full_math_u128",
+                  "full_math_u64",
+                  "i128",
+                  "i32",
+                  "i64",
+                  "math_u128",
+                  "math_u256",
+                  "math_u64"
+                ]
+              },
+              {
+                "address": "0xab8e703f093e1d3efa04cca4494bd07ab926b2a189879fc9fe62f34532657464",
+                "original": "0xbe21a06129308e0495431d12286127897aff07a8ade3970495a4404d97f9eaaa",
+                "version": 6,
+                "name": {
+                  "zh": "Cetus MoveSTL",
+                  "en": "Cetus MoveSTL"
+                },
+                "role": {
+                  "zh": "位图、链表和跳表等数据结构",
+                  "en": "Bitmaps, linked lists and skip lists"
+                },
+                "identified": true,
+                "state": "verified",
+                "entry": false,
+                "parents": [
+                  "0x276cc3060ce52f746c711627dcc72fb859d75f0f31f6a0ed4cfe0ff32c7fdacd"
+                ],
+                "verdict": "safe",
+                "level": "upstream",
+                "sources": [
+                  {
+                    "title": {
+                      "zh": "公开上游资料",
+                      "en": "Public upstream source"
+                    },
+                    "url": "https://github.com/CetusProtocol/move-stl",
+                    "kind": "source",
+                    "detail": {
+                      "zh": "已读取并匹配公开来源",
+                      "en": "Public source matched"
+                    },
+                    "audit": null,
+                    "bounty": null
+                  },
+                  {
+                    "title": {
+                      "zh": "Cetus 公开验证范围",
+                      "en": "Cetus verification scope"
+                    },
+                    "url": "https://cetus.asymptotic.tech/clmm/",
+                    "kind": "source",
+                    "detail": {
+                      "zh": "提供方级公开资料，具体包的审计范围待确认。",
+                      "en": "Provider-level information. Check coverage of this specific package."
+                    },
+                    "audit": null,
+                    "bounty": null
+                  }
+                ],
+                "publishedAt": "2026-11-27T06:15:44.252Z",
+                "transaction": "H1dRraMNowXZRQmSBSZRUKZkWDgm5pdSk8af3W5MBF9t",
+                "moduleDiff": null,
+                "modules": [
+                  "bitmap_math",
+                  "linked_table",
+                  "option_u128",
+                  "option_u64",
+                  "random",
+                  "skip_list",
+                  "skip_list_u128"
+                ]
+              }
+            ]
           },
           "operatorFlags": [
             {
@@ -30607,34 +30987,33 @@
             "kind": "intel_item",
             "label": "SC1 依赖清单与用途",
             "status": "rated",
-            "score": 50.0,
-            "scoreExact": "50",
-            "scoreText": "50.00",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
             "weight": 0.058824,
             "rule": {
               "method": "none",
-              "text": "部分符合（1 分）"
+              "text": "符合（2 分）"
             },
             "summary": null,
             "refId": "SC1",
             "term": "intel.item.SC1",
             "en": {
               "label": null,
-              "rule": "Partly conforms (1 point)",
+              "rule": "Conforms (2 points)",
               "summary": null
             },
             "data": {
               "itemId": "SC1",
               "group": "supply",
-              "conformance": "partial",
-              "reason": "CLMM 引用 IntegerMate 和 MoveSTL。保证金业务使用 Pyth 喂价与 Suilend 储备，聚合路由的第三方清单仍不完整。",
-              "reasonEn": "CLMM imports IntegerMate and MoveSTL. Margin relies on Pyth prices and Suilend reserves. External routing venues remain incompletely documented.",
-              "points": 1
+              "conformance": "conform",
+              "reason": "按链上地址去重，5/5 个包可核实来源和用途。范围为 Sui 主网入口及其链接包，不含链下 RPC 和托管服务。",
+              "reasonEn": "Identified the purpose and origin of 5/5 unique Sui entry and linked packages. Off-chain RPC and hosting services are outside this scope.",
+              "points": 2
             },
             "evidenceIds": [
-              "EV-6b970f74d1",
-              "EV-caac379e59",
-              "EV-3841fbe7b4"
+              "EV-179fc561eb",
+              "EV-6615f29647"
             ],
             "children": []
           },
@@ -30643,33 +31022,33 @@
             "kind": "intel_item",
             "label": "SC2 来源与版本",
             "status": "rated",
-            "score": 50.0,
-            "scoreExact": "50",
-            "scoreText": "50.00",
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
             "weight": 0.058824,
             "rule": {
               "method": "none",
-              "text": "部分符合（1 分）"
+              "text": "符合（2 分）"
             },
             "summary": null,
             "refId": "SC2",
             "term": "intel.item.SC2",
             "en": {
               "label": null,
-              "rule": "Partly conforms (1 point)",
+              "rule": "Conforms (2 points)",
               "summary": null
             },
             "data": {
               "itemId": "SC2",
               "group": "supply",
-              "conformance": "partial",
-              "reason": "CLMM 清单与锁文件均标注两个库为 mainnet-v1.3.0。标签尚未与生产所用的不可变提交逐一对齐。",
-              "reasonEn": "The CLMM manifest and lockfile specify mainnet-v1.3.0 for both libraries. The tags have not been matched to immutable production revisions.",
-              "points": 1
+              "conformance": "conform",
+              "reason": "检查点 356092828 上已逐项核实 5 个包的实际部署地址和版本。仓库声明与部署差异另列。",
+              "reasonEn": "Verified all 5 package addresses and versions at checkpoint 356092828. Manifest differences are shown separately.",
+              "points": 2
             },
             "evidenceIds": [
-              "EV-008aa6da64",
-              "EV-6b970f74d1"
+              "EV-179fc561eb",
+              "EV-6615f29647"
             ],
             "children": []
           },
@@ -30698,13 +31077,16 @@
               "itemId": "SC3",
               "group": "supply",
               "conformance": "partial",
-              "reason": "归档的 Cetus Web 赏金范围明确排除第三方应用，未能证明上述库或外部服务的版本覆盖。",
-              "reasonEn": "The archived Cetus Web bounty explicitly excludes third-party applications. Coverage for these upstream revisions and services remains unverified.",
+              "reason": "5/5 个包有正面依据，0 个审计待完成，0 个待核实。精确版本证据覆盖 0/5 个。上游资料或历史报告只支持部分分。",
+              "reasonEn": "5/5 packages have supporting evidence, 0 have a pending audit and 0 are unverified. Exact version evidence covers 0/5. Historical or provider evidence earns partial credit only.",
               "points": 1
             },
             "evidenceIds": [
-              "EV-91d1fbe6c3",
-              "EV-a00e3e9564"
+              "EV-179fc561eb",
+              "EV-f6b5e95f55",
+              "EV-4a4aa25440",
+              "EV-d462ad9bcd",
+              "EV-d546d3c26a"
             ],
             "children": []
           }
@@ -32453,11 +32835,6 @@
       "ref": "sources/pool.move:998-998",
       "url": null
     },
-    "EV-008aa6da64": {
-      "kind": "url",
-      "ref": "https://github.com/CetusProtocol/cetus-contracts/blob/4e6147ed5584def9eb6b8e36ef7e62ccb7551fd3/packages/cetus_clmm/Move.lock",
-      "url": "https://github.com/CetusProtocol/cetus-contracts/blob/4e6147ed5584def9eb6b8e36ef7e62ccb7551fd3/packages/cetus_clmm/Move.lock"
-    },
     "EV-0113062ce8": {
       "kind": "code",
       "ref": "sources/factory.move:1077-1106",
@@ -32577,6 +32954,11 @@
       "kind": "code",
       "ref": "sources/position_snapshot.move:1-207",
       "url": null
+    },
+    "EV-179fc561eb": {
+      "kind": "url",
+      "ref": "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=cetus",
+      "url": "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=cetus"
     },
     "EV-17b12ddf5a": {
       "kind": "code",
@@ -32853,11 +33235,6 @@
       "ref": "sources/factory.move:708-708",
       "url": null
     },
-    "EV-3841fbe7b4": {
-      "kind": "file",
-      "ref": "file:评估记录/cetus/cetus-20261202/O6-funds.json#CK59",
-      "url": null
-    },
     "EV-39586eeeb4": {
       "kind": "code",
       "ref": "sources/factory.move:443-443",
@@ -33002,6 +33379,11 @@
       "kind": "code",
       "ref": "sources/rewarder.move:217-222",
       "url": null
+    },
+    "EV-4a4aa25440": {
+      "kind": "url",
+      "ref": "https://www.sui.io/security",
+      "url": "https://www.sui.io/security"
     },
     "EV-4a96d31713": {
       "kind": "code",
@@ -33208,6 +33590,11 @@
       "ref": "sources/rewarder.move:189-194",
       "url": null
     },
+    "EV-6615f29647": {
+      "kind": "url",
+      "ref": "https://suiscan.xyz/mainnet/object/0x276cc3060ce52f746c711627dcc72fb859d75f0f31f6a0ed4cfe0ff32c7fdacd",
+      "url": "https://suiscan.xyz/mainnet/object/0x276cc3060ce52f746c711627dcc72fb859d75f0f31f6a0ed4cfe0ff32c7fdacd"
+    },
     "EV-671be3d8de": {
       "kind": "code",
       "ref": "sources/config.move:636-649",
@@ -33267,11 +33654,6 @@
       "kind": "code",
       "ref": "sources/rewarder.move:424-424",
       "url": null
-    },
-    "EV-6b970f74d1": {
-      "kind": "url",
-      "ref": "https://github.com/CetusProtocol/cetus-contracts/blob/4e6147ed5584def9eb6b8e36ef7e62ccb7551fd3/packages/cetus_clmm/Move.toml",
-      "url": "https://github.com/CetusProtocol/cetus-contracts/blob/4e6147ed5584def9eb6b8e36ef7e62ccb7551fd3/packages/cetus_clmm/Move.toml"
     },
     "EV-6be11ce8ad": {
       "kind": "code",
@@ -33668,11 +34050,6 @@
       "ref": "sources/factory.move:572-600",
       "url": null
     },
-    "EV-a00e3e9564": {
-      "kind": "file",
-      "ref": "file:评估记录/cetus/cetus-20261202/B1-operation.json#dependencies/transaction",
-      "url": null
-    },
     "EV-a02c617ed5": {
       "kind": "url",
       "ref": "https://github.com/CetusProtocol/cetus-contracts/tree/clmm-v15",
@@ -34028,11 +34405,6 @@
       "ref": "sources/factory.move:521-529",
       "url": null
     },
-    "EV-caac379e59": {
-      "kind": "file",
-      "ref": "file:评估记录/cetus/cetus-20261202/O6-funds.json#CK55",
-      "url": null
-    },
     "EV-cb3e547166": {
       "kind": "url",
       "ref": "https://api.llama.fi/protocol/cetus-clmm",
@@ -34128,6 +34500,11 @@
       "ref": "sources/rewarder.move:330-330",
       "url": null
     },
+    "EV-d462ad9bcd": {
+      "kind": "url",
+      "ref": "https://github.com/sui-foundation/security-audits",
+      "url": "https://github.com/sui-foundation/security-audits"
+    },
     "EV-d4fbc90b56": {
       "kind": "code",
       "ref": "sources/factory.move:496-496",
@@ -34142,6 +34519,11 @@
       "kind": "code",
       "ref": "cetus-aggregator-v2-extended-v2/sources/steamm_omm.move:1-50",
       "url": null
+    },
+    "EV-d546d3c26a": {
+      "kind": "url",
+      "ref": "https://hackenproof.com/programs/sui-protocol",
+      "url": "https://hackenproof.com/programs/sui-protocol"
     },
     "EV-d5ad211157": {
       "kind": "code",
@@ -34407,6 +34789,11 @@
       "kind": "code",
       "ref": "sources/pool_creator.move:185-185",
       "url": null
+    },
+    "EV-f6b5e95f55": {
+      "kind": "url",
+      "ref": "https://cetus.asymptotic.tech/clmm/",
+      "url": "https://cetus.asymptotic.tech/clmm/"
     },
     "EV-f6fc2b0911": {
       "kind": "code",

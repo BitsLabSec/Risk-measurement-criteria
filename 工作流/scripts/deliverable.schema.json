@@ -1297,6 +1297,38 @@
         },
         "provisional": {
           "type": "boolean"
+        },
+        "supplyCheck": {
+          "type": "object",
+          "required": [
+            "schema",
+            "network",
+            "project",
+            "checkpoint",
+            "checkedAt",
+            "packages"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "schema": {
+              "type": "integer"
+            },
+            "network": {
+              "type": "string"
+            },
+            "project": {
+              "type": "string"
+            },
+            "checkpoint": {
+              "type": "integer"
+            },
+            "checkedAt": {
+              "type": "string"
+            },
+            "packages": {
+              "type": "array"
+            }
+          }
         }
       }
     },

@@ -13,6 +13,7 @@ from fractions import Fraction
 import glossary
 import onchain
 import operation
+import supply_sync
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCHEMA_PATH = os.path.join(HERE, "deliverable.schema.json")
@@ -824,6 +825,7 @@ def build_intel_tree(i2, i1, ev):
                 en_text=en(rule="Points %d ÷ (2 × %d applicable items) × 100" % (i2["earned"], n), summary=summary_en),
                 data={"ruleVersion": VERSIONS["intelligence"], "counts": i2["counts"],
                       "earned": i2["earned"], "max": i2["max"], "supply": i2["supply"],
+                      **({"supplyCheck": i2["supplyCheck"]} if "supplyCheck" in i2 else {}),
                       "operatorFlags": i1.get("operator_flags", [])},
                 children=items)
 
@@ -1093,11 +1095,21 @@ def self_check(doc):
                 for section in (business, doc["tree"]):
                     if bool(section["data"].get("provisional")) != (provisional and section["status"] == "rated"):
                         errs.append("文档暂评标志与复核记录不符")
-        if versions.get("intelligence") == operation.INTEL_VERSION:
+        if versions.get("intelligence") in {"0.2", operation.INTEL_VERSION}:
             items = [x["data"] for x in intel["children"]]
             if [(x.get("itemId"), x.get("group")) for x in items] != list(operation.INTEL_GROUP.items()):
                 errs.append("情报小项或分组与现行标准不符")
             points = [x["points"] for x in items if x.get("group") == "supply" and x.get("points") is not None]
             if intel["data"].get("supply") != {"earned": sum(points), "max": 2 * len(points)}:
                 errs.append("供应链小计与情报小项不一致")
+            if "supplyCheck" in intel["data"]:
+                try:
+                    expected = supply_sync.items(intel["data"]["supplyCheck"], doc["tree"]["label"])
+                    for actual, fact in zip(items[-3:], expected):
+                        if (actual.get("conformance") != fact["status"] or actual.get("reason") != fact["reason"]
+                                or actual.get("reasonEn") != fact["reason_en"]
+                                or actual.get("points") != operation.INTEL_POINTS[fact["status"]]):
+                            errs.append("供应链检查与计分不一致")
+                except (KeyError, TypeError, ValueError, AttributeError):
+                    errs.append("供应链回执不完整")
     return errs

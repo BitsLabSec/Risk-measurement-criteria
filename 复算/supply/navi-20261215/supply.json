@@ -1,32 +1,52 @@
 [
   {
     "item_id": "SC1",
-    "status": "partial",
-    "reason": "预言机清单列出 Pyth、Supra 和 Switchboard，借贷模块还引用流动质押包。缺少生产 RPC 与托管服务的完整清单。",
-    "reason_en": "The oracle lists Pyth, Supra and Switchboard. Lending also imports liquid staking. Production RPC and hosting providers are only partly identified.",
+    "status": "conform",
+    "reason": "按链上地址去重，14/14 个包可核实来源和用途。范围为 Sui 主网入口及其链接包，不含链下 RPC 和托管服务。",
+    "reason_en": "Identified the purpose and origin of 14/14 unique Sui entry and linked packages. Off-chain RPC and hosting services are outside this scope.",
     "evidence": [
-      "https://github.com/naviprotocol/navi-smart-contracts/blob/db60087a454c84279c285bbd29c8e0e2543e1c07/oracle/Move.toml",
-      "https://github.com/naviprotocol/navi-smart-contracts/blob/db60087a454c84279c285bbd29c8e0e2543e1c07/lending_core/Move.toml"
+      "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=navi",
+      "https://suiscan.xyz/mainnet/object/0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089",
+      "https://suiscan.xyz/mainnet/object/0x634511c660964940915acb37dde75963e35f2d1b0a034b41e2da8f3e9d1491ae",
+      "https://suiscan.xyz/mainnet/object/0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5"
     ]
   },
   {
     "item_id": "SC2",
-    "status": "partial",
-    "reason": "主网锁文件将 NAVI 的 Pyth 分支锁到 1880b24c，Pyth Pro 兼容包锁到 aa291266。尚未逐一比对生产包。",
-    "reason_en": "The mainnet lockfile pins the NAVI Pyth fork to 1880b24c and Pyth Pro compatibility to aa291266. Deployment parity remains unverified.",
+    "status": "conform",
+    "reason": "检查点 356092869 上已逐项核实 14 个包的实际部署地址和版本。仓库声明与部署差异另列。",
+    "reason_en": "Verified all 14 package addresses and versions at checkpoint 356092869. Manifest differences are shown separately.",
     "evidence": [
-      "https://github.com/naviprotocol/navi-smart-contracts/blob/db60087a454c84279c285bbd29c8e0e2543e1c07/oracle/Move.lock",
-      "https://github.com/naviprotocol/pyth-crosschain/tree/1880b24c6acfaac101747f863c5047fff9adaa0f"
+      "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=navi",
+      "https://suiscan.xyz/mainnet/object/0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089",
+      "https://suiscan.xyz/mainnet/object/0x634511c660964940915acb37dde75963e35f2d1b0a034b41e2da8f3e9d1491ae",
+      "https://suiscan.xyz/mainnet/object/0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5"
     ]
   },
   {
     "item_id": "SC3",
-    "status": "nonconform",
-    "reason": "NAVI 的报告目录和项目赏金未提供上述 Pyth 分支与实际部署的逐版本保障证明。",
-    "reason_en": "The NAVI audit index and project bounty do not establish coverage for these Pyth revisions and deployments.",
+    "status": "partial",
+    "reason": "13/14 个包有正面依据，1 个审计待完成，0 个待核实。精确版本证据覆盖 0/14 个。上游资料或历史报告只支持部分分。",
+    "reason_en": "13/14 packages have supporting evidence, 1 have a pending audit and 0 are unverified. Exact version evidence covers 0/14. Historical or provider evidence earns partial credit only.",
     "evidence": [
-      "https://github.com/naviprotocol/navi-smart-contracts/tree/db60087a454c84279c285bbd29c8e0e2543e1c07/audits",
-      "https://hackenproof.com/programs/navi-protocol"
+      "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=navi",
+      "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Pool_Increment_Audit_OtterSec_2025.pdf",
+      "https://hackenproof.com/programs/navi-protocol",
+      "https://docs.naviprotocol.io/docs/protocol/security/audit-report",
+      "https://www.sui.io/security",
+      "https://github.com/sui-foundation/security-audits",
+      "https://hackenproof.com/programs/sui-protocol",
+      "https://docs.supra.com/audit-reports",
+      "https://supra.com/bug-bounty/",
+      "https://wormhole.com/docs/protocol/security/",
+      "https://docs.wormhole.com/protocol/security/",
+      "https://docs.pyth.network/security",
+      "https://github.com/pyth-network/audit-reports",
+      "https://immunefi.com/bug-bounty/pythnetwork/information/",
+      "https://www.volosui.com/volo-audit-final.pdf",
+      "https://skynet.certik.com/third-party-audit-reports/jqfm0se0f03r/4und4WVL1VhQIFGcCFElpo/e5155df4335647a964837080662f4af2/VOLO-SC_Audit_Report-2023.08.22-SA-1583.pdf",
+      "https://docs.sui.io/onchain-finance/oracles/",
+      "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Oracle_PythPro_Increment_Audit_MoveBit_2026.pdf"
     ]
   }
 ]

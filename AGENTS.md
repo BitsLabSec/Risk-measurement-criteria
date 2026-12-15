@@ -5,7 +5,7 @@
 - **链上评估：同样按[工作流](./工作流/README.md)的 O1–O8 步骤卡执行**，前提是已完成 T0–P6。专项检查表由脚本直接从 `onchain/` 下的专项文件读取，改专项表就是改检查项。
 - **业务攻防、盘外情报：按 B1、I1 步骤卡执行**，只依赖 T0。这两个维度是独立模块：本轮不评时，其他维度照常出分，总分按骨架第 4 节待定。
 - **最后运行 `export` 生成 `deliverable.json`**：它是前端唯一的数据源，总分和评级由它按骨架第 4 节合成。
-- 只用现行标准：[评分骨架 v1.2](./评分骨架.md)、[代码安全 v1.1](./code-security/code-security-rating-standard.md)、[链上安全评估标准 v1.1](./onchain/链上安全评估标准.md)、[业务攻防 v0.11](./业务攻防/web3-business-security-rating-standard.md)、[盘外情报 v0.2](./盘外情报/offchain-intelligence-rating-standard.md)，以及 [onchain/README](./onchain/README.md) 中标为「现行」的专项。`archive/` 下的文件只用于复算历史结果，新评估一律不用。
+- 只用现行标准：[评分骨架 v1.2](./评分骨架.md)、[代码安全 v1.1](./code-security/code-security-rating-standard.md)、[链上安全评估标准 v1.1](./onchain/链上安全评估标准.md)、[业务攻防 v0.11](./业务攻防/web3-business-security-rating-standard.md)、[盘外情报 v0.3](./盘外情报/offchain-intelligence-rating-standard.md)，以及 [onchain/README](./onchain/README.md) 中标为「现行」的专项。`archive/` 下的文件只用于复算历史结果，新评估一律不用。
 - 不要自行发明阈值、档位或扣分。专项中没有列出的阈值，相关读数只披露、不计分。
 - 修改标准时：不得与骨架冲突；只有会改变评分结果时才升版本号；旧版本移入 `archive/`，不要留在现行文件里；同一条规则只写在一个地方，其他地方只放链接。
 - 复算历史结果时，使用原批次的规则版本、范围和快照。

@@ -5,7 +5,7 @@
 - 业务攻防评级标准 v0.11：八类资产 × 六项安全服务；S = min(C, G, R)；unknown 暂按 N/A（第 5.3 节，临时规则）；
   支持活跃且范围明确覆盖对应资产/服务的 Bug Bounty 计划与公开第三方 Web/应用安全审计（第 5.4 节），
   以及经核验标准变体、AICPA Trust Services Criteria 与核验深度的第三方合规鉴证（第 5.5 节：SOC 2 各变体 / ISO 27001）。
-- 盘外情报评级标准 v0.2：17 个固定小项，O = 得分 ÷ (2 × 适用项数) × 100。
+- 盘外情报评级标准 v0.3：17 个固定小项，O = 得分 ÷ (2 × 适用项数) × 100。
 所有分数按精确分数（Fraction）计算。
 """
 from datetime import date
@@ -15,7 +15,7 @@ import re
 from schema import CELL_STATUS, INTEL_ITEMS, OPERATION_ASSETS, OPERATION_SERVICES
 
 OPERATION_VERSION = "0.11"
-INTEL_VERSION = "0.2"
+INTEL_VERSION = "0.3"
 SEVERITY_CAP = {"critical": 0, "high": 49, "medium": 79, "low": 94}
 CRITICAL_CAP = 59
 INTEL_POINTS = {"conform": 2, "partial": 1, "nonconform": 0}
@@ -402,11 +402,11 @@ def score_operation(b1, *, version=OPERATION_VERSION):
 
 def score_intelligence(i1, *, version=INTEL_VERSION):
     """按小项一次累计整数分。供应链小计仅供展示，N/A 不占任一分母。"""
-    if version not in {INTEL_VERSION, "0.1"}:
+    if version not in {INTEL_VERSION, "0.2", "0.1"}:
         raise ValueError("不支持的盘外情报规则版本")
-    if version == INTEL_VERSION and [x.get("item_id") for x in i1["items"]] != list(INTEL_GROUP):
+    if version in {INTEL_VERSION, "0.2"} and [x.get("item_id") for x in i1["items"]] != list(INTEL_GROUP):
         raise ValueError("当前 Intel 必须按顺序包含全部小项（含 SC1–SC3）")
-    if version == INTEL_VERSION:
+    if version in {INTEL_VERSION, "0.2"}:
         issue = next(supply_issues(i1["items"]), None)
         if issue:
             raise ValueError(issue)

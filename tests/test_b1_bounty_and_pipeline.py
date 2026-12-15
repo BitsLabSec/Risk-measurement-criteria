@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "工作流" / "scripts"))
 
 from 复算.supply.replay import operation_input
+import supply_sync
 
 code = importlib.import_module("bitsscore")
 delivery = importlib.import_module("export")
@@ -128,6 +129,24 @@ class SupplyIntelTests(unittest.TestCase):
             del finding["review"]
         finding["centralization_only"] = True
         self.assertEqual(operation.score_operation(b1)["cap"], 79)
+
+    def test_supply_receipts(self):
+        """检查真实归档回执可复现计分，拒收其他网络、重复包、缺少版本或混入其他项目。"""
+        for slug, (name, _) in supply_sync.PROJECTS.items():
+            folder = ROOT / "复算/supply" / (slug + "-20261215")
+            receipt = code.jload(folder / "supply-check.json")
+            items = supply_sync.items(receipt, name)
+            self.assertEqual(items, code.jload(folder / "supply.json"))
+            self.assertEqual(receipt, code.jload(folder / "deliverable.json")["tree"]["children"][3]["data"]["supplyCheck"])
+            if any(p["level"] != "reviewed_scope" for p in receipt["packages"]):
+                self.assertNotEqual(items[2]["status"], "conform")
+            for field, value in (("network", "sui:testnet"), ("project", "other"),
+                                 ("packages", receipt["packages"] * 2)):
+                with self.assertRaises(ValueError):
+                    supply_sync.items({**receipt, field: value}, name)
+            receipt["packages"][0]["version"] = None
+            with self.assertRaises(ValueError):
+                supply_sync.items(receipt, name)
 
     def test_recorded_supply_replays(self):
         """逐项目核对原快照、非改动维度、归档证据和新交付小计。"""
