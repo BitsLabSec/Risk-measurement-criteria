@@ -5,7 +5,7 @@
     "previousAssessmentId": "fraxlend-20261202",
     "reason": "rule_change"
   },
-  "generatedAt": "2026-12-15T09:31:48Z",
+  "generatedAt": "2026-12-15T10:54:30Z",
   "project": {
     "name": "Fraxlend",
     "chains": [
@@ -203,7 +203,7 @@
                     "refId": "D01",
                     "term": null,
                     "en": {
-                      "label": null,
+                      "label": "D01 Isolated pair core accounting for supply, redeem, borrow, repay, and liquidation",
                       "rule": "Covered lines 393 ÷ effective lines 1166",
                       "summary": null
                     },
@@ -213,7 +213,78 @@
                       "q1": "yes",
                       "q1Evidence": "FraxlendPairCore 托管全部抵押品与可贷余额，通过 VaultAccount 计算份额与资产折算并收付代币",
                       "q2": "yes",
-                      "q2Evidence": "存款、借款、还款、提款与清算均检查限额、暂停位与偿付健康度，单 Pair 独立隔离"
+                      "q2Evidence": "存款、借款、还款、提款与清算均检查限额、暂停位与偿付健康度，单 Pair 独立隔离",
+                      "category": "lending",
+                      "categoryLabel": {
+                        "zh": "借贷",
+                        "en": "Lending"
+                      },
+                      "subModule": {
+                        "zh": "隔离借贷对存提、借还与清算记账",
+                        "en": "Isolated Pair Supply, Borrow, Repay & Liquidation"
+                      },
+                      "invariants": [
+                        {
+                          "id": "INV-L01",
+                          "statement": {
+                            "zh": "隔离 Pair 偿付守恒：Pair 实有空闲现金 + 未偿借款严格等于 totalAsset 账面权益",
+                            "en": "Isolated pair solvency: idle asset balance + total borrow equals totalAsset accounting equity"
+                          },
+                          "status": "unverified",
+                          "locations": [
+                            "FraxlendPairCore.sol:1-300"
+                          ],
+                          "note": {
+                            "zh": "V3 生产代码相对 2022 年 V1 审计存在大量未复审改动（FraxlendPairCore 覆盖率 38.2%）。",
+                            "en": "V3 production code has extensive unreviewed diffs vs the 2022 V1 audit (38.2% covered)."
+                          }
+                        },
+                        {
+                          "id": "INV-L03",
+                          "statement": {
+                            "zh": "VaultAccount 份额/资产换算按偏向协议方向舍入，防止首存通胀与零份额套利",
+                            "en": "VaultAccount share/asset conversions round in favor of the pair to prevent share inflation"
+                          },
+                          "status": "audit_covered",
+                          "locations": [
+                            "libraries/VaultAccount.sol:1-39"
+                          ],
+                          "note": {
+                            "zh": "libraries/VaultAccount.sol 覆盖率 88.9%。",
+                            "en": "libraries/VaultAccount.sol has 88.9% audit coverage."
+                          }
+                        },
+                        {
+                          "id": "INV-L04",
+                          "statement": {
+                            "zh": "偿还守恒：用户还款销毁借款份额所付金额 >= 借出本金与累计利息，借款后 LTV <= maxLTV",
+                            "en": "Repayment covers borrowed principal plus accrued interest and borrows maintain LTV <= maxLTV"
+                          },
+                          "status": "unverified",
+                          "locations": [
+                            "FraxlendPairCore.sol:700-1000"
+                          ],
+                          "note": {
+                            "zh": "FraxlendPair.sol (17.4%) 与 FraxlendPairCore.sol (38.2%) 存在大段 V3 未审改动。",
+                            "en": "FraxlendPair.sol (17.4%) and FraxlendPairCore.sol (38.2%) have unreviewed V3 changes."
+                          }
+                        },
+                        {
+                          "id": "INV-L11",
+                          "statement": {
+                            "zh": "仅当仓位 LTV 超过 maxLTV 时才允许清算，且清算费率与坏账核销严格受边界保护",
+                            "en": "Liquidation triggers only when LTV exceeds maxLTV with bounded liquidation fees and bad-debt handling"
+                          },
+                          "status": "unverified",
+                          "locations": [
+                            "FraxlendPairCore.sol:1001-1270"
+                          ],
+                          "note": {
+                            "zh": "V3 动态清算费（clean/dirty liquidation fee）逻辑尚无对应公开审计报告覆盖。",
+                            "en": "V3 dynamic clean/dirty liquidation fee logic lacks corresponding public audit coverage."
+                          }
+                        }
+                      ]
                     },
                     "evidenceIds": [
                       "EV-14e86d11dc",
@@ -19108,7 +19179,7 @@
                     "refId": "D02",
                     "term": null,
                     "en": {
-                      "label": null,
+                      "label": "D02 Utilization- and half-life-driven variable interest rate updates",
                       "rule": "Covered lines 24 ÷ effective lines 40",
                       "summary": null
                     },
@@ -19118,7 +19189,33 @@
                       "q1": "yes",
                       "q1Evidence": "FraxlendPairCore.addInterest 调用 VariableInterestRate 计算本周期累积利率与借款债务增长",
                       "q2": "yes",
-                      "q2Evidence": "利率计算仅依赖于目标利用率上下界与最低/最高全利用率常量，边界单调有界"
+                      "q2Evidence": "利率计算仅依赖于目标利用率上下界与最低/最高全利用率常量，边界单调有界",
+                      "category": "lending",
+                      "categoryLabel": {
+                        "zh": "借贷",
+                        "en": "Lending"
+                      },
+                      "subModule": {
+                        "zh": "利率模型与复利计息",
+                        "en": "Variable Interest Rate Model"
+                      },
+                      "invariants": [
+                        {
+                          "id": "INV-L07",
+                          "statement": {
+                            "zh": "动态全利用率利率严格限制在 [minFullUtilizationRate, maxFullUtilizationRate] 之间，且利率随利用率单调非负",
+                            "en": "Dynamic full-utilization rate stays clamped within configured bounds and monotonically non-negative"
+                          },
+                          "status": "unverified",
+                          "locations": [
+                            "VariableInterestRate.sol:1-86"
+                          ],
+                          "note": {
+                            "zh": "VariableInterestRate.sol 覆盖率 60.0%，V3 参数调整部分待复审。",
+                            "en": "VariableInterestRate.sol has 60.0% audit coverage; V3 adjustments remain unreviewed."
+                          }
+                        }
+                      ]
                     },
                     "evidenceIds": [
                       "EV-e8f34efaa7",
@@ -19854,7 +19951,7 @@
                     "refId": "D03",
                     "term": null,
                     "en": {
-                      "label": null,
+                      "label": "D03 Privileged parameter configuration (oracle, maxLTV, fees, rate contract) and emergency pauses",
                       "rule": "Covered lines 0 ÷ effective lines 179",
                       "summary": null
                     },
@@ -19864,7 +19961,34 @@
                       "q1": "yes",
                       "q1Evidence": "Timelock 与 CircuitBreaker 可设置限额、暂停还款/提款/清算及替换预言机与清算惩罚参数",
                       "q2": "yes",
-                      "q2Evidence": "严格受 _requireTimelock、_requireProtocolOrOwner 与 Timelock2Step 两步移交约束"
+                      "q2Evidence": "严格受 _requireTimelock、_requireProtocolOrOwner 与 Timelock2Step 两步移交约束",
+                      "category": "governance",
+                      "categoryLabel": {
+                        "zh": "治理与权限控制",
+                        "en": "Governance & Access Control"
+                      },
+                      "subModule": {
+                        "zh": "时间锁参数配置与紧急暂停",
+                        "en": "Timelock Access Control & Pause"
+                      },
+                      "invariants": [
+                        {
+                          "id": "INV-G02",
+                          "statement": {
+                            "zh": "Timelock 权限移交遵循两步确认（Timelock2Step），且特权参数修改严格受 _requireTimelock 鉴权",
+                            "en": "Timelock transfers enforce two-step acceptance and privileged setters enforce _requireTimelock"
+                          },
+                          "status": "unverified",
+                          "locations": [
+                            "FraxlendPairAccessControl.sol:76-218",
+                            "Timelock2Step.sol:1-123"
+                          ],
+                          "note": {
+                            "zh": "FraxlendPairAccessControl.sol 与 Timelock2Step.sol 为 V3 新增模块（覆盖率 0%）。",
+                            "en": "FraxlendPairAccessControl.sol and Timelock2Step.sol were added in V3 (0% audit coverage)."
+                          }
+                        }
+                      ]
                     },
                     "evidenceIds": [
                       "EV-0f8f801808",

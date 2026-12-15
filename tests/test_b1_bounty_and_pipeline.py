@@ -182,7 +182,11 @@ class SupplyIntelTests(unittest.TestCase):
                 old = code.jload(src / "deliverable.json")
                 doc = code.jload(folder / "deliverable.json")
                 self.assertEqual(doc["snapshots"], old["snapshots"])
-                self.assertEqual(doc["tree"]["children"][:2], old["tree"]["children"][:2])
+                self.assertEqual(doc["tree"]["children"][1], old["tree"]["children"][1])
+                self.assertEqual(doc["tree"]["children"][0]["scoreExact"], old["tree"]["children"][0]["scoreExact"])
+                # 细化后的代码职责必须携带大类、子模块与不变量结构化追踪
+                resps = [r for t in doc["tree"]["children"][0]["children"][0]["children"] for r in t["children"]]
+                self.assertTrue(resps and all(r["data"].get("category") and r["data"].get("invariants") for r in resps))
                 business, intel = doc["tree"]["children"][2:]
                 b1 = operation_input(src, folder)
                 i1 = code.jload(src / "I1-intelligence.json")

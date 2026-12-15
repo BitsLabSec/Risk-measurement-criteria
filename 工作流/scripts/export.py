@@ -97,6 +97,22 @@ def specialty_version(specialty):
 # ---------------------------------------------------------------- 节点
 
 TIER_W = {5: 5, 3: 3, 1: 1}
+CATEGORY_LABEL = {
+    "lending": ("借贷", "Lending"),
+    "oracle": ("预言机", "Oracle & Pricing"),
+    "dex_amm": ("DEX (AMM)", "DEX (AMM)"),
+    "dex_routing": ("聚合路由与订单", "DEX Routing & Orders"),
+    "vault": ("收益金库", "Yield Vault"),
+    "staking_incentive": ("质押与激励", "Staking & Incentives"),
+    "liquid_staking": ("流动性质押与再质押", "Liquid Staking & Restaking"),
+    "bridge": ("跨链桥", "Cross-chain Bridge"),
+    "perps": ("永续合约与杠杆", "Perps & Derivatives"),
+    "cdp": ("抵押债仓与稳定币", "CDP & Stablecoin"),
+    "rwa": ("现实世界资产 (RWA)", "RWA & Custody"),
+    "token": ("代币与发行", "Token & Launchpad"),
+    "prediction_insurance": ("预测市场与保险", "Prediction & Insurance"),
+    "governance": ("治理与权限控制", "Governance & Access Control"),
+}
 STATUS_CN = {"rated": "已评分", "incomplete": "评估未完成", "pending_review": "待人工确认",
              "not_applicable": "不适用", "not_assessed": "未评估", "reference": "参见其他检查",
              "disclosure": "只披露", "excluded": "不构成该后果", "info": "事实"}
@@ -258,13 +274,42 @@ def build_code_tree(c6, data, code_lines, cov, ev):
                                          "carriedFrom": carried},
                                    evidence_ids=eids))
             r = resp_info[rid]
+            rdata = {
+                "lines": len(ks), "covered": covered,
+                "q1": r["q1_assets_or_authority"], "q1Evidence": r["q1_evidence"],
+                "q2": r["q2_preconditions_or_availability"], "q2Evidence": r["q2_evidence"],
+            }
+            if r.get("category"):
+                cat = r["category"]
+                zh_cat, en_cat = CATEGORY_LABEL.get(cat, (cat, cat))
+                rdata["category"] = cat
+                rdata["categoryLabel"] = {"zh": zh_cat, "en": en_cat}
+            if r.get("sub_module") or r.get("sub_module_en"):
+                rdata["subModule"] = {
+                    "zh": r.get("sub_module") or r.get("sub_module_en"),
+                    "en": r.get("sub_module_en") or r.get("sub_module"),
+                }
+            if r.get("invariants"):
+                rdata["invariants"] = [
+                    {
+                        "id": inv["id"],
+                        "statement": {"zh": inv["statement"], "en": inv.get("statement_en") or inv["statement"]},
+                        "status": inv["status"],
+                        "locations": list(inv.get("locations") or []),
+                        **({"note": {"zh": inv.get("note") or inv.get("note_en"), "en": inv.get("note_en") or inv.get("note")}}
+                           if (inv.get("note") or inv.get("note_en")) else {}),
+                    }
+                    for inv in r["invariants"]
+                ]
+            resp_en = en(
+                label="%s %s" % (rid, r["result_en"]) if r.get("result_en") else None,
+                rule="Covered lines %d ÷ effective lines %d" % (covered, len(ks)),
+            )
             resp_nodes.append(node("%s/%s" % (tid, rid), "responsibility", "%s %s" % (rid, r["result"]), "rated",
                                    score=Fraction(100 * covered, len(ks)), weight=len(ks) / t["lines"],
                                    method="weighted_mean", text="覆盖行数 %d ÷ 有效行数 %d" % (covered, len(ks)),
-                                   en_text=en(rule="Covered lines %d ÷ effective lines %d" % (covered, len(ks))),
-                                   data={"lines": len(ks), "covered": covered,
-                                         "q1": r["q1_assets_or_authority"], "q1Evidence": r["q1_evidence"],
-                                         "q2": r["q2_preconditions_or_availability"], "q2Evidence": r["q2_evidence"]},
+                                   en_text=resp_en,
+                                   data=rdata,
                                    evidence_ids=ev.ids(["%s:%d-%d" % (g["file"], g["start"], g["end"]) for g in r["ranges"]]
                                                        + r["q1_locations"] + r["q2_locations"]),
                                    children=ranges, ref=rid))

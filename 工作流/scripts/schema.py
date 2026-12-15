@@ -85,6 +85,13 @@ def REFS(kind, desc, min_items=0, **kw):
 
 LOC = S("源码位置，格式 路径:起始行-结束行，例如 sources/lending.move:120-168")
 
+CODE_CATEGORIES = [
+    "lending", "oracle", "dex_amm", "dex_routing", "vault", "staking_incentive",
+    "liquid_staking", "bridge", "perps", "cdp", "rwa", "token",
+    "prediction_insurance", "governance",
+]
+INVARIANT_STATUSES = ["fv_proved", "audit_covered", "fuzz_tested", "unverified", "not_applicable"]
+
 RANGE = O("一段源码区间", {
     "source_id": REF("source", "所属源码记录 ID（P2）"),
     "file": S("相对于源码根目录的文件路径"),
@@ -183,10 +190,11 @@ FILES = {
             "businesses": L("每项用户能用的业务功能一条", O("业务", {
                 "id": S("业务 ID，格式 BZ01", id="business"),
                 "name": S("业务名称，例如 借贷、现货交易"),
-                "specialty": E("对应的链上专项", [
-                    "lending", "dex_amm", "dex_aggregator", "dex_rfq", "yield_vault", "margin",
+                "specialty": E("对应的链上专项或基础大类", [
+                    "lending", "oracle", "dex_amm", "dex_aggregator", "dex_rfq", "yield_vault", "margin",
                     "order_limit", "order_dca", "farm", "staking_redemption", "launchpad",
-                    "lp_burn", "compensation", "perpetuals", "token", "cdp", "liquid_staking", "bridge", "other"]),
+                    "lp_burn", "compensation", "perpetuals", "token", "cdp", "liquid_staking", "bridge",
+                    "rwa", "prediction_insurance", "governance", "other"]),
                 "user_entries": L("用户入口函数，格式 模块::函数", S("函数"), min_items=1),
                 "assets_or_state": L("涉及的资产或关键状态", S("描述"), min_items=1),
             }), min_items=1),
@@ -207,10 +215,23 @@ FILES = {
         "root": O("代码职责与档位", {
             "responsibilities": L("每个可独立核查的结果一条", O("职责", {
                 "id": S("职责 ID，格式 D01", id="responsibility"),
+                "category": E("所属业务大类（参考 code-architecture-invariants-catalog.md）", CODE_CATEGORIES, optional=True),
+                "sub_module": S("大类下的标准子模块名称（中文）", optional=True),
+                "sub_module_en": S("大类下的标准子模块名称（英文）", optional=True),
                 "result": S("这段代码负责的结果，例如 新增借款债务并从池中划款"),
+                "result_en": S("职责结果英文说明", optional=True),
                 "business_ids": REFS("business", "相关业务 ID", min_items=1),
                 "module_ids": REFS("module", "相关模块 ID", min_items=1),
                 "ranges": L("实现这个结果的全部源码区间", RANGE, min_items=1),
+                "invariants": L("该子模块必须满足的核心不变量清单（结构化追踪，不改计分公式）", O("单条不变量", {
+                    "id": S("不变量编号，如 INV-L01"),
+                    "statement": S("不变量性质描述（中文）"),
+                    "statement_en": S("不变量性质描述（英文）", optional=True),
+                    "status": E("验证状态：fv_proved 形式化证明；audit_covered 审计覆盖；fuzz_tested 模糊测试；unverified 待核验；not_applicable 不适用", INVARIANT_STATUSES),
+                    "locations": L("强制执行该不变量的源码位置", EV),
+                    "note": S("验证依据或差异说明（中文）", optional=True),
+                    "note_en": S("验证依据或差异说明（英文）", optional=True),
+                }), optional=True),
                 "q1_assets_or_authority": E("问题 1：这段代码是否直接改变资产、余额、价值计算或授权边界，或决定核心实现及其升级？", ["yes", "no"]),
                 "q1_evidence": S("问题 1 的依据说明：这几行做了什么；答 no 写 无"),
                 "q1_locations": L("问题 1 的源码位置，格式 路径:起-止；答 no 留空 []", EV),

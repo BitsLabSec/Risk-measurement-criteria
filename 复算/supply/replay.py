@@ -73,15 +73,22 @@ def replay(folder, refresh=False):
         shutil.copytree(previous, target)
         for name, data in (("T0-task.json", task), ("B1-operation.json", b1), ("I1-intelligence.json", i1)):
             bitsscore.jsave(target / name, data)
+        # 若本复算目录提供了按大类/子模块/不变量细化拆分后的 P4，替换进本次复算并校验代码安全分完全不变。
+        refined_p4 = folder / "P4-responsibilities.json"
+        if refined_p4.exists():
+            bitsscore.jsave(target / "P4-responsibilities.json", read(refined_p4))
         if receipt:
             bitsscore.jsave(target / "supply-check.json", receipt)
         bitsscore.cmd_export(str(target))
         new = read(target / "deliverable.json")
         if new["snapshots"] != old["snapshots"]:
             raise ValueError(f"{slug} 快照发生变化，停止导出")
-        for baseline, current in zip(old["tree"]["children"][:2], new["tree"]["children"][:2]):
-            if baseline != current:
-                raise ValueError(f"{slug} 的 {baseline['id']} 评分树发生变化，需复核")
+        old_code, old_onchain = old["tree"]["children"][:2]
+        new_code, new_onchain = new["tree"]["children"][:2]
+        if new_onchain != old_onchain:
+            raise ValueError(f"{slug} 的 onchain 评分树发生变化，需复核")
+        if new_code["scoreExact"] != old_code["scoreExact"]:
+            raise ValueError(f"{slug} 的 code_security 分数发生变化（{old_code['scoreExact']} → {new_code['scoreExact']}），细化拆分不得改分")
         # 避免重复存储源码、原始证据和未变的输入。输出保留前端溯源所需的任务单和交付物。
         if receipt:
             bitsscore.jsave(folder / "supply-check.json", receipt)

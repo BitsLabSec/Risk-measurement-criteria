@@ -1503,6 +1503,84 @@
         },
         "q2Evidence": {
           "type": "string"
+        },
+        "category": {
+          "enum": [
+            "lending",
+            "oracle",
+            "dex_amm",
+            "dex_routing",
+            "vault",
+            "staking_incentive",
+            "liquid_staking",
+            "bridge",
+            "perps",
+            "cdp",
+            "rwa",
+            "token",
+            "prediction_insurance",
+            "governance"
+          ]
+        },
+        "categoryLabel": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["zh", "en"],
+          "properties": {
+            "zh": { "type": "string" },
+            "en": { "type": "string" }
+          }
+        },
+        "subModule": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["zh", "en"],
+          "properties": {
+            "zh": { "type": "string" },
+            "en": { "type": "string" }
+          }
+        },
+        "invariants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "statement", "status", "locations"],
+            "properties": {
+              "id": { "type": "string" },
+              "statement": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["zh", "en"],
+                "properties": {
+                  "zh": { "type": "string" },
+                  "en": { "type": "string" }
+                }
+              },
+              "status": {
+                "enum": [
+                  "fv_proved",
+                  "audit_covered",
+                  "fuzz_tested",
+                  "unverified",
+                  "not_applicable"
+                ]
+              },
+              "locations": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "note": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["zh", "en"],
+                "properties": {
+                  "zh": { "type": "string" },
+                  "en": { "type": "string" }
+                }
+              }
+            }
+          }
         }
       }
     },

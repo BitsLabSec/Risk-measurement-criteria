@@ -5,7 +5,7 @@
     "previousAssessmentId": "cetus-20261202",
     "reason": "rule_change"
   },
-  "generatedAt": "2026-12-15T09:31:46Z",
+  "generatedAt": "2026-12-15T10:54:25Z",
   "project": {
     "name": "Cetus Protocol",
     "chains": [
@@ -210,7 +210,7 @@
                     "refId": "D01",
                     "term": null,
                     "en": {
-                      "label": null,
+                      "label": "D01 Add/remove liquidity, LP position NFT accounting, tick math, and fee collection",
                       "rule": "Covered lines 4526 ÷ effective lines 4526",
                       "summary": null
                     },
@@ -220,7 +220,51 @@
                       "q1": "yes",
                       "q1Evidence": "remove_liquidity 从池中划出两种币并减少头寸流动性",
                       "q2": "yes",
-                      "q2Evidence": "撤资、领费先检查包版本和池状态开关"
+                      "q2Evidence": "撤资、领费先检查包版本和池状态开关",
+                      "category": "dex_amm",
+                      "categoryLabel": {
+                        "zh": "DEX (AMM)",
+                        "en": "DEX (AMM)"
+                      },
+                      "subModule": {
+                        "zh": "流动性与头寸记账",
+                        "en": "Liquidity & Position Accounting"
+                      },
+                      "invariants": [
+                        {
+                          "id": "INV-D01",
+                          "statement": {
+                            "zh": "池内双币实际余额 >= 全部 LP 应得本金 + 未领手续费 + 协议费",
+                            "en": "Actual pool balances >= total LP principal owed + uncollected fees + protocol fees"
+                          },
+                          "status": "audit_covered",
+                          "locations": [
+                            "sources/pool.move:758-843",
+                            "sources/position.move:1-1025"
+                          ],
+                          "note": {
+                            "zh": "CLMM v15 全部生产源码与审计版本 100% 匹配。",
+                            "en": "CLMM v15 production source matches audited scope 100%."
+                          }
+                        },
+                        {
+                          "id": "INV-D02",
+                          "statement": {
+                            "zh": "加减流动性与 Tick 区间数学舍入始终偏向池子，零流动性不可领费且全池 liquidity_net 守恒归零",
+                            "en": "Liquidity/tick math rounding favors the pool, zero liquidity cannot claim fees, and net tick deltas sum to zero"
+                          },
+                          "status": "audit_covered",
+                          "locations": [
+                            "sources/tick.move:1-850",
+                            "sources/math/clmm_math.move:1-467",
+                            "sources/math/tick_math.move:1-260"
+                          ],
+                          "note": {
+                            "zh": "tick / clmm_math / tick_math 覆盖率 100%。",
+                            "en": "tick, clmm_math, and tick_math all have 100% audit coverage."
+                          }
+                        }
+                      ]
                     },
                     "evidenceIds": [
                       "EV-89b54ba629",
@@ -3459,7 +3503,7 @@
                     "refId": "D02",
                     "term": null,
                     "en": {
-                      "label": null,
+                      "label": "D02 Concentrated-liquidity swaps, flash swaps, and pool creation",
                       "rule": "Covered lines 166 ÷ effective lines 166",
                       "summary": null
                     },
@@ -3469,7 +3513,48 @@
                       "q1": "yes",
                       "q1Evidence": "flash_swap 按价格曲线划出资产，repay 时收回",
                       "q2": "yes",
-                      "q2Evidence": "兑换受 is_allow_swap 开关控制"
+                      "q2Evidence": "兑换受 is_allow_swap 开关控制",
+                      "category": "dex_amm",
+                      "categoryLabel": {
+                        "zh": "DEX (AMM)",
+                        "en": "DEX (AMM)"
+                      },
+                      "subModule": {
+                        "zh": "兑换与闪电兑换",
+                        "en": "Swap & Flash Swap Execution"
+                      },
+                      "invariants": [
+                        {
+                          "id": "INV-D03",
+                          "statement": {
+                            "zh": "兑换过程满足分段恒定乘积曲线守恒，零输入不得换出正输出且价格处于合法 sqrt_price 边界",
+                            "en": "Swaps preserve piecewise CLMM curve invariants, forbid zero-input positive output, and stay within sqrt_price bounds"
+                          },
+                          "status": "audit_covered",
+                          "locations": [
+                            "sources/pool.move:1181-1252"
+                          ],
+                          "note": {
+                            "zh": "pool.move 与 pool_creator.move 覆盖率 100%。",
+                            "en": "pool.move and pool_creator.move have 100% audit coverage."
+                          }
+                        },
+                        {
+                          "id": "INV-D05",
+                          "statement": {
+                            "zh": "FlashSwapReceipt 热土豆凭证必须在同笔交易足额归还对向币种与手续费后方可销毁",
+                            "en": "FlashSwapReceipt hot potato can only be destroyed after repaying required counter-asset plus fee in the same tx"
+                          },
+                          "status": "audit_covered",
+                          "locations": [
+                            "sources/pool.move:1181-1252"
+                          ],
+                          "note": {
+                            "zh": "Sui Move 线性类型强制同笔 PTB 归还结算。",
+                            "en": "Sui Move linear type enforces atomic repayment within the same PTB."
+                          }
+                        }
+                      ]
                     },
                     "evidenceIds": [
                       "EV-89b54ba629",
@@ -3971,7 +4056,7 @@
                     "refId": "D03",
                     "term": null,
                     "en": {
-                      "label": null,
+                      "label": "D03 Global config, role-bit ACL, package version gate, and emergency pause",
                       "rule": "Covered lines 466 ÷ effective lines 466",
                       "summary": null
                     },
@@ -3981,7 +4066,34 @@
                       "q1": "yes",
                       "q1Evidence": "AdminCap 授予和撤销全部角色",
                       "q2": "yes",
-                      "q2Evidence": "emergency_pause 把包版本改成极大值，所有入口的版本检查都会失败"
+                      "q2Evidence": "emergency_pause 把包版本改成极大值，所有入口的版本检查都会失败",
+                      "category": "governance",
+                      "categoryLabel": {
+                        "zh": "治理与权限控制",
+                        "en": "Governance & Access Control"
+                      },
+                      "subModule": {
+                        "zh": "全局配置、ACL 权限与紧急暂停",
+                        "en": "Global Config, ACL & Emergency Pause"
+                      },
+                      "invariants": [
+                        {
+                          "id": "INV-G03",
+                          "statement": {
+                            "zh": "全部特权配置与角色授予严格校验 AdminCap 与 ACL 角色位，包版本校验阻断旧版本入口",
+                            "en": "Privileged config and role grants strictly verify AdminCap/ACL bits and package version gates"
+                          },
+                          "status": "audit_covered",
+                          "locations": [
+                            "sources/config.move:339-569",
+                            "sources/acl.move:1-139"
+                          ],
+                          "note": {
+                            "zh": "config.move 与 acl.move 覆盖率 100%。",
+                            "en": "config.move and acl.move have 100% audit coverage."
+                          }
+                        }
+                      ]
                     },
                     "evidenceIds": [
                       "EV-d935498e18",
@@ -4869,7 +4981,7 @@
                     "refId": "D05",
                     "term": null,
                     "en": {
-                      "label": null,
+                      "label": "D05 Pool rewarder emission vault and partner fee referral shares",
                       "rule": "Covered lines 590 ÷ effective lines 590",
                       "summary": null
                     },
@@ -4879,7 +4991,34 @@
                       "q1": "yes",
                       "q1Evidence": "emergent_withdraw 可从奖励金库取走任意数量奖励币",
                       "q2": "no",
-                      "q2Evidence": "无"
+                      "q2Evidence": "无",
+                      "category": "staking_incentive",
+                      "categoryLabel": {
+                        "zh": "质押与激励",
+                        "en": "Staking & Incentives"
+                      },
+                      "subModule": {
+                        "zh": "奖励金库与合作方返佣",
+                        "en": "Rewarder Vault & Partner Rebates"
+                      },
+                      "invariants": [
+                        {
+                          "id": "INV-S03",
+                          "statement": {
+                            "zh": "奖励分发与合作方返佣从独立金库/协议费支出，不挪用 LP 池内底层双币本金",
+                            "en": "Reward emissions and partner rebates draw from dedicated vaults/protocol fees without touching LP principal"
+                          },
+                          "status": "audit_covered",
+                          "locations": [
+                            "sources/rewarder.move:1-452",
+                            "sources/partner.move:1-449"
+                          ],
+                          "note": {
+                            "zh": "rewarder.move 与 partner.move 覆盖率 100%。",
+                            "en": "rewarder.move and partner.move have 100% audit coverage."
+                          }
+                        }
+                      ]
                     },
                     "evidenceIds": [
                       "EV-fac5889597",
@@ -7544,7 +7683,7 @@
                     "refId": "D06",
                     "term": null,
                     "en": {
-                      "label": null,
+                      "label": "D06 Post-2025 incident affected-position snapshots and guarded closure",
                       "rule": "Covered lines 118 ÷ effective lines 118",
                       "summary": null
                     },
@@ -7554,7 +7693,34 @@
                       "q1": "yes",
                       "q1Evidence": "受影响头寸记录快照，apply_liquidity_cut 已改为直接 abort",
                       "q2": "yes",
-                      "q2Evidence": "被快照的头寸不能 close_position"
+                      "q2Evidence": "被快照的头寸不能 close_position",
+                      "category": "dex_amm",
+                      "categoryLabel": {
+                        "zh": "DEX (AMM)",
+                        "en": "DEX (AMM)"
+                      },
+                      "subModule": {
+                        "zh": "历史事件头寸快照与恢复",
+                        "en": "Incident Position Snapshot & Recovery"
+                      },
+                      "invariants": [
+                        {
+                          "id": "INV-D07",
+                          "statement": {
+                            "zh": "已登记快照的受影响头寸在补偿结算完成前禁止绕过限制关闭，且 apply_liquidity_cut 已永久禁用",
+                            "en": "Snapshotted affected positions cannot bypass guarded closure and apply_liquidity_cut aborts unconditionally"
+                          },
+                          "status": "audit_covered",
+                          "locations": [
+                            "sources/position_snapshot.move:1-207",
+                            "sources/pool.move:1630-1650"
+                          ],
+                          "note": {
+                            "zh": "position_snapshot.move 覆盖率 100%。",
+                            "en": "position_snapshot.move has 100% audit coverage."
+                          }
+                        }
+                      ]
                     },
                     "evidenceIds": [
                       "EV-169cdb09c1",
@@ -7623,7 +7789,7 @@
                     "refId": "D07",
                     "term": null,
                     "en": {
-                      "label": null,
+                      "label": "D07 Aggregator V2/V3 adapters across 26 DEX/LST/lending venues and SwapContext handoff",
                       "rule": "Covered lines 0 ÷ effective lines 1057",
                       "summary": null
                     },
@@ -7633,7 +7799,48 @@
                       "q1": "yes",
                       "q1Evidence": "适配器接收用户单笔 SwapContext 代币输入，调用对应 DEX/池子兑换并按最小净输出交接代币",
                       "q2": "no",
-                      "q2Evidence": "无"
+                      "q2Evidence": "无",
+                      "category": "dex_routing",
+                      "categoryLabel": {
+                        "zh": "聚合路由与订单",
+                        "en": "DEX Routing & Orders"
+                      },
+                      "subModule": {
+                        "zh": "聚合路由与多协议适配器",
+                        "en": "Aggregator Routing & Venue Adapters"
+                      },
+                      "invariants": [
+                        {
+                          "id": "INV-R01",
+                          "statement": {
+                            "zh": "聚合路由最终净输出严格 >= 用户指定 min_amount_out，否则整笔原子回滚",
+                            "en": "Aggregated swap net output is strictly >= user min_amount_out or reverts atomically"
+                          },
+                          "status": "unverified",
+                          "locations": [
+                            "cetus-aggregator-v2/mainnet/sources/cetus.move:1-47"
+                          ],
+                          "note": {
+                            "zh": "cetus-aggregator-v2 26 个适配器源码尚无匹配本版本的公开审计报告（覆盖率 0%）。",
+                            "en": "The 26 aggregator adapter files currently have 0% public audit coverage."
+                          }
+                        },
+                        {
+                          "id": "INV-R02",
+                          "statement": {
+                            "zh": "瞬态 SwapContext 在单笔 PTB 结束时完全清空交付，不滞留用户资产",
+                            "en": "Transient SwapContext settles completely within a single PTB with no stranded funds"
+                          },
+                          "status": "unverified",
+                          "locations": [
+                            "cetus-aggregator-v2/mainnet/sources/cetus.move:1-47"
+                          ],
+                          "note": {
+                            "zh": "待公开聚合器专项审计覆盖确认。",
+                            "en": "Pending public aggregator audit coverage."
+                          }
+                        }
+                      ]
                     },
                     "evidenceIds": [
                       "EV-71574648a1",
@@ -8711,7 +8918,7 @@
                     "refId": "D04",
                     "term": null,
                     "en": {
-                      "label": null,
+                      "label": "D04 Pool creation factory, pool registry, and coin allow/deny lists",
                       "rule": "Covered lines 868 ÷ effective lines 868",
                       "summary": null
                     },
@@ -8721,7 +8928,33 @@
                       "q1": "no",
                       "q1Evidence": "无",
                       "q2": "no",
-                      "q2Evidence": "无"
+                      "q2Evidence": "无",
+                      "category": "dex_amm",
+                      "categoryLabel": {
+                        "zh": "DEX (AMM)",
+                        "en": "DEX (AMM)"
+                      },
+                      "subModule": {
+                        "zh": "建池工厂与币种名单",
+                        "en": "Pool Factory & Token Lists"
+                      },
+                      "invariants": [
+                        {
+                          "id": "INV-D06",
+                          "statement": {
+                            "zh": "同一币对与 tick_spacing 仅允许创建唯一池子，防止重复建池覆写状态",
+                            "en": "Each coin pair and tick_spacing maps to a unique pool preventing state overwrite"
+                          },
+                          "status": "audit_covered",
+                          "locations": [
+                            "sources/factory.move:1-1159"
+                          ],
+                          "note": {
+                            "zh": "factory.move 覆盖率 100%。",
+                            "en": "factory.move has 100% audit coverage."
+                          }
+                        }
+                      ]
                     },
                     "evidenceIds": [
                       "EV-25cd23a109"
@@ -12642,7 +12875,7 @@
                     "refId": "D16",
                     "term": null,
                     "en": {
-                      "label": null,
+                      "label": "D16 Aggregator helper validation, events, and type conversion utilities",
                       "rule": "Covered lines 0 ÷ effective lines 58",
                       "summary": null
                     },
@@ -12652,7 +12885,33 @@
                       "q1": "no",
                       "q1Evidence": "无",
                       "q2": "no",
-                      "q2Evidence": "无"
+                      "q2Evidence": "无",
+                      "category": "dex_routing",
+                      "categoryLabel": {
+                        "zh": "聚合路由与订单",
+                        "en": "DEX Routing & Orders"
+                      },
+                      "subModule": {
+                        "zh": "路由辅助校验与工具",
+                        "en": "Router Helper Utilities"
+                      },
+                      "invariants": [
+                        {
+                          "id": "INV-R06",
+                          "statement": {
+                            "zh": "路由辅助换算不引入精度截断或未校验币种错配",
+                            "en": "Router helper conversions avoid silent truncation or coin-type mismatches"
+                          },
+                          "status": "unverified",
+                          "locations": [
+                            "cetus-aggregator-v2/mainnet/sources/utils.move:1-32"
+                          ],
+                          "note": {
+                            "zh": "聚合器辅助工具模块目前覆盖率 0%。",
+                            "en": "Aggregator utility modules currently have 0% audit coverage."
+                          }
+                        }
+                      ]
                     },
                     "evidenceIds": [
                       "EV-30ade026f9",
