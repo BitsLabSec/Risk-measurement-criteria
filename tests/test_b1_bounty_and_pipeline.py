@@ -77,29 +77,46 @@ class SupplyIntelTests(unittest.TestCase):
         self.assertGreater(operation.score_operation(migrated)["coverage"],
                            operation.score_operation(raw, version="0.9")["coverage"])
 
-    def test_supply_evidence_and_exclusions(self):
-        """官网不会为缺失的供应链证据兜底，单独剔除或无证加分会在 I1 被拒绝。"""
+    def test_supply_scoring_rules(self):
+        """验证 v0.4 50/50 计分规则：存在不安全一次性扣 2，不够安全/已过时各扣 1，未知不扣分。"""
         i1 = convert_intel_to_i1({"identity": {"website": "https://www.cetus.zone/"}})
-        self.assertTrue(all(x["status"] == "nonconform" and not x["evidence"] for x in i1["items"][-3:]))
-        scored = operation.score_intelligence(i1)
-        self.assertEqual(scored["supply"], {"earned": 0, "max": 6})
-        with self.assertRaises(ValueError):
-            operation.score_intelligence({"items": i1["items"][:-3]})
+        self.assertEqual(len(i1["items"]), 14)
+        self.assertIsNone(operation.score_intelligence(i1)["supply"])
+
+        deps = [
+            {"id": "d1", "name": "安全包", "role": "核心库", "verdict": "safe", "evidence": ["https://example.com/1"]},
+            {"id": "d2", "name": "过时包", "role": "预言机", "verdict": "outdated", "evidence": ["https://example.com/2"]},
+            {"id": "d3", "name": "不够安全包", "role": "适配器", "verdict": "insufficient", "evidence": ["https://example.com/3"]},
+            {"id": "d4", "name": "未知服务", "role": "RPC", "verdict": "unknown", "evidence": ["https://example.com/4"]},
+        ]
+        i1["supply"] = {"scope": "单元测试", "dependencies": deps}
+        res = operation.score_intelligence(i1)
+        self.assertEqual(res["supply"]["score"], 48)
+        self.assertEqual(res["supply"]["deduction"], 2)
+        self.assertEqual(res["supply"]["unsafePenalty"], 0)
+
+        # 存在不安全依赖（无论 1 个还是多个）均一次性扣 2 分。
+        i1["supply"]["dependencies"].append(
+            {"id": "d5", "name": "不安全包 A", "role": "外链", "verdict": "unsafe", "evidence": ["https://example.com/5"]}
+        )
+        res_u1 = operation.score_intelligence(i1)
+        self.assertEqual(res_u1["supply"]["score"], 46)
+        self.assertEqual(res_u1["supply"]["unsafePenalty"], 2)
+
+        i1["supply"]["dependencies"].append(
+            {"id": "d6", "name": "不安全包 B", "role": "外链", "verdict": "unsafe", "evidence": ["https://example.com/6"]}
+        )
+        res_u2 = operation.score_intelligence(i1)
+        self.assertEqual(res_u2["supply"]["score"], 46)
+        self.assertEqual(res_u2["supply"]["unsafePenalty"], 2)
+
+        # 重复 ID 在校验阶段报错
         with tempfile.TemporaryDirectory() as tmp:
-            case = _write_minimal_case(Path(tmp), _load_cetus_b1(), i1)
-            for status in ("not_applicable", "conform", "partial"):
-                i1["items"][-1]["status"] = status
-                code.jsave(case / "I1-intelligence.json", i1)
-                errors, _ = code.validate(str(case), upto="I1", quiet=True)
-                self.assertTrue(any("SC3" in x for x in errors))
-                if status == "not_applicable":
-                    self.assertTrue(any("同时适用" in x for x in errors))
-        for item in i1["items"][-3:]:
-            item.update(status="not_applicable", reason="单元测试验证全部有据排除",
-                        evidence=["file:unit-test/scope.json"])
-        excluded = operation.score_intelligence(i1)
-        self.assertEqual(excluded["supply"], {"earned": 0, "max": 0})
-        self.assertEqual(scored["max"] - excluded["max"], 6)
+            bad = copy.deepcopy(i1)
+            bad["supply"]["dependencies"].append(dict(deps[0]))
+            case = _write_minimal_case(Path(tmp), _load_cetus_b1(), bad)
+            errors, _ = code.validate(str(case), upto="I1", quiet=True)
+            self.assertTrue(any("重复" in x for x in errors), errors)
 
     def test_automated_review(self):
         """用归档 NAVI 输入核验未复核、文档暂评和独立复核三个分支，不修改原始记录。"""
@@ -131,19 +148,17 @@ class SupplyIntelTests(unittest.TestCase):
         self.assertEqual(operation.score_operation(b1)["cap"], 79)
 
     def test_supply_receipts(self):
-        """检查真实归档回执可复现计分，拒收其他网络、重复包、缺少版本或混入其他项目。"""
+        """检查真实归档回执可复现依赖清单与计分，拒收其他网络、重复包、缺少版本或混入其他项目。"""
         for slug, (name, _) in supply_sync.PROJECTS.items():
             folder = ROOT / "复算/supply" / (slug + "-20261215")
             receipt = code.jload(folder / "supply-check.json")
-            items = supply_sync.items(receipt, name)
-            self.assertEqual(items, code.jload(folder / "supply.json"))
+            supply = supply_sync.to_supply(receipt, name)
+            self.assertEqual(supply, code.jload(folder / "supply.json"))
             self.assertEqual(receipt, code.jload(folder / "deliverable.json")["tree"]["children"][3]["data"]["supplyCheck"])
-            if any(p["level"] != "reviewed_scope" for p in receipt["packages"]):
-                self.assertNotEqual(items[2]["status"], "conform")
             for field, value in (("network", "sui:testnet"), ("project", "other"),
                                  ("packages", receipt["packages"] * 2)):
                 with self.assertRaises(ValueError):
-                    supply_sync.items({**receipt, field: value}, name)
+                    supply_sync.to_supply({**receipt, field: value}, name)
             # 从真实回执移除比较基线后，必须拒绝继续使用原来的已过时结论。
             for package in receipt["packages"]:
                 if package["verdict"] == "outdated":
@@ -153,13 +168,13 @@ class SupplyIntelTests(unittest.TestCase):
                         if source.get("audit"):
                             source["audit"].pop("sourceDiff", None)
                     with self.assertRaises(ValueError):
-                        supply_sync.items(invalid, name)
+                        supply_sync.to_supply(invalid, name)
             receipt["packages"][0]["version"] = None
             with self.assertRaises(ValueError):
-                supply_sync.items(receipt, name)
+                supply_sync.to_supply(receipt, name)
 
     def test_recorded_supply_replays(self):
-        """逐项目核对原快照、非改动维度、归档证据和新交付小计。"""
+        """逐项目核对原快照、非改动维度、归档证据和新交付供应链扣分。"""
         for slug in ("navi", "aave-v3", "cetus", "fraxlend"):
             with self.subTest(project=slug):
                 folder = ROOT / "复算/supply" / (slug + "-20261215")
@@ -171,12 +186,12 @@ class SupplyIntelTests(unittest.TestCase):
                 business, intel = doc["tree"]["children"][2:]
                 b1 = operation_input(src, folder)
                 i1 = code.jload(src / "I1-intelligence.json")
-                i1["items"].extend(code.jload(folder / "supply.json"))
+                i1["supply"] = code.jload(folder / "supply.json")
                 self.assertEqual(operation.score_operation(b1)["final"], Fraction(business["scoreExact"]))
                 self.assertEqual(operation.score_intelligence(i1)["final"], Fraction(intel["scoreExact"]))
                 self.assertEqual(delivery.self_check(doc), [])
-                intel["data"]["supply"]["earned"] += 1
-                self.assertTrue(any("小计" in e for e in delivery.self_check(doc)))
+                intel["data"]["supply"]["score"] -= 1
+                self.assertTrue(any("供应链" in e for e in delivery.self_check(doc)))
 
 
 class B1V08EngineTests(unittest.TestCase):
@@ -386,7 +401,7 @@ class CollectorsAndAdaptersTests(unittest.TestCase):
             ],
         }
         i1 = convert_intel_to_i1(collector_intel)
-        self.assertEqual(len(i1["items"]), 17)
+        self.assertEqual(len(i1["items"]), 14)
         self.assertTrue(any(f["code"] == "STALE_AUDIT" for f in i1["operator_flags"]))
         self.assertTrue(any(f["code"] == "ATTACK_HISTORY" for f in i1["operator_flags"]))
         with tempfile.TemporaryDirectory() as tmp:

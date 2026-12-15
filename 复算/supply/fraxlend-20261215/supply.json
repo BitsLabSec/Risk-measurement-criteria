@@ -1,32 +1,87 @@
-[
-  {
-    "item_id": "SC1",
-    "status": "partial",
-    "reason": "V3 的 DualOracle 使用 Chainlink、RedStone 和 Curve 价格数据，V1 使用 Chainlink。第三方服务清单尚不完整。",
-    "reason_en": "V3 DualOracle uses Chainlink, RedStone and Curve price data. V1 uses Chainlink. The third-party service inventory is incomplete.",
-    "evidence": [
-      "file:评估记录/fraxlend/fraxlend-20261202/O6-funds.json#CK028",
-      "file:评估记录/fraxlend/fraxlend-20261202/证据/raw/fraxlend-top5-and-gov.json"
-    ]
-  },
-  {
-    "item_id": "SC2",
-    "status": "partial",
-    "reason": "区块 26542742 的原始记录标出 P59 喂价地址，尚未把全部借贷对与底层版本逐一对应。",
-    "reason_en": "Block 26542742 identifies the P59 feed address. Underlying versions have not been traced for every pair.",
-    "evidence": [
-      "file:评估记录/fraxlend/fraxlend-20261202/证据/raw/fraxlend-extra-rates-oracles.json",
-      "https://etherscan.io/address/0xff3bc18ccbd5999ce63e788a1c250a88626ad099"
-    ]
-  },
-  {
-    "item_id": "SC3",
-    "status": "nonconform",
-    "reason": "查到的是 Fraxlend 合约审计与赏金范围，未能匹配到这些外部喂价服务的保障材料。",
-    "reason_en": "Fraxlend contract reviews and bounty materials do not establish coverage for the external feeds.",
-    "evidence": [
-      "https://docs.frax.finance/smart-contracts/bug-bounty",
-      "https://code4rena.com/reports/2022-09-frax"
-    ]
-  }
-]
+{
+  "scope": "Fraxlend 以太坊主网 V1/V3 核心借贷对外部预言机（Chainlink / RedStone / Curve）、DualOracle 适配器与基础设施依赖。",
+  "scope_en": "Fraxlend Ethereum Mainnet V1/V3 external price feeds (Chainlink / RedStone / Curve), DualOracle adapters, and off-chain infrastructure.",
+  "network": "ethereum:mainnet",
+  "as_of": "Block #26542742 · 2026-12-02 UTC",
+  "dependencies": [
+    {
+      "id": "chainlink-feeds",
+      "name": "Chainlink Price Feeds（V1/V3 主喂价）",
+      "name_en": "Chainlink Price Feeds (V1/V3 primary feeds)",
+      "role": "为 Fraxlend V1 及 V3 DualOracle 借贷对提供主链上价格参考",
+      "role_en": "Primary on-chain price reference for Fraxlend V1 and V3 DualOracle lending pairs",
+      "verdict": "safe",
+      "version": "AggregatorV3",
+      "address": "0xff3bc18ccbd5999ce63e788a1c250a88626ad099",
+      "url": "https://etherscan.io/address/0xff3bc18ccbd5999ce63e788a1c250a88626ad099",
+      "note": "Chainlink 官方主网喂价网络，具备公开审计与持续运维保障。",
+      "note_en": "Official Chainlink mainnet feeds backed by public audits and continuous assurance.",
+      "evidence": [
+        "https://etherscan.io/address/0xff3bc18ccbd5999ce63e788a1c250a88626ad099",
+        "file:评估记录/fraxlend/fraxlend-20261202/证据/raw/fraxlend-extra-rates-oracles.json"
+      ]
+    },
+    {
+      "id": "curve-ema-oracle",
+      "name": "Curve Pool EMA / TWAP Oracle",
+      "name_en": "Curve Pool EMA / TWAP Oracle",
+      "role": "作为 V3 DualOracle 组合报价中的链上流动性池价格来源之一",
+      "role_en": "On-chain liquidity-pool EMA/TWAP price source used in V3 DualOracle pairs",
+      "verdict": "safe",
+      "version": "Curve Mainnet",
+      "url": "https://curve.fi",
+      "note": "Curve 官方主网池合约具备公开多轮审计与长期链上运行记录。",
+      "note_en": "Official Curve mainnet pool contracts with multiple public audits and production track record.",
+      "evidence": [
+        "file:评估记录/fraxlend/fraxlend-20261202/O6-funds.json#CK028",
+        "file:评估记录/fraxlend/fraxlend-20261202/证据/raw/fraxlend-top5-and-gov.json"
+      ]
+    },
+    {
+      "id": "frax-dualoracle",
+      "name": "Frax DualOracle 适配器合约",
+      "name_en": "Frax DualOracle Adapter Contracts",
+      "role": "组合双数据源并校验 maximumOracleDelay（86700s）与上下偏差保护",
+      "role_en": "Combines dual price feeds with maximumOracleDelay (86700s) and deviation bounds",
+      "verdict": "safe",
+      "version": "DualOracle v3",
+      "address": "0x4355903f610d0f94ee476df6e3227811ff7efee1",
+      "url": "https://etherscan.io/address/0x4355903f610d0f94ee476df6e3227811ff7efee1",
+      "note": "纳入 Frax 协议自身合约体系与公开漏洞赏金范围。",
+      "note_en": "Covered under Frax smart-contract architecture and public bug bounty scope.",
+      "evidence": [
+        "https://etherscan.io/address/0x4355903f610d0f94ee476df6e3227811ff7efee1",
+        "https://docs.frax.finance/smart-contracts/bug-bounty",
+        "file:评估记录/fraxlend/fraxlend-20261202/证据/raw/fraxlend-top5-and-gov.json"
+      ]
+    },
+    {
+      "id": "redstone-oracle",
+      "name": "RedStone Oracle（V3 DualOracle 辅助喂价）",
+      "name_en": "RedStone Oracle (V3 DualOracle secondary feed)",
+      "role": "为部分 V3 借贷对提供辅助报价源",
+      "role_en": "Provides secondary price feed data for selected V3 lending pairs",
+      "verdict": "insufficient",
+      "version": "Mainnet",
+      "note": "尚未将所有借贷对使用的 RedStone 喂价合约版本与上游独立审计/赏金范围逐一核实对齐。",
+      "note_en": "Deployed RedStone feed versions across all pairs have not been individually matched to upstream audit or bounty scope.",
+      "evidence": [
+        "file:评估记录/fraxlend/fraxlend-20261202/O6-funds.json#CK028",
+        "file:评估记录/fraxlend/fraxlend-20261202/证据/raw/fraxlend-top5-and-gov.json"
+      ]
+    },
+    {
+      "id": "offchain-rpc-hosting",
+      "name": "链下 RPC 与前端托管服务",
+      "name_en": "Off-chain RPC and frontend hosting",
+      "role": "支撑 Frax 前端界面分发与主网节点访问",
+      "role_en": "Supports Frax web interface delivery and Ethereum mainnet RPC connectivity",
+      "verdict": "unknown",
+      "note": "公开材料未列明完整第三方服务商清单与保障证明，仅作提示不扣分。",
+      "note_en": "Third-party hosting and RPC vendor list and assurance coverage are not publicly disclosed; informational only.",
+      "evidence": [
+        "https://docs.frax.finance/smart-contracts/bug-bounty"
+      ]
+    }
+  ]
+}

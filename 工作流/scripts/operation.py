@@ -5,17 +5,19 @@
 - 业务攻防评级标准 v0.11：八类资产 × 六项安全服务；S = min(C, G, R)；unknown 暂按 N/A（第 5.3 节，临时规则）；
   支持活跃且范围明确覆盖对应资产/服务的 Bug Bounty 计划与公开第三方 Web/应用安全审计（第 5.4 节），
   以及经核验标准变体、AICPA Trust Services Criteria 与核验深度的第三方合规鉴证（第 5.5 节：SOC 2 各变体 / ISO 27001）。
-- 盘外情报评级标准 v0.3：17 个固定小项，O = 得分 ÷ (2 × 适用项数) × 100。
+- 盘外情报评级标准 v0.4：信息清单（14 项，50 分）+ 供应链依赖清单（50 分，从 50 分起扣：存在不安全 -2，不够安全/已过时各 -1，未知不扣分）。
 所有分数按精确分数（Fraction）计算。
 """
 from datetime import date
 from fractions import Fraction
 import re
 
-from schema import CELL_STATUS, INTEL_ITEMS, OPERATION_ASSETS, OPERATION_SERVICES
+from schema import CELL_STATUS, INTEL_ITEMS, OPERATION_ASSETS, OPERATION_SERVICES, SUPPLY_VERDICTS
 
 OPERATION_VERSION = "0.11"
-INTEL_VERSION = "0.3"
+INTEL_VERSION = "0.4"
+SUPPLY_MAX = 50
+SUPPLY_UNSAFE_PENALTY = 2
 SEVERITY_CAP = {"critical": 0, "high": 49, "medium": 79, "low": 94}
 CRITICAL_CAP = 59
 INTEL_POINTS = {"conform": 2, "partial": 1, "nonconform": 0}
@@ -109,7 +111,6 @@ ASSET_LABEL = {a: l for a, l, _ in OPERATION_ASSETS}
 SERVICE_LABEL = dict(OPERATION_SERVICES)
 INTEL_LABEL = {i: l for i, _, l in INTEL_ITEMS}
 INTEL_GROUP = {i: g for i, g, _ in INTEL_ITEMS}
-SUPPLY_IDS = {i for i, group in INTEL_GROUP.items() if group == "supply"}
 
 
 def exact(x):
@@ -246,24 +247,41 @@ def validate(data, ctx, is_blank):
         want = [i for i, _, _ in INTEL_ITEMS]
         got = [x.get("item_id") for x in i1.get("items", []) if isinstance(x, dict)]
         if got != want:
-            ctx.err("I1-intelligence.json", "$.items", "17 个小项必须按固定顺序列全：%s（现在是 %s）" % (want, got))
+            ctx.err("I1-intelligence.json", "$.items", "14 个信息清单小项必须按固定顺序列全：%s（现在是 %s）" % (want, got))
 
-        for message in supply_issues(i1.get("items", [])):
-            ctx.err("I1-intelligence.json", "$.items", message)
+        for message in supply_issues(i1.get("supply")):
+            ctx.err("I1-intelligence.json", "$.supply", message)
 
 
-def supply_issues(items):
-    """对 I1 录入和直接计分统一检查依据，禁止只把缺证项从供应链分母中剔除。"""
-    rows = [x for x in items if isinstance(x, dict) and str(x.get("item_id")) in SUPPLY_IDS]
-    excluded = sum(x.get("status") == "not_applicable" for x in rows)
-    if 0 < excluded < len(rows):
-        yield "供应链三项必须同时适用或同时有据不适用"
-    for item in rows:
-        sid = item["item_id"]
-        if not str(item.get("reason") or "").strip():
-            yield "%s 必须说明依据或缺口" % sid
-        if item.get("status") != "nonconform" and not item.get("evidence"):
-            yield "%s 的符合、部分符合或不适用判定必须附证据" % sid
+def supply_issues(supply):
+    """检查供应链依赖清单的唯一性、状态合法性与必填说明。"""
+    if supply is None:
+        return
+    if not isinstance(supply, dict):
+        yield "supply 必须是对象"
+        return
+    deps = supply.get("dependencies")
+    if not isinstance(deps, list) or not deps:
+        yield "供应链依赖清单不能为空"
+        return
+    seen = set()
+    for idx, dep in enumerate(deps):
+        if not isinstance(dep, dict):
+            yield "dependencies[%d] 必须是对象" % idx
+            continue
+        did = str(dep.get("id") or "").strip()
+        if not did:
+            yield "dependencies[%d] 缺少 id" % idx
+        elif did in seen:
+            yield "供应链依赖 ID 重复：%s" % did
+        else:
+            seen.add(did)
+        if dep.get("verdict") not in SUPPLY_VERDICTS:
+            yield "依赖 %s 的结论无效：%r" % (did or idx, dep.get("verdict"))
+        if not str(dep.get("name") or "").strip():
+            yield "依赖 %s 缺少名称" % (did or idx)
+        if not str(dep.get("role") or "").strip():
+            yield "依赖 %s 缺少用途说明" % (did or idx)
 
 
 # ---------------------------------------------------------------- 业务攻防计分
@@ -400,26 +418,64 @@ def score_operation(b1, *, version=OPERATION_VERSION):
 
 # ---------------------------------------------------------------- 盘外情报计分
 
+def score_supply(supply):
+    """供应链占盘外情报 50 分：从 50 起扣，存在不安全一次性扣 2 分，不够安全与已过时每个扣 1 分，未知不扣分，最低 0 分。"""
+    issue = next(supply_issues(supply), None)
+    if issue:
+        raise ValueError(issue)
+    deps = supply["dependencies"]
+    counts = {v: 0 for v in SUPPLY_VERDICTS}
+    for dep in deps:
+        counts[dep["verdict"]] += 1
+    unsafe_penalty = SUPPLY_UNSAFE_PENALTY if counts["unsafe"] > 0 else 0
+    deduction = unsafe_penalty + counts["insufficient"] + counts["outdated"]
+    score = max(0, SUPPLY_MAX - deduction)
+    return {
+        "score": score,
+        "max": SUPPLY_MAX,
+        "deduction": deduction,
+        "unsafePenalty": unsafe_penalty,
+        "total": len(deps),
+        "counts": counts,
+        "scope": supply.get("scope", ""),
+        "scopeEn": supply.get("scope_en") or supply.get("scope", ""),
+        "network": supply.get("network"),
+        "asOf": supply.get("as_of"),
+        "dependencies": deps,
+    }
+
+
 def score_intelligence(i1, *, version=INTEL_VERSION):
-    """按小项一次累计整数分。供应链小计仅供展示，N/A 不占任一分母。"""
-    if version not in {INTEL_VERSION, "0.2", "0.1"}:
+    """v0.4：信息清单（14 项，50 分）+ 供应链清单（50 分）。无供应链清单时按信息清单占 100 分。"""
+    if version not in {INTEL_VERSION, "0.3", "0.2", "0.1"}:
         raise ValueError("不支持的盘外情报规则版本")
-    if version in {INTEL_VERSION, "0.2"} and [x.get("item_id") for x in i1["items"]] != list(INTEL_GROUP):
-        raise ValueError("当前 Intel 必须按顺序包含全部小项（含 SC1–SC3）")
-    if version in {INTEL_VERSION, "0.2"}:
-        issue = next(supply_issues(i1["items"]), None)
-        if issue:
-            raise ValueError(issue)
-    supply = {"earned": 0, "max": 0}
+    if version == INTEL_VERSION:
+        if [x.get("item_id") for x in i1["items"]] != list(INTEL_GROUP):
+            raise ValueError("当前 Intel 必须按顺序包含全部 14 项信息清单")
     earned, n, counts = 0, 0, {"conform": 0, "partial": 0, "nonconform": 0, "not_applicable": 0}
     for x in i1["items"]:
         counts[x["status"]] += 1
         if x["status"] != "not_applicable":
             n += 1
             earned += INTEL_POINTS[x["status"]]
-            if x.get("item_id") in SUPPLY_IDS:
-                supply["earned"] += INTEL_POINTS[x["status"]]
-                supply["max"] += 2
-    final = Fraction(100 * earned, 2 * n) if n else None
-    return {"rule_version": version, "supply": supply, "status": "rated" if n else "incomplete", "final": final,
-            "earned": earned, "max": 2 * n, "applicable": n, "counts": counts}
+    supply = score_supply(i1["supply"]) if i1.get("supply") is not None else None
+    if not n:
+        final = None
+        inventory_score = None
+    elif supply is not None:
+        inventory_score = Fraction(50 * earned, 2 * n)
+        final = inventory_score + Fraction(supply["score"])
+    else:
+        inventory_score = Fraction(100 * earned, 2 * n)
+        final = inventory_score
+    return {
+        "rule_version": version,
+        "supply": supply,
+        "inventory_score": inventory_score,
+        "status": "rated" if n else "incomplete",
+        "final": final,
+        "earned": earned,
+        "max": 2 * n,
+        "applicable": n,
+        "counts": counts,
+    }

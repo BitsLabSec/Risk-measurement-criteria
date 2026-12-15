@@ -791,6 +791,12 @@
       "en_desc": "Conforms when the official org or repository is cross-confirmed.",
       "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
     },
+    "intel.supply": {
+      "en": "Supply chain",
+      "zh_desc": "占盘外情报 50 分：从 50 分起扣，存在不安全依赖扣 2 分，每个不够安全或已过时依赖扣 1 分，未知仅提示不扣分。",
+      "en_desc": "50% of Off-chain Intelligence: starts at 50 points; -2 once if any unsafe dependency exists, -1 per insufficient or outdated dependency, 0 for unknown.",
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#26-供应链-supply"
+    },
     "intel.item.SC1": {
       "en": "Dependency inventory and roles",
       "en_desc": "Conforms when the names, roles and business scope of all critical dependencies are verifiable.",

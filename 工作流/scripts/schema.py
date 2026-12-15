@@ -601,12 +601,7 @@ ATTESTATION_VERIFICATION_LEVELS = [
 ATTESTATION_OPINIONS = [
     "unqualified", "qualified", "adverse", "disclaimer", "unknown",
 ]
-# 供应链共用 Intel 的小项权重。独立列出便于适配器、校验和导出使用同一份顺序。
-SUPPLY_ITEMS = [
-    ("SC1", "supply", "依赖清单与用途"),
-    ("SC2", "supply", "来源与版本"),
-    ("SC3", "supply", "上游保障范围"),
-]
+SUPPLY_VERDICTS = ["safe", "outdated", "insufficient", "unsafe", "unknown"]
 INTEL_ITEMS = [
     ("I1", "identity", "官网"), ("I2", "identity", "官方 Twitter／X"), ("I3", "identity", "社区入口"),
     ("S1", "security_disclosure", "公开审计索引"), ("S2", "security_disclosure", "Bug bounty／contest"),
@@ -614,7 +609,6 @@ INTEL_ITEMS = [
     ("S5", "security_disclosure", "投资方"), ("M1", "market_context", "TVL"), ("M2", "market_context", "代币价格／市值"),
     ("M3", "market_context", "主要 DEX pools"), ("G1", "governance", "治理空间"), ("A1", "attack_surface", "域名／子域"),
     ("A2", "attack_surface", "开源仓库候选"),
-    *SUPPLY_ITEMS,
 ]
 OTHER_ORDER = ["B1", "I1"]
 
@@ -714,8 +708,8 @@ FILES["B1-operation.json"] = {
 
 FILES["I1-intelligence.json"] = {
     "step": "I1",
-    "root": O("盘外情报：17 个固定小项的符合度", {
-        "items": L("17 个小项，必须按固定顺序列全：%s" % "、".join(i for i, _, _ in INTEL_ITEMS), O("一个小项", {
+    "root": O("盘外情报：14 个信息清单小项（50 分）+ 供应链依赖清单（50 分）", {
+        "items": L("14 个信息清单小项，必须按固定顺序列全：%s" % "、".join(i for i, _, _ in INTEL_ITEMS), O("一个小项", {
             "item_id": E("小项", [i for i, _, _ in INTEL_ITEMS]),
             "status": E("conform 符合（2 分）；partial 部分符合（1 分）；nonconform 不符合（0 分）；not_applicable 不适用（不计入分母，必须写理由）",
                         ["conform", "partial", "nonconform", "not_applicable"]),
@@ -723,6 +717,26 @@ FILES["I1-intelligence.json"] = {
             "reason_en": S("同一判定依据的英文译文，未提供时保留原文", optional=True),
             "evidence": L("证据", EV),
         }), min_items=len(INTEL_ITEMS)),
+        "supply": O("供应链依赖清单（占盘外情报 50 分：从 50 分起扣，存在不安全一次性扣 2 分，每个不够安全或已过时扣 1 分，未知不扣分）", {
+            "scope": S("检查范围说明"),
+            "scope_en": S("英文检查范围说明", optional=True),
+            "network": S("网络标识，如 sui:mainnet 或 ethereum:mainnet", optional=True),
+            "as_of": S("检查时间、区块或检查点说明", optional=True),
+            "dependencies": L("外部依赖清单", O("单个外部依赖", {
+                "id": S("依赖唯一标识（如链上地址或短 ID）"),
+                "name": S("依赖名称（中文）"),
+                "name_en": S("依赖名称（英文）", optional=True),
+                "role": S("用途说明（中文）"),
+                "role_en": S("用途说明（英文）", optional=True),
+                "verdict": E("safe 安全；outdated 已过时(-1)；insufficient 不够安全(-1)；unsafe 不安全(存在即-2)；unknown 未知(不扣分)", SUPPLY_VERDICTS),
+                "version": S("版本或部署标识", optional=True),
+                "address": S("链上地址", optional=True),
+                "url": S("参考或浏览器链接", optional=True),
+                "note": S("判定说明（中文）", optional=True),
+                "note_en": S("判定说明（英文）", optional=True),
+                "evidence": L("证据", EV),
+            }), min_items=1),
+        }, optional=True),
         "operator_flags": L("操作员旗标（不计分），例如 ATTACK_HISTORY", O("旗标", {
             "code": S("旗标代码"),
             "detail": S("说明"),

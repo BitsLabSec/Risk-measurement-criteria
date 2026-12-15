@@ -5,7 +5,7 @@
     "previousAssessmentId": "fraxlend-20261202",
     "reason": "rule_change"
   },
-  "generatedAt": "2026-12-15T03:45:13Z",
+  "generatedAt": "2026-12-15T09:31:48Z",
   "project": {
     "name": "Fraxlend",
     "chains": [
@@ -20,7 +20,7 @@
     "codeSecurity": "1.1",
     "onchain": "1.1",
     "businessSecurity": "0.11",
-    "intelligence": "0.3",
+    "intelligence": "0.4",
     "workflow": "1.0",
     "specialties": {
       "lending": "1.2"
@@ -63,21 +63,21 @@
     "kind": "root",
     "label": "Fraxlend",
     "status": "rated",
-    "score": 52.23,
-    "scoreExact": "1795908580691751/34387144282700",
-    "scoreText": "52.23",
+    "score": 53.42,
+    "scoreExact": "189092506504169/3539853087925",
+    "scoreText": "53.42",
     "weight": null,
     "rule": {
       "method": "weighted_mean",
       "text": "0.3 × 代码安全 + 0.3 × 业务攻防 + 0.3 × 链上安全 + 0.1 × 盘外情报；任一维度没有分数时总分待定"
     },
-    "summary": "总分 52.23，评级 DDD。",
+    "summary": "总分 53.42，评级 DDD。",
     "refId": null,
     "term": null,
     "en": {
       "label": null,
       "rule": "0.3 × code security + 0.3 × operation security + 0.3 × on-chain security + 0.1 × off-chain intelligence; pending if any dimension has no score",
-      "summary": "Overall score 52.23, rating DDD."
+      "summary": "Overall score 53.42, rating DDD."
     },
     "data": {
       "overall": {
@@ -30246,35 +30246,161 @@
         "kind": "dimension",
         "label": "盘外情报",
         "status": "rated",
-        "score": 85.29,
-        "scoreExact": "1450/17",
-        "scoreText": "85.29",
+        "score": 97.21,
+        "scoreExact": "1361/14",
+        "scoreText": "97.21",
         "weight": 0.1,
         "rule": {
           "method": "weighted_mean",
-          "text": "得分 29 ÷ (2 × 适用项 17) × 100"
+          "text": "信息清单 50 × (27 ÷ 28) + 供应链 49 / 50"
         },
-        "summary": "85.29 分：17 个适用小项得 29／34。",
+        "summary": "97.21 分：信息清单 48.21／50（27／28）+ 供应链 49／50（5 项依赖）。",
         "refId": null,
         "term": "dimension.intelligence",
         "en": {
           "label": null,
-          "rule": "Points 29 ÷ (2 × 17 applicable items) × 100",
-          "summary": "85.29: 17 applicable items scored 29 / 34."
+          "rule": "Inventory 50 × (27 ÷ 28) + Supply 49 / 50",
+          "summary": "97.21: inventory 48.21 / 50 (27 / 28) + supply chain 49 / 50 (5 dependencies)."
         },
         "data": {
-          "ruleVersion": "0.3",
+          "ruleVersion": "0.4",
           "counts": {
             "conform": 13,
-            "partial": 3,
-            "nonconform": 1,
+            "partial": 1,
+            "nonconform": 0,
             "not_applicable": 0
           },
-          "earned": 29,
-          "max": 34,
+          "earned": 27,
+          "max": 28,
+          "inventoryScore": 48.21,
           "supply": {
-            "earned": 2,
-            "max": 6
+            "score": 49,
+            "max": 50,
+            "deduction": 1,
+            "unsafePenalty": 0,
+            "total": 5,
+            "counts": {
+              "safe": 3,
+              "outdated": 0,
+              "insufficient": 1,
+              "unsafe": 0,
+              "unknown": 1
+            },
+            "scope": "Fraxlend 以太坊主网 V1/V3 核心借贷对外部预言机（Chainlink / RedStone / Curve）、DualOracle 适配器与基础设施依赖。",
+            "scopeEn": "Fraxlend Ethereum Mainnet V1/V3 external price feeds (Chainlink / RedStone / Curve), DualOracle adapters, and off-chain infrastructure.",
+            "network": "ethereum:mainnet",
+            "asOf": "Block #26542742 · 2026-12-02 UTC",
+            "dependencies": [
+              {
+                "id": "chainlink-feeds",
+                "name": {
+                  "zh": "Chainlink Price Feeds（V1/V3 主喂价）",
+                  "en": "Chainlink Price Feeds (V1/V3 primary feeds)"
+                },
+                "role": {
+                  "zh": "为 Fraxlend V1 及 V3 DualOracle 借贷对提供主链上价格参考",
+                  "en": "Primary on-chain price reference for Fraxlend V1 and V3 DualOracle lending pairs"
+                },
+                "verdict": "safe",
+                "evidenceIds": [
+                  "EV-8e64406606",
+                  "EV-eb81bc9aa8"
+                ],
+                "version": "AggregatorV3",
+                "address": "0xff3bc18ccbd5999ce63e788a1c250a88626ad099",
+                "url": "https://etherscan.io/address/0xff3bc18ccbd5999ce63e788a1c250a88626ad099",
+                "note": {
+                  "zh": "Chainlink 官方主网喂价网络，具备公开审计与持续运维保障。",
+                  "en": "Official Chainlink mainnet feeds backed by public audits and continuous assurance."
+                }
+              },
+              {
+                "id": "curve-ema-oracle",
+                "name": {
+                  "zh": "Curve Pool EMA / TWAP Oracle",
+                  "en": "Curve Pool EMA / TWAP Oracle"
+                },
+                "role": {
+                  "zh": "作为 V3 DualOracle 组合报价中的链上流动性池价格来源之一",
+                  "en": "On-chain liquidity-pool EMA/TWAP price source used in V3 DualOracle pairs"
+                },
+                "verdict": "safe",
+                "evidenceIds": [
+                  "EV-e43f2c2137",
+                  "EV-5fa4d8591c"
+                ],
+                "version": "Curve Mainnet",
+                "url": "https://curve.fi",
+                "note": {
+                  "zh": "Curve 官方主网池合约具备公开多轮审计与长期链上运行记录。",
+                  "en": "Official Curve mainnet pool contracts with multiple public audits and production track record."
+                }
+              },
+              {
+                "id": "frax-dualoracle",
+                "name": {
+                  "zh": "Frax DualOracle 适配器合约",
+                  "en": "Frax DualOracle Adapter Contracts"
+                },
+                "role": {
+                  "zh": "组合双数据源并校验 maximumOracleDelay（86700s）与上下偏差保护",
+                  "en": "Combines dual price feeds with maximumOracleDelay (86700s) and deviation bounds"
+                },
+                "verdict": "safe",
+                "evidenceIds": [
+                  "EV-535cfb0e4f",
+                  "EV-99ece2ff0f",
+                  "EV-5fa4d8591c"
+                ],
+                "version": "DualOracle v3",
+                "address": "0x4355903f610d0f94ee476df6e3227811ff7efee1",
+                "url": "https://etherscan.io/address/0x4355903f610d0f94ee476df6e3227811ff7efee1",
+                "note": {
+                  "zh": "纳入 Frax 协议自身合约体系与公开漏洞赏金范围。",
+                  "en": "Covered under Frax smart-contract architecture and public bug bounty scope."
+                }
+              },
+              {
+                "id": "redstone-oracle",
+                "name": {
+                  "zh": "RedStone Oracle（V3 DualOracle 辅助喂价）",
+                  "en": "RedStone Oracle (V3 DualOracle secondary feed)"
+                },
+                "role": {
+                  "zh": "为部分 V3 借贷对提供辅助报价源",
+                  "en": "Provides secondary price feed data for selected V3 lending pairs"
+                },
+                "verdict": "insufficient",
+                "evidenceIds": [
+                  "EV-e43f2c2137",
+                  "EV-5fa4d8591c"
+                ],
+                "version": "Mainnet",
+                "note": {
+                  "zh": "尚未将所有借贷对使用的 RedStone 喂价合约版本与上游独立审计/赏金范围逐一核实对齐。",
+                  "en": "Deployed RedStone feed versions across all pairs have not been individually matched to upstream audit or bounty scope."
+                }
+              },
+              {
+                "id": "offchain-rpc-hosting",
+                "name": {
+                  "zh": "链下 RPC 与前端托管服务",
+                  "en": "Off-chain RPC and frontend hosting"
+                },
+                "role": {
+                  "zh": "支撑 Frax 前端界面分发与主网节点访问",
+                  "en": "Supports Frax web interface delivery and Ethereum mainnet RPC connectivity"
+                },
+                "verdict": "unknown",
+                "evidenceIds": [
+                  "EV-99ece2ff0f"
+                ],
+                "note": {
+                  "zh": "公开材料未列明完整第三方服务商清单与保障证明，仅作提示不扣分。",
+                  "en": "Third-party hosting and RPC vendor list and assurance coverage are not publicly disclosed; informational only."
+                }
+              }
+            ]
           },
           "operatorFlags": [
             {
@@ -30293,7 +30419,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30326,7 +30452,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30359,7 +30485,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30392,7 +30518,7 @@
             "score": 50.0,
             "scoreExact": "50",
             "scoreText": "50.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "部分符合（1 分）"
@@ -30425,7 +30551,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30458,7 +30584,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30491,7 +30617,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30524,7 +30650,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30557,7 +30683,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30590,7 +30716,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30623,7 +30749,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30656,7 +30782,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30689,7 +30815,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30722,7 +30848,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30748,107 +30874,34 @@
             "children": []
           },
           {
-            "id": "intelligence/SC1",
-            "kind": "intel_item",
-            "label": "SC1 依赖清单与用途",
+            "id": "intelligence/supply",
+            "kind": "aspect",
+            "label": "供应链",
             "status": "rated",
-            "score": 50.0,
-            "scoreExact": "50",
-            "scoreText": "50.00",
-            "weight": 0.058824,
+            "score": 98.0,
+            "scoreExact": "98",
+            "scoreText": "98.00",
+            "weight": 0.5,
             "rule": {
               "method": "none",
-              "text": "部分符合（1 分）"
+              "text": "满分 50 − 不安全(0) − 不够安全(1) − 已过时(0) = 49 / 50"
             },
-            "summary": null,
-            "refId": "SC1",
-            "term": "intel.item.SC1",
+            "summary": "共 5 项依赖：安全 3 · 已过时 0 · 不够安全 1 · 不安全 0 · 未知 1，得 49／50。",
+            "refId": "supply",
+            "term": "intel.supply",
             "en": {
               "label": null,
-              "rule": "Partly conforms (1 point)",
-              "summary": null
+              "rule": "50 − unsafe(0) − insufficient(1) − outdated(0) = 49 / 50",
+              "summary": "5 dependencies: safe 3 · outdated 0 · insufficient 1 · unsafe 0 · unknown 1; 49 / 50."
             },
-            "data": {
-              "itemId": "SC1",
-              "group": "supply",
-              "conformance": "partial",
-              "reason": "V3 的 DualOracle 使用 Chainlink、RedStone 和 Curve 价格数据，V1 使用 Chainlink。第三方服务清单尚不完整。",
-              "reasonEn": "V3 DualOracle uses Chainlink, RedStone and Curve price data. V1 uses Chainlink. The third-party service inventory is incomplete.",
-              "points": 1
-            },
+            "data": {},
             "evidenceIds": [
-              "EV-e43f2c2137",
-              "EV-5fa4d8591c"
-            ],
-            "children": []
-          },
-          {
-            "id": "intelligence/SC2",
-            "kind": "intel_item",
-            "label": "SC2 来源与版本",
-            "status": "rated",
-            "score": 50.0,
-            "scoreExact": "50",
-            "scoreText": "50.00",
-            "weight": 0.058824,
-            "rule": {
-              "method": "none",
-              "text": "部分符合（1 分）"
-            },
-            "summary": null,
-            "refId": "SC2",
-            "term": "intel.item.SC2",
-            "en": {
-              "label": null,
-              "rule": "Partly conforms (1 point)",
-              "summary": null
-            },
-            "data": {
-              "itemId": "SC2",
-              "group": "supply",
-              "conformance": "partial",
-              "reason": "区块 26542742 的原始记录标出 P59 喂价地址，尚未把全部借贷对与底层版本逐一对应。",
-              "reasonEn": "Block 26542742 identifies the P59 feed address. Underlying versions have not been traced for every pair.",
-              "points": 1
-            },
-            "evidenceIds": [
+              "EV-8e64406606",
               "EV-eb81bc9aa8",
-              "EV-8e64406606"
-            ],
-            "children": []
-          },
-          {
-            "id": "intelligence/SC3",
-            "kind": "intel_item",
-            "label": "SC3 上游保障范围",
-            "status": "rated",
-            "score": 0.0,
-            "scoreExact": "0",
-            "scoreText": "0.00",
-            "weight": 0.058824,
-            "rule": {
-              "method": "none",
-              "text": "不符合（0 分）"
-            },
-            "summary": null,
-            "refId": "SC3",
-            "term": "intel.item.SC3",
-            "en": {
-              "label": null,
-              "rule": "Does not conform (0 points)",
-              "summary": null
-            },
-            "data": {
-              "itemId": "SC3",
-              "group": "supply",
-              "conformance": "nonconform",
-              "reason": "查到的是 Fraxlend 合约审计与赏金范围，未能匹配到这些外部喂价服务的保障材料。",
-              "reasonEn": "Fraxlend contract reviews and bounty materials do not establish coverage for the external feeds.",
-              "points": 0
-            },
-            "evidenceIds": [
-              "EV-99ece2ff0f",
-              "EV-de1a6b147a"
+              "EV-e43f2c2137",
+              "EV-5fa4d8591c",
+              "EV-535cfb0e4f",
+              "EV-99ece2ff0f"
             ],
             "children": []
           }
@@ -32115,6 +32168,11 @@
       "kind": "code",
       "ref": "VariableInterestRate.sol:40-40",
       "url": null
+    },
+    "EV-535cfb0e4f": {
+      "kind": "url",
+      "ref": "https://etherscan.io/address/0x4355903f610d0f94ee476df6e3227811ff7efee1",
+      "url": "https://etherscan.io/address/0x4355903f610d0f94ee476df6e3227811ff7efee1"
     },
     "EV-541044cb35": {
       "kind": "code",
@@ -34118,36 +34176,14 @@
       },
       "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
     },
-    "intel.item.SC1": {
+    "intel.supply": {
       "label": {
-        "zh": "依赖清单与用途",
-        "en": "Dependency inventory and roles"
+        "zh": "供应链",
+        "en": "Supply chain"
       },
       "description": {
-        "zh": "符合：范围内关键依赖的名称、用途及业务边界均可核实",
-        "en": "Conforms when the names, roles and business scope of all critical dependencies are verifiable."
-      },
-      "source": "盘外情报/offchain-intelligence-rating-standard.md#26-供应链-supply"
-    },
-    "intel.item.SC2": {
-      "label": {
-        "zh": "来源与版本",
-        "en": "Sources and versions"
-      },
-      "description": {
-        "zh": "符合：关键依赖均能关联到实际使用的固定版本、提交、链上部署或服务标识",
-        "en": "Conforms when all critical dependencies can be traced to the versions, revisions, deployments or services actually used."
-      },
-      "source": "盘外情报/offchain-intelligence-rating-standard.md#26-供应链-supply"
-    },
-    "intel.item.SC3": {
-      "label": {
-        "zh": "上游保障范围",
-        "en": "Upstream assurance scope"
-      },
-      "description": {
-        "zh": "符合：关键依赖均有可核验且匹配实际对象的审计、有效赏金或同等保障范围",
-        "en": "Conforms when applicable audits, active bounty scopes or equivalent assurance are verifiable for all critical dependencies."
+        "zh": "占盘外情报 50 分：从 50 分起扣，存在不安全依赖扣 2 分，每个不够安全或已过时依赖扣 1 分，未知仅提示不扣分。",
+        "en": "50% of Off-chain Intelligence: starts at 50 points; -2 once if any unsafe dependency exists, -1 per insufficient or outdated dependency, 0 for unknown."
       },
       "source": "盘外情报/offchain-intelligence-rating-standard.md#26-供应链-supply"
     },

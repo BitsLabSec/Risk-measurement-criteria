@@ -5,7 +5,7 @@
     "previousAssessmentId": "aave-v3-20261202",
     "reason": "rule_change"
   },
-  "generatedAt": "2026-12-15T03:45:03Z",
+  "generatedAt": "2026-12-15T09:31:40Z",
   "project": {
     "name": "Aave V3",
     "chains": [
@@ -20,7 +20,7 @@
     "codeSecurity": "1.1",
     "onchain": "1.1",
     "businessSecurity": "0.11",
-    "intelligence": "0.3",
+    "intelligence": "0.4",
     "workflow": "1.0",
     "specialties": {
       "lending": "1.2"
@@ -63,21 +63,21 @@
     "kind": "root",
     "label": "Aave V3",
     "status": "rated",
-    "score": 71.65,
-    "scoreExact": "70714258812528939/986880256226000",
-    "scoreText": "71.65",
+    "score": 72.83,
+    "scoreExact": "4227958494593467/58051779778000",
+    "scoreText": "72.83",
     "weight": null,
     "rule": {
       "method": "weighted_mean",
       "text": "0.3 × 代码安全 + 0.3 × 业务攻防 + 0.3 × 链上安全 + 0.1 × 盘外情报；任一维度没有分数时总分待定"
     },
-    "summary": "总分 71.65，评级 B。",
+    "summary": "总分 72.83，评级 B。",
     "refId": null,
     "term": null,
     "en": {
       "label": null,
       "rule": "0.3 × code security + 0.3 × operation security + 0.3 × on-chain security + 0.1 × off-chain intelligence; pending if any dimension has no score",
-      "summary": "Overall score 71.65, rating B."
+      "summary": "Overall score 72.83, rating B."
     },
     "data": {
       "overall": {
@@ -29567,35 +29567,141 @@
         "kind": "dimension",
         "label": "盘外情报",
         "status": "rated",
-        "score": 88.24,
-        "scoreExact": "1500/17",
-        "scoreText": "88.24",
+        "score": 100.0,
+        "scoreExact": "100",
+        "scoreText": "100.00",
         "weight": 0.1,
         "rule": {
           "method": "weighted_mean",
-          "text": "得分 30 ÷ (2 × 适用项 17) × 100"
+          "text": "信息清单 50 × (28 ÷ 28) + 供应链 50 / 50"
         },
-        "summary": "88.24 分：17 个适用小项得 30／34。",
+        "summary": "100.00 分：信息清单 50.00／50（28／28）+ 供应链 50／50（4 项依赖）。",
         "refId": null,
         "term": "dimension.intelligence",
         "en": {
           "label": null,
-          "rule": "Points 30 ÷ (2 × 17 applicable items) × 100",
-          "summary": "88.24: 17 applicable items scored 30 / 34."
+          "rule": "Inventory 50 × (28 ÷ 28) + Supply 50 / 50",
+          "summary": "100.00: inventory 50.00 / 50 (28 / 28) + supply chain 50 / 50 (4 dependencies)."
         },
         "data": {
-          "ruleVersion": "0.3",
+          "ruleVersion": "0.4",
           "counts": {
             "conform": 14,
-            "partial": 2,
-            "nonconform": 1,
+            "partial": 0,
+            "nonconform": 0,
             "not_applicable": 0
           },
-          "earned": 30,
-          "max": 34,
+          "earned": 28,
+          "max": 28,
+          "inventoryScore": 50.0,
           "supply": {
-            "earned": 2,
-            "max": 6
+            "score": 50,
+            "max": 50,
+            "deduction": 0,
+            "unsafePenalty": 0,
+            "total": 4,
+            "counts": {
+              "safe": 3,
+              "outdated": 0,
+              "insufficient": 0,
+              "unsafe": 0,
+              "unknown": 1
+            },
+            "scope": "Aave V3 以太坊主网核心市场外部预言机、CAPO 适配器、核心抵押品汇率与前端基础设施依赖。",
+            "scopeEn": "Aave V3 Ethereum Mainnet core market external price feeds, CAPO adapters, key collateral rate dependencies, and off-chain infrastructure.",
+            "network": "ethereum:mainnet",
+            "asOf": "2026-12-02 UTC",
+            "dependencies": [
+              {
+                "id": "chainlink-feeds",
+                "name": {
+                  "zh": "Chainlink Price Feeds（ETH/USD 等主喂价）",
+                  "en": "Chainlink Price Feeds (ETH/USD and core feeds)"
+                },
+                "role": {
+                  "zh": "为 WETH、WBTC、USDC、USDT 等核心储备提供链上参考喂价",
+                  "en": "Provides on-chain reference price feeds for WETH, WBTC, USDC, USDT and other core reserves"
+                },
+                "verdict": "safe",
+                "evidenceIds": [
+                  "EV-872dffbea6",
+                  "EV-56e311a7b9"
+                ],
+                "version": "AggregatorV3",
+                "address": "0x5424384b256154046e9667ddfaaa5e550145215e",
+                "url": "https://etherscan.io/address/0x5424384b256154046e9667ddfaaa5e550145215e",
+                "note": {
+                  "zh": "Chainlink 官方主网喂价源，具备公开多轮审计与长期运行保障。",
+                  "en": "Official Chainlink mainnet feeds with public security audits and active upstream assurance."
+                }
+              },
+              {
+                "id": "aave-capo-adapters",
+                "name": {
+                  "zh": "Aave CAPO 预言机适配器（wstETH / USDC / USDT）",
+                  "en": "Aave CAPO Oracle Adapters (wstETH / USDC / USDT)"
+                },
+                "role": {
+                  "zh": "对相关资产价格和汇率施加增长上限保护的封装适配器",
+                  "en": "Correlated-asset price oracle adapters capping exchange-rate and stablecoin deviations"
+                },
+                "verdict": "safe",
+                "evidenceIds": [
+                  "EV-d386c2625b",
+                  "EV-7472e08257",
+                  "EV-56e311a7b9"
+                ],
+                "version": "CAPO v1",
+                "address": "0xe1d97bf61901b075e9626c8a2340a7de385861ef",
+                "url": "https://etherscan.io/address/0xe1d97bf61901b075e9626c8a2340a7de385861ef",
+                "note": {
+                  "zh": "由 BGD Labs / Aave 治理维护并纳入 Aave 公开合约审计与赏金范围。",
+                  "en": "Maintained by BGD Labs under Aave governance with public audit and bounty coverage."
+                }
+              },
+              {
+                "id": "lido-wsteth",
+                "name": {
+                  "zh": "Lido wstETH（抵押资产与汇率来源）",
+                  "en": "Lido wstETH (Collateral asset and exchange-rate source)"
+                },
+                "role": {
+                  "zh": "以太坊主市场最大 LST 抵押资产及其底层 stETH/ETH 兑换率来源",
+                  "en": "Largest LST collateral asset on Ethereum mainnet and its underlying stETH/ETH rate source"
+                },
+                "verdict": "safe",
+                "evidenceIds": [
+                  "EV-50f507c266",
+                  "EV-56e311a7b9"
+                ],
+                "version": "Mainnet",
+                "address": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+                "url": "https://etherscan.io/address/0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+                "note": {
+                  "zh": "Lido 协议具备公开多轮审计记录与活跃 Immunefi 赏金计划。",
+                  "en": "Lido maintains multiple public security audits and an active Immunefi bug bounty program."
+                }
+              },
+              {
+                "id": "offchain-rpc-cdn",
+                "name": {
+                  "zh": "链下 RPC、CDN 与前端托管服务",
+                  "en": "Off-chain RPC, CDN and frontend hosting"
+                },
+                "role": {
+                  "zh": "支撑 app.aave.com 前端分发与主网节点读写访问",
+                  "en": "Supports app.aave.com web delivery and Ethereum mainnet RPC read/write traffic"
+                },
+                "verdict": "unknown",
+                "evidenceIds": [
+                  "EV-efabe22f52"
+                ],
+                "note": {
+                  "zh": "公开渠道未披露完整第三方基础设施清单及对应保障范围，仅作提示不扣分。",
+                  "en": "Full third-party infrastructure vendor inventory and assurance scope are not publicly disclosed; informational only."
+                }
+              }
+            ]
           },
           "operatorFlags": [
             {
@@ -29614,7 +29720,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -29647,7 +29753,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -29680,7 +29786,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -29713,7 +29819,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -29746,7 +29852,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -29779,7 +29885,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -29812,7 +29918,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -29845,7 +29951,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -29878,7 +29984,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -29911,7 +30017,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -29944,7 +30050,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -29977,7 +30083,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30010,7 +30116,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30043,7 +30149,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30069,108 +30175,34 @@
             "children": []
           },
           {
-            "id": "intelligence/SC1",
-            "kind": "intel_item",
-            "label": "SC1 依赖清单与用途",
+            "id": "intelligence/supply",
+            "kind": "aspect",
+            "label": "供应链",
             "status": "rated",
-            "score": 50.0,
-            "scoreExact": "50",
-            "scoreText": "50.00",
-            "weight": 0.058824,
+            "score": 100.0,
+            "scoreExact": "100",
+            "scoreText": "100.00",
+            "weight": 0.5,
             "rule": {
               "method": "none",
-              "text": "部分符合（1 分）"
+              "text": "满分 50 − 不安全(0) − 不够安全(0) − 已过时(0) = 50 / 50"
             },
-            "summary": null,
-            "refId": "SC1",
-            "term": "intel.item.SC1",
+            "summary": "共 4 项依赖：安全 3 · 已过时 0 · 不够安全 0 · 不安全 0 · 未知 1，得 50／50。",
+            "refId": "supply",
+            "term": "intel.supply",
             "en": {
               "label": null,
-              "rule": "Partly conforms (1 point)",
-              "summary": null
+              "rule": "50 − unsafe(0) − insufficient(0) − outdated(0) = 50 / 50",
+              "summary": "4 dependencies: safe 3 · outdated 0 · insufficient 0 · unsafe 0 · unknown 1; 50 / 50."
             },
-            "data": {
-              "itemId": "SC1",
-              "group": "supply",
-              "conformance": "partial",
-              "reason": "以太坊主市场可追溯至 Chainlink 喂价和 CAPO 适配器。RPC、CDN 和托管供应商清单不完整。",
-              "reasonEn": "Ethereum market pricing uses Chainlink feeds and CAPO adapters. The RPC, CDN and hosting inventory is incomplete.",
-              "points": 1
-            },
+            "data": {},
             "evidenceIds": [
-              "EV-ee952d6d50",
-              "EV-688b87963b",
-              "EV-56e311a7b9"
-            ],
-            "children": []
-          },
-          {
-            "id": "intelligence/SC2",
-            "kind": "intel_item",
-            "label": "SC2 来源与版本",
-            "status": "rated",
-            "score": 50.0,
-            "scoreExact": "50",
-            "scoreText": "50.00",
-            "weight": 0.058824,
-            "rule": {
-              "method": "none",
-              "text": "部分符合（1 分）"
-            },
-            "summary": null,
-            "refId": "SC2",
-            "term": "intel.item.SC2",
-            "en": {
-              "label": null,
-              "rule": "Partly conforms (1 point)",
-              "summary": null
-            },
-            "data": {
-              "itemId": "SC2",
-              "group": "supply",
-              "conformance": "partial",
-              "reason": "储备快照记录了 WETH 及其他四项核心资产的预言机来源地址。尚未核实所有上游版本和服务身份。",
-              "reasonEn": "The snapshot records source addresses for WETH and four other core reserves. Some upstream versions and service identities are unverified.",
-              "points": 1
-            },
-            "evidenceIds": [
+              "EV-872dffbea6",
               "EV-56e311a7b9",
-              "EV-872dffbea6"
-            ],
-            "children": []
-          },
-          {
-            "id": "intelligence/SC3",
-            "kind": "intel_item",
-            "label": "SC3 上游保障范围",
-            "status": "rated",
-            "score": 0.0,
-            "scoreExact": "0",
-            "scoreText": "0.00",
-            "weight": 0.058824,
-            "rule": {
-              "method": "none",
-              "text": "不符合（0 分）"
-            },
-            "summary": null,
-            "refId": "SC3",
-            "term": "intel.item.SC3",
-            "en": {
-              "label": null,
-              "rule": "Does not conform (0 points)",
-              "summary": null
-            },
-            "data": {
-              "itemId": "SC3",
-              "group": "supply",
-              "conformance": "nonconform",
-              "reason": "现有材料对应 Aave 自身协议及合约赏金，无法据此核实上游数据服务的保障范围。",
-              "reasonEn": "The available audit and bounty materials concern Aave contracts. They do not establish assurance for upstream data services.",
-              "points": 0
-            },
-            "evidenceIds": [
+              "EV-d386c2625b",
               "EV-7472e08257",
-              "EV-5e1d83a260"
+              "EV-50f507c266",
+              "EV-efabe22f52"
             ],
             "children": []
           }
@@ -32383,6 +32415,11 @@
       "ref": "protocol/libraries/logic/BorrowLogic.sol:63-63",
       "url": null
     },
+    "EV-50f507c266": {
+      "kind": "url",
+      "ref": "https://etherscan.io/address/0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+      "url": "https://etherscan.io/address/0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0"
+    },
     "EV-511ec022e0": {
       "kind": "url",
       "ref": "https://github.com/aave-dao/aave-v3-origin/blob/main/audits/2025-07-18_MixBytes_AaveV3.5.pdf",
@@ -32533,11 +32570,6 @@
       "ref": "protocol/libraries/configuration/UserConfiguration.sol:94-171",
       "url": null
     },
-    "EV-5e1d83a260": {
-      "kind": "file",
-      "ref": "file:评估记录/aave-v3/aave-v3-20261202/C2-reports.json",
-      "url": null
-    },
     "EV-5f3d9a23b9": {
       "kind": "code",
       "ref": "protocol/pool/PoolConfigurator.sol:335-359",
@@ -32591,11 +32623,6 @@
     "EV-66f37879fb": {
       "kind": "code",
       "ref": "protocol/libraries/logic/ValidationLogic.sol:545-545",
-      "url": null
-    },
-    "EV-688b87963b": {
-      "kind": "file",
-      "ref": "file:评估记录/aave-v3/aave-v3-20261202/O6-funds.json#CK029",
       "url": null
     },
     "EV-6912f78aeb": {
@@ -33518,6 +33545,11 @@
       "ref": "protocol/libraries/helpers/TokenMath.sol:110-111",
       "url": null
     },
+    "EV-d386c2625b": {
+      "kind": "url",
+      "ref": "https://etherscan.io/address/0xe1d97bf61901b075e9626c8a2340a7de385861ef",
+      "url": "https://etherscan.io/address/0xe1d97bf61901b075e9626c8a2340a7de385861ef"
+    },
     "EV-d483e956d7": {
       "kind": "code",
       "ref": "protocol/pool/Pool.sol:46-53",
@@ -33751,11 +33783,6 @@
     "EV-ee06f3240c": {
       "kind": "code",
       "ref": "protocol/libraries/logic/SupplyLogic.sol:169-199",
-      "url": null
-    },
-    "EV-ee952d6d50": {
-      "kind": "file",
-      "ref": "file:评估记录/aave-v3/aave-v3-20261202/O6-funds.json#CK028",
       "url": null
     },
     "EV-efabe22f52": {
@@ -34444,36 +34471,14 @@
       },
       "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
     },
-    "intel.item.SC1": {
+    "intel.supply": {
       "label": {
-        "zh": "依赖清单与用途",
-        "en": "Dependency inventory and roles"
+        "zh": "供应链",
+        "en": "Supply chain"
       },
       "description": {
-        "zh": "符合：范围内关键依赖的名称、用途及业务边界均可核实",
-        "en": "Conforms when the names, roles and business scope of all critical dependencies are verifiable."
-      },
-      "source": "盘外情报/offchain-intelligence-rating-standard.md#26-供应链-supply"
-    },
-    "intel.item.SC2": {
-      "label": {
-        "zh": "来源与版本",
-        "en": "Sources and versions"
-      },
-      "description": {
-        "zh": "符合：关键依赖均能关联到实际使用的固定版本、提交、链上部署或服务标识",
-        "en": "Conforms when all critical dependencies can be traced to the versions, revisions, deployments or services actually used."
-      },
-      "source": "盘外情报/offchain-intelligence-rating-standard.md#26-供应链-supply"
-    },
-    "intel.item.SC3": {
-      "label": {
-        "zh": "上游保障范围",
-        "en": "Upstream assurance scope"
-      },
-      "description": {
-        "zh": "符合：关键依赖均有可核验且匹配实际对象的审计、有效赏金或同等保障范围",
-        "en": "Conforms when applicable audits, active bounty scopes or equivalent assurance are verifiable for all critical dependencies."
+        "zh": "占盘外情报 50 分：从 50 分起扣，存在不安全依赖扣 2 分，每个不够安全或已过时依赖扣 1 分，未知仅提示不扣分。",
+        "en": "50% of Off-chain Intelligence: starts at 50 points; -2 once if any unsafe dependency exists, -1 per insufficient or outdated dependency, 0 for unknown."
       },
       "source": "盘外情报/offchain-intelligence-rating-standard.md#26-供应链-supply"
     },

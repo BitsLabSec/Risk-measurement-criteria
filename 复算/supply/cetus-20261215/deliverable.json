@@ -5,7 +5,7 @@
     "previousAssessmentId": "cetus-20261202",
     "reason": "rule_change"
   },
-  "generatedAt": "2026-12-15T08:40:03Z",
+  "generatedAt": "2026-12-15T09:31:46Z",
   "project": {
     "name": "Cetus Protocol",
     "chains": [
@@ -20,7 +20,7 @@
     "codeSecurity": "1.1",
     "onchain": "1.1",
     "businessSecurity": "0.11",
-    "intelligence": "0.3",
+    "intelligence": "0.4",
     "workflow": "1.0",
     "specialties": {
       "dex_amm": "1.1",
@@ -72,21 +72,21 @@
     "kind": "root",
     "label": "Cetus Protocol",
     "status": "rated",
-    "score": 74.1,
-    "scoreExact": "1039528662470275247/14029601353322296",
-    "scoreText": "74.10",
+    "score": 74.62,
+    "scoreExact": "61582185328000691/825270667842488",
+    "scoreText": "74.62",
     "weight": null,
     "rule": {
       "method": "weighted_mean",
       "text": "0.3 × 代码安全 + 0.3 × 业务攻防 + 0.3 × 链上安全 + 0.1 × 盘外情报；任一维度没有分数时总分待定"
     },
-    "summary": "总分 74.10，评级 BB。",
+    "summary": "总分 74.62，评级 BB。",
     "refId": null,
     "term": null,
     "en": {
       "label": null,
       "rule": "0.3 × code security + 0.3 × operation security + 0.3 × on-chain security + 0.1 × off-chain intelligence; pending if any dimension has no score",
-      "summary": "Overall score 74.10, rating BB."
+      "summary": "Overall score 74.62, rating BB."
     },
     "data": {
       "overall": {
@@ -30073,35 +30073,180 @@
         "kind": "dimension",
         "label": "盘外情报",
         "status": "rated",
-        "score": 91.18,
-        "scoreExact": "1550/17",
-        "scoreText": "91.18",
+        "score": 96.43,
+        "scoreExact": "675/7",
+        "scoreText": "96.43",
         "weight": 0.1,
         "rule": {
           "method": "weighted_mean",
-          "text": "得分 31 ÷ (2 × 适用项 17) × 100"
+          "text": "信息清单 50 × (26 ÷ 28) + 供应链 50 / 50"
         },
-        "summary": "91.18 分：17 个适用小项得 31／34。",
+        "summary": "96.43 分：信息清单 46.43／50（26／28）+ 供应链 50／50（5 项依赖）。",
         "refId": null,
         "term": "dimension.intelligence",
         "en": {
           "label": null,
-          "rule": "Points 31 ÷ (2 × 17 applicable items) × 100",
-          "summary": "91.18: 17 applicable items scored 31 / 34."
+          "rule": "Inventory 50 × (26 ÷ 28) + Supply 50 / 50",
+          "summary": "96.43: inventory 46.43 / 50 (26 / 28) + supply chain 50 / 50 (5 dependencies)."
         },
         "data": {
-          "ruleVersion": "0.3",
+          "ruleVersion": "0.4",
           "counts": {
-            "conform": 15,
-            "partial": 1,
+            "conform": 13,
+            "partial": 0,
             "nonconform": 1,
             "not_applicable": 0
           },
-          "earned": 31,
-          "max": 34,
+          "earned": 26,
+          "max": 28,
+          "inventoryScore": 46.43,
           "supply": {
-            "earned": 5,
-            "max": 6
+            "score": 50,
+            "max": 50,
+            "deduction": 0,
+            "unsafePenalty": 0,
+            "total": 5,
+            "counts": {
+              "safe": 5,
+              "outdated": 0,
+              "insufficient": 0,
+              "unsafe": 0,
+              "unknown": 0
+            },
+            "scope": "Sui 主网入口及其全部链接依赖包（按链上地址去重，共 5 个包；不含链下 RPC 与托管）。",
+            "scopeEn": "Sui Mainnet entry and linked packages (5 unique packages; excludes off-chain RPC and hosting).",
+            "network": "sui:mainnet",
+            "asOf": "Checkpoint #356169203 · 2026-12-15 08:40:00 UTC",
+            "dependencies": [
+              {
+                "id": "0x276cc3060ce52f746c711627dcc72fb859d75f0f31f6a0ed4cfe0ff32c7fdacd",
+                "name": {
+                  "zh": "Cetus CLMM",
+                  "en": "Cetus CLMM"
+                },
+                "role": {
+                  "zh": "项目入口已登记；具体模块职责见链上模块列表",
+                  "en": "Registered entry package. See its on-chain modules for details"
+                },
+                "verdict": "safe",
+                "evidenceIds": [
+                  "EV-6615f29647",
+                  "EV-f6b5e95f55",
+                  "EV-179fc561eb"
+                ],
+                "version": "v16",
+                "address": "0x276cc3060ce52f746c711627dcc72fb859d75f0f31f6a0ed4cfe0ff32c7fdacd",
+                "url": "https://suiscan.xyz/mainnet/object/0x276cc3060ce52f746c711627dcc72fb859d75f0f31f6a0ed4cfe0ff32c7fdacd",
+                "note": {
+                  "zh": "有上游提供方安全依据，具体包版本待核实。",
+                  "en": "Provider-level assurance available; package version unconfirmed."
+                }
+              },
+              {
+                "id": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                "name": {
+                  "zh": "MoveStdlib",
+                  "en": "MoveStdlib"
+                },
+                "role": {
+                  "zh": "标准类型与基础数据结构",
+                  "en": "Standard types and core data structures"
+                },
+                "verdict": "safe",
+                "evidenceIds": [
+                  "EV-d3841d08b2",
+                  "EV-4a4aa25440",
+                  "EV-d462ad9bcd",
+                  "EV-d546d3c26a",
+                  "EV-e7a1e2cb39",
+                  "EV-179fc561eb"
+                ],
+                "version": "v26",
+                "address": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                "url": "https://suiscan.xyz/mainnet/object/0x0000000000000000000000000000000000000000000000000000000000000001",
+                "note": {
+                  "zh": "有上游提供方安全依据，具体包版本待核实。",
+                  "en": "Provider-level assurance available; package version unconfirmed."
+                }
+              },
+              {
+                "id": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                "name": {
+                  "zh": "Sui Framework",
+                  "en": "Sui Framework"
+                },
+                "role": {
+                  "zh": "对象、币、转账等 Sui 基础合约能力",
+                  "en": "Sui objects, coins and transfers"
+                },
+                "verdict": "safe",
+                "evidenceIds": [
+                  "EV-29347337b0",
+                  "EV-4a4aa25440",
+                  "EV-d462ad9bcd",
+                  "EV-d546d3c26a",
+                  "EV-976a49a4c0",
+                  "EV-179fc561eb"
+                ],
+                "version": "v62",
+                "address": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                "url": "https://suiscan.xyz/mainnet/object/0x0000000000000000000000000000000000000000000000000000000000000002",
+                "note": {
+                  "zh": "有上游提供方安全依据，具体包版本待核实。",
+                  "en": "Provider-level assurance available; package version unconfirmed."
+                }
+              },
+              {
+                "id": "0xdfaadf86be9af246900d1e3f3b996cf549e7948e662a9977bdd7646d8fa3a778",
+                "name": {
+                  "zh": "Cetus IntegerMate",
+                  "en": "Cetus IntegerMate"
+                },
+                "role": {
+                  "zh": "定点数、有符号整数及全精度运算",
+                  "en": "Fixed-point, signed integer and full-precision arithmetic"
+                },
+                "verdict": "safe",
+                "evidenceIds": [
+                  "EV-96c4473437",
+                  "EV-f5260ed9c0",
+                  "EV-f6b5e95f55",
+                  "EV-179fc561eb"
+                ],
+                "version": "v7",
+                "address": "0xdfaadf86be9af246900d1e3f3b996cf549e7948e662a9977bdd7646d8fa3a778",
+                "url": "https://suiscan.xyz/mainnet/object/0xdfaadf86be9af246900d1e3f3b996cf549e7948e662a9977bdd7646d8fa3a778",
+                "note": {
+                  "zh": "有上游提供方安全依据，具体包版本待核实。",
+                  "en": "Provider-level assurance available; package version unconfirmed."
+                }
+              },
+              {
+                "id": "0xab8e703f093e1d3efa04cca4494bd07ab926b2a189879fc9fe62f34532657464",
+                "name": {
+                  "zh": "Cetus MoveSTL",
+                  "en": "Cetus MoveSTL"
+                },
+                "role": {
+                  "zh": "位图、链表和跳表等数据结构",
+                  "en": "Bitmaps, linked lists and skip lists"
+                },
+                "verdict": "safe",
+                "evidenceIds": [
+                  "EV-bdbd897aac",
+                  "EV-8ef6d02060",
+                  "EV-f6b5e95f55",
+                  "EV-179fc561eb"
+                ],
+                "version": "v6",
+                "address": "0xab8e703f093e1d3efa04cca4494bd07ab926b2a189879fc9fe62f34532657464",
+                "url": "https://suiscan.xyz/mainnet/object/0xab8e703f093e1d3efa04cca4494bd07ab926b2a189879fc9fe62f34532657464",
+                "note": {
+                  "zh": "有上游提供方安全依据，具体包版本待核实。",
+                  "en": "Provider-level assurance available; package version unconfirmed."
+                }
+              }
+            ]
           },
           "supplyCheck": {
             "schema": 1,
@@ -30500,7 +30645,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30535,7 +30680,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30570,7 +30715,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30606,7 +30751,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30641,7 +30786,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30675,7 +30820,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30710,7 +30855,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30745,7 +30890,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30779,7 +30924,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30813,7 +30958,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30847,7 +30992,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30882,7 +31027,7 @@
             "score": 0.0,
             "scoreExact": "0",
             "scoreText": "0.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "不符合（0 分）"
@@ -30918,7 +31063,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30953,7 +31098,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -30983,110 +31128,42 @@
             "children": []
           },
           {
-            "id": "intelligence/SC1",
-            "kind": "intel_item",
-            "label": "SC1 依赖清单与用途",
+            "id": "intelligence/supply",
+            "kind": "aspect",
+            "label": "供应链",
             "status": "rated",
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.5,
             "rule": {
               "method": "none",
-              "text": "符合（2 分）"
+              "text": "满分 50 − 不安全(0) − 不够安全(0) − 已过时(0) = 50 / 50"
             },
-            "summary": null,
-            "refId": "SC1",
-            "term": "intel.item.SC1",
+            "summary": "共 5 项依赖：安全 5 · 已过时 0 · 不够安全 0 · 不安全 0 · 未知 0，得 50／50。",
+            "refId": "supply",
+            "term": "intel.supply",
             "en": {
               "label": null,
-              "rule": "Conforms (2 points)",
-              "summary": null
+              "rule": "50 − unsafe(0) − insufficient(0) − outdated(0) = 50 / 50",
+              "summary": "5 dependencies: safe 5 · outdated 0 · insufficient 0 · unsafe 0 · unknown 0; 50 / 50."
             },
-            "data": {
-              "itemId": "SC1",
-              "group": "supply",
-              "conformance": "conform",
-              "reason": "按链上地址去重，5/5 个包可核实来源和用途。范围为 Sui 主网入口及其链接包，不含链下 RPC 和托管服务。",
-              "reasonEn": "Identified the purpose and origin of 5/5 unique Sui entry and linked packages. Off-chain RPC and hosting services are outside this scope.",
-              "points": 2
-            },
+            "data": {},
             "evidenceIds": [
-              "EV-179fc561eb",
-              "EV-6615f29647"
-            ],
-            "children": []
-          },
-          {
-            "id": "intelligence/SC2",
-            "kind": "intel_item",
-            "label": "SC2 来源与版本",
-            "status": "rated",
-            "score": 100.0,
-            "scoreExact": "100",
-            "scoreText": "100.00",
-            "weight": 0.058824,
-            "rule": {
-              "method": "none",
-              "text": "符合（2 分）"
-            },
-            "summary": null,
-            "refId": "SC2",
-            "term": "intel.item.SC2",
-            "en": {
-              "label": null,
-              "rule": "Conforms (2 points)",
-              "summary": null
-            },
-            "data": {
-              "itemId": "SC2",
-              "group": "supply",
-              "conformance": "conform",
-              "reason": "检查点 356169203 上已逐项核实 5 个包的实际部署地址和版本。仓库声明与部署差异另列。",
-              "reasonEn": "Verified all 5 package addresses and versions at checkpoint 356169203. Manifest differences are shown separately.",
-              "points": 2
-            },
-            "evidenceIds": [
-              "EV-179fc561eb",
-              "EV-6615f29647"
-            ],
-            "children": []
-          },
-          {
-            "id": "intelligence/SC3",
-            "kind": "intel_item",
-            "label": "SC3 上游保障范围",
-            "status": "rated",
-            "score": 50.0,
-            "scoreExact": "50",
-            "scoreText": "50.00",
-            "weight": 0.058824,
-            "rule": {
-              "method": "none",
-              "text": "部分符合（1 分）"
-            },
-            "summary": null,
-            "refId": "SC3",
-            "term": "intel.item.SC3",
-            "en": {
-              "label": null,
-              "rule": "Partly conforms (1 point)",
-              "summary": null
-            },
-            "data": {
-              "itemId": "SC3",
-              "group": "supply",
-              "conformance": "partial",
-              "reason": "5 个包中，安全 5 个，审计依据已过时 0 个，审计待完成 0 个，待核实 0 个。精确版本证据覆盖 0/5 个。上游资料或历史报告仅支持部分得分。",
-              "reasonEn": "5 packages · safe 5 · outdated 0 · pending audit 0 · unverified 0. Evidence matches 0/5 deployed versions. Historical or provider evidence earns partial credit only.",
-              "points": 1
-            },
-            "evidenceIds": [
-              "EV-179fc561eb",
+              "EV-6615f29647",
               "EV-f6b5e95f55",
+              "EV-179fc561eb",
+              "EV-d3841d08b2",
               "EV-4a4aa25440",
               "EV-d462ad9bcd",
-              "EV-d546d3c26a"
+              "EV-d546d3c26a",
+              "EV-e7a1e2cb39",
+              "EV-29347337b0",
+              "EV-976a49a4c0",
+              "EV-96c4473437",
+              "EV-f5260ed9c0",
+              "EV-bdbd897aac",
+              "EV-8ef6d02060"
             ],
             "children": []
           }
@@ -33115,6 +33192,11 @@
       "ref": "sources/config.move:540-569",
       "url": null
     },
+    "EV-29347337b0": {
+      "kind": "url",
+      "ref": "https://suiscan.xyz/mainnet/object/0x0000000000000000000000000000000000000000000000000000000000000002",
+      "url": "https://suiscan.xyz/mainnet/object/0x0000000000000000000000000000000000000000000000000000000000000002"
+    },
     "EV-2944a0a995": {
       "kind": "code",
       "ref": "sources/config.move:32-36",
@@ -33925,6 +34007,11 @@
       "ref": "sources/tick.move:5-849",
       "url": null
     },
+    "EV-8ef6d02060": {
+      "kind": "url",
+      "ref": "https://github.com/CetusProtocol/move-stl",
+      "url": "https://github.com/CetusProtocol/move-stl"
+    },
     "EV-903968ff57": {
       "kind": "code",
       "ref": "sources/rewarder.move:384-384",
@@ -33995,10 +34082,20 @@
       "ref": "sources/config.move:635-635",
       "url": null
     },
+    "EV-96c4473437": {
+      "kind": "url",
+      "ref": "https://suiscan.xyz/mainnet/object/0xdfaadf86be9af246900d1e3f3b996cf549e7948e662a9977bdd7646d8fa3a778",
+      "url": "https://suiscan.xyz/mainnet/object/0xdfaadf86be9af246900d1e3f3b996cf549e7948e662a9977bdd7646d8fa3a778"
+    },
     "EV-9725ab87bb": {
       "kind": "url",
       "ref": "https://cetus-1.gitbook.io/cetus-docs/overview/contact",
       "url": "https://cetus-1.gitbook.io/cetus-docs/overview/contact"
+    },
+    "EV-976a49a4c0": {
+      "kind": "url",
+      "ref": "https://github.com/MystenLabs/sui/tree/main/crates/sui-framework/packages/sui-framework",
+      "url": "https://github.com/MystenLabs/sui/tree/main/crates/sui-framework/packages/sui-framework"
     },
     "EV-9794b37ca3": {
       "kind": "code",
@@ -34290,6 +34387,11 @@
       "ref": "https://www.cetus.zone/terms",
       "url": "https://www.cetus.zone/terms"
     },
+    "EV-bdbd897aac": {
+      "kind": "url",
+      "ref": "https://suiscan.xyz/mainnet/object/0xab8e703f093e1d3efa04cca4494bd07ab926b2a189879fc9fe62f34532657464",
+      "url": "https://suiscan.xyz/mainnet/object/0xab8e703f093e1d3efa04cca4494bd07ab926b2a189879fc9fe62f34532657464"
+    },
     "EV-be0af1dfe3": {
       "kind": "code",
       "ref": "cetus-aggregator-v2/mainnet/sources/kriya_clmm.move:1-40",
@@ -34495,6 +34597,11 @@
       "ref": "file:证据/raw/msig-dbfd.json",
       "url": null
     },
+    "EV-d3841d08b2": {
+      "kind": "url",
+      "ref": "https://suiscan.xyz/mainnet/object/0x0000000000000000000000000000000000000000000000000000000000000001",
+      "url": "https://suiscan.xyz/mainnet/object/0x0000000000000000000000000000000000000000000000000000000000000001"
+    },
     "EV-d3f42aa13d": {
       "kind": "code",
       "ref": "sources/rewarder.move:330-330",
@@ -34665,6 +34772,11 @@
       "ref": "sources/rewarder.move:227-228",
       "url": null
     },
+    "EV-e7a1e2cb39": {
+      "kind": "url",
+      "ref": "https://github.com/MystenLabs/sui/tree/main/crates/sui-framework/packages/move-stdlib",
+      "url": "https://github.com/MystenLabs/sui/tree/main/crates/sui-framework/packages/move-stdlib"
+    },
     "EV-e951266812": {
       "kind": "code",
       "ref": "sources/pool.move:1003-1003",
@@ -34754,6 +34866,11 @@
       "kind": "url",
       "ref": "https://api.dexscreener.com/latest/dex/pairs/sui/0x2e041f3fd93646dcc877f783c1f2b7fa62d30271bdef1f21ef002cebf857bded",
       "url": "https://api.dexscreener.com/latest/dex/pairs/sui/0x2e041f3fd93646dcc877f783c1f2b7fa62d30271bdef1f21ef002cebf857bded"
+    },
+    "EV-f5260ed9c0": {
+      "kind": "url",
+      "ref": "https://github.com/CetusProtocol/integer-mate",
+      "url": "https://github.com/CetusProtocol/integer-mate"
     },
     "EV-f5a4a40835": {
       "kind": "code",
@@ -35406,36 +35523,14 @@
       },
       "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
     },
-    "intel.item.SC1": {
+    "intel.supply": {
       "label": {
-        "zh": "依赖清单与用途",
-        "en": "Dependency inventory and roles"
+        "zh": "供应链",
+        "en": "Supply chain"
       },
       "description": {
-        "zh": "符合：范围内关键依赖的名称、用途及业务边界均可核实",
-        "en": "Conforms when the names, roles and business scope of all critical dependencies are verifiable."
-      },
-      "source": "盘外情报/offchain-intelligence-rating-standard.md#26-供应链-supply"
-    },
-    "intel.item.SC2": {
-      "label": {
-        "zh": "来源与版本",
-        "en": "Sources and versions"
-      },
-      "description": {
-        "zh": "符合：关键依赖均能关联到实际使用的固定版本、提交、链上部署或服务标识",
-        "en": "Conforms when all critical dependencies can be traced to the versions, revisions, deployments or services actually used."
-      },
-      "source": "盘外情报/offchain-intelligence-rating-standard.md#26-供应链-supply"
-    },
-    "intel.item.SC3": {
-      "label": {
-        "zh": "上游保障范围",
-        "en": "Upstream assurance scope"
-      },
-      "description": {
-        "zh": "符合：关键依赖均有可核验且匹配实际对象的审计、有效赏金或同等保障范围",
-        "en": "Conforms when applicable audits, active bounty scopes or equivalent assurance are verifiable for all critical dependencies."
+        "zh": "占盘外情报 50 分：从 50 分起扣，存在不安全依赖扣 2 分，每个不够安全或已过时依赖扣 1 分，未知仅提示不扣分。",
+        "en": "50% of Off-chain Intelligence: starts at 50 points; -2 once if any unsafe dependency exists, -1 per insufficient or outdated dependency, 0 for unknown."
       },
       "source": "盘外情报/offchain-intelligence-rating-standard.md#26-供应链-supply"
     },

@@ -795,39 +795,112 @@ INTEL_EN = {"conform": "Conforms (2 points)", "partial": "Partly conforms (1 poi
             "not_applicable": "Not applicable"}
 
 
+def _export_supply(supply, ev):
+    """导出结构化供应链清单和扣分结果，保留双语文本和证据引用。"""
+    if not supply:
+        return None
+    deps = []
+    for dep in supply["dependencies"]:
+        row = {
+            "id": dep["id"],
+            "name": {"zh": dep["name"], "en": dep.get("name_en") or dep["name"]},
+            "role": {"zh": dep["role"], "en": dep.get("role_en") or dep["role"]},
+            "verdict": dep["verdict"],
+            "evidenceIds": ev.ids(dep.get("evidence") or []),
+        }
+        if dep.get("version"):
+            row["version"] = dep["version"]
+        if dep.get("address"):
+            row["address"] = dep["address"]
+        if dep.get("url"):
+            row["url"] = dep["url"]
+        if dep.get("note") or dep.get("note_en"):
+            row["note"] = {"zh": dep.get("note") or dep.get("note_en"), "en": dep.get("note_en") or dep.get("note")}
+        deps.append(row)
+    return {
+        "score": supply["score"],
+        "max": supply["max"],
+        "deduction": supply["deduction"],
+        "unsafePenalty": supply["unsafePenalty"],
+        "total": supply["total"],
+        "counts": supply["counts"],
+        "scope": supply["scope"],
+        "scopeEn": supply["scopeEn"],
+        **({"network": supply["network"]} if supply.get("network") else {}),
+        **({"asOf": supply["asOf"]} if supply.get("asOf") else {}),
+        "dependencies": deps,
+    }
+
+
 def build_intel_tree(i2, i1, ev):
-    # 与普通情报小项共用叶子和权重，避免新增父节点造成二次加权。
     n = i2["applicable"]
-    items = []
+    supply = i2.get("supply")
+    item_weight = (0.5 / n) if (n and supply is not None) else ((1 / n) if n else None)
+    children = []
     for x in i1["items"]:
         na = x["status"] == "not_applicable"
-        items.append(node("intelligence/%s" % x["item_id"], "intel_item",
-                          "%s %s" % (x["item_id"], operation.INTEL_LABEL[x["item_id"]]),
-                          "not_applicable" if na else "rated",
-                          score=None if na else Fraction(100 * operation.INTEL_POINTS[x["status"]], 2),
-                          weight=None if na else 1 / n, text=INTEL_CN[x["status"]],
-                          term_key=term("intel.item." + x["item_id"], operation.INTEL_LABEL[x["item_id"]]),
-                          en_text=en(rule=INTEL_EN[x["status"]]),
-                          data={"itemId": x["item_id"], "group": operation.INTEL_GROUP[x["item_id"]],
-                                "conformance": x["status"], "reason": x["reason"],
-                                **({"reasonEn": x["reason_en"]} if x.get("reason_en") else {}),
-                                "points": None if na else operation.INTEL_POINTS[x["status"]]},
-                          evidence_ids=ev.ids(x["evidence"]), ref=x["item_id"]))
+        children.append(node("intelligence/%s" % x["item_id"], "intel_item",
+                             "%s %s" % (x["item_id"], operation.INTEL_LABEL[x["item_id"]]),
+                             "not_applicable" if na else "rated",
+                             score=None if na else Fraction(100 * operation.INTEL_POINTS[x["status"]], 2),
+                             weight=None if na else item_weight, text=INTEL_CN[x["status"]],
+                             term_key=term("intel.item." + x["item_id"], operation.INTEL_LABEL[x["item_id"]]),
+                             en_text=en(rule=INTEL_EN[x["status"]]),
+                             data={"itemId": x["item_id"], "group": operation.INTEL_GROUP[x["item_id"]],
+                                   "conformance": x["status"], "reason": x["reason"],
+                                   **({"reasonEn": x["reason_en"]} if x.get("reason_en") else {}),
+                                   "points": None if na else operation.INTEL_POINTS[x["status"]]},
+                             evidence_ids=ev.ids(x["evidence"]), ref=x["item_id"]))
+    exported_supply = _export_supply(supply, ev)
+    if supply is not None:
+        c = supply["counts"]
+        s_rule = "满分 50 − 不安全(%d) − 不够安全(%d) − 已过时(%d) = %d / 50" % (
+            supply["unsafePenalty"], c["insufficient"], c["outdated"], supply["score"])
+        s_rule_en = "50 − unsafe(%d) − insufficient(%d) − outdated(%d) = %d / 50" % (
+            supply["unsafePenalty"], c["insufficient"], c["outdated"], supply["score"])
+        s_sum = "共 %d 项依赖：安全 %d · 已过时 %d · 不够安全 %d · 不安全 %d · 未知 %d，得 %d／50。" % (
+            supply["total"], c["safe"], c["outdated"], c["insufficient"], c["unsafe"], c["unknown"], supply["score"])
+        s_sum_en = "%d dependencies: safe %d · outdated %d · insufficient %d · unsafe %d · unknown %d; %d / 50." % (
+            supply["total"], c["safe"], c["outdated"], c["insufficient"], c["unsafe"], c["unknown"], supply["score"])
+        all_ev = list(dict.fromkeys(u for dep in supply["dependencies"] for u in (dep.get("evidence") or [])))
+        children.append(node("intelligence/supply", "aspect", "供应链", "rated",
+                             score=Fraction(2 * supply["score"]), weight=0.5,
+                             text=s_rule, summary=s_sum,
+                             term_key=term("intel.supply", "供应链"),
+                             en_text=en(rule=s_rule_en, summary=s_sum_en),
+                             data={}, evidence_ids=ev.ids(all_ev), ref="supply"))
     status = i2["status"]
-    summary = ("%s 分：%d 个适用小项得 %d／%d。" % (half_up(i2["final"]), n, i2["earned"], i2["max"])
-               if status == "rated" else "没有适用小项，不出分。")
-    summary_en = ("%s: %d applicable items scored %d / %d." % (half_up(i2["final"]), n, i2["earned"], i2["max"])
-                  if status == "rated" else "No applicable items; no score.")
+    if status != "rated":
+        rule_zh, rule_en = "无适用小项", "No applicable items"
+        summary, summary_en = "没有适用小项，不出分。", "No applicable items; no score."
+    elif supply is not None:
+        inv_text = half_up(i2["inventory_score"])
+        rule_zh = "信息清单 50 × (%d ÷ %d) + 供应链 %d / 50" % (i2["earned"], i2["max"], supply["score"])
+        rule_en = "Inventory 50 × (%d ÷ %d) + Supply %d / 50" % (i2["earned"], i2["max"], supply["score"])
+        summary = "%s 分：信息清单 %s／50（%d／%d）+ 供应链 %d／50（%d 项依赖）。" % (
+            half_up(i2["final"]), inv_text, i2["earned"], i2["max"], supply["score"], supply["total"])
+        summary_en = "%s: inventory %s / 50 (%d / %d) + supply chain %d / 50 (%d dependencies)." % (
+            half_up(i2["final"]), inv_text, i2["earned"], i2["max"], supply["score"], supply["total"])
+    else:
+        rule_zh = "得分 %d ÷ (2 × 适用项 %d) × 100" % (i2["earned"], n)
+        rule_en = "Points %d ÷ (2 × %d applicable items) × 100" % (i2["earned"], n)
+        summary = "%s 分：%d 个适用小项得 %d／%d。" % (half_up(i2["final"]), n, i2["earned"], i2["max"])
+        summary_en = "%s: %d applicable items scored %d / %d." % (half_up(i2["final"]), n, i2["earned"], i2["max"])
+    dim_data = {
+        "ruleVersion": VERSIONS["intelligence"], "counts": i2["counts"],
+        "earned": i2["earned"], "max": i2["max"],
+        **({"inventoryScore": float(half_up(i2["inventory_score"]))} if i2.get("inventory_score") is not None else {}),
+        **({"supply": exported_supply} if exported_supply is not None else {}),
+        **({"supplyCheck": i2["supplyCheck"]} if "supplyCheck" in i2 else {}),
+        "operatorFlags": i1.get("operator_flags", []),
+    }
     return node("intelligence", "dimension", "盘外情报", status, score=i2["final"],
                 weight=float(OVERALL_WEIGHTS["intelligence"]), method="weighted_mean",
-                text="得分 %d ÷ (2 × 适用项 %d) × 100" % (i2["earned"], n), summary=summary,
+                text=rule_zh, summary=summary,
                 term_key=term("dimension.intelligence", "盘外情报"),
-                en_text=en(rule="Points %d ÷ (2 × %d applicable items) × 100" % (i2["earned"], n), summary=summary_en),
-                data={"ruleVersion": VERSIONS["intelligence"], "counts": i2["counts"],
-                      "earned": i2["earned"], "max": i2["max"], "supply": i2["supply"],
-                      **({"supplyCheck": i2["supplyCheck"]} if "supplyCheck" in i2 else {}),
-                      "operatorFlags": i1.get("operator_flags", [])},
-                children=items)
+                en_text=en(rule=rule_en, summary=summary_en),
+                data=dim_data,
+                children=children)
 
 
 def overall(dims):
@@ -1095,21 +1168,29 @@ def self_check(doc):
                 for section in (business, doc["tree"]):
                     if bool(section["data"].get("provisional")) != (provisional and section["status"] == "rated"):
                         errs.append("文档暂评标志与复核记录不符")
-        if versions.get("intelligence") in {"0.2", operation.INTEL_VERSION}:
-            items = [x["data"] for x in intel["children"]]
+        if versions.get("intelligence") == operation.INTEL_VERSION:
+            items = [x["data"] for x in intel["children"] if x["kind"] == "intel_item"]
             if [(x.get("itemId"), x.get("group")) for x in items] != list(operation.INTEL_GROUP.items()):
                 errs.append("情报小项或分组与现行标准不符")
-            points = [x["points"] for x in items if x.get("group") == "supply" and x.get("points") is not None]
-            if intel["data"].get("supply") != {"earned": sum(points), "max": 2 * len(points)}:
-                errs.append("供应链小计与情报小项不一致")
+            sup = intel["data"].get("supply")
+            if sup is not None:
+                deps = sup.get("dependencies") or []
+                c = {v: sum(1 for d in deps if d.get("verdict") == v) for v in operation.SUPPLY_VERDICTS}
+                unsafe_pen = operation.SUPPLY_UNSAFE_PENALTY if c["unsafe"] > 0 else 0
+                ded = unsafe_pen + c["insufficient"] + c["outdated"]
+                want_score = max(0, operation.SUPPLY_MAX - ded)
+                if (sup.get("counts") != c or sup.get("total") != len(deps) or sup.get("unsafePenalty") != unsafe_pen
+                        or sup.get("deduction") != ded or sup.get("score") != want_score or sup.get("max") != operation.SUPPLY_MAX):
+                    errs.append("供应链扣分或统计与依赖清单不一致")
+                sup_node = next((x for x in intel["children"] if x["id"] == "intelligence/supply"), None)
+                if not sup_node or sup_node.get("score") != 2 * want_score:
+                    errs.append("供应链节点分数与供应链得分不一致")
             if "supplyCheck" in intel["data"]:
                 try:
-                    expected = supply_sync.items(intel["data"]["supplyCheck"], doc["tree"]["label"])
-                    for actual, fact in zip(items[-3:], expected):
-                        if (actual.get("conformance") != fact["status"] or actual.get("reason") != fact["reason"]
-                                or actual.get("reasonEn") != fact["reason_en"]
-                                or actual.get("points") != operation.INTEL_POINTS[fact["status"]]):
-                            errs.append("供应链检查与计分不一致")
+                    expected = supply_sync.to_supply(intel["data"]["supplyCheck"], doc["tree"]["label"])
+                    actual_deps = (sup or {}).get("dependencies") or []
+                    if [(d["id"], d["verdict"]) for d in actual_deps] != [(d["id"], d["verdict"]) for d in expected["dependencies"]]:
+                        errs.append("供应链回执与导出依赖清单不一致")
                 except (KeyError, TypeError, ValueError, AttributeError):
                     errs.append("供应链回执不完整")
     return errs

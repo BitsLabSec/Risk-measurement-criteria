@@ -54,16 +54,16 @@ def replay(folder, refresh=False):
                 scope_statement="按新规则复算 2026-12-02 归档材料，沿用原快照。原范围为" + task["scope_statement"])
     b1 = operation_input(source, folder)
     i1 = read(source / "I1-intelligence.json")
-    # 显式同步才联网。默认按归档回执离线重放，其他链继续使用经审核的手工材料。
+    # 显式同步才联网。默认按归档回执离线重放，其他链使用经审核的依赖清单。
     receipt = None
     if slug in supply_sync.PROJECTS:
         receipt = supply_sync.fetch(slug) if refresh else read(folder / "supply-check.json")
-        supply = supply_sync.items(receipt, task["project"])
+        supply = supply_sync.to_supply(receipt, task["project"])
         task["scope_statement"] += "。供应链独立检查点 %s（%s），仅覆盖 Sui 入口及链接包。" % (
             receipt["checkpoint"], receipt["checkedAt"])
     else:
         supply = read(folder / "supply.json")
-    i1["items"].extend(supply)
+    i1["supply"] = supply
 
     # 工作流使用相邻目录核对上一批次。真实输入保留在原目录，两个副本仅存在于本次复算期间。
     with TemporaryDirectory() as scratch:

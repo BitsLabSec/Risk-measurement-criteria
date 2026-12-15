@@ -10,7 +10,7 @@ SCRIPT_DIR = Path(__file__).resolve().parents[1] / "工作流" / "scripts"
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from schema import INTEL_ITEMS, SUPPLY_ITEMS  # type: ignore  # noqa: E402
+from schema import INTEL_ITEMS  # type: ignore  # noqa: E402
 
 AUDIT_STALE_DAYS = 540
 
@@ -45,7 +45,7 @@ def _valid_ev(urls: list[str | None]) -> list[str]:
 
 
 def convert_intel_to_i1(intel: dict[str, Any]) -> dict[str, Any]:
-    """按照盘外情报评级标准 v0.2 固定 17 项顺序输出 schema 合法的 I1-intelligence.json。"""
+    """按照盘外情报评级标准 v0.4 输出 14 项信息清单及可选供应链清单。"""
     fetched_at = intel.get("fetchedAt")
     ident = intel.get("identity") or {}
     tvl = intel.get("tvl") or {}
@@ -213,29 +213,10 @@ def convert_intel_to_i1(intel: dict[str, Any]) -> dict[str, Any]:
         repo_urls,
     )
 
-    # supply 是按 SC1–SC3 编号索引的核验结论。只接收有针对性的证据，官网或旧 B1 状态不可补位。
-    supply = intel.get("supply") or {}
-    supply_ids = {key for key, _, _ in SUPPLY_ITEMS}
-    for iid, _, label in SUPPLY_ITEMS:
-        row = supply.get(iid) or {}
-        evidence = _valid_ev(row.get("evidence") or [])
-        reason = str(row.get("reason") or "").strip()
-        status = row.get("status", "nonconform")
-        if status not in ("conform", "partial", "nonconform", "not_applicable"):
-            raise ValueError(f"{iid} 的供应链状态无效")
-        if status != "nonconform" and (not evidence or not reason):
-            raise ValueError(f"{iid} 必须提供独立依据与证据")
-        by_id[iid] = {
-            "item_id": iid, "status": status, "evidence": evidence,
-            **({"reason_en": row["reason_en"]} if row.get("reason_en") else {}),
-            "reason": reason or f"采集结果未提供{label}的可核实资料，技术安全性未知。",
-        }
-
-    # 按 schema 排序，缺证的供应链项仍保留在分母。
     ordered = []
     for iid, _, _ in INTEL_ITEMS:
         item = by_id[iid]
-        if not item["evidence"] and website and iid not in supply_ids:
+        if not item["evidence"] and website:
             item["evidence"] = [website]
         ordered.append(item)
 
@@ -247,4 +228,7 @@ def convert_intel_to_i1(intel: dict[str, Any]) -> dict[str, Any]:
             seen_codes.add(key)
             dedup_flags.append(fl)
 
-    return {"items": ordered, "operator_flags": dedup_flags}
+    out: dict[str, Any] = {"items": ordered, "operator_flags": dedup_flags}
+    if isinstance(intel.get("supply"), dict) and intel["supply"].get("dependencies"):
+        out["supply"] = intel["supply"]
+    return out

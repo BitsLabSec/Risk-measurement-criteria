@@ -1297,16 +1297,18 @@ def cmd_export(d):
         b2 = operation.score_operation(b1)
     if "intelligence" in dims:
         i1 = need_valid(d, "I1")["I1-intelligence.json"]
-        i2 = operation.score_intelligence(i1)
-        # 带主网回执的批次必须能够从同一检查点重建三个小项，禁止手工改分或沿用过期说明。
+        # 带主网回执的批次必须能够从同一检查点重建供应链清单，禁止手工改分或沿用过期说明。
         receipt_path = fp(d, "supply-check.json")
         if os.path.exists(receipt_path):
             receipt = jload(receipt_path)
             if not any(chain["chain_id"] == receipt["network"] for chain in t0["chains"]):
                 die("供应链网络与当前任务不符")
-            if supply_sync.items(receipt, t0["project"]) != i1["items"][-3:]:
-                die("供应链回执与 SC1–SC3 事实不一致")
+            if supply_sync.to_supply(receipt, t0["project"]) != i1.get("supply"):
+                die("供应链回执与 I1.supply 依赖清单不一致")
+            i2 = operation.score_intelligence(i1)
             i2["supplyCheck"] = receipt
+        else:
+            i2 = operation.score_intelligence(i1)
     if "code_security" in dims:
         cmd_score(d)
         c6 = jload(fp(d, "C6-score.json"))

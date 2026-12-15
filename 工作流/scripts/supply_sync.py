@@ -19,21 +19,6 @@ API = "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&pro
 POSITIVE = {"reviewed_scope", "module_backed", "module_partial", "upstream"}
 
 
-def fetch(project):
-    """仅访问登记的生产检查接口，超时、截断、未完成或来源错误时保留原批次。"""
-    if project not in PROJECTS:
-        raise ValueError("供应链项目未登记")
-    with urlopen(API + project, timeout=105) as response:
-        if response.geturl() != API + project:
-            raise ValueError("供应链项目接口跳转")
-        payload = json.loads(response.read(3_000_000))
-    if payload.get("status") != "done" or payload["result"].get("project") != project:
-        raise ValueError("供应链查询未完成或项目不匹配")
-    receipt = payload["result"]
-    items(receipt, PROJECTS[project][0])
-    return receipt
-
-
 def outdated_evidence(sources):
     """核对新版回执的过时标记，只有受审源码与公开仓库直接比较才有效。缺少基线不计作变化。"""
     audits = [s["audit"] for s in sources if s.get("audit")]
@@ -46,12 +31,8 @@ def outdated_evidence(sources):
     return bool(audits)
 
 
-def items(receipt, project_name):
-    """按 v0.3 生成三项事实及双语说明。只评价声明的 Sui 链上范围，不代替托管与 RPC 清单。
-
-    SC1 统计已识别用途，SC2 核对实际部署，SC3 的满分必须有逐包版本依据。
-    仅有历史审计、上游目录或未对齐代码时保留部分分，不设任意天数与文件数阈值。
-    """
+def validate_receipt(receipt, project_name):
+    """核验 Sui 主网供应链回执的入口、地址、版本和结论一致性。"""
     slug = receipt["project"]
     if (slug not in PROJECTS or project_name != PROJECTS[slug][0] or receipt["schema"] != 1
             or receipt["network"] != "sui:mainnet" or type(receipt["checkpoint"]) is not int
@@ -68,34 +49,82 @@ def items(receipt, project_name):
                 or type(p["version"]) is not int or p["version"] < 1 or not set(p["parents"]) <= roots
                 or not (p["entry"] or p["parents"])):
             raise ValueError("主网数据不完整，本次不替换已验证的供应链快照")
-        verdict = "safe" if p["level"] in POSITIVE else "insufficient" if p["level"] == "audit_pending" else "unknown"
-        # 保留原证据层级。历史审计过时的包单列，不能同时算入安全或精确版本覆盖。
-        if verdict == "safe" and p["level"] != "reviewed_scope" and outdated_evidence(p["sources"]):
-            verdict = "outdated"
+        if p.get("verdict") == "unsafe":
+            verdict = "unsafe"
+        else:
+            verdict = "safe" if p["level"] in POSITIVE else "insufficient" if p["level"] == "audit_pending" else "unknown"
+            # 保留原证据层级。历史审计过时的包单列，不能同时算入安全或精确版本覆盖。
+            if verdict == "safe" and p["level"] != "reviewed_scope" and outdated_evidence(p["sources"]):
+                verdict = "outdated"
         if p["verdict"] != verdict or (verdict != "unknown" and not p["sources"]):
             raise ValueError("供应链结论与证据不符")
-    total = len(rows)
-    known = sum(bool(p["identified"] and p["role"]["zh"] and p["role"]["en"]) for p in rows)
-    safe = sum(p["verdict"] == "safe" for p in rows)
-    outdated = sum(p["verdict"] == "outdated" for p in rows)
-    pending = sum(p["verdict"] == "insufficient" for p in rows)
-    unknown = total - safe - outdated - pending
-    exact = sum(p["level"] == "reviewed_scope" for p in rows)
-    links = [API + slug]
-    packages = ["https://suiscan.xyz/mainnet/object/" + p["address"] for p in rows if p["entry"]]
-    security = list(dict.fromkeys(s["url"] for p in rows for s in p["sources"]
-                                  if s["kind"] in {"audit", "bounty", "reference"} or s["detail"]["zh"].startswith("提供方级")))
-    return [
-        {"item_id": "SC1", "status": "conform" if known == total else "partial" if known else "nonconform",
-         "reason": f"按链上地址去重，{known}/{total} 个包可核实来源和用途。范围为 Sui 主网入口及其链接包，不含链下 RPC 和托管服务。",
-         "reason_en": f"Identified the purpose and origin of {known}/{total} unique Sui entry and linked packages. Off-chain RPC and hosting services are outside this scope.",
-         "evidence": links + packages},
-        {"item_id": "SC2", "status": "conform",
-         "reason": f"检查点 {receipt['checkpoint']} 上已逐项核实 {total} 个包的实际部署地址和版本。仓库声明与部署差异另列。",
-         "reason_en": f"Verified all {total} package addresses and versions at checkpoint {receipt['checkpoint']}. Manifest differences are shown separately.",
-         "evidence": links + packages},
-        {"item_id": "SC3", "status": "conform" if exact == total else "partial" if safe or outdated else "nonconform",
-         "reason": f"{total} 个包中，安全 {safe} 个，审计依据已过时 {outdated} 个，审计待完成 {pending} 个，待核实 {unknown} 个。精确版本证据覆盖 {exact}/{total} 个。上游资料或历史报告仅支持部分得分。",
-         "reason_en": f"{total} packages · safe {safe} · outdated {outdated} · pending audit {pending} · unverified {unknown}. Evidence matches {exact}/{total} deployed versions. Historical or provider evidence earns partial credit only.",
-         "evidence": links + security},
-    ]
+    return rows
+
+
+def _pkg_note(p):
+    audits = [s["audit"] for s in p["sources"] if s.get("audit")]
+    if p["verdict"] == "unsafe":
+        return "存在明确安全风险或严重漏洞记录。", "Confirmed security risk or critical vulnerability recorded."
+    if p["level"] == "reviewed_scope":
+        return "当前主网部署版本与审计范围一致。", "Deployed version matches audited scope."
+    if p["level"] == "audit_pending":
+        return "适配器审计待完成，暂属不够安全。", "Adapter audit pending; marked insufficient."
+    if p["verdict"] == "outdated":
+        return "审计早于当前主网发布，且公开源码已有变化。", "Audits predate mainnet release and public source changed."
+    if audits:
+        return "存在历史审计报告，当前部署版本待核实。", "Audited; current deployed version unconfirmed."
+    if p["verdict"] == "safe":
+        return "有上游提供方安全依据，具体包版本待核实。", "Provider-level assurance available; package version unconfirmed."
+    return "缺少公开可核验的安全依据。", "Verifiable security evidence unavailable."
+
+
+def to_supply(receipt, project_name):
+    """按 v0.4 从 Sui 主网回执生成统一的供应链依赖清单。"""
+    rows = validate_receipt(receipt, project_name)
+    slug = receipt["project"]
+    api_url = API + slug
+    deps = []
+    for p in rows:
+        note_zh, note_en = _pkg_note(p)
+        ev = list(dict.fromkeys([
+            "https://suiscan.xyz/mainnet/object/" + p["address"],
+            *[s["url"] for s in p["sources"] if s.get("url")],
+            api_url,
+        ]))
+        deps.append({
+            "id": p["address"],
+            "name": p["name"]["zh"],
+            "name_en": p["name"]["en"],
+            "role": p["role"]["zh"],
+            "role_en": p["role"]["en"],
+            "verdict": p["verdict"],
+            "version": f"v{p['version']}",
+            "address": p["address"],
+            "url": "https://suiscan.xyz/mainnet/object/" + p["address"],
+            "note": note_zh,
+            "note_en": note_en,
+            "evidence": ev,
+        })
+    checked = receipt["checkedAt"][:19].replace("T", " ") + " UTC"
+    return {
+        "scope": f"Sui 主网入口及其全部链接依赖包（按链上地址去重，共 {len(deps)} 个包；不含链下 RPC 与托管）。",
+        "scope_en": f"Sui Mainnet entry and linked packages ({len(deps)} unique packages; excludes off-chain RPC and hosting).",
+        "network": receipt["network"],
+        "as_of": f"Checkpoint #{receipt['checkpoint']} · {checked}",
+        "dependencies": deps,
+    }
+
+
+def fetch(project):
+    """仅访问登记的生产检查接口，超时、截断、未完成或来源错误时保留原批次。"""
+    if project not in PROJECTS:
+        raise ValueError("供应链项目未登记")
+    with urlopen(API + project, timeout=105) as response:
+        if response.geturl() != API + project:
+            raise ValueError("供应链项目接口跳转")
+        payload = json.loads(response.read(3_000_000))
+    if payload.get("status") != "done" or payload["result"].get("project") != project:
+        raise ValueError("供应链查询未完成或项目不匹配")
+    receipt = payload["result"]
+    validate_receipt(receipt, PROJECTS[project][0])
+    return receipt

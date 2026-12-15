@@ -1,52 +1,294 @@
-[
-  {
-    "item_id": "SC1",
-    "status": "conform",
-    "reason": "按链上地址去重，14/14 个包可核实来源和用途。范围为 Sui 主网入口及其链接包，不含链下 RPC 和托管服务。",
-    "reason_en": "Identified the purpose and origin of 14/14 unique Sui entry and linked packages. Off-chain RPC and hosting services are outside this scope.",
-    "evidence": [
-      "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=navi",
-      "https://suiscan.xyz/mainnet/object/0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089",
-      "https://suiscan.xyz/mainnet/object/0x634511c660964940915acb37dde75963e35f2d1b0a034b41e2da8f3e9d1491ae",
-      "https://suiscan.xyz/mainnet/object/0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5"
-    ]
-  },
-  {
-    "item_id": "SC2",
-    "status": "conform",
-    "reason": "检查点 356169249 上已逐项核实 14 个包的实际部署地址和版本。仓库声明与部署差异另列。",
-    "reason_en": "Verified all 14 package addresses and versions at checkpoint 356169249. Manifest differences are shown separately.",
-    "evidence": [
-      "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=navi",
-      "https://suiscan.xyz/mainnet/object/0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089",
-      "https://suiscan.xyz/mainnet/object/0x634511c660964940915acb37dde75963e35f2d1b0a034b41e2da8f3e9d1491ae",
-      "https://suiscan.xyz/mainnet/object/0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5"
-    ]
-  },
-  {
-    "item_id": "SC3",
-    "status": "partial",
-    "reason": "14 个包中，安全 12 个，审计依据已过时 1 个，审计待完成 1 个，待核实 0 个。精确版本证据覆盖 0/14 个。上游资料或历史报告仅支持部分得分。",
-    "reason_en": "14 packages · safe 12 · outdated 1 · pending audit 1 · unverified 0. Evidence matches 0/14 deployed versions. Historical or provider evidence earns partial credit only.",
-    "evidence": [
-      "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=navi",
-      "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Pool_Increment_Audit_OtterSec_2025.pdf",
-      "https://hackenproof.com/programs/navi-protocol",
-      "https://docs.naviprotocol.io/docs/protocol/security/audit-report",
-      "https://www.sui.io/security",
-      "https://github.com/sui-foundation/security-audits",
-      "https://hackenproof.com/programs/sui-protocol",
-      "https://docs.supra.com/audit-reports",
-      "https://supra.com/bug-bounty/",
-      "https://wormhole.com/docs/protocol/security/",
-      "https://docs.wormhole.com/protocol/security/",
-      "https://docs.pyth.network/security",
-      "https://github.com/pyth-network/audit-reports",
-      "https://immunefi.com/bug-bounty/pythnetwork/information/",
-      "https://www.volosui.com/volo-audit-final.pdf",
-      "https://skynet.certik.com/third-party-audit-reports/jqfm0se0f03r/4und4WVL1VhQIFGcCFElpo/e5155df4335647a964837080662f4af2/VOLO-SC_Audit_Report-2023.08.22-SA-1583.pdf",
-      "https://docs.sui.io/onchain-finance/oracles/",
-      "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Oracle_PythPro_Increment_Audit_MoveBit_2026.pdf"
-    ]
-  }
-]
+{
+  "scope": "Sui 主网入口及其全部链接依赖包（按链上地址去重，共 14 个包；不含链下 RPC 与托管）。",
+  "scope_en": "Sui Mainnet entry and linked packages (14 unique packages; excludes off-chain RPC and hosting).",
+  "network": "sui:mainnet",
+  "as_of": "Checkpoint #356169249 · 2026-12-15 08:40:09 UTC",
+  "dependencies": [
+    {
+      "id": "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089",
+      "name": "NAVI 借贷",
+      "name_en": "NAVI Lending",
+      "role": "管理存款、借款、还款和清算",
+      "role_en": "Deposits, borrowing, repayments and liquidations",
+      "verdict": "safe",
+      "version": "v27",
+      "address": "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089",
+      "url": "https://suiscan.xyz/mainnet/object/0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089",
+      "note": "存在历史审计报告，当前部署版本待核实。",
+      "note_en": "Audited; current deployed version unconfirmed.",
+      "evidence": [
+        "https://suiscan.xyz/mainnet/object/0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089",
+        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Pool_Increment_Audit_OtterSec_2025.pdf",
+        "https://hackenproof.com/programs/navi-protocol",
+        "https://github.com/naviprotocol/navi-smart-contracts/tree/main/lending_core",
+        "https://docs.naviprotocol.io/docs/protocol/security/audit-report",
+        "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=navi"
+      ]
+    },
+    {
+      "id": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "name": "MoveStdlib",
+      "name_en": "MoveStdlib",
+      "role": "标准类型与基础数据结构",
+      "role_en": "Standard types and core data structures",
+      "verdict": "safe",
+      "version": "v26",
+      "address": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "url": "https://suiscan.xyz/mainnet/object/0x0000000000000000000000000000000000000000000000000000000000000001",
+      "note": "有上游提供方安全依据，具体包版本待核实。",
+      "note_en": "Provider-level assurance available; package version unconfirmed.",
+      "evidence": [
+        "https://suiscan.xyz/mainnet/object/0x0000000000000000000000000000000000000000000000000000000000000001",
+        "https://www.sui.io/security",
+        "https://github.com/sui-foundation/security-audits",
+        "https://hackenproof.com/programs/sui-protocol",
+        "https://github.com/MystenLabs/sui/tree/main/crates/sui-framework/packages/move-stdlib",
+        "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=navi"
+      ]
+    },
+    {
+      "id": "0x0000000000000000000000000000000000000000000000000000000000000002",
+      "name": "Sui Framework",
+      "name_en": "Sui Framework",
+      "role": "对象、币、转账等 Sui 基础合约能力",
+      "role_en": "Sui objects, coins and transfers",
+      "verdict": "safe",
+      "version": "v62",
+      "address": "0x0000000000000000000000000000000000000000000000000000000000000002",
+      "url": "https://suiscan.xyz/mainnet/object/0x0000000000000000000000000000000000000000000000000000000000000002",
+      "note": "有上游提供方安全依据，具体包版本待核实。",
+      "note_en": "Provider-level assurance available; package version unconfirmed.",
+      "evidence": [
+        "https://suiscan.xyz/mainnet/object/0x0000000000000000000000000000000000000000000000000000000000000002",
+        "https://www.sui.io/security",
+        "https://github.com/sui-foundation/security-audits",
+        "https://hackenproof.com/programs/sui-protocol",
+        "https://github.com/MystenLabs/sui/tree/main/crates/sui-framework/packages/sui-framework",
+        "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=navi"
+      ]
+    },
+    {
+      "id": "0x0000000000000000000000000000000000000000000000000000000000000003",
+      "name": "Sui System",
+      "name_en": "Sui System",
+      "role": "验证者集合、epoch 与原生委托质押",
+      "role_en": "Validator sets, epochs and delegated staking",
+      "verdict": "safe",
+      "version": "v34",
+      "address": "0x0000000000000000000000000000000000000000000000000000000000000003",
+      "url": "https://suiscan.xyz/mainnet/object/0x0000000000000000000000000000000000000000000000000000000000000003",
+      "note": "有上游提供方安全依据，具体包版本待核实。",
+      "note_en": "Provider-level assurance available; package version unconfirmed.",
+      "evidence": [
+        "https://suiscan.xyz/mainnet/object/0x0000000000000000000000000000000000000000000000000000000000000003",
+        "https://www.sui.io/security",
+        "https://github.com/sui-foundation/security-audits",
+        "https://hackenproof.com/programs/sui-protocol",
+        "https://github.com/MystenLabs/sui/tree/main/crates/sui-framework/packages/sui-system",
+        "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=navi"
+      ]
+    },
+    {
+      "id": "0x1ee7b04f04ef049a6d711d0c0446d7b67b63c27c1397efa9536145085a4d1b7c",
+      "name": "Supra 工具库",
+      "name_en": "Supra utilities",
+      "role": "Supra 的公共工具，随 NAVI 的价格适配链接",
+      "role_en": "Shared utilities linked through NAVI’s price adapter",
+      "verdict": "safe",
+      "version": "v1",
+      "address": "0x1ee7b04f04ef049a6d711d0c0446d7b67b63c27c1397efa9536145085a4d1b7c",
+      "url": "https://suiscan.xyz/mainnet/object/0x1ee7b04f04ef049a6d711d0c0446d7b67b63c27c1397efa9536145085a4d1b7c",
+      "note": "有上游提供方安全依据，具体包版本待核实。",
+      "note_en": "Provider-level assurance available; package version unconfirmed.",
+      "evidence": [
+        "https://suiscan.xyz/mainnet/object/0x1ee7b04f04ef049a6d711d0c0446d7b67b63c27c1397efa9536145085a4d1b7c",
+        "https://docs.supra.com/audit-reports",
+        "https://supra.com/bug-bounty/",
+        "https://github.com/naviprotocol/supra-oracle",
+        "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=navi"
+      ]
+    },
+    {
+      "id": "0x3a75968d0951fc99e7b336b26088d0f6888efd691b9cf2ac61c3958cfaa6d41b",
+      "name": "Supra Validator",
+      "name_en": "Supra Validator",
+      "role": "Supra 价格系统的验证器相关组件",
+      "role_en": "Validator components in the Supra pricing system",
+      "verdict": "safe",
+      "version": "v1",
+      "address": "0x3a75968d0951fc99e7b336b26088d0f6888efd691b9cf2ac61c3958cfaa6d41b",
+      "url": "https://suiscan.xyz/mainnet/object/0x3a75968d0951fc99e7b336b26088d0f6888efd691b9cf2ac61c3958cfaa6d41b",
+      "note": "有上游提供方安全依据，具体包版本待核实。",
+      "note_en": "Provider-level assurance available; package version unconfirmed.",
+      "evidence": [
+        "https://suiscan.xyz/mainnet/object/0x3a75968d0951fc99e7b336b26088d0f6888efd691b9cf2ac61c3958cfaa6d41b",
+        "https://docs.supra.com/audit-reports",
+        "https://supra.com/bug-bounty/",
+        "https://github.com/naviprotocol/supra-oracle",
+        "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=navi"
+      ]
+    },
+    {
+      "id": "0x5306f64e312b581766351c07af79c72fcb1cd25147157fdc2f8ad76de9a3fb6a",
+      "name": "Wormhole",
+      "name_en": "Wormhole",
+      "role": "验证签名消息及其发布者，常随预言机进入链接表",
+      "role_en": "Verifies signed messages and publishers. Often linked through oracles",
+      "verdict": "safe",
+      "version": "v1",
+      "address": "0x5306f64e312b581766351c07af79c72fcb1cd25147157fdc2f8ad76de9a3fb6a",
+      "url": "https://suiscan.xyz/mainnet/object/0x5306f64e312b581766351c07af79c72fcb1cd25147157fdc2f8ad76de9a3fb6a",
+      "note": "有上游提供方安全依据，具体包版本待核实。",
+      "note_en": "Provider-level assurance available; package version unconfirmed.",
+      "evidence": [
+        "https://suiscan.xyz/mainnet/object/0x5306f64e312b581766351c07af79c72fcb1cd25147157fdc2f8ad76de9a3fb6a",
+        "https://wormhole.com/docs/protocol/security/",
+        "https://github.com/wormhole-foundation/wormhole/tree/main/sui",
+        "https://docs.wormhole.com/protocol/security/",
+        "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=navi"
+      ]
+    },
+    {
+      "id": "0x55300367a2d40813727ccac4ecee977a39fb9cdb46f2e6b2c354b9798f5de2c0",
+      "name": "Pyth 兼容包",
+      "name_en": "Pyth-compatible package",
+      "role": "验证和解析 Pyth 签名价格消息",
+      "role_en": "Verifies and parses signed Pyth prices",
+      "verdict": "safe",
+      "version": "v1",
+      "address": "0x55300367a2d40813727ccac4ecee977a39fb9cdb46f2e6b2c354b9798f5de2c0",
+      "url": "https://suiscan.xyz/mainnet/object/0x55300367a2d40813727ccac4ecee977a39fb9cdb46f2e6b2c354b9798f5de2c0",
+      "note": "有上游提供方安全依据，具体包版本待核实。",
+      "note_en": "Provider-level assurance available; package version unconfirmed.",
+      "evidence": [
+        "https://suiscan.xyz/mainnet/object/0x55300367a2d40813727ccac4ecee977a39fb9cdb46f2e6b2c354b9798f5de2c0",
+        "https://docs.pyth.network/security",
+        "https://github.com/pyth-network/audit-reports",
+        "https://immunefi.com/bug-bounty/pythnetwork/information/",
+        "https://github.com/pyth-network/pyth-crosschain",
+        "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=navi"
+      ]
+    },
+    {
+      "id": "0xc7abe17a209fcab08e2d7d939cf3df11f5b80cf03d10b50893f38df12fdebb07",
+      "name": "Supra",
+      "name_en": "Supra",
+      "role": "读取和验证 Supra 价格数据",
+      "role_en": "Reads and verifies Supra price data",
+      "verdict": "safe",
+      "version": "v2",
+      "address": "0xc7abe17a209fcab08e2d7d939cf3df11f5b80cf03d10b50893f38df12fdebb07",
+      "url": "https://suiscan.xyz/mainnet/object/0xc7abe17a209fcab08e2d7d939cf3df11f5b80cf03d10b50893f38df12fdebb07",
+      "note": "有上游提供方安全依据，具体包版本待核实。",
+      "note_en": "Provider-level assurance available; package version unconfirmed.",
+      "evidence": [
+        "https://suiscan.xyz/mainnet/object/0xc7abe17a209fcab08e2d7d939cf3df11f5b80cf03d10b50893f38df12fdebb07",
+        "https://docs.supra.com/audit-reports",
+        "https://supra.com/bug-bounty/",
+        "https://github.com/naviprotocol/supra-oracle",
+        "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=navi"
+      ]
+    },
+    {
+      "id": "0x634511c660964940915acb37dde75963e35f2d1b0a034b41e2da8f3e9d1491ae",
+      "name": "Volo 流动质押",
+      "name_en": "Volo liquid staking",
+      "role": "vSUI 质押池与验证者池管理",
+      "role_en": "Manages vSUI staking and validator pools",
+      "verdict": "outdated",
+      "version": "v1",
+      "address": "0x634511c660964940915acb37dde75963e35f2d1b0a034b41e2da8f3e9d1491ae",
+      "url": "https://suiscan.xyz/mainnet/object/0x634511c660964940915acb37dde75963e35f2d1b0a034b41e2da8f3e9d1491ae",
+      "note": "审计早于当前主网发布，且公开源码已有变化。",
+      "note_en": "Audits predate mainnet release and public source changed.",
+      "evidence": [
+        "https://suiscan.xyz/mainnet/object/0x634511c660964940915acb37dde75963e35f2d1b0a034b41e2da8f3e9d1491ae",
+        "https://www.volosui.com/volo-audit-final.pdf",
+        "https://skynet.certik.com/third-party-audit-reports/jqfm0se0f03r/4und4WVL1VhQIFGcCFElpo/e5155df4335647a964837080662f4af2/VOLO-SC_Audit_Report-2023.08.22-SA-1583.pdf",
+        "https://github.com/naviprotocol/navi-smart-contracts/tree/main/volo_liquid_staking",
+        "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=navi"
+      ]
+    },
+    {
+      "id": "0x04e20ddf36af412a4096f9014f4a565af9e812db9a05cc40254846cf6ed0ad91",
+      "name": "Pyth",
+      "name_en": "Pyth",
+      "role": "价格证明及链上喂价对象",
+      "role_en": "Price proofs and on-chain feed objects",
+      "verdict": "safe",
+      "version": "v2",
+      "address": "0x04e20ddf36af412a4096f9014f4a565af9e812db9a05cc40254846cf6ed0ad91",
+      "url": "https://suiscan.xyz/mainnet/object/0x04e20ddf36af412a4096f9014f4a565af9e812db9a05cc40254846cf6ed0ad91",
+      "note": "有上游提供方安全依据，具体包版本待核实。",
+      "note_en": "Provider-level assurance available; package version unconfirmed.",
+      "evidence": [
+        "https://suiscan.xyz/mainnet/object/0x04e20ddf36af412a4096f9014f4a565af9e812db9a05cc40254846cf6ed0ad91",
+        "https://docs.pyth.network/security",
+        "https://github.com/pyth-network/audit-reports",
+        "https://immunefi.com/bug-bounty/pythnetwork/information/",
+        "https://docs.sui.io/onchain-finance/oracles/",
+        "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=navi"
+      ]
+    },
+    {
+      "id": "0x99de5c967d8206ef4b75c0afab3df2a59eb02b05c282821db803831008ac25b4",
+      "name": "Wormhole 兼容包",
+      "name_en": "Wormhole-compatible package",
+      "role": "验证价格链路的签名消息",
+      "role_en": "Verifies signed messages in the price feed",
+      "verdict": "safe",
+      "version": "v1",
+      "address": "0x99de5c967d8206ef4b75c0afab3df2a59eb02b05c282821db803831008ac25b4",
+      "url": "https://suiscan.xyz/mainnet/object/0x99de5c967d8206ef4b75c0afab3df2a59eb02b05c282821db803831008ac25b4",
+      "note": "有上游提供方安全依据，具体包版本待核实。",
+      "note_en": "Provider-level assurance available; package version unconfirmed.",
+      "evidence": [
+        "https://suiscan.xyz/mainnet/object/0x99de5c967d8206ef4b75c0afab3df2a59eb02b05c282821db803831008ac25b4",
+        "https://wormhole.com/docs/protocol/security/",
+        "https://github.com/pyth-network/pyth-crosschain",
+        "https://docs.wormhole.com/protocol/security/",
+        "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=navi"
+      ]
+    },
+    {
+      "id": "0xe6717fb7c9d44706bf8ce8a651e25c0a7902d32cb0ff40c0976251ce8ac25655",
+      "name": "Switchboard",
+      "name_en": "Switchboard",
+      "role": "聚合价格和验证喂价签名",
+      "role_en": "Aggregates prices and verifies feed signatures",
+      "verdict": "insufficient",
+      "version": "v2",
+      "address": "0xe6717fb7c9d44706bf8ce8a651e25c0a7902d32cb0ff40c0976251ce8ac25655",
+      "url": "https://suiscan.xyz/mainnet/object/0xe6717fb7c9d44706bf8ce8a651e25c0a7902d32cb0ff40c0976251ce8ac25655",
+      "note": "适配器审计待完成，暂属不够安全。",
+      "note_en": "Adapter audit pending; marked insufficient.",
+      "evidence": [
+        "https://suiscan.xyz/mainnet/object/0xe6717fb7c9d44706bf8ce8a651e25c0a7902d32cb0ff40c0976251ce8ac25655",
+        "https://docs.sui.io/onchain-finance/oracles/",
+        "https://github.com/switchboard-xyz/sui",
+        "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=navi"
+      ]
+    },
+    {
+      "id": "0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
+      "name": "NAVI Oracle",
+      "name_en": "NAVI Oracle",
+      "role": "按配置处理 Pyth、Supra 和 Switchboard 价格",
+      "role_en": "Handles Pyth, Supra and Switchboard prices according to configuration",
+      "verdict": "safe",
+      "version": "v6",
+      "address": "0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
+      "url": "https://suiscan.xyz/mainnet/object/0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
+      "note": "存在历史审计报告，当前部署版本待核实。",
+      "note_en": "Audited; current deployed version unconfirmed.",
+      "evidence": [
+        "https://suiscan.xyz/mainnet/object/0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
+        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Oracle_PythPro_Increment_Audit_MoveBit_2026.pdf",
+        "https://hackenproof.com/programs/navi-protocol",
+        "https://github.com/naviprotocol/navi-smart-contracts/tree/main/oracle",
+        "https://docs.naviprotocol.io/docs/protocol/security/audit-report",
+        "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=navi"
+      ]
+    }
+  ]
+}

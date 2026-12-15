@@ -5,7 +5,7 @@
     "previousAssessmentId": "navi-20261202",
     "reason": "rule_change"
   },
-  "generatedAt": "2026-12-15T08:40:14Z",
+  "generatedAt": "2026-12-15T09:31:56Z",
   "project": {
     "name": "NAVI Protocol",
     "chains": [
@@ -20,7 +20,7 @@
     "codeSecurity": "1.1",
     "onchain": "1.1",
     "businessSecurity": "0.11",
-    "intelligence": "0.3",
+    "intelligence": "0.4",
     "workflow": "1.0",
     "specialties": {
       "lending": "1.2"
@@ -63,27 +63,27 @@
     "kind": "root",
     "label": "NAVI Protocol",
     "status": "rated",
-    "score": 76.77,
-    "scoreExact": "1883591876854349407/24536393651676850",
-    "scoreText": "76.77",
+    "score": 77.09,
+    "scoreExact": "389441162249113276/5051610457698175",
+    "scoreText": "77.09",
     "weight": null,
     "rule": {
       "method": "weighted_mean",
       "text": "0.3 × 代码安全 + 0.3 × 业务攻防 + 0.3 × 链上安全 + 0.1 × 盘外情报；任一维度没有分数时总分待定"
     },
-    "summary": "暂评 · 总分 76.77，评级 BB。",
+    "summary": "暂评 · 总分 77.09，评级 BBB。",
     "refId": null,
     "term": null,
     "en": {
       "label": null,
       "rule": "0.3 × code security + 0.3 × operation security + 0.3 × on-chain security + 0.1 × off-chain intelligence; pending if any dimension has no score",
-      "summary": "Provisional · Overall score 76.77, rating BB."
+      "summary": "Provisional · Overall score 77.09, rating BBB."
     },
     "data": {
       "overall": {
         "status": "rated",
         "missingDimensions": [],
-        "grade": "BB",
+        "grade": "BBB",
         "band": "B"
       },
       "provisional": true,
@@ -106333,35 +106333,422 @@
         "kind": "dimension",
         "label": "盘外情报",
         "status": "rated",
-        "score": 91.18,
-        "scoreExact": "1550/17",
-        "scoreText": "91.18",
+        "score": 94.43,
+        "scoreExact": "661/7",
+        "scoreText": "94.43",
         "weight": 0.1,
         "rule": {
           "method": "weighted_mean",
-          "text": "得分 31 ÷ (2 × 适用项 17) × 100"
+          "text": "信息清单 50 × (26 ÷ 28) + 供应链 48 / 50"
         },
-        "summary": "91.18 分：17 个适用小项得 31／34。",
+        "summary": "94.43 分：信息清单 46.43／50（26／28）+ 供应链 48／50（14 项依赖）。",
         "refId": null,
         "term": "dimension.intelligence",
         "en": {
           "label": null,
-          "rule": "Points 31 ÷ (2 × 17 applicable items) × 100",
-          "summary": "91.18: 17 applicable items scored 31 / 34."
+          "rule": "Inventory 50 × (26 ÷ 28) + Supply 48 / 50",
+          "summary": "94.43: inventory 46.43 / 50 (26 / 28) + supply chain 48 / 50 (14 dependencies)."
         },
         "data": {
-          "ruleVersion": "0.3",
+          "ruleVersion": "0.4",
           "counts": {
-            "conform": 15,
-            "partial": 1,
+            "conform": 13,
+            "partial": 0,
             "nonconform": 1,
             "not_applicable": 0
           },
-          "earned": 31,
-          "max": 34,
+          "earned": 26,
+          "max": 28,
+          "inventoryScore": 46.43,
           "supply": {
-            "earned": 5,
-            "max": 6
+            "score": 48,
+            "max": 50,
+            "deduction": 2,
+            "unsafePenalty": 0,
+            "total": 14,
+            "counts": {
+              "safe": 12,
+              "outdated": 1,
+              "insufficient": 1,
+              "unsafe": 0,
+              "unknown": 0
+            },
+            "scope": "Sui 主网入口及其全部链接依赖包（按链上地址去重，共 14 个包；不含链下 RPC 与托管）。",
+            "scopeEn": "Sui Mainnet entry and linked packages (14 unique packages; excludes off-chain RPC and hosting).",
+            "network": "sui:mainnet",
+            "asOf": "Checkpoint #356169249 · 2026-12-15 08:40:09 UTC",
+            "dependencies": [
+              {
+                "id": "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089",
+                "name": {
+                  "zh": "NAVI 借贷",
+                  "en": "NAVI Lending"
+                },
+                "role": {
+                  "zh": "管理存款、借款、还款和清算",
+                  "en": "Deposits, borrowing, repayments and liquidations"
+                },
+                "verdict": "safe",
+                "evidenceIds": [
+                  "EV-70c7ce1e54",
+                  "EV-acd7c1a428",
+                  "EV-d32928c8f8",
+                  "EV-6cb2c54e5f",
+                  "EV-f8fdb93aad",
+                  "EV-1eea51efc6"
+                ],
+                "version": "v27",
+                "address": "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089",
+                "url": "https://suiscan.xyz/mainnet/object/0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089",
+                "note": {
+                  "zh": "存在历史审计报告，当前部署版本待核实。",
+                  "en": "Audited; current deployed version unconfirmed."
+                }
+              },
+              {
+                "id": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                "name": {
+                  "zh": "MoveStdlib",
+                  "en": "MoveStdlib"
+                },
+                "role": {
+                  "zh": "标准类型与基础数据结构",
+                  "en": "Standard types and core data structures"
+                },
+                "verdict": "safe",
+                "evidenceIds": [
+                  "EV-d3841d08b2",
+                  "EV-4a4aa25440",
+                  "EV-d462ad9bcd",
+                  "EV-d546d3c26a",
+                  "EV-e7a1e2cb39",
+                  "EV-1eea51efc6"
+                ],
+                "version": "v26",
+                "address": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                "url": "https://suiscan.xyz/mainnet/object/0x0000000000000000000000000000000000000000000000000000000000000001",
+                "note": {
+                  "zh": "有上游提供方安全依据，具体包版本待核实。",
+                  "en": "Provider-level assurance available; package version unconfirmed."
+                }
+              },
+              {
+                "id": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                "name": {
+                  "zh": "Sui Framework",
+                  "en": "Sui Framework"
+                },
+                "role": {
+                  "zh": "对象、币、转账等 Sui 基础合约能力",
+                  "en": "Sui objects, coins and transfers"
+                },
+                "verdict": "safe",
+                "evidenceIds": [
+                  "EV-29347337b0",
+                  "EV-4a4aa25440",
+                  "EV-d462ad9bcd",
+                  "EV-d546d3c26a",
+                  "EV-976a49a4c0",
+                  "EV-1eea51efc6"
+                ],
+                "version": "v62",
+                "address": "0x0000000000000000000000000000000000000000000000000000000000000002",
+                "url": "https://suiscan.xyz/mainnet/object/0x0000000000000000000000000000000000000000000000000000000000000002",
+                "note": {
+                  "zh": "有上游提供方安全依据，具体包版本待核实。",
+                  "en": "Provider-level assurance available; package version unconfirmed."
+                }
+              },
+              {
+                "id": "0x0000000000000000000000000000000000000000000000000000000000000003",
+                "name": {
+                  "zh": "Sui System",
+                  "en": "Sui System"
+                },
+                "role": {
+                  "zh": "验证者集合、epoch 与原生委托质押",
+                  "en": "Validator sets, epochs and delegated staking"
+                },
+                "verdict": "safe",
+                "evidenceIds": [
+                  "EV-d5ded9a12a",
+                  "EV-4a4aa25440",
+                  "EV-d462ad9bcd",
+                  "EV-d546d3c26a",
+                  "EV-ba424017df",
+                  "EV-1eea51efc6"
+                ],
+                "version": "v34",
+                "address": "0x0000000000000000000000000000000000000000000000000000000000000003",
+                "url": "https://suiscan.xyz/mainnet/object/0x0000000000000000000000000000000000000000000000000000000000000003",
+                "note": {
+                  "zh": "有上游提供方安全依据，具体包版本待核实。",
+                  "en": "Provider-level assurance available; package version unconfirmed."
+                }
+              },
+              {
+                "id": "0x1ee7b04f04ef049a6d711d0c0446d7b67b63c27c1397efa9536145085a4d1b7c",
+                "name": {
+                  "zh": "Supra 工具库",
+                  "en": "Supra utilities"
+                },
+                "role": {
+                  "zh": "Supra 的公共工具，随 NAVI 的价格适配链接",
+                  "en": "Shared utilities linked through NAVI’s price adapter"
+                },
+                "verdict": "safe",
+                "evidenceIds": [
+                  "EV-486ec7fc81",
+                  "EV-bc4e94863e",
+                  "EV-5eb4f923c3",
+                  "EV-a8c473ba8b",
+                  "EV-1eea51efc6"
+                ],
+                "version": "v1",
+                "address": "0x1ee7b04f04ef049a6d711d0c0446d7b67b63c27c1397efa9536145085a4d1b7c",
+                "url": "https://suiscan.xyz/mainnet/object/0x1ee7b04f04ef049a6d711d0c0446d7b67b63c27c1397efa9536145085a4d1b7c",
+                "note": {
+                  "zh": "有上游提供方安全依据，具体包版本待核实。",
+                  "en": "Provider-level assurance available; package version unconfirmed."
+                }
+              },
+              {
+                "id": "0x3a75968d0951fc99e7b336b26088d0f6888efd691b9cf2ac61c3958cfaa6d41b",
+                "name": {
+                  "zh": "Supra Validator",
+                  "en": "Supra Validator"
+                },
+                "role": {
+                  "zh": "Supra 价格系统的验证器相关组件",
+                  "en": "Validator components in the Supra pricing system"
+                },
+                "verdict": "safe",
+                "evidenceIds": [
+                  "EV-c27eb68425",
+                  "EV-bc4e94863e",
+                  "EV-5eb4f923c3",
+                  "EV-a8c473ba8b",
+                  "EV-1eea51efc6"
+                ],
+                "version": "v1",
+                "address": "0x3a75968d0951fc99e7b336b26088d0f6888efd691b9cf2ac61c3958cfaa6d41b",
+                "url": "https://suiscan.xyz/mainnet/object/0x3a75968d0951fc99e7b336b26088d0f6888efd691b9cf2ac61c3958cfaa6d41b",
+                "note": {
+                  "zh": "有上游提供方安全依据，具体包版本待核实。",
+                  "en": "Provider-level assurance available; package version unconfirmed."
+                }
+              },
+              {
+                "id": "0x5306f64e312b581766351c07af79c72fcb1cd25147157fdc2f8ad76de9a3fb6a",
+                "name": {
+                  "zh": "Wormhole",
+                  "en": "Wormhole"
+                },
+                "role": {
+                  "zh": "验证签名消息及其发布者，常随预言机进入链接表",
+                  "en": "Verifies signed messages and publishers. Often linked through oracles"
+                },
+                "verdict": "safe",
+                "evidenceIds": [
+                  "EV-138aaff516",
+                  "EV-cc8599e0a9",
+                  "EV-06c5379df4",
+                  "EV-4a35612ae5",
+                  "EV-1eea51efc6"
+                ],
+                "version": "v1",
+                "address": "0x5306f64e312b581766351c07af79c72fcb1cd25147157fdc2f8ad76de9a3fb6a",
+                "url": "https://suiscan.xyz/mainnet/object/0x5306f64e312b581766351c07af79c72fcb1cd25147157fdc2f8ad76de9a3fb6a",
+                "note": {
+                  "zh": "有上游提供方安全依据，具体包版本待核实。",
+                  "en": "Provider-level assurance available; package version unconfirmed."
+                }
+              },
+              {
+                "id": "0x55300367a2d40813727ccac4ecee977a39fb9cdb46f2e6b2c354b9798f5de2c0",
+                "name": {
+                  "zh": "Pyth 兼容包",
+                  "en": "Pyth-compatible package"
+                },
+                "role": {
+                  "zh": "验证和解析 Pyth 签名价格消息",
+                  "en": "Verifies and parses signed Pyth prices"
+                },
+                "verdict": "safe",
+                "evidenceIds": [
+                  "EV-d198485847",
+                  "EV-8e5c838a69",
+                  "EV-2cfee8751d",
+                  "EV-8fee28fef6",
+                  "EV-dc74b236a9",
+                  "EV-1eea51efc6"
+                ],
+                "version": "v1",
+                "address": "0x55300367a2d40813727ccac4ecee977a39fb9cdb46f2e6b2c354b9798f5de2c0",
+                "url": "https://suiscan.xyz/mainnet/object/0x55300367a2d40813727ccac4ecee977a39fb9cdb46f2e6b2c354b9798f5de2c0",
+                "note": {
+                  "zh": "有上游提供方安全依据，具体包版本待核实。",
+                  "en": "Provider-level assurance available; package version unconfirmed."
+                }
+              },
+              {
+                "id": "0xc7abe17a209fcab08e2d7d939cf3df11f5b80cf03d10b50893f38df12fdebb07",
+                "name": {
+                  "zh": "Supra",
+                  "en": "Supra"
+                },
+                "role": {
+                  "zh": "读取和验证 Supra 价格数据",
+                  "en": "Reads and verifies Supra price data"
+                },
+                "verdict": "safe",
+                "evidenceIds": [
+                  "EV-fd743f49cd",
+                  "EV-bc4e94863e",
+                  "EV-5eb4f923c3",
+                  "EV-a8c473ba8b",
+                  "EV-1eea51efc6"
+                ],
+                "version": "v2",
+                "address": "0xc7abe17a209fcab08e2d7d939cf3df11f5b80cf03d10b50893f38df12fdebb07",
+                "url": "https://suiscan.xyz/mainnet/object/0xc7abe17a209fcab08e2d7d939cf3df11f5b80cf03d10b50893f38df12fdebb07",
+                "note": {
+                  "zh": "有上游提供方安全依据，具体包版本待核实。",
+                  "en": "Provider-level assurance available; package version unconfirmed."
+                }
+              },
+              {
+                "id": "0x634511c660964940915acb37dde75963e35f2d1b0a034b41e2da8f3e9d1491ae",
+                "name": {
+                  "zh": "Volo 流动质押",
+                  "en": "Volo liquid staking"
+                },
+                "role": {
+                  "zh": "vSUI 质押池与验证者池管理",
+                  "en": "Manages vSUI staking and validator pools"
+                },
+                "verdict": "outdated",
+                "evidenceIds": [
+                  "EV-497347b0af",
+                  "EV-1657522560",
+                  "EV-8923997070",
+                  "EV-874d3260f6",
+                  "EV-1eea51efc6"
+                ],
+                "version": "v1",
+                "address": "0x634511c660964940915acb37dde75963e35f2d1b0a034b41e2da8f3e9d1491ae",
+                "url": "https://suiscan.xyz/mainnet/object/0x634511c660964940915acb37dde75963e35f2d1b0a034b41e2da8f3e9d1491ae",
+                "note": {
+                  "zh": "审计早于当前主网发布，且公开源码已有变化。",
+                  "en": "Audits predate mainnet release and public source changed."
+                }
+              },
+              {
+                "id": "0x04e20ddf36af412a4096f9014f4a565af9e812db9a05cc40254846cf6ed0ad91",
+                "name": {
+                  "zh": "Pyth",
+                  "en": "Pyth"
+                },
+                "role": {
+                  "zh": "价格证明及链上喂价对象",
+                  "en": "Price proofs and on-chain feed objects"
+                },
+                "verdict": "safe",
+                "evidenceIds": [
+                  "EV-b04079b1df",
+                  "EV-8e5c838a69",
+                  "EV-2cfee8751d",
+                  "EV-8fee28fef6",
+                  "EV-099c76985d",
+                  "EV-1eea51efc6"
+                ],
+                "version": "v2",
+                "address": "0x04e20ddf36af412a4096f9014f4a565af9e812db9a05cc40254846cf6ed0ad91",
+                "url": "https://suiscan.xyz/mainnet/object/0x04e20ddf36af412a4096f9014f4a565af9e812db9a05cc40254846cf6ed0ad91",
+                "note": {
+                  "zh": "有上游提供方安全依据，具体包版本待核实。",
+                  "en": "Provider-level assurance available; package version unconfirmed."
+                }
+              },
+              {
+                "id": "0x99de5c967d8206ef4b75c0afab3df2a59eb02b05c282821db803831008ac25b4",
+                "name": {
+                  "zh": "Wormhole 兼容包",
+                  "en": "Wormhole-compatible package"
+                },
+                "role": {
+                  "zh": "验证价格链路的签名消息",
+                  "en": "Verifies signed messages in the price feed"
+                },
+                "verdict": "safe",
+                "evidenceIds": [
+                  "EV-5105caafd0",
+                  "EV-cc8599e0a9",
+                  "EV-dc74b236a9",
+                  "EV-4a35612ae5",
+                  "EV-1eea51efc6"
+                ],
+                "version": "v1",
+                "address": "0x99de5c967d8206ef4b75c0afab3df2a59eb02b05c282821db803831008ac25b4",
+                "url": "https://suiscan.xyz/mainnet/object/0x99de5c967d8206ef4b75c0afab3df2a59eb02b05c282821db803831008ac25b4",
+                "note": {
+                  "zh": "有上游提供方安全依据，具体包版本待核实。",
+                  "en": "Provider-level assurance available; package version unconfirmed."
+                }
+              },
+              {
+                "id": "0xe6717fb7c9d44706bf8ce8a651e25c0a7902d32cb0ff40c0976251ce8ac25655",
+                "name": {
+                  "zh": "Switchboard",
+                  "en": "Switchboard"
+                },
+                "role": {
+                  "zh": "聚合价格和验证喂价签名",
+                  "en": "Aggregates prices and verifies feed signatures"
+                },
+                "verdict": "insufficient",
+                "evidenceIds": [
+                  "EV-70be1c9418",
+                  "EV-099c76985d",
+                  "EV-cbe9a35e51",
+                  "EV-1eea51efc6"
+                ],
+                "version": "v2",
+                "address": "0xe6717fb7c9d44706bf8ce8a651e25c0a7902d32cb0ff40c0976251ce8ac25655",
+                "url": "https://suiscan.xyz/mainnet/object/0xe6717fb7c9d44706bf8ce8a651e25c0a7902d32cb0ff40c0976251ce8ac25655",
+                "note": {
+                  "zh": "适配器审计待完成，暂属不够安全。",
+                  "en": "Adapter audit pending; marked insufficient."
+                }
+              },
+              {
+                "id": "0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
+                "name": {
+                  "zh": "NAVI Oracle",
+                  "en": "NAVI Oracle"
+                },
+                "role": {
+                  "zh": "按配置处理 Pyth、Supra 和 Switchboard 价格",
+                  "en": "Handles Pyth, Supra and Switchboard prices according to configuration"
+                },
+                "verdict": "safe",
+                "evidenceIds": [
+                  "EV-fbb0a81f5e",
+                  "EV-672373048f",
+                  "EV-d32928c8f8",
+                  "EV-65ff7d42f7",
+                  "EV-f8fdb93aad",
+                  "EV-1eea51efc6"
+                ],
+                "version": "v6",
+                "address": "0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
+                "url": "https://suiscan.xyz/mainnet/object/0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
+                "note": {
+                  "zh": "存在历史审计报告，当前部署版本待核实。",
+                  "en": "Audited; current deployed version unconfirmed."
+                }
+              }
+            ]
           },
           "supplyCheck": {
             "schema": 1,
@@ -107769,7 +108156,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -107802,7 +108189,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -107835,7 +108222,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -107868,7 +108255,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -107901,7 +108288,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -107934,7 +108321,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -107967,7 +108354,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -108000,7 +108387,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -108033,7 +108420,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -108066,7 +108453,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -108099,7 +108486,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -108132,7 +108519,7 @@
             "score": 0.0,
             "scoreExact": "0",
             "scoreText": "0.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "不符合（0 分）"
@@ -108165,7 +108552,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -108198,7 +108585,7 @@
             "score": 100.0,
             "scoreExact": "100",
             "scoreText": "100.00",
-            "weight": 0.058824,
+            "weight": 0.035714,
             "rule": {
               "method": "none",
               "text": "符合（2 分）"
@@ -108224,127 +108611,70 @@
             "children": []
           },
           {
-            "id": "intelligence/SC1",
-            "kind": "intel_item",
-            "label": "SC1 依赖清单与用途",
+            "id": "intelligence/supply",
+            "kind": "aspect",
+            "label": "供应链",
             "status": "rated",
-            "score": 100.0,
-            "scoreExact": "100",
-            "scoreText": "100.00",
-            "weight": 0.058824,
+            "score": 96.0,
+            "scoreExact": "96",
+            "scoreText": "96.00",
+            "weight": 0.5,
             "rule": {
               "method": "none",
-              "text": "符合（2 分）"
+              "text": "满分 50 − 不安全(0) − 不够安全(1) − 已过时(1) = 48 / 50"
             },
-            "summary": null,
-            "refId": "SC1",
-            "term": "intel.item.SC1",
+            "summary": "共 14 项依赖：安全 12 · 已过时 1 · 不够安全 1 · 不安全 0 · 未知 0，得 48／50。",
+            "refId": "supply",
+            "term": "intel.supply",
             "en": {
               "label": null,
-              "rule": "Conforms (2 points)",
-              "summary": null
+              "rule": "50 − unsafe(0) − insufficient(1) − outdated(1) = 48 / 50",
+              "summary": "14 dependencies: safe 12 · outdated 1 · insufficient 1 · unsafe 0 · unknown 0; 48 / 50."
             },
-            "data": {
-              "itemId": "SC1",
-              "group": "supply",
-              "conformance": "conform",
-              "reason": "按链上地址去重，14/14 个包可核实来源和用途。范围为 Sui 主网入口及其链接包，不含链下 RPC 和托管服务。",
-              "reasonEn": "Identified the purpose and origin of 14/14 unique Sui entry and linked packages. Off-chain RPC and hosting services are outside this scope.",
-              "points": 2
-            },
+            "data": {},
             "evidenceIds": [
-              "EV-1eea51efc6",
               "EV-70c7ce1e54",
-              "EV-497347b0af",
-              "EV-fbb0a81f5e"
-            ],
-            "children": []
-          },
-          {
-            "id": "intelligence/SC2",
-            "kind": "intel_item",
-            "label": "SC2 来源与版本",
-            "status": "rated",
-            "score": 100.0,
-            "scoreExact": "100",
-            "scoreText": "100.00",
-            "weight": 0.058824,
-            "rule": {
-              "method": "none",
-              "text": "符合（2 分）"
-            },
-            "summary": null,
-            "refId": "SC2",
-            "term": "intel.item.SC2",
-            "en": {
-              "label": null,
-              "rule": "Conforms (2 points)",
-              "summary": null
-            },
-            "data": {
-              "itemId": "SC2",
-              "group": "supply",
-              "conformance": "conform",
-              "reason": "检查点 356169249 上已逐项核实 14 个包的实际部署地址和版本。仓库声明与部署差异另列。",
-              "reasonEn": "Verified all 14 package addresses and versions at checkpoint 356169249. Manifest differences are shown separately.",
-              "points": 2
-            },
-            "evidenceIds": [
-              "EV-1eea51efc6",
-              "EV-70c7ce1e54",
-              "EV-497347b0af",
-              "EV-fbb0a81f5e"
-            ],
-            "children": []
-          },
-          {
-            "id": "intelligence/SC3",
-            "kind": "intel_item",
-            "label": "SC3 上游保障范围",
-            "status": "rated",
-            "score": 50.0,
-            "scoreExact": "50",
-            "scoreText": "50.00",
-            "weight": 0.058824,
-            "rule": {
-              "method": "none",
-              "text": "部分符合（1 分）"
-            },
-            "summary": null,
-            "refId": "SC3",
-            "term": "intel.item.SC3",
-            "en": {
-              "label": null,
-              "rule": "Partly conforms (1 point)",
-              "summary": null
-            },
-            "data": {
-              "itemId": "SC3",
-              "group": "supply",
-              "conformance": "partial",
-              "reason": "14 个包中，安全 12 个，审计依据已过时 1 个，审计待完成 1 个，待核实 0 个。精确版本证据覆盖 0/14 个。上游资料或历史报告仅支持部分得分。",
-              "reasonEn": "14 packages · safe 12 · outdated 1 · pending audit 1 · unverified 0. Evidence matches 0/14 deployed versions. Historical or provider evidence earns partial credit only.",
-              "points": 1
-            },
-            "evidenceIds": [
-              "EV-1eea51efc6",
               "EV-acd7c1a428",
               "EV-d32928c8f8",
+              "EV-6cb2c54e5f",
               "EV-f8fdb93aad",
+              "EV-1eea51efc6",
+              "EV-d3841d08b2",
               "EV-4a4aa25440",
               "EV-d462ad9bcd",
               "EV-d546d3c26a",
+              "EV-e7a1e2cb39",
+              "EV-29347337b0",
+              "EV-976a49a4c0",
+              "EV-d5ded9a12a",
+              "EV-ba424017df",
+              "EV-486ec7fc81",
               "EV-bc4e94863e",
               "EV-5eb4f923c3",
+              "EV-a8c473ba8b",
+              "EV-c27eb68425",
+              "EV-138aaff516",
               "EV-cc8599e0a9",
+              "EV-06c5379df4",
               "EV-4a35612ae5",
+              "EV-d198485847",
               "EV-8e5c838a69",
               "EV-2cfee8751d",
               "EV-8fee28fef6",
+              "EV-dc74b236a9",
+              "EV-fd743f49cd",
+              "EV-497347b0af",
               "EV-1657522560",
               "EV-8923997070",
+              "EV-874d3260f6",
+              "EV-b04079b1df",
               "EV-099c76985d",
-              "EV-672373048f"
+              "EV-5105caafd0",
+              "EV-70be1c9418",
+              "EV-cbe9a35e51",
+              "EV-fbb0a81f5e",
+              "EV-672373048f",
+              "EV-65ff7d42f7"
             ],
             "children": []
           }
@@ -110188,6 +110518,11 @@
       "ref": "lending_core/sources/incentive_v3.move:767-767",
       "url": null
     },
+    "EV-06c5379df4": {
+      "kind": "url",
+      "ref": "https://github.com/wormhole-foundation/wormhole/tree/main/sui",
+      "url": "https://github.com/wormhole-foundation/wormhole/tree/main/sui"
+    },
     "EV-06fd6071a9": {
       "kind": "code",
       "ref": "lending_core/sources/lending.move:335-335",
@@ -110542,6 +110877,11 @@
       "kind": "code",
       "ref": "lending_core/sources/storage.move:362-362",
       "url": null
+    },
+    "EV-138aaff516": {
+      "kind": "url",
+      "ref": "https://suiscan.xyz/mainnet/object/0x5306f64e312b581766351c07af79c72fcb1cd25147157fdc2f8ad76de9a3fb6a",
+      "url": "https://suiscan.xyz/mainnet/object/0x5306f64e312b581766351c07af79c72fcb1cd25147157fdc2f8ad76de9a3fb6a"
     },
     "EV-13c03e19cf": {
       "kind": "code",
@@ -111127,6 +111467,11 @@
       "kind": "code",
       "ref": "lending_core/sources/storage.move:365-367",
       "url": null
+    },
+    "EV-29347337b0": {
+      "kind": "url",
+      "ref": "https://suiscan.xyz/mainnet/object/0x0000000000000000000000000000000000000000000000000000000000000002",
+      "url": "https://suiscan.xyz/mainnet/object/0x0000000000000000000000000000000000000000000000000000000000000002"
     },
     "EV-2946346ccf": {
       "kind": "code",
@@ -112068,6 +112413,11 @@
       "ref": "lending_core/sources/lending.move:173-174",
       "url": null
     },
+    "EV-486ec7fc81": {
+      "kind": "url",
+      "ref": "https://suiscan.xyz/mainnet/object/0x1ee7b04f04ef049a6d711d0c0446d7b67b63c27c1397efa9536145085a4d1b7c",
+      "url": "https://suiscan.xyz/mainnet/object/0x1ee7b04f04ef049a6d711d0c0446d7b67b63c27c1397efa9536145085a4d1b7c"
+    },
     "EV-4871a2e357": {
       "kind": "code",
       "ref": "oracle/sources/oracle.move:137-151",
@@ -112342,6 +112692,11 @@
       "kind": "code",
       "ref": "lending_core/sources/incentive_v2.move:854-854",
       "url": null
+    },
+    "EV-5105caafd0": {
+      "kind": "url",
+      "ref": "https://suiscan.xyz/mainnet/object/0x99de5c967d8206ef4b75c0afab3df2a59eb02b05c282821db803831008ac25b4",
+      "url": "https://suiscan.xyz/mainnet/object/0x99de5c967d8206ef4b75c0afab3df2a59eb02b05c282821db803831008ac25b4"
     },
     "EV-5163ce86c8": {
       "kind": "code",
@@ -112808,6 +113163,11 @@
       "ref": "lending_core/sources/flash_loan.move:97-108",
       "url": null
     },
+    "EV-65ff7d42f7": {
+      "kind": "url",
+      "ref": "https://github.com/naviprotocol/navi-smart-contracts/tree/main/oracle",
+      "url": "https://github.com/naviprotocol/navi-smart-contracts/tree/main/oracle"
+    },
     "EV-66076dc1c7": {
       "kind": "code",
       "ref": "oracle/sources/oracle_dynamic_getter.move:25-53",
@@ -112963,6 +113323,11 @@
       "ref": "lending_core/sources/incentive.move:342-353",
       "url": null
     },
+    "EV-6cb2c54e5f": {
+      "kind": "url",
+      "ref": "https://github.com/naviprotocol/navi-smart-contracts/tree/main/lending_core",
+      "url": "https://github.com/naviprotocol/navi-smart-contracts/tree/main/lending_core"
+    },
     "EV-6cb9438bda": {
       "kind": "code",
       "ref": "lending_core/sources/error.move:22-22",
@@ -113092,6 +113457,11 @@
       "kind": "code",
       "ref": "lending_core/sources/logic.move:700-704",
       "url": null
+    },
+    "EV-70be1c9418": {
+      "kind": "url",
+      "ref": "https://suiscan.xyz/mainnet/object/0xe6717fb7c9d44706bf8ce8a651e25c0a7902d32cb0ff40c0976251ce8ac25655",
+      "url": "https://suiscan.xyz/mainnet/object/0xe6717fb7c9d44706bf8ce8a651e25c0a7902d32cb0ff40c0976251ce8ac25655"
     },
     "EV-70bea98e57": {
       "kind": "code",
@@ -113723,6 +114093,11 @@
       "ref": "lending_core/sources/manage.move:102-105",
       "url": null
     },
+    "EV-874d3260f6": {
+      "kind": "url",
+      "ref": "https://github.com/naviprotocol/navi-smart-contracts/tree/main/volo_liquid_staking",
+      "url": "https://github.com/naviprotocol/navi-smart-contracts/tree/main/volo_liquid_staking"
+    },
     "EV-87513b14ad": {
       "kind": "code",
       "ref": "oracle/sources/config.move:394-394",
@@ -114188,6 +114563,11 @@
       "ref": "lending_core/sources/lending.move:831-833",
       "url": null
     },
+    "EV-976a49a4c0": {
+      "kind": "url",
+      "ref": "https://github.com/MystenLabs/sui/tree/main/crates/sui-framework/packages/sui-framework",
+      "url": "https://github.com/MystenLabs/sui/tree/main/crates/sui-framework/packages/sui-framework"
+    },
     "EV-97ac2694fc": {
       "kind": "code",
       "ref": "lending_core/sources/incentive_v3.move:911-911",
@@ -114613,6 +114993,11 @@
       "ref": "lending_core/sources/lending.move:609-613",
       "url": null
     },
+    "EV-a8c473ba8b": {
+      "kind": "url",
+      "ref": "https://github.com/naviprotocol/supra-oracle",
+      "url": "https://github.com/naviprotocol/supra-oracle"
+    },
     "EV-a8d4d4f810": {
       "kind": "code",
       "ref": "oracle/sources/adaptor_pyth.move:77-80",
@@ -114887,6 +115272,11 @@
       "kind": "code",
       "ref": "lending_core/sources/pool.move:1-468",
       "url": null
+    },
+    "EV-b04079b1df": {
+      "kind": "url",
+      "ref": "https://suiscan.xyz/mainnet/object/0x04e20ddf36af412a4096f9014f4a565af9e812db9a05cc40254846cf6ed0ad91",
+      "url": "https://suiscan.xyz/mainnet/object/0x04e20ddf36af412a4096f9014f4a565af9e812db9a05cc40254846cf6ed0ad91"
     },
     "EV-b042d030c4": {
       "kind": "code",
@@ -115183,6 +115573,11 @@
       "ref": "https://dexscreener.com/sui/0x0254747f5ca059a1972cd7f6016485d51392a3fde608107b93bbaebea550f703",
       "url": "https://dexscreener.com/sui/0x0254747f5ca059a1972cd7f6016485d51392a3fde608107b93bbaebea550f703"
     },
+    "EV-ba424017df": {
+      "kind": "url",
+      "ref": "https://github.com/MystenLabs/sui/tree/main/crates/sui-framework/packages/sui-system",
+      "url": "https://github.com/MystenLabs/sui/tree/main/crates/sui-framework/packages/sui-system"
+    },
     "EV-ba4701e640": {
       "kind": "code",
       "ref": "lending_core/sources/storage.move:421-422",
@@ -115358,6 +115753,11 @@
       "ref": "lending_core/sources/incentive_v2.move:1-927",
       "url": null
     },
+    "EV-c27eb68425": {
+      "kind": "url",
+      "ref": "https://suiscan.xyz/mainnet/object/0x3a75968d0951fc99e7b336b26088d0f6888efd691b9cf2ac61c3958cfaa6d41b",
+      "url": "https://suiscan.xyz/mainnet/object/0x3a75968d0951fc99e7b336b26088d0f6888efd691b9cf2ac61c3958cfaa6d41b"
+    },
     "EV-c29c671701": {
       "kind": "code",
       "ref": "lending_core/sources/incentive.move:396-396",
@@ -115523,6 +115923,11 @@
       "ref": "lending_core/sources/flash_loan.move:14-19",
       "url": null
     },
+    "EV-cbe9a35e51": {
+      "kind": "url",
+      "ref": "https://github.com/switchboard-xyz/sui",
+      "url": "https://github.com/switchboard-xyz/sui"
+    },
     "EV-cc7800497c": {
       "kind": "code",
       "ref": "lending_core/sources/incentive_v3.move:520-520",
@@ -115628,6 +116033,11 @@
       "ref": "lending_core/sources/storage.move:340-340",
       "url": null
     },
+    "EV-d198485847": {
+      "kind": "url",
+      "ref": "https://suiscan.xyz/mainnet/object/0x55300367a2d40813727ccac4ecee977a39fb9cdb46f2e6b2c354b9798f5de2c0",
+      "url": "https://suiscan.xyz/mainnet/object/0x55300367a2d40813727ccac4ecee977a39fb9cdb46f2e6b2c354b9798f5de2c0"
+    },
     "EV-d1a2fa219e": {
       "kind": "code",
       "ref": "lending_core/sources/incentive_v3.move:542-550",
@@ -115692,6 +116102,11 @@
       "kind": "code",
       "ref": "lending_core/sources/storage.move:324-326",
       "url": null
+    },
+    "EV-d3841d08b2": {
+      "kind": "url",
+      "ref": "https://suiscan.xyz/mainnet/object/0x0000000000000000000000000000000000000000000000000000000000000001",
+      "url": "https://suiscan.xyz/mainnet/object/0x0000000000000000000000000000000000000000000000000000000000000001"
     },
     "EV-d390870b6e": {
       "kind": "code",
@@ -115797,6 +116212,11 @@
       "kind": "code",
       "ref": "lending_core/sources/flash_loan.move:20-23",
       "url": null
+    },
+    "EV-d5ded9a12a": {
+      "kind": "url",
+      "ref": "https://suiscan.xyz/mainnet/object/0x0000000000000000000000000000000000000000000000000000000000000003",
+      "url": "https://suiscan.xyz/mainnet/object/0x0000000000000000000000000000000000000000000000000000000000000003"
     },
     "EV-d5e62f6ddb": {
       "kind": "code",
@@ -115987,6 +116407,11 @@
       "kind": "code",
       "ref": "lending_core/sources/incentive_v3.move:953-956",
       "url": null
+    },
+    "EV-dc74b236a9": {
+      "kind": "url",
+      "ref": "https://github.com/pyth-network/pyth-crosschain",
+      "url": "https://github.com/pyth-network/pyth-crosschain"
     },
     "EV-dd02e59ad4": {
       "kind": "code",
@@ -116212,6 +116637,11 @@
       "kind": "code",
       "ref": "lending_core/sources/incentive_v2.move:256-256",
       "url": null
+    },
+    "EV-e7a1e2cb39": {
+      "kind": "url",
+      "ref": "https://github.com/MystenLabs/sui/tree/main/crates/sui-framework/packages/move-stdlib",
+      "url": "https://github.com/MystenLabs/sui/tree/main/crates/sui-framework/packages/move-stdlib"
     },
     "EV-e810989eae": {
       "kind": "code",
@@ -116747,6 +117177,11 @@
       "kind": "code",
       "ref": "oracle/sources/adaptor_pyth.move:1-2",
       "url": null
+    },
+    "EV-fd743f49cd": {
+      "kind": "url",
+      "ref": "https://suiscan.xyz/mainnet/object/0xc7abe17a209fcab08e2d7d939cf3df11f5b80cf03d10b50893f38df12fdebb07",
+      "url": "https://suiscan.xyz/mainnet/object/0xc7abe17a209fcab08e2d7d939cf3df11f5b80cf03d10b50893f38df12fdebb07"
     },
     "EV-fde5075505": {
       "kind": "code",
@@ -117306,36 +117741,14 @@
       },
       "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
     },
-    "intel.item.SC1": {
+    "intel.supply": {
       "label": {
-        "zh": "依赖清单与用途",
-        "en": "Dependency inventory and roles"
+        "zh": "供应链",
+        "en": "Supply chain"
       },
       "description": {
-        "zh": "符合：范围内关键依赖的名称、用途及业务边界均可核实",
-        "en": "Conforms when the names, roles and business scope of all critical dependencies are verifiable."
-      },
-      "source": "盘外情报/offchain-intelligence-rating-standard.md#26-供应链-supply"
-    },
-    "intel.item.SC2": {
-      "label": {
-        "zh": "来源与版本",
-        "en": "Sources and versions"
-      },
-      "description": {
-        "zh": "符合：关键依赖均能关联到实际使用的固定版本、提交、链上部署或服务标识",
-        "en": "Conforms when all critical dependencies can be traced to the versions, revisions, deployments or services actually used."
-      },
-      "source": "盘外情报/offchain-intelligence-rating-standard.md#26-供应链-supply"
-    },
-    "intel.item.SC3": {
-      "label": {
-        "zh": "上游保障范围",
-        "en": "Upstream assurance scope"
-      },
-      "description": {
-        "zh": "符合：关键依赖均有可核验且匹配实际对象的审计、有效赏金或同等保障范围",
-        "en": "Conforms when applicable audits, active bounty scopes or equivalent assurance are verifiable for all critical dependencies."
+        "zh": "占盘外情报 50 分：从 50 分起扣，存在不安全依赖扣 2 分，每个不够安全或已过时依赖扣 1 分，未知仅提示不扣分。",
+        "en": "50% of Off-chain Intelligence: starts at 50 points; -2 once if any unsafe dependency exists, -1 per insufficient or outdated dependency, 0 for unknown."
       },
       "source": "盘外情报/offchain-intelligence-rating-standard.md#26-供应链-supply"
     },
