@@ -144,6 +144,16 @@ class SupplyIntelTests(unittest.TestCase):
                                  ("packages", receipt["packages"] * 2)):
                 with self.assertRaises(ValueError):
                     supply_sync.items({**receipt, field: value}, name)
+            # 从真实回执移除比较基线后，必须拒绝继续使用原来的已过时结论。
+            for package in receipt["packages"]:
+                if package["verdict"] == "outdated":
+                    invalid = copy.deepcopy(receipt)
+                    row = next(p for p in invalid["packages"] if p["address"] == package["address"])
+                    for source in row["sources"]:
+                        if source.get("audit"):
+                            source["audit"].pop("sourceDiff", None)
+                    with self.assertRaises(ValueError):
+                        supply_sync.items(invalid, name)
             receipt["packages"][0]["version"] = None
             with self.assertRaises(ValueError):
                 supply_sync.items(receipt, name)

@@ -14,8 +14,8 @@
   {
     "item_id": "SC2",
     "status": "conform",
-    "reason": "检查点 356092869 上已逐项核实 14 个包的实际部署地址和版本。仓库声明与部署差异另列。",
-    "reason_en": "Verified all 14 package addresses and versions at checkpoint 356092869. Manifest differences are shown separately.",
+    "reason": "检查点 356169249 上已逐项核实 14 个包的实际部署地址和版本。仓库声明与部署差异另列。",
+    "reason_en": "Verified all 14 package addresses and versions at checkpoint 356169249. Manifest differences are shown separately.",
     "evidence": [
       "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=navi",
       "https://suiscan.xyz/mainnet/object/0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089",
@@ -26,8 +26,8 @@
   {
     "item_id": "SC3",
     "status": "partial",
-    "reason": "13/14 个包有正面依据，1 个审计待完成，0 个待核实。精确版本证据覆盖 0/14 个。上游资料或历史报告只支持部分分。",
-    "reason_en": "Supporting evidence for 13/14 packages · pending audit 1 · unverified 0. Evidence matches 0/14 deployed versions. Historical or provider evidence earns partial credit only.",
+    "reason": "14 个包中，安全 12 个，审计依据已过时 1 个，审计待完成 1 个，待核实 0 个。精确版本证据覆盖 0/14 个。上游资料或历史报告仅支持部分得分。",
+    "reason_en": "14 packages · safe 12 · outdated 1 · pending audit 1 · unverified 0. Evidence matches 0/14 deployed versions. Historical or provider evidence earns partial credit only.",
     "evidence": [
       "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=navi",
       "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Pool_Increment_Audit_OtterSec_2025.pdf",

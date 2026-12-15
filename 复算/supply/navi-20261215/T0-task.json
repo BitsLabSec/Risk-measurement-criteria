@@ -15,7 +15,7 @@
       "name": "Sui Mainnet"
     }
   ],
-  "scope_statement": "按新规则复算 2026-12-02 归档材料，沿用原快照。原范围为工作流试跑：NAVI Lending 主市场（lending_core + oracle）的链上安全（2026-12-02 补采未暂停主网检查点与 v0.8 活跃赏金范围）。供应链独立检查点 356092869（2026-12-15T03:32:37+00:00），仅覆盖 Sui 入口及链接包。",
+  "scope_statement": "按新规则复算 2026-12-02 归档材料，沿用原快照。原范围为工作流试跑：NAVI Lending 主市场（lending_core + oracle）的链上安全（2026-12-02 补采未暂停主网检查点与 v0.8 活跃赏金范围）。供应链独立检查点 356169249（2026-12-15T08:40:09+00:00），仅覆盖 Sui 入口及链接包。",
   "known_entries": [
     "0xd899cf7d2b5db716bd2cf55599fb0d5ee38a3061e7b6bb6eebf73fa5bc4c81ca",
     "0xca441b44943c16be0e6e23c5a955bb971537ea3289ae8016fbf33fffe1fd210f"

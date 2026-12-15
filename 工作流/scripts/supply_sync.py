@@ -34,6 +34,18 @@ def fetch(project):
     return receipt
 
 
+def outdated_evidence(sources):
+    """核对新版回执的过时标记，只有受审源码与公开仓库直接比较才有效。缺少基线不计作变化。"""
+    audits = [s["audit"] for s in sources if s.get("audit")]
+    for audit in audits:
+        diff = audit.get("sourceDiff") or {}
+        if (audit.get("deploymentMatched") is not False or (audit.get("releaseGapDays") or 0) <= 0
+                or diff.get("basis") != "audit_to_repository"
+                or not any(diff.get(key, 0) > 0 for key in ("changed", "added", "removed"))):
+            return False
+    return bool(audits)
+
+
 def items(receipt, project_name):
     """按 v0.3 生成三项事实及双语说明。只评价声明的 Sui 链上范围，不代替托管与 RPC 清单。
 
@@ -57,12 +69,17 @@ def items(receipt, project_name):
                 or not (p["entry"] or p["parents"])):
             raise ValueError("主网数据不完整，本次不替换已验证的供应链快照")
         verdict = "safe" if p["level"] in POSITIVE else "insufficient" if p["level"] == "audit_pending" else "unknown"
+        # 保留原证据层级。历史审计过时的包单列，不能同时算入安全或精确版本覆盖。
+        if verdict == "safe" and p["level"] != "reviewed_scope" and outdated_evidence(p["sources"]):
+            verdict = "outdated"
         if p["verdict"] != verdict or (verdict != "unknown" and not p["sources"]):
             raise ValueError("供应链结论与证据不符")
     total = len(rows)
     known = sum(bool(p["identified"] and p["role"]["zh"] and p["role"]["en"]) for p in rows)
     safe = sum(p["verdict"] == "safe" for p in rows)
+    outdated = sum(p["verdict"] == "outdated" for p in rows)
     pending = sum(p["verdict"] == "insufficient" for p in rows)
+    unknown = total - safe - outdated - pending
     exact = sum(p["level"] == "reviewed_scope" for p in rows)
     links = [API + slug]
     packages = ["https://suiscan.xyz/mainnet/object/" + p["address"] for p in rows if p["entry"]]
@@ -77,8 +94,8 @@ def items(receipt, project_name):
          "reason": f"检查点 {receipt['checkpoint']} 上已逐项核实 {total} 个包的实际部署地址和版本。仓库声明与部署差异另列。",
          "reason_en": f"Verified all {total} package addresses and versions at checkpoint {receipt['checkpoint']}. Manifest differences are shown separately.",
          "evidence": links + packages},
-        {"item_id": "SC3", "status": "conform" if exact == total else "partial" if safe else "nonconform",
-         "reason": f"{safe}/{total} 个包有正面依据，{pending} 个审计待完成，{total-safe-pending} 个待核实。精确版本证据覆盖 {exact}/{total} 个。上游资料或历史报告只支持部分分。",
-         "reason_en": f"Supporting evidence for {safe}/{total} packages · pending audit {pending} · unverified {total-safe-pending}. Evidence matches {exact}/{total} deployed versions. Historical or provider evidence earns partial credit only.",
+        {"item_id": "SC3", "status": "conform" if exact == total else "partial" if safe or outdated else "nonconform",
+         "reason": f"{total} 个包中，安全 {safe} 个，审计依据已过时 {outdated} 个，审计待完成 {pending} 个，待核实 {unknown} 个。精确版本证据覆盖 {exact}/{total} 个。上游资料或历史报告仅支持部分得分。",
+         "reason_en": f"{total} packages · safe {safe} · outdated {outdated} · pending audit {pending} · unverified {unknown}. Evidence matches {exact}/{total} deployed versions. Historical or provider evidence earns partial credit only.",
          "evidence": links + security},
     ]

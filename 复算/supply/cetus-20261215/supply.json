@@ -12,8 +12,8 @@
   {
     "item_id": "SC2",
     "status": "conform",
-    "reason": "检查点 356092828 上已逐项核实 5 个包的实际部署地址和版本。仓库声明与部署差异另列。",
-    "reason_en": "Verified all 5 package addresses and versions at checkpoint 356092828. Manifest differences are shown separately.",
+    "reason": "检查点 356169203 上已逐项核实 5 个包的实际部署地址和版本。仓库声明与部署差异另列。",
+    "reason_en": "Verified all 5 package addresses and versions at checkpoint 356169203. Manifest differences are shown separately.",
     "evidence": [
       "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=cetus",
       "https://suiscan.xyz/mainnet/object/0x276cc3060ce52f746c711627dcc72fb859d75f0f31f6a0ed4cfe0ff32c7fdacd"
@@ -22,8 +22,8 @@
   {
     "item_id": "SC3",
     "status": "partial",
-    "reason": "5/5 个包有正面依据，0 个审计待完成，0 个待核实。精确版本证据覆盖 0/5 个。上游资料或历史报告只支持部分分。",
-    "reason_en": "Supporting evidence for 5/5 packages · pending audit 0 · unverified 0. Evidence matches 0/5 deployed versions. Historical or provider evidence earns partial credit only.",
+    "reason": "5 个包中，安全 5 个，审计依据已过时 0 个，审计待完成 0 个，待核实 0 个。精确版本证据覆盖 0/5 个。上游资料或历史报告仅支持部分得分。",
+    "reason_en": "5 packages · safe 5 · outdated 0 · pending audit 0 · unverified 0. Evidence matches 0/5 deployed versions. Historical or provider evidence earns partial credit only.",
     "evidence": [
       "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=cetus",
       "https://cetus.asymptotic.tech/clmm/",

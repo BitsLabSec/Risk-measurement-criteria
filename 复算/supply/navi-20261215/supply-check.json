@@ -2,8 +2,8 @@
   "schema": 1,
   "network": "sui:mainnet",
   "project": "navi",
-  "checkpoint": 356092869,
-  "checkedAt": "2026-12-15T03:32:37+00:00",
+  "checkpoint": 356169249,
+  "checkedAt": "2026-12-15T08:40:09+00:00",
   "packages": [
     {
       "address": "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089",
@@ -866,7 +866,7 @@
       "parents": [
         "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089"
       ],
-      "verdict": "safe",
+      "verdict": "outdated",
       "level": "upstream",
       "sources": [
         {
