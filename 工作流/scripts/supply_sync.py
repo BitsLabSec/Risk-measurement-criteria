@@ -79,6 +79,6 @@ def items(receipt, project_name):
          "evidence": links + packages},
         {"item_id": "SC3", "status": "conform" if exact == total else "partial" if safe else "nonconform",
          "reason": f"{safe}/{total} 个包有正面依据，{pending} 个审计待完成，{total-safe-pending} 个待核实。精确版本证据覆盖 {exact}/{total} 个。上游资料或历史报告只支持部分分。",
-         "reason_en": f"Supporting evidence for {safe}/{total} packages · pending audit {pending} · unverified {total-safe-pending}. Exact version coverage {exact}/{total}. Historical or provider evidence earns partial credit only.",
+         "reason_en": f"Supporting evidence for {safe}/{total} packages · pending audit {pending} · unverified {total-safe-pending}. Evidence matches {exact}/{total} deployed versions. Historical or provider evidence earns partial credit only.",
          "evidence": links + security},
     ]

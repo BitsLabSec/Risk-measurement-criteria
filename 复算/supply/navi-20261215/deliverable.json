@@ -5,7 +5,7 @@
     "previousAssessmentId": "navi-20261202",
     "reason": "rule_change"
   },
-  "generatedAt": "2026-12-15T03:42:41Z",
+  "generatedAt": "2026-12-15T03:45:23Z",
   "project": {
     "name": "NAVI Protocol",
     "chains": [
@@ -108323,7 +108323,7 @@
               "group": "supply",
               "conformance": "partial",
               "reason": "13/14 个包有正面依据，1 个审计待完成，0 个待核实。精确版本证据覆盖 0/14 个。上游资料或历史报告只支持部分分。",
-              "reasonEn": "Supporting evidence for 13/14 packages · pending audit 1 · unverified 0. Exact version coverage 0/14. Historical or provider evidence earns partial credit only.",
+              "reasonEn": "Supporting evidence for 13/14 packages · pending audit 1 · unverified 0. Evidence matches 0/14 deployed versions. Historical or provider evidence earns partial credit only.",
               "points": 1
             },
             "evidenceIds": [
