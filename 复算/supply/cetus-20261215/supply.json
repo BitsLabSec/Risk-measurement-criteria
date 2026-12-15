@@ -23,7 +23,7 @@
     "item_id": "SC3",
     "status": "partial",
     "reason": "5/5 个包有正面依据，0 个审计待完成，0 个待核实。精确版本证据覆盖 0/5 个。上游资料或历史报告只支持部分分。",
-    "reason_en": "5/5 packages have supporting evidence, 0 have a pending audit and 0 are unverified. Exact version evidence covers 0/5. Historical or provider evidence earns partial credit only.",
+    "reason_en": "Supporting evidence for 5/5 packages · pending audit 0 · unverified 0. Exact version coverage 0/5. Historical or provider evidence earns partial credit only.",
     "evidence": [
       "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=cetus",
       "https://cetus.asymptotic.tech/clmm/",

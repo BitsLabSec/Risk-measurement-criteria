@@ -5,7 +5,7 @@
     "previousAssessmentId": "cetus-20261202",
     "reason": "rule_change"
   },
-  "generatedAt": "2026-12-15T03:32:30Z",
+  "generatedAt": "2026-12-15T03:42:27Z",
   "project": {
     "name": "Cetus Protocol",
     "chains": [
@@ -31078,7 +31078,7 @@
               "group": "supply",
               "conformance": "partial",
               "reason": "5/5 个包有正面依据，0 个审计待完成，0 个待核实。精确版本证据覆盖 0/5 个。上游资料或历史报告只支持部分分。",
-              "reasonEn": "5/5 packages have supporting evidence, 0 have a pending audit and 0 are unverified. Exact version evidence covers 0/5. Historical or provider evidence earns partial credit only.",
+              "reasonEn": "Supporting evidence for 5/5 packages · pending audit 0 · unverified 0. Exact version coverage 0/5. Historical or provider evidence earns partial credit only.",
               "points": 1
             },
             "evidenceIds": [

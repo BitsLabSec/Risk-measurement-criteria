@@ -27,7 +27,7 @@
     "item_id": "SC3",
     "status": "partial",
     "reason": "13/14 个包有正面依据，1 个审计待完成，0 个待核实。精确版本证据覆盖 0/14 个。上游资料或历史报告只支持部分分。",
-    "reason_en": "13/14 packages have supporting evidence, 1 have a pending audit and 0 are unverified. Exact version evidence covers 0/14. Historical or provider evidence earns partial credit only.",
+    "reason_en": "Supporting evidence for 13/14 packages · pending audit 1 · unverified 0. Exact version coverage 0/14. Historical or provider evidence earns partial credit only.",
     "evidence": [
       "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=navi",
       "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Pool_Increment_Audit_OtterSec_2025.pdf",
