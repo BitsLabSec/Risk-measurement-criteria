@@ -771,6 +771,7 @@ INTEL_EN = {"conform": "Conforms (2 points)", "partial": "Partly conforms (1 poi
 
 
 def build_intel_tree(i2, i1, ev):
+    # 与普通情报小项共用叶子和权重，避免新增父节点造成二次加权。
     n = i2["applicable"]
     items = []
     for x in i1["items"]:
@@ -784,6 +785,7 @@ def build_intel_tree(i2, i1, ev):
                           en_text=en(rule=INTEL_EN[x["status"]]),
                           data={"itemId": x["item_id"], "group": operation.INTEL_GROUP[x["item_id"]],
                                 "conformance": x["status"], "reason": x["reason"],
+                                **({"reasonEn": x["reason_en"]} if x.get("reason_en") else {}),
                                 "points": None if na else operation.INTEL_POINTS[x["status"]]},
                           evidence_ids=ev.ids(x["evidence"]), ref=x["item_id"]))
     status = i2["status"]
@@ -797,7 +799,7 @@ def build_intel_tree(i2, i1, ev):
                 term_key=term("dimension.intelligence", "盘外情报"),
                 en_text=en(rule="Points %d ÷ (2 × %d applicable items) × 100" % (i2["earned"], n), summary=summary_en),
                 data={"ruleVersion": VERSIONS["intelligence"], "counts": i2["counts"],
-                      "earned": i2["earned"], "max": i2["max"],
+                      "earned": i2["earned"], "max": i2["max"], "supply": i2["supply"],
                       "operatorFlags": i1.get("operator_flags", [])},
                 children=items)
 
@@ -1036,4 +1038,20 @@ def self_check(doc):
     dims = [c["id"] for c in doc["tree"]["children"]]
     if dims != ["code_security", "onchain", "business_security", "intelligence"]:
         errs.append("$.tree.children：必须依次是四个维度，现在是 %s" % dims)
+    else:
+        # 分组是展示信息。只核对现行版本，归档报告仍按其原始维度与分母读取。
+        business, intel = doc["tree"]["children"][2:]
+        versions = doc["ruleVersions"]
+        if versions.get("businessSecurity") == operation.OPERATION_VERSION:
+            rows = [r["data"].get("assetId") for n in business["children"]
+                    if n["kind"] == "op_coverage" for r in n["children"]]
+            if rows != list(operation.ASSET_LABEL):
+                errs.append("业务攻防资产顺序或数量不符")
+        if versions.get("intelligence") == operation.INTEL_VERSION:
+            items = [x["data"] for x in intel["children"]]
+            if [(x.get("itemId"), x.get("group")) for x in items] != list(operation.INTEL_GROUP.items()):
+                errs.append("情报小项或分组与现行标准不符")
+            points = [x["points"] for x in items if x.get("group") == "supply" and x.get("points") is not None]
+            if intel["data"].get("supply") != {"earned": sum(points), "max": 2 * len(points)}:
+                errs.append("供应链小计与情报小项不一致")
     return errs

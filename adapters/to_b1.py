@@ -1,4 +1,4 @@
-"""确定性适配器：合并现有渗透报告／risk-run、活跃 URL/App Bug Bounty、公开外部 Web 审计与 SOC 2/ISO 27001 合规鉴证，生成 v0.9 `B1-operation.json`。"""
+"""确定性适配器：合并现有渗透报告／risk-run、活跃 URL/App Bug Bounty、公开外部 Web 审计与 SOC 2/ISO 27001 合规鉴证，生成 v0.10 `B1-operation.json`。"""
 from __future__ import annotations
 
 import copy
@@ -121,7 +121,8 @@ def _normalize_bounties(raw_bounties: list[dict[str, Any]], verified_date: str) 
             continue
         bid = f"BB{idx + 1:02d}"
         scope_kind = str(b.get("scope_kind") or "smart_contract_only")
-        covered_assets = list(dict.fromkeys(b.get("covered_asset_ids") or []))
+        # 供应链范围不再映射成业务资产，其他非法值保留给 schema 报错。
+        covered_assets = [aid for aid in dict.fromkeys(b.get("covered_asset_ids") or []) if aid != "dependencies"]
         covered_services = list(dict.fromkeys(b.get("covered_services") or []))
         if scope_kind == "smart_contract_only":
             covered_assets = [x for x in covered_assets if x not in ("api", "app", "plugin", "frontend", "hardware", "backend", "ops")]
@@ -315,9 +316,15 @@ def build_b1_operation(
     attestations: list[dict[str, Any]] | None = None,
     verified_date: str = "2026-12-03",
 ) -> dict[str, Any]:
-    """合并现有渗透记录、活跃赏金计划、公开 Web 审计与 SOC 2/ISO 27001 鉴证，确定性输出 v0.9 B1-operation.json。"""
+    """合并现有渗透记录、活跃赏金计划、公开 Web 审计与 SOC 2/ISO 27001 鉴证，确定性输出 v0.10 B1-operation.json。"""
     if base_b1 is not None:
+        # 仅转换传入的副本。旧覆盖记录无法证明上游版本或保障范围，保留原档供 I1 核查。
         b1 = copy.deepcopy(base_b1)
+        b1["assets"] = [a for a in b1["assets"] if a["asset_id"] != "dependencies"]
+        for program in b1.get("bounties", []):
+            program["covered_asset_ids"] = [
+                aid for aid in program.get("covered_asset_ids", []) if aid != "dependencies"
+            ]
     elif risk_run is not None:
         b1 = _from_risk_run(risk_run, verified_date)
     else:

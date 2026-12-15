@@ -1268,6 +1268,15 @@
         "max": {
           "type": "integer"
         },
+        "supply": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["earned", "max"],
+          "properties": {
+            "earned": { "type": "integer", "minimum": 0, "maximum": 6 },
+            "max": { "enum": [0, 6] }
+          }
+        },
         "operatorFlags": {
           "type": "array"
         }
@@ -2053,6 +2062,9 @@
           ]
         },
         "reason": {
+          "type": "string"
+        },
+        "reasonEn": {
           "type": "string"
         },
         "points": {

@@ -254,7 +254,7 @@ class DimensionConformance(unittest.TestCase):
     def test_intelligence_uses_two_one_zero_and_excludes_na(self):
         """符合/部分/不符合取 2/1/0，N/A 不计分母。"""
         data = {"items": [{"status": s} for s in ("conform", "partial", "nonconform", "not_applicable")]}
-        result = operation.score_intelligence(data)
+        result = operation.score_intelligence(data, version="0.1")
         self.assertEqual((result["earned"], result["max"], result["final"]), (3, 6, Fraction(50)))
 
 
@@ -267,8 +267,12 @@ class RecordedAssessmentConformance(unittest.TestCase):
             with self.subTest(project=project):
                 doc = load_case(project, assessment, "deliverable.json")
                 dims = {n["id"]: n for n in doc["tree"]["children"]}
-                business = operation.score_operation(load_case(project, assessment, "B1-operation.json"))
-                intel = operation.score_intelligence(load_case(project, assessment, "I1-intelligence.json"))
+                # 历史评估沿用原分母，不能用当前版本覆盖归档结果。
+                versions = doc["ruleVersions"]
+                business = operation.score_operation(load_case(project, assessment, "B1-operation.json"),
+                                                     version=versions["businessSecurity"])
+                intel = operation.score_intelligence(load_case(project, assessment, "I1-intelligence.json"),
+                                                      version=versions["intelligence"])
                 self.assertEqual(business["final"], Fraction(dims["business_security"]["scoreExact"]))
                 self.assertEqual(intel["final"], Fraction(dims["intelligence"]["scoreExact"]))
 

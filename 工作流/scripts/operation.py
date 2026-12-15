@@ -2,10 +2,10 @@
 """业务攻防（B1）和盘外情报（I1）的校验与计分。
 
 规则依据：
-- 业务攻防评级标准 v0.9：九类资产 × 六项安全服务；S = min(C, G, R)；unknown 暂按 N/A（第 5.3 节，临时规则）；
+- 业务攻防评级标准 v0.10：八类资产 × 六项安全服务；S = min(C, G, R)；unknown 暂按 N/A（第 5.3 节，临时规则）；
   支持活跃且范围明确覆盖对应资产/服务的 Bug Bounty 计划与公开第三方 Web/应用安全审计（第 5.4 节），
   以及经核验标准变体、AICPA Trust Services Criteria 与核验深度的第三方合规鉴证（第 5.5 节：SOC 2 各变体 / ISO 27001）。
-- 盘外情报评级标准 v0.1：14 个固定小项，O = 得分 ÷ (2 × 适用项数) × 100。
+- 盘外情报评级标准 v0.2：17 个固定小项，O = 得分 ÷ (2 × 适用项数) × 100。
 所有分数按精确分数（Fraction）计算。
 """
 from fractions import Fraction
@@ -13,8 +13,8 @@ import re
 
 from schema import CELL_STATUS, INTEL_ITEMS, OPERATION_ASSETS, OPERATION_SERVICES
 
-OPERATION_VERSION = "0.9"
-INTEL_VERSION = "0.1"
+OPERATION_VERSION = "0.10"
+INTEL_VERSION = "0.2"
 SEVERITY_CAP = {"critical": 0, "high": 49, "medium": 79, "low": 94}
 CRITICAL_CAP = 59
 INTEL_POINTS = {"conform": 2, "partial": 1, "nonconform": 0}
@@ -160,7 +160,7 @@ def validate(data, ctx, is_blank):
         want = [a for a, _, _ in OPERATION_ASSETS]
         got = [a.get("asset_id") for a in b1.get("assets", []) if isinstance(a, dict)]
         if got != want:
-            ctx.err(f, "$.assets", "九类资产必须按固定顺序列全：%s（现在是 %s）" % (want, got))
+            ctx.err(f, "$.assets", "八类资产必须按固定顺序列全：%s（现在是 %s）" % (want, got))
         svcs = [x for x, _ in OPERATION_SERVICES]
         for i, a in enumerate(b1.get("assets", [])):
             if not isinstance(a, dict):
@@ -237,7 +237,21 @@ def validate(data, ctx, is_blank):
         want = [i for i, _, _ in INTEL_ITEMS]
         got = [x.get("item_id") for x in i1.get("items", []) if isinstance(x, dict)]
         if got != want:
-            ctx.err("I1-intelligence.json", "$.items", "14 个小项必须按固定顺序列全：%s（现在是 %s）" % (want, got))
+            ctx.err("I1-intelligence.json", "$.items", "17 个小项必须按固定顺序列全：%s（现在是 %s）" % (want, got))
+
+
+        # 旧数据只用于历史复算。新评估不能把没找到的证据挪出分母，也不能只提交较高的几项。
+        supply = [x for x in i1.get("items", []) if isinstance(x, dict)
+                  and INTEL_GROUP.get(x.get("item_id")) == "supply"]
+        na = [x for x in supply if x.get("status") == "not_applicable"]
+        if na and len(na) != len(supply):
+            ctx.err("I1-intelligence.json", "$.items", "供应链三项必须同时适用或同时有据不适用")
+        for item in supply:
+            sid = item["item_id"]
+            if not str(item.get("reason") or "").strip():
+                ctx.err("I1-intelligence.json", "$.items", "%s 必须说明依据或缺口" % sid)
+            if item.get("status") != "nonconform" and not item.get("evidence"):
+                ctx.err("I1-intelligence.json", "$.items", "%s 的符合、部分符合或不适用判定必须附证据" % sid)
 
 
 # ---------------------------------------------------------------- 业务攻防计分
@@ -267,7 +281,12 @@ def cell_coverage_sources(item, report_map):
     return [src for src in CANONICAL_COVERAGE_SOURCES if src in found]
 
 
-def score_operation(b1):
+def score_operation(b1, *, version=OPERATION_VERSION):
+    """按经校验的资产行计分。历史复算须显式给出原版本，防止旧行在新分母中被重复使用。"""
+    if version not in {OPERATION_VERSION, "0.7", "0.8", "0.9"}:
+        raise ValueError("不支持的业务攻防规则版本")
+    if version == OPERATION_VERSION and any(a["asset_id"] == "dependencies" for a in b1["assets"]):
+        raise ValueError("当前 B1 不接收 dependencies 行，请先按现行标准迁移并单独评估 Supply")
     report_map = {r["id"]: r for r in (b1.get("reports") or []) if isinstance(r, dict) and "id" in r}
     counts = {k: 0 for k in CELL_STATUS}
     rows, total_w, acc = [], 0, Fraction(0)
@@ -313,7 +332,7 @@ def score_operation(b1):
         status, final = "incomplete", None
     else:
         status, final = "rated", min(coverage, Fraction(gate), Fraction(cap))
-    return {"rule_version": OPERATION_VERSION, "status": status, "final": final, "coverage": coverage,
+    return {"rule_version": version, "status": status, "final": final, "coverage": coverage,
             "gate": gate, "gate_triggers": triggers, "gate_skipped_unknown": skipped,
             "cap": cap, "capping": capping, "centralization": central,
             "bounties": list(b1.get("bounties") or []),
@@ -323,13 +342,22 @@ def score_operation(b1):
 
 # ---------------------------------------------------------------- 盘外情报计分
 
-def score_intelligence(i1):
+def score_intelligence(i1, *, version=INTEL_VERSION):
+    """按小项一次累计整数分。供应链小计仅供展示，N/A 不占任一分母。"""
+    if version not in {INTEL_VERSION, "0.1"}:
+        raise ValueError("不支持的盘外情报规则版本")
+    if version == INTEL_VERSION and [x.get("item_id") for x in i1["items"]] != list(INTEL_GROUP):
+        raise ValueError("当前 Intel 必须按顺序包含全部小项（含 SC1–SC3）")
+    supply = {"earned": 0, "max": 0}
     earned, n, counts = 0, 0, {"conform": 0, "partial": 0, "nonconform": 0, "not_applicable": 0}
     for x in i1["items"]:
         counts[x["status"]] += 1
         if x["status"] != "not_applicable":
             n += 1
             earned += INTEL_POINTS[x["status"]]
+            if INTEL_GROUP.get(x.get("item_id")) == "supply":
+                supply["earned"] += INTEL_POINTS[x["status"]]
+                supply["max"] += 2
     final = Fraction(100 * earned, 2 * n) if n else None
-    return {"rule_version": INTEL_VERSION, "status": "rated" if n else "incomplete", "final": final,
+    return {"rule_version": version, "supply": supply, "status": "rated" if n else "incomplete", "final": final,
             "earned": earned, "max": 2 * n, "applicable": n, "counts": counts}

@@ -2,7 +2,7 @@
 """交付文件的 glossary：前端展示的固定条目的中英文名称和一句话说明。
 
 来源只有两处，不重复：
-- 中文名称和中文说明能在标准表格里找到的，从表格读（检查项、C1–D2、OR、H1–H3、A1–B3、九类资产、情报小项）；
+- 中文名称和中文说明能在标准表格里找到的，从表格读（检查项、C1–D2、OR、H1–H3、A1–B3、八类资产、情报小项）；
 - 英文、以及标准里没有现成说明的中文说明，写在 工作流/术语表.json。
 export 用到的每个条目都必须有英文名称；说明要么中英都有，要么都没有。缺了直接报错。
 """
@@ -62,7 +62,7 @@ def _standard_text():
     for aid, cols in _rows(BIZ_STD, r"[a-z]+").items():
         if len(cols) >= 3 and re.fullmatch(r"\d", cols[2]):
             zh["business.asset." + aid] = {"label": plain(cols[0]), "desc": plain(cols[1])}
-    for iid, cols in _rows(INTEL_STD, r"(I[1-3]|S[1-5]|M[1-3]|G1|A[12])").items():
+    for iid, cols in _rows(INTEL_STD, r"(I[1-3]|S[1-5]|M[1-3]|G1|A[12]|SC[1-3])").items():
         zh["intel.item." + iid] = {"label": plain(cols[0]), "desc": "符合：" + plain(cols[1])}
     return zh
 

@@ -1,0 +1,33 @@
+[
+  {
+    "item_id": "SC1",
+    "status": "partial",
+    "reason": "CLMM 引用 IntegerMate 和 MoveSTL。保证金业务使用 Pyth 喂价与 Suilend 储备，聚合路由的第三方清单仍不完整。",
+    "reason_en": "CLMM imports IntegerMate and MoveSTL. Margin relies on Pyth prices and Suilend reserves. External routing venues remain incompletely documented.",
+    "evidence": [
+      "https://github.com/CetusProtocol/cetus-contracts/blob/4e6147ed5584def9eb6b8e36ef7e62ccb7551fd3/packages/cetus_clmm/Move.toml",
+      "file:评估记录/cetus/cetus-20261202/O6-funds.json#CK55",
+      "file:评估记录/cetus/cetus-20261202/O6-funds.json#CK59"
+    ]
+  },
+  {
+    "item_id": "SC2",
+    "status": "partial",
+    "reason": "CLMM 清单与锁文件均标注两个库为 mainnet-v1.3.0。标签尚未与生产所用的不可变提交逐一对齐。",
+    "reason_en": "The CLMM manifest and lockfile specify mainnet-v1.3.0 for both libraries. The tags have not been matched to immutable production revisions.",
+    "evidence": [
+      "https://github.com/CetusProtocol/cetus-contracts/blob/4e6147ed5584def9eb6b8e36ef7e62ccb7551fd3/packages/cetus_clmm/Move.lock",
+      "https://github.com/CetusProtocol/cetus-contracts/blob/4e6147ed5584def9eb6b8e36ef7e62ccb7551fd3/packages/cetus_clmm/Move.toml"
+    ]
+  },
+  {
+    "item_id": "SC3",
+    "status": "partial",
+    "reason": "归档的 Cetus Web 赏金范围明确排除第三方应用，未能证明上述库或外部服务的版本覆盖。",
+    "reason_en": "The archived Cetus Web bounty explicitly excludes third-party applications. Coverage for these upstream revisions and services remains unverified.",
+    "evidence": [
+      "https://hackenproof.com/programs/cetus-web",
+      "file:评估记录/cetus/cetus-20261202/B1-operation.json#dependencies/transaction"
+    ]
+  }
+]

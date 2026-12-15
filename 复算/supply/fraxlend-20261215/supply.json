@@ -1,0 +1,32 @@
+[
+  {
+    "item_id": "SC1",
+    "status": "partial",
+    "reason": "V3 的 DualOracle 使用 Chainlink、RedStone 和 Curve 价格数据，V1 使用 Chainlink。第三方服务清单尚不完整。",
+    "reason_en": "V3 DualOracle uses Chainlink, RedStone and Curve price data. V1 uses Chainlink. The third-party service inventory is incomplete.",
+    "evidence": [
+      "file:评估记录/fraxlend/fraxlend-20261202/O6-funds.json#CK028",
+      "file:评估记录/fraxlend/fraxlend-20261202/证据/raw/fraxlend-top5-and-gov.json"
+    ]
+  },
+  {
+    "item_id": "SC2",
+    "status": "partial",
+    "reason": "区块 26542742 的原始记录标出 P59 喂价地址，尚未把全部借贷对与底层版本逐一对应。",
+    "reason_en": "Block 26542742 identifies the P59 feed address. Underlying versions have not been traced for every pair.",
+    "evidence": [
+      "file:评估记录/fraxlend/fraxlend-20261202/证据/raw/fraxlend-extra-rates-oracles.json",
+      "https://etherscan.io/address/0xff3bc18ccbd5999ce63e788a1c250a88626ad099"
+    ]
+  },
+  {
+    "item_id": "SC3",
+    "status": "nonconform",
+    "reason": "查到的是 Fraxlend 合约审计与赏金范围，未能匹配到这些外部喂价服务的保障材料。",
+    "reason_en": "Fraxlend contract reviews and bounty materials do not establish coverage for the external feeds.",
+    "evidence": [
+      "https://docs.frax.finance/smart-contracts/bug-bounty",
+      "https://code4rena.com/reports/2022-09-frax"
+    ]
+  }
+]

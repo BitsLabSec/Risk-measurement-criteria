@@ -1,0 +1,33 @@
+[
+  {
+    "item_id": "SC1",
+    "status": "partial",
+    "reason": "以太坊主市场可追溯至 Chainlink 喂价和 CAPO 适配器。RPC、CDN 和托管供应商清单不完整。",
+    "reason_en": "Ethereum market pricing uses Chainlink feeds and CAPO adapters. The RPC, CDN and hosting inventory is incomplete.",
+    "evidence": [
+      "file:评估记录/aave-v3/aave-v3-20261202/O6-funds.json#CK028",
+      "file:评估记录/aave-v3/aave-v3-20261202/O6-funds.json#CK029",
+      "file:评估记录/aave-v3/aave-v3-20261202/证据/raw/reserves-and-oracles.json"
+    ]
+  },
+  {
+    "item_id": "SC2",
+    "status": "partial",
+    "reason": "储备快照记录了 WETH 及其他四项核心资产的预言机来源地址。尚未核实所有上游版本和服务身份。",
+    "reason_en": "The snapshot records source addresses for WETH and four other core reserves. Some upstream versions and service identities are unverified.",
+    "evidence": [
+      "file:评估记录/aave-v3/aave-v3-20261202/证据/raw/reserves-and-oracles.json",
+      "https://etherscan.io/address/0x5424384b256154046e9667ddfaaa5e550145215e"
+    ]
+  },
+  {
+    "item_id": "SC3",
+    "status": "nonconform",
+    "reason": "现有材料对应 Aave 自身协议及合约赏金，无法据此核实上游数据服务的保障范围。",
+    "reason_en": "The available audit and bounty materials concern Aave contracts. They do not establish assurance for upstream data services.",
+    "evidence": [
+      "https://immunefi.com/bug-bounty/aave/",
+      "file:评估记录/aave-v3/aave-v3-20261202/C2-reports.json"
+    ]
+  }
+]

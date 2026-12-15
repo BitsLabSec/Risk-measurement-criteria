@@ -1,0 +1,34 @@
+{
+  "assessment_id": "fraxlend-20261215",
+  "previous_assessment_id": "fraxlend-20261202",
+  "reason": "rule_change",
+  "project": "Fraxlend",
+  "dimensions": [
+    "code_security",
+    "onchain",
+    "business_security",
+    "intelligence"
+  ],
+  "chains": [
+    {
+      "chain_id": "evm:1",
+      "name": "Ethereum Mainnet"
+    }
+  ],
+  "scope_statement": "按新规则复算 2026-12-02 归档材料，沿用原快照。原范围为Fraxlend Ethereum Mainnet 核心独立借贷对（FraxlendPair V3/V1、FraxlendPairCore、FraxlendPairAccessControl、Timelock2Step、VariableInterestRate）及 Top-5 高 TVL 市场四维完整评估",
+  "known_entries": [
+    "0xab3cb84c310186b2fa4b4503624a5d90b5dcb22d",
+    "0x32467a5fc2d72d21e8dce990906547a2b012f382",
+    "0x78bb3aec3d855431bd9289fd98da13f9ebb7ef15",
+    "0x470c677af6cce089ac38245332bfa03b22b4caed",
+    "0x28cdf6ce79702aaefbf217cf98cbd11f5639b9f1"
+  ],
+  "known_repos": [
+    "https://github.com/FraxFinance/fraxlend"
+  ],
+  "out_of_scope": [
+    "非以太坊主网（Arbitrum / Fraxtal / BSC）部署实例及 BAMM / Fraxswap / Fraxferry 模块：本次仅评估 Ethereum Mainnet Fraxlend Core 借贷市场"
+  ],
+  "assessor": "Antigravity",
+  "date": "2026-12-15"
+}

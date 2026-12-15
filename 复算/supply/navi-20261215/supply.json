@@ -1,0 +1,32 @@
+[
+  {
+    "item_id": "SC1",
+    "status": "partial",
+    "reason": "预言机清单列出 Pyth、Supra 和 Switchboard，借贷模块还引用流动质押包。缺少生产 RPC 与托管服务的完整清单。",
+    "reason_en": "The oracle lists Pyth, Supra and Switchboard. Lending also imports liquid staking. Production RPC and hosting providers are only partly identified.",
+    "evidence": [
+      "https://github.com/naviprotocol/navi-smart-contracts/blob/db60087a454c84279c285bbd29c8e0e2543e1c07/oracle/Move.toml",
+      "https://github.com/naviprotocol/navi-smart-contracts/blob/db60087a454c84279c285bbd29c8e0e2543e1c07/lending_core/Move.toml"
+    ]
+  },
+  {
+    "item_id": "SC2",
+    "status": "partial",
+    "reason": "主网锁文件将 NAVI 的 Pyth 分支锁到 1880b24c，Pyth Pro 兼容包锁到 aa291266。尚未逐一比对生产包。",
+    "reason_en": "The mainnet lockfile pins the NAVI Pyth fork to 1880b24c and Pyth Pro compatibility to aa291266. Deployment parity remains unverified.",
+    "evidence": [
+      "https://github.com/naviprotocol/navi-smart-contracts/blob/db60087a454c84279c285bbd29c8e0e2543e1c07/oracle/Move.lock",
+      "https://github.com/naviprotocol/pyth-crosschain/tree/1880b24c6acfaac101747f863c5047fff9adaa0f"
+    ]
+  },
+  {
+    "item_id": "SC3",
+    "status": "nonconform",
+    "reason": "NAVI 的报告目录和项目赏金未提供上述 Pyth 分支与实际部署的逐版本保障证明。",
+    "reason_en": "The NAVI audit index and project bounty do not establish coverage for these Pyth revisions and deployments.",
+    "evidence": [
+      "https://github.com/naviprotocol/navi-smart-contracts/tree/db60087a454c84279c285bbd29c8e0e2543e1c07/audits",
+      "https://hackenproof.com/programs/navi-protocol"
+    ]
+  }
+]

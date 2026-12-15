@@ -576,7 +576,7 @@ ONCHAIN_ORDER = ["O1", "O2", "O3", "O4", "O5", "O6", "O7", "O8"]
 OPERATION_ASSETS = [
     ("api", "API", 5), ("sdk", "SDK", 3), ("app", "App", 5), ("plugin", "插件与连接器", 5),
     ("frontend", "前端", 5), ("hardware", "硬件", 5), ("backend", "后端", 5),
-    ("ops", "运维与基础设施", 5), ("dependencies", "依赖", 3),
+    ("ops", "运维与基础设施", 5),
 ]
 OPERATION_SERVICES = [
     ("auth", "身份认证与账户权限"), ("signing", "钱包连接、授权与签名"), ("transaction", "交易构造、提交与执行"),
@@ -601,6 +601,12 @@ ATTESTATION_VERIFICATION_LEVELS = [
 ATTESTATION_OPINIONS = [
     "unqualified", "qualified", "adverse", "disclaimer", "unknown",
 ]
+# 供应链共用 Intel 的小项权重。独立列出便于适配器、校验和导出使用同一份顺序。
+SUPPLY_ITEMS = [
+    ("SC1", "supply", "依赖清单与用途"),
+    ("SC2", "supply", "来源与版本"),
+    ("SC3", "supply", "上游保障范围"),
+]
 INTEL_ITEMS = [
     ("I1", "identity", "官网"), ("I2", "identity", "官方 Twitter／X"), ("I3", "identity", "社区入口"),
     ("S1", "security_disclosure", "公开审计索引"), ("S2", "security_disclosure", "Bug bounty／contest"),
@@ -608,6 +614,7 @@ INTEL_ITEMS = [
     ("S5", "security_disclosure", "投资方"), ("M1", "market_context", "TVL"), ("M2", "market_context", "代币价格／市值"),
     ("M3", "market_context", "主要 DEX pools"), ("G1", "governance", "治理空间"), ("A1", "attack_surface", "域名／子域"),
     ("A2", "attack_surface", "开源仓库候选"),
+    *SUPPLY_ITEMS,
 ]
 OTHER_ORDER = ["B1", "I1"]
 
@@ -633,7 +640,7 @@ FILES["B1-operation.json"] = {
             "max_reward_usd": F("最高赏金（美元），未知填 0", min=0),
             "in_scope_targets": L("明确列出的范围内目标（URL、域名、仓库或应用）", S("目标"), min_items=1),
             "out_of_scope": L("明确排除的范围说明", S("排除项")),
-            "covered_asset_ids": L("该赏金实际覆盖的九类资产 ID", E("资产类型", [a for a, _, _ in OPERATION_ASSETS])),
+            "covered_asset_ids": L("该赏金实际覆盖的八类资产 ID", E("资产类型", [a for a, _, _ in OPERATION_ASSETS])),
             "covered_services": L("该赏金实际覆盖的六项安全服务 ID", E("安全服务", [x for x, _ in OPERATION_SERVICES])),
             "verified_date": S("核验日期 YYYY-MM-DD", pattern=r"^\d{4}-\d{2}-\d{2}$"),
             "evidence": L("范围核验证据（URL 或原始抓取文件）", EV, min_items=1),
@@ -656,9 +663,9 @@ FILES["B1-operation.json"] = {
             "url": S("官方信任中心或安全披露链接"),
             "evidence": L("核验证据（URL 或原始抓取文件）", EV, min_items=1),
         }), optional=True),
-        "assets": L("九类资产，必须按固定顺序列全：%s" % "、".join(a for a, _, _ in OPERATION_ASSETS), O("一类资产", {
+        "assets": L("八类资产，必须按固定顺序列全：%s" % "、".join(a for a, _, _ in OPERATION_ASSETS), O("一类资产", {
             "asset_id": E("资产类型", [a for a, _, _ in OPERATION_ASSETS]),
-            "weight": E("权重：默认 API／App／插件／前端／硬件／后端／运维 5，SDK／依赖 3；改了要写依据", [5, 3, 1]),
+            "weight": E("权重：默认 API／App／插件／前端／硬件／后端／运维 5，SDK 3；改了要写依据", [5, 3, 1]),
             "weight_basis": S("权重依据；用默认权重写 默认"),
             "scope": S("这个项目里这类资产具体是什么（域名、仓库、服务名）；没有写 无"),
             "cells": L("六项安全服务，每项一格：%s" % "、".join(x for x, _ in OPERATION_SERVICES), O("一个格子", {
@@ -672,7 +679,7 @@ FILES["B1-operation.json"] = {
                 "attestation_ids": REFS("attestation", "依据的合规鉴证 ID（仅限 ops/backend）", optional=True),
                 "evidence": L("证据：报告章节、页面、赏金或鉴证链接或文件", EV),
             }), min_items=6),
-        }), min_items=9),
+        }), min_items=len(OPERATION_ASSETS)),
         "critical_checks": L("关键验证项（按项目确定）", O("关键验证项", {
             "id": S("短 ID，小写字母和连字符，例如 wallet-submit", pattern=r"^[a-z][a-z0-9-]*$"),
             "label": S("关键验证项名称"),
@@ -698,14 +705,15 @@ FILES["B1-operation.json"] = {
 
 FILES["I1-intelligence.json"] = {
     "step": "I1",
-    "root": O("盘外情报：14 个固定小项的符合度", {
-        "items": L("14 个小项，必须按固定顺序列全：%s" % "、".join(i for i, _, _ in INTEL_ITEMS), O("一个小项", {
+    "root": O("盘外情报：17 个固定小项的符合度", {
+        "items": L("17 个小项，必须按固定顺序列全：%s" % "、".join(i for i, _, _ in INTEL_ITEMS), O("一个小项", {
             "item_id": E("小项", [i for i, _, _ in INTEL_ITEMS]),
             "status": E("conform 符合（2 分）；partial 部分符合（1 分）；nonconform 不符合（0 分）；not_applicable 不适用（不计入分母，必须写理由）",
                         ["conform", "partial", "nonconform", "not_applicable"]),
             "reason": S("判定依据"),
+            "reason_en": S("同一判定依据的英文译文，未提供时保留原文", optional=True),
             "evidence": L("证据", EV),
-        }), min_items=14),
+        }), min_items=len(INTEL_ITEMS)),
         "operator_flags": L("操作员旗标（不计分），例如 ATTACK_HISTORY", O("旗标", {
             "code": S("旗标代码"),
             "detail": S("说明"),

@@ -34,7 +34,7 @@ def build_parser() -> argparse.ArgumentParser:
     pat.add_argument("--entity", default="未公开", help="受审组织/实体名称")
     pat.add_argument("--out", required=True, help="输出 JSON 路径")
 
-    pi = sub.add_parser("intel", help="聚合全部 14 项盘外情报与 Bounty/Audits")
+    pi = sub.add_parser("intel", help="采集基础盘外情报与 Bounty/Audits，供应链另附核验材料")
     pi.add_argument("query", help="项目名称")
     pi.add_argument("--defillama", help="DefiLlama slug")
     pi.add_argument("--coingecko", help="CoinGecko ID")

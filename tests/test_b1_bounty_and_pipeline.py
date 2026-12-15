@@ -28,7 +28,9 @@ from adapters.to_onchain import convert_onchain_raw  # noqa: E402
 
 
 def _load_cetus_b1() -> dict:
-    return json.loads((ROOT / "评估记录" / "cetus" / "cetus-20261126" / "B1-operation.json").read_text(encoding="utf-8"))
+    """用适配器迁移真实旧批次的资产行，保留原档供历史测试复算。"""
+    source = ROOT / "评估记录" / "cetus" / "cetus-20261126" / "B1-operation.json"
+    return build_b1_operation(base_b1=json.loads(source.read_text(encoding="utf-8")))
 
 
 def _write_minimal_case(tmp_dir: Path, b1: dict, i1: dict | None = None) -> Path:
@@ -54,6 +56,66 @@ def _write_minimal_case(tmp_dir: Path, b1: dict, i1: dict | None = None) -> Path
         (case / "I1-intelligence.json").write_text(json.dumps(i1, ensure_ascii=False, indent=2), encoding="utf-8")
     (case / "gaps.json").write_text(json.dumps({"gaps": []}, ensure_ascii=False), encoding="utf-8")
     return case
+
+
+class SupplyIntelTests(unittest.TestCase):
+    """固定真实评估批次，验证新旧分母、缺证和分组导出。"""
+
+    def test_migration_does_not_overwrite_history(self):
+        """旧资产只在历史版本计入，适配器迁移副本和赏金引用。"""
+        raw = json.loads((ROOT / "评估记录/cetus/cetus-20261202/B1-operation.json").read_text(encoding="utf-8"))
+        raw["bounties"][0]["covered_asset_ids"].append("dependencies")
+        migrated = build_b1_operation(base_b1=raw)
+        self.assertEqual(len(migrated["assets"]), 8)
+        self.assertEqual(len(raw["assets"]), 9)
+        self.assertNotIn("dependencies", migrated["bounties"][0]["covered_asset_ids"])
+        with self.assertRaises(ValueError):
+            operation.score_operation(raw)
+        self.assertGreater(operation.score_operation(migrated)["coverage"],
+                           operation.score_operation(raw, version="0.9")["coverage"])
+
+    def test_supply_evidence_and_exclusions(self):
+        """官网不会为缺失的供应链证据兜底，单独剔除或无证加分会在 I1 被拒绝。"""
+        i1 = convert_intel_to_i1({"identity": {"website": "https://www.cetus.zone/"}})
+        self.assertTrue(all(x["status"] == "nonconform" and not x["evidence"] for x in i1["items"][-3:]))
+        scored = operation.score_intelligence(i1)
+        self.assertEqual(scored["supply"], {"earned": 0, "max": 6})
+        with self.assertRaises(ValueError):
+            operation.score_intelligence({"items": i1["items"][:-3]})
+        with tempfile.TemporaryDirectory() as tmp:
+            case = _write_minimal_case(Path(tmp), _load_cetus_b1(), i1)
+            for status in ("not_applicable", "conform", "partial"):
+                i1["items"][-1]["status"] = status
+                code.jsave(case / "I1-intelligence.json", i1)
+                errors, _ = code.validate(str(case), upto="I1", quiet=True)
+                self.assertTrue(any("SC3" in x for x in errors))
+                if status == "not_applicable":
+                    self.assertTrue(any("同时适用" in x for x in errors))
+        for item in i1["items"][-3:]:
+            item["status"] = "not_applicable"
+        excluded = operation.score_intelligence(i1)
+        self.assertEqual(excluded["supply"], {"earned": 0, "max": 0})
+        self.assertEqual(scored["max"] - excluded["max"], 6)
+
+    def test_recorded_supply_replays(self):
+        """逐项目核对原快照、非改动维度、归档证据和新交付小计。"""
+        for slug in ("navi", "aave-v3", "cetus", "fraxlend"):
+            with self.subTest(project=slug):
+                folder = ROOT / "复算/supply" / (slug + "-20261215")
+                src = ROOT / "评估记录" / slug / (slug + "-20261202")
+                old = code.jload(src / "deliverable.json")
+                doc = code.jload(folder / "deliverable.json")
+                self.assertEqual(doc["snapshots"], old["snapshots"])
+                self.assertEqual(doc["tree"]["children"][:2], old["tree"]["children"][:2])
+                business, intel = doc["tree"]["children"][2:]
+                b1 = build_b1_operation(base_b1=code.jload(src / "B1-operation.json"))
+                i1 = code.jload(src / "I1-intelligence.json")
+                i1["items"].extend(code.jload(folder / "supply.json"))
+                self.assertEqual(operation.score_operation(b1)["final"], Fraction(business["scoreExact"]))
+                self.assertEqual(operation.score_intelligence(i1)["final"], Fraction(intel["scoreExact"]))
+                self.assertEqual(delivery.self_check(doc), [])
+                intel["data"]["supply"]["earned"] += 1
+                self.assertTrue(any("小计" in e for e in delivery.self_check(doc)))
 
 
 class B1V08EngineTests(unittest.TestCase):
@@ -95,7 +157,7 @@ class B1V08EngineTests(unittest.TestCase):
             doc = delivery.build(data, None, None, b2=new_res, i2=None)
             self.assertEqual(delivery.self_check(doc), [])
             biz_dim = next(d for d in doc["tree"]["children"] if d["id"] == "business_security")
-            self.assertEqual(biz_dim["data"]["ruleVersion"], "0.9")
+            self.assertEqual(biz_dim["data"]["ruleVersion"], "0.10")
             self.assertEqual(len(biz_dim["data"]["bounties"]), 1)
             fe_sign = next(
                 c for r in biz_dim["children"][0]["children"] if r["id"].endswith("/frontend")
@@ -263,7 +325,7 @@ class CollectorsAndAdaptersTests(unittest.TestCase):
             ],
         }
         i1 = convert_intel_to_i1(collector_intel)
-        self.assertEqual(len(i1["items"]), 14)
+        self.assertEqual(len(i1["items"]), 17)
         self.assertTrue(any(f["code"] == "STALE_AUDIT" for f in i1["operator_flags"]))
         self.assertTrue(any(f["code"] == "ATTACK_HISTORY" for f in i1["operator_flags"]))
         with tempfile.TemporaryDirectory() as tmp:

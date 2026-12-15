@@ -51,8 +51,8 @@ python3 工作流/scripts/bitsscore.py history 评估记录/<项目>
 | O6 | [资金与依赖](./步骤卡/O6-资金与依赖.md) | 逐行过专项第 4 节和预言机检查 | `O6-funds.json` | `validate <目录> --step O6` |
 | O7 | [致命项](./步骤卡/O7-致命项.md) | 登记致命项候选（由人确认） | `O7-fatal.json` | `validate <目录> --step O7` |
 | O8 | [TVL 与计分](./步骤卡/O8-TVL与计分.md) | 填 TVL，运行脚本，交付结果 | `O8-tvl.json`、`O8-score.json`、`O8-score.md` | `onchain-score <目录>` |
-| B1 | [渗透映射](./步骤卡/B1-渗透映射.md) | 把终审渗透报告映射到九类资产 × 六项服务，登记关键验证项和保留风险 | `B1-operation.json` | `validate <目录> --step B1` |
-| I1 | [盘外小项](./步骤卡/I1-盘外小项.md) | 逐项判定 14 个盘外小项的符合度 | `I1-intelligence.json` | `validate <目录> --step I1` |
+| B1 | [渗透映射](./步骤卡/B1-渗透映射.md) | 把终审渗透报告映射到八类资产 × 六项服务，登记关键验证项和保留风险 | `B1-operation.json` | `validate <目录> --step B1` |
+| I1 | [盘外小项](./步骤卡/I1-盘外小项.md) | 逐项判定 17 个盘外小项的符合度 | `I1-intelligence.json` | `validate <目录> --step I1` |
 
 表中的命令都要加上前缀 `python3 工作流/scripts/bitsscore.py`。
 
