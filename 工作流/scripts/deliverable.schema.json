@@ -1509,6 +1509,7 @@
             "lending",
             "oracle",
             "dex_amm",
+            "dex_orderbook",
             "dex_routing",
             "vault",
             "staking_incentive",
@@ -1517,8 +1518,10 @@
             "perps",
             "cdp",
             "rwa",
+            "nft",
             "token",
-            "prediction_insurance",
+            "prediction_market",
+            "insurance",
             "governance"
           ]
         },

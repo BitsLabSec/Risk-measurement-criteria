@@ -3,11 +3,11 @@
 - 版本：v1.0（2026-12-16）
 - 定位：配合 [代码安全评分标准 v1.1](./code-security-rating-standard.md) 与 [步骤卡 P4](../工作流/步骤卡/P4-职责与档位.md)，建立「**业务大类 → 核心子模块（代码职责）**」两层标准拆分目录，并预留第三层「不变量性质（`invariants`）」字段供后续阶段启用。
 - 计分口径：**仅做结构化拆分与展示，不修改现有代码安全 90 + 10 / 风险封顶计分公式**；不变量当前统一留空，暂不在前端展示。
-- 分类基准：对齐 DefiLlama 主流 DeFi 合约大类与 BitsScore 链上专项，覆盖以下 **14 个标准大类**。
+- 分类基准：对齐 DefiLlama 主流 DeFi 合约大类与 BitsScore 链上专项，覆盖以下 **17 个标准大类**。
 
 ---
 
-## 一、14 个标准大类 × 核心子模块目录
+## 一、17 个标准大类 × 核心子模块目录
 
 ### 1. `lending` — 借贷（Lending / Money Market）
 覆盖超额抵押借贷池、隔离借贷对、利率模型、清算与闪电贷（对应 DefiLlama `Lending`）。
@@ -48,19 +48,31 @@
 
 ---
 
-### 4. `dex_routing` — 聚合路由与订单执行（DEX Aggregator / RFQ / Limit & DCA）
-覆盖多 DEX 聚合路由器、RFQ 做市报价成交、限价单与定投（DCA）订单簿（对应 DefiLlama `DEX Aggregator`）。
+### 4. `dex_orderbook` — 链上订单簿（DEX Orderbook / CLOB）
+覆盖链上中央限价订单簿（CLOB），如 DeepBook、OpenBook、Phoenix、Clober。
+
+| 标准子模块 | 典型职责 | 不变量（暂留空，待后续补充） |
+| --- | --- | --- |
+| `matching_book` 撮合引擎与价位簿记 | 价格时间优先撮合、订单簿价位树维护、部分成交与撮合结算 | — |
+| `balance_manager` 内部余额账本 | 账户资金充提托管、挂单冻结与成交扣划 | — |
+| `order_lifecycle` 挂撤单与防自成交 | 限价/市价/IOC/Post-Only 下单、改撤单、防自成交（STP） | — |
+| `maker_taker_fees` 费率与返佣结算 | Maker/Taker 费率阶梯、返佣与协议抽成 | — |
+
+---
+
+### 5. `dex_routing` — 聚合路由与订单执行（DEX Aggregator / RFQ / Intent / Limit & DCA）
+覆盖多 DEX 聚合路由器、RFQ/意图撮合求解器（Intent/Solver）、限价单与定投（DCA）订单执行（对应 DefiLlama `DEX Aggregator`）。
 
 | 标准子模块 | 典型职责 | 不变量（暂留空，待后续补充） |
 | --- | --- | --- |
 | `atomic_routing` 聚合路由与滑点保护 | 多跳路由、外部协议适配器交接、滑点校验 | — |
-| `rfq_settlement` RFQ 签名与库存清算 | 报价验签、做市商库存划转、防重放 | — |
+| `rfq_intent_settlement` RFQ / 意图签名与清算 | 做市商/求解器报价验签、库存划转、防重放与过期退回 | — |
 | `conditional_orders` 条件订单托管与撤销 | Limit / DCA 资金托管、Keeper 成交、用户撤单 | — |
 
 ---
 
-### 5. `vault` — 收益金库（Yield Vault / ERC-4626 / Strategy Vault）
-覆盖自动复投金库、ERC-4626 标准金库、自动做市策略金库（对应 DefiLlama `Yield` / `Yield Aggregator`）。
+### 6. `vault` — 收益金库（Yield Vault / ERC-4626 / Strategy Vault）
+覆盖自动复投金库、ERC-4626 标准金库、自动做市策略金库及收益拆分金库（对应 DefiLlama `Yield` / `Yield Aggregator`）。
 
 | 标准子模块 | 典型职责 | 不变量（暂留空，待后续补充） |
 | --- | --- | --- |
@@ -70,7 +82,7 @@
 
 ---
 
-### 6. `staking_incentive` — 质押、挖矿与激励分发（Staking / Farm / Incentive / veToken）
+### 7. `staking_incentive` — 质押、挖矿与激励分发（Staking / Farm / Incentive / veToken）
 覆盖单币/LP 质押、流动性挖矿、多币激励分发、锁仓 veToken 与协议分红（对应 DefiLlama `Farm` / `Staking`）。
 
 | 标准子模块 | 典型职责 | 不变量（暂留空，待后续补充） |
@@ -81,7 +93,7 @@
 
 ---
 
-### 7. `liquid_staking` — 流动性质押与再质押（Liquid Staking / Restaking / LST / LRT）
+### 8. `liquid_staking` — 流动性质押与再质押（Liquid Staking / Restaking / LST / LRT）
 覆盖 PoS 流动性质押与再质押协议（对应 DefiLlama `Liquid Staking` / `Restaking`）。
 
 | 标准子模块 | 典型职责 | 不变量（暂留空，待后续补充） |
@@ -92,7 +104,7 @@
 
 ---
 
-### 8. `bridge` — 跨链桥与跨链消息（Bridge / Cross-chain）
+### 9. `bridge` — 跨链桥与跨链消息（Bridge / Cross-chain）
 覆盖锁仓铸造桥、流动性桥与通用跨链消息层（对应 DefiLlama `Bridge` / `Cross Chain`）。
 
 | 标准子模块 | 典型职责 | 不变量（暂留空，待后续补充） |
@@ -103,29 +115,29 @@
 
 ---
 
-### 9. `perps` — 永续合约与衍生品（Perpetuals / Margin / Options）
-覆盖链上永续合约、保证金杠杆交易与期权金库（对应 DefiLlama `Derivatives` / `Perps` / `Options`）。
+### 10. `perps` — 永续合约与衍生品（Perpetuals / Margin / Options）
+覆盖链上永续合约、保证金杠杆交易与链上期权/结构化衍生品（对应 DefiLlama `Derivatives` / `Perps` / `Options`）。
 
 | 标准子模块 | 典型职责 | 不变量（暂留空，待后续补充） |
 | --- | --- | --- |
-| `margin_position` 保证金与仓位执行 | 保证金存取、开平仓、杠杆上限校验 | — |
+| `margin_position` 保证金与仓位执行 | 保证金存取、开平仓、杠杆上限与期权行权交割校验 | — |
 | `funding_pnl` 资金费率与 PnL 结算 | 资金费率累计、借贷费、未实现/已实现盈亏结算 | — |
 | `liquidation_adl` 强平、穿仓与 ADL | 维持保证金校验、强制平仓、保险基金与自动减仓 | — |
 
 ---
 
-### 10. `cdp` — 抵押债仓与稳定币（CDP / Stablecoin）
-覆盖超额抵押铸造去中心化稳定币、稳定池、刚性赎回与 PSM（对应 DefiLlama `CDP` / `Stablecoins`）。
+### 11. `cdp` — 抵押债仓与稳定币（CDP / Stablecoin）
+覆盖超额抵押铸造去中心化稳定币、对冲/合成型稳定币、稳定池、刚性赎回与 PSM（对应 DefiLlama `CDP` / `Stablecoins`）。
 
 | 标准子模块 | 典型职责 | 不变量（暂留空，待后续补充） |
 | --- | --- | --- |
 | `trove_mint_burn` 债仓铸币与还款销毁 | 抵押存入、铸造稳定币、还款销毁 | — |
 | `stability_liquidation` 清算与稳定池 | 低抵押率清算、稳定池抵债、抵押品分配 | — |
-| `redemption_psm` 刚性赎回与 PSM | 稳定币按面值赎回抵押品、1:1 锚定兑换 | — |
+| `redemption_psm` 刚性赎回与 PSM | 稳定币按面值赎回抵押品、冷却赎回与 1:1 锚定兑换 | — |
 
 ---
 
-### 11. `rwa` — 现实世界资产与托管代币（RWA / Tokenized Treasury）
+### 12. `rwa` — 现实世界资产与托管代币（RWA / Tokenized Treasury）
 覆盖国债代币、机构信贷与合规托管代币（对应 DefiLlama `RWA`）。
 
 | 标准子模块 | 典型职责 | 不变量（暂留空，待后续补充） |
@@ -135,27 +147,51 @@
 
 ---
 
-### 12. `token` — 代币、发行与锁仓释放（Token / Launchpad / Vesting）
-覆盖同质化代币、Launchpad 发行池与团队/补偿线性释放（对应 DefiLlama `Launchpad`）。
+### 13. `nft` — NFT 市场与金融（NFT Market & NFTFi）
+整合 NFT 交易市场（Seaport / Blur / Tensor / Magic Eden / Sudoswap）与 NFT 抵押借贷/拍卖（Blend / Gondor / NFTfi）。
+
+| 标准子模块 | 典型职责 | 不变量（暂留空，待后续补充） |
+| --- | --- | --- |
+| `listing_matching` 挂单验签与撮合履行 | 挂单/出价签名校验、批量撮合成交、Nonce 撤销与防重放 | — |
+| `bid_pool_amm` 出价池与 NFT AMM | 系列出价资金托管、NFT 流动性池定价与兑换 | — |
+| `royalty_fees` 版税与手续费分账 | 创作者版税校验、平台费抽成与多方分账结算 | — |
+| `nft_lending_auction` NFT 抵押借贷与拍卖清算 | 单件 NFT 托管、借还与再融资、逾期荷兰拍/地板价清算 | — |
+
+---
+
+### 14. `token` — 代币、发行与锁仓释放（Token / Launchpad / Vesting）
+覆盖同质化代币、Launchpad 发行池（含联合曲线）与团队/补偿线性释放（对应 DefiLlama `Launchpad`）。
 
 | 标准子模块 | 典型职责 | 不变量（暂留空，待后续补充） |
 | --- | --- | --- |
 | `supply_transfer` 供应量与转账守恒 | 铸造、销毁、上限、授权与转账 | — |
-| `launchpad_vesting` 发行配售与锁仓释放 | 超募配售、领取、退款、线性/悬崖释放 | — |
+| `launchpad_vesting` 发行配售与锁仓释放 | 超募配售、联合曲线与迁移、领取、退款、线性/悬崖释放 | — |
 
 ---
 
-### 13. `prediction_insurance` — 预测市场与链上保险（Prediction Market / Insurance）
-覆盖条件代币预测市场与去中心化理赔保险池（对应 DefiLlama `Prediction Market` / `Insurance`）。
+### 15. `prediction_market` — 预测市场（Prediction Market）
+覆盖条件代币预测市场与链上事件盘口（如 Polymarket CTF、Azuro，对应 DefiLlama `Prediction Market`）。
 
 | 标准子模块 | 典型职责 | 不变量（暂留空，待后续补充） |
 | --- | --- | --- |
-| `market_policy_mint` 头寸/保单铸造 | 完整结果集铸造/合并、保费收缴与承保池托管 | — |
-| `resolution_claim` 结果裁决与理赔兑付 | 预言机/仲裁终局裁决、争议期、胜方/保单兑付 | — |
+| `outcome_mint_merge` 条件代币拆分与合并 | 抵押品按完整结果集铸造/合并头寸、盘口做市或撮合 | — |
+| `oracle_resolution` 结果裁决与争议期 | 预言机/乐观仲裁提交结果、质押挑战与终局确认 | — |
+| `payout_redemption` 胜方兑付结算 | 按终局结果销毁胜方头寸并按比例赎回抵押品 | — |
 
 ---
 
-### 14. `governance` — 治理、时间锁与权限底座（Governance / Timelock / Access Control）
+### 16. `insurance` — 链上保险（On-chain Insurance）
+覆盖去中心化理赔保险与风险承保池（如 Nexus Mutual、InsurAce，对应 DefiLlama `Insurance`）。
+
+| 标准子模块 | 典型职责 | 不变量（暂留空，待后续补充） |
+| --- | --- | --- |
+| `underwriting_policy` 承保池与保单签发 | 承保资金存入、保费定价、保单铸造与保额上限校验 | — |
+| `claim_assessment` 理赔申请与裁定 | 理赔提交、理赔评估/投票裁决、拒赔与申诉状态机 | — |
+| `payout_solvency` 赔付与偿付率保护 | 赔款划转、最低资本要求（MCR）与承保人赎回队列 | — |
+
+---
+
+### 17. `governance` — 治理、时间锁与权限底座（Governance / Timelock / Access Control）
 覆盖 DAO 投票治理、Timelock 延时执行、RBAC 角色权限表与合约升级代理。
 
 | 标准子模块 | 典型职责 | 不变量（暂留空，待后续补充） |
