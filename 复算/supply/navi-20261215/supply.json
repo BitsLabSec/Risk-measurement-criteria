@@ -1,30 +1,9 @@
 {
-  "scope": "Sui 主网入口及其全部链接依赖包（按链上地址去重，共 14 个包；不含链下 RPC 与托管）。",
-  "scope_en": "Sui Mainnet entry and linked packages (14 unique packages; excludes off-chain RPC and hosting).",
+  "scope": "Sui 主网直接引用的上游依赖共 12 个，按地址去重。排除项目自身模块、链下 RPC 与托管服务。",
+  "scope_en": "12 unique upstream packages linked on Sui Mainnet. Project components, off-chain RPC and hosting are excluded.",
   "network": "sui:mainnet",
   "as_of": "Checkpoint #356169249 · 2026-12-15 08:40:09 UTC",
   "dependencies": [
-    {
-      "id": "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089",
-      "name": "NAVI 借贷",
-      "name_en": "NAVI Lending",
-      "role": "管理存款、借款、还款和清算",
-      "role_en": "Deposits, borrowing, repayments and liquidations",
-      "verdict": "safe",
-      "version": "v27",
-      "address": "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089",
-      "url": "https://suiscan.xyz/mainnet/object/0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089",
-      "note": "存在历史审计报告，当前部署版本待核实。",
-      "note_en": "Audited; current deployed version unconfirmed.",
-      "evidence": [
-        "https://suiscan.xyz/mainnet/object/0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089",
-        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Pool_Increment_Audit_OtterSec_2025.pdf",
-        "https://hackenproof.com/programs/navi-protocol",
-        "https://github.com/naviprotocol/navi-smart-contracts/tree/main/lending_core",
-        "https://docs.naviprotocol.io/docs/protocol/security/audit-report",
-        "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=navi"
-      ]
-    },
     {
       "id": "0x0000000000000000000000000000000000000000000000000000000000000001",
       "name": "MoveStdlib",
@@ -266,27 +245,6 @@
         "https://suiscan.xyz/mainnet/object/0xe6717fb7c9d44706bf8ce8a651e25c0a7902d32cb0ff40c0976251ce8ac25655",
         "https://docs.sui.io/onchain-finance/oracles/",
         "https://github.com/switchboard-xyz/sui",
-        "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=navi"
-      ]
-    },
-    {
-      "id": "0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
-      "name": "NAVI Oracle",
-      "name_en": "NAVI Oracle",
-      "role": "按配置处理 Pyth、Supra 和 Switchboard 价格",
-      "role_en": "Handles Pyth, Supra and Switchboard prices according to configuration",
-      "verdict": "safe",
-      "version": "v6",
-      "address": "0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
-      "url": "https://suiscan.xyz/mainnet/object/0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
-      "note": "存在历史审计报告，当前部署版本待核实。",
-      "note_en": "Audited; current deployed version unconfirmed.",
-      "evidence": [
-        "https://suiscan.xyz/mainnet/object/0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
-        "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Oracle_PythPro_Increment_Audit_MoveBit_2026.pdf",
-        "https://hackenproof.com/programs/navi-protocol",
-        "https://github.com/naviprotocol/navi-smart-contracts/tree/main/oracle",
-        "https://docs.naviprotocol.io/docs/protocol/security/audit-report",
         "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=navi"
       ]
     }

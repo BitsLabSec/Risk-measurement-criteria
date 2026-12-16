@@ -5,7 +5,7 @@
     "previousAssessmentId": "navi-20261202",
     "reason": "rule_change"
   },
-  "generatedAt": "2026-12-15T10:54:44Z",
+  "generatedAt": "2026-12-16T01:40:00Z",
   "project": {
     "name": "NAVI Protocol",
     "chains": [
@@ -106850,13 +106850,13 @@
           "method": "weighted_mean",
           "text": "信息清单 50 × (26 ÷ 28) + 供应链 48 / 50"
         },
-        "summary": "94.43 分：信息清单 46.43／50（26／28）+ 供应链 48／50（14 项依赖）。",
+        "summary": "94.43 分：信息清单 46.43／50（26／28）+ 供应链 48／50（12 项依赖）。",
         "refId": null,
         "term": "dimension.intelligence",
         "en": {
           "label": null,
           "rule": "Inventory 50 × (26 ÷ 28) + Supply 48 / 50",
-          "summary": "94.43: inventory 46.43 / 50 (26 / 28) + supply chain 48 / 50 (14 dependencies)."
+          "summary": "94.43: inventory 46.43 / 50 (26 / 28) + supply chain 48 / 50 (12 dependencies)."
         },
         "data": {
           "ruleVersion": "0.4",
@@ -106874,46 +106874,19 @@
             "max": 50,
             "deduction": 2,
             "unsafePenalty": 0,
-            "total": 14,
+            "total": 12,
             "counts": {
-              "safe": 12,
+              "safe": 10,
               "outdated": 1,
               "insufficient": 1,
               "unsafe": 0,
               "unknown": 0
             },
-            "scope": "Sui 主网入口及其全部链接依赖包（按链上地址去重，共 14 个包；不含链下 RPC 与托管）。",
-            "scopeEn": "Sui Mainnet entry and linked packages (14 unique packages; excludes off-chain RPC and hosting).",
+            "scope": "Sui 主网直接引用的上游依赖共 12 个，按地址去重。排除项目自身模块、链下 RPC 与托管服务。",
+            "scopeEn": "12 unique upstream packages linked on Sui Mainnet. Project components, off-chain RPC and hosting are excluded.",
             "network": "sui:mainnet",
             "asOf": "Checkpoint #356169249 · 2026-12-15 08:40:09 UTC",
             "dependencies": [
-              {
-                "id": "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089",
-                "name": {
-                  "zh": "NAVI 借贷",
-                  "en": "NAVI Lending"
-                },
-                "role": {
-                  "zh": "管理存款、借款、还款和清算",
-                  "en": "Deposits, borrowing, repayments and liquidations"
-                },
-                "verdict": "safe",
-                "evidenceIds": [
-                  "EV-70c7ce1e54",
-                  "EV-acd7c1a428",
-                  "EV-d32928c8f8",
-                  "EV-6cb2c54e5f",
-                  "EV-f8fdb93aad",
-                  "EV-1eea51efc6"
-                ],
-                "version": "v27",
-                "address": "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089",
-                "url": "https://suiscan.xyz/mainnet/object/0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089",
-                "note": {
-                  "zh": "存在历史审计报告，当前部署版本待核实。",
-                  "en": "Audited; current deployed version unconfirmed."
-                }
-              },
               {
                 "id": "0x0000000000000000000000000000000000000000000000000000000000000001",
                 "name": {
@@ -107228,33 +107201,6 @@
                 "note": {
                   "zh": "适配器审计待完成，暂属不够安全。",
                   "en": "Adapter audit pending; marked insufficient."
-                }
-              },
-              {
-                "id": "0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
-                "name": {
-                  "zh": "NAVI Oracle",
-                  "en": "NAVI Oracle"
-                },
-                "role": {
-                  "zh": "按配置处理 Pyth、Supra 和 Switchboard 价格",
-                  "en": "Handles Pyth, Supra and Switchboard prices according to configuration"
-                },
-                "verdict": "safe",
-                "evidenceIds": [
-                  "EV-fbb0a81f5e",
-                  "EV-672373048f",
-                  "EV-d32928c8f8",
-                  "EV-65ff7d42f7",
-                  "EV-f8fdb93aad",
-                  "EV-1eea51efc6"
-                ],
-                "version": "v6",
-                "address": "0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
-                "url": "https://suiscan.xyz/mainnet/object/0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
-                "note": {
-                  "zh": "存在历史审计报告，当前部署版本待核实。",
-                  "en": "Audited; current deployed version unconfirmed."
                 }
               }
             ]
@@ -109132,27 +109078,22 @@
               "method": "none",
               "text": "满分 50 − 不安全(0) − 不够安全(1) − 已过时(1) = 48 / 50"
             },
-            "summary": "共 14 项依赖：安全 12 · 已过时 1 · 不够安全 1 · 不安全 0 · 未知 0，得 48／50。",
+            "summary": "共 12 项依赖：安全 10 · 已过时 1 · 不够安全 1 · 不安全 0 · 未知 0，得 48／50。",
             "refId": "supply",
             "term": "intel.supply",
             "en": {
               "label": null,
               "rule": "50 − unsafe(0) − insufficient(1) − outdated(1) = 48 / 50",
-              "summary": "14 dependencies: safe 12 · outdated 1 · insufficient 1 · unsafe 0 · unknown 0; 48 / 50."
+              "summary": "12 dependencies: safe 10 · outdated 1 · insufficient 1 · unsafe 0 · unknown 0; 48 / 50."
             },
             "data": {},
             "evidenceIds": [
-              "EV-70c7ce1e54",
-              "EV-acd7c1a428",
-              "EV-d32928c8f8",
-              "EV-6cb2c54e5f",
-              "EV-f8fdb93aad",
-              "EV-1eea51efc6",
               "EV-d3841d08b2",
               "EV-4a4aa25440",
               "EV-d462ad9bcd",
               "EV-d546d3c26a",
               "EV-e7a1e2cb39",
+              "EV-1eea51efc6",
               "EV-29347337b0",
               "EV-976a49a4c0",
               "EV-d5ded9a12a",
@@ -109180,10 +109121,7 @@
               "EV-099c76985d",
               "EV-5105caafd0",
               "EV-70be1c9418",
-              "EV-cbe9a35e51",
-              "EV-fbb0a81f5e",
-              "EV-672373048f",
-              "EV-65ff7d42f7"
+              "EV-cbe9a35e51"
             ],
             "children": []
           }
@@ -113382,11 +113320,6 @@
       "ref": "lending_core/sources/flash_loan.move:97-108",
       "url": null
     },
-    "EV-65ff7d42f7": {
-      "kind": "url",
-      "ref": "https://github.com/naviprotocol/navi-smart-contracts/tree/main/oracle",
-      "url": "https://github.com/naviprotocol/navi-smart-contracts/tree/main/oracle"
-    },
     "EV-66076dc1c7": {
       "kind": "code",
       "ref": "oracle/sources/oracle_dynamic_getter.move:25-53",
@@ -113542,11 +113475,6 @@
       "ref": "lending_core/sources/incentive.move:342-353",
       "url": null
     },
-    "EV-6cb2c54e5f": {
-      "kind": "url",
-      "ref": "https://github.com/naviprotocol/navi-smart-contracts/tree/main/lending_core",
-      "url": "https://github.com/naviprotocol/navi-smart-contracts/tree/main/lending_core"
-    },
     "EV-6cb9438bda": {
       "kind": "code",
       "ref": "lending_core/sources/error.move:22-22",
@@ -113686,11 +113614,6 @@
       "kind": "code",
       "ref": "lending_core/sources/lending.move:408-408",
       "url": null
-    },
-    "EV-70c7ce1e54": {
-      "kind": "url",
-      "ref": "https://suiscan.xyz/mainnet/object/0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089",
-      "url": "https://suiscan.xyz/mainnet/object/0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089"
     },
     "EV-70efeac48e": {
       "kind": "code",
@@ -115371,11 +115294,6 @@
       "kind": "code",
       "ref": "lending_core/sources/storage.move:425-425",
       "url": null
-    },
-    "EV-acd7c1a428": {
-      "kind": "url",
-      "ref": "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Pool_Increment_Audit_OtterSec_2025.pdf",
-      "url": "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Pool_Increment_Audit_OtterSec_2025.pdf"
     },
     "EV-ad04365b64": {
       "kind": "code",
@@ -117277,11 +117195,6 @@
       "ref": "lending_core/sources/incentive_v2.move:866-877",
       "url": null
     },
-    "EV-f8fdb93aad": {
-      "kind": "url",
-      "ref": "https://docs.naviprotocol.io/docs/protocol/security/audit-report",
-      "url": "https://docs.naviprotocol.io/docs/protocol/security/audit-report"
-    },
     "EV-f9020f2716": {
       "kind": "code",
       "ref": "lending_core/sources/logic.move:6-7",
@@ -117366,11 +117279,6 @@
       "kind": "code",
       "ref": "lending_core/sources/lending.move:405-407",
       "url": null
-    },
-    "EV-fbb0a81f5e": {
-      "kind": "url",
-      "ref": "https://suiscan.xyz/mainnet/object/0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
-      "url": "https://suiscan.xyz/mainnet/object/0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5"
     },
     "EV-fc02ae9f8b": {
       "kind": "code",

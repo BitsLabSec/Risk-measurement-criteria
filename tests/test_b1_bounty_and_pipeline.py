@@ -154,6 +154,17 @@ class SupplyIntelTests(unittest.TestCase):
             receipt = code.jload(folder / "supply-check.json")
             supply = supply_sync.to_supply(receipt, name)
             self.assertEqual(supply, code.jload(folder / "supply.json"))
+            # 历史检查点的内部入口不能通过父子引用再次混入供应链，关联产品保留一次。
+            names = [p["name_en"] for p in supply["dependencies"]]
+            if slug == "navi":
+                self.assertFalse({"NAVI Lending", "NAVI Oracle"}.intersection(names))
+                self.assertEqual(names.count("Volo liquid staking"), 1)
+            elif slug == "cetus":
+                self.assertFalse({"Cetus CLMM", "Cetus IntegerMate", "Cetus MoveSTL"}.intersection(names))
+            invalid = copy.deepcopy(receipt)
+            invalid["packages"][0]["relationship"] = "dependency"
+            with self.assertRaises(ValueError):
+                supply_sync.to_supply(invalid, name)
             self.assertEqual(receipt, code.jload(folder / "deliverable.json")["tree"]["children"][3]["data"]["supplyCheck"])
             for field, value in (("network", "sui:testnet"), ("project", "other"),
                                  ("packages", receipt["packages"] * 2)):

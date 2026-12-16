@@ -59,7 +59,7 @@ def replay(folder, refresh=False):
     if slug in supply_sync.PROJECTS:
         receipt = supply_sync.fetch(slug) if refresh else read(folder / "supply-check.json")
         supply = supply_sync.to_supply(receipt, task["project"])
-        task["scope_statement"] += "。供应链独立检查点 %s（%s），仅覆盖 Sui 入口及链接包。" % (
+        task["scope_statement"] += "。供应链独立检查点 %s（%s），仅计入 Sui 项目直接引用的上游包，排除项目自身模块。" % (
             receipt["checkpoint"], receipt["checkedAt"])
     else:
         supply = read(folder / "supply.json")

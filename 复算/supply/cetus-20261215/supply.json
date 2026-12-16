@@ -1,27 +1,9 @@
 {
-  "scope": "Sui 主网入口及其全部链接依赖包（按链上地址去重，共 5 个包；不含链下 RPC 与托管）。",
-  "scope_en": "Sui Mainnet entry and linked packages (5 unique packages; excludes off-chain RPC and hosting).",
+  "scope": "Sui 主网直接引用的上游依赖共 2 个，按地址去重。排除项目自身模块、链下 RPC 与托管服务。",
+  "scope_en": "2 unique upstream packages linked on Sui Mainnet. Project components, off-chain RPC and hosting are excluded.",
   "network": "sui:mainnet",
   "as_of": "Checkpoint #356169203 · 2026-12-15 08:40:00 UTC",
   "dependencies": [
-    {
-      "id": "0x276cc3060ce52f746c711627dcc72fb859d75f0f31f6a0ed4cfe0ff32c7fdacd",
-      "name": "Cetus CLMM",
-      "name_en": "Cetus CLMM",
-      "role": "项目入口已登记；具体模块职责见链上模块列表",
-      "role_en": "Registered entry package. See its on-chain modules for details",
-      "verdict": "safe",
-      "version": "v16",
-      "address": "0x276cc3060ce52f746c711627dcc72fb859d75f0f31f6a0ed4cfe0ff32c7fdacd",
-      "url": "https://suiscan.xyz/mainnet/object/0x276cc3060ce52f746c711627dcc72fb859d75f0f31f6a0ed4cfe0ff32c7fdacd",
-      "note": "有上游提供方安全依据，具体包版本待核实。",
-      "note_en": "Provider-level assurance available; package version unconfirmed.",
-      "evidence": [
-        "https://suiscan.xyz/mainnet/object/0x276cc3060ce52f746c711627dcc72fb859d75f0f31f6a0ed4cfe0ff32c7fdacd",
-        "https://cetus.asymptotic.tech/clmm/",
-        "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=cetus"
-      ]
-    },
     {
       "id": "0x0000000000000000000000000000000000000000000000000000000000000001",
       "name": "MoveStdlib",
@@ -61,44 +43,6 @@
         "https://github.com/sui-foundation/security-audits",
         "https://hackenproof.com/programs/sui-protocol",
         "https://github.com/MystenLabs/sui/tree/main/crates/sui-framework/packages/sui-framework",
-        "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=cetus"
-      ]
-    },
-    {
-      "id": "0xdfaadf86be9af246900d1e3f3b996cf549e7948e662a9977bdd7646d8fa3a778",
-      "name": "Cetus IntegerMate",
-      "name_en": "Cetus IntegerMate",
-      "role": "定点数、有符号整数及全精度运算",
-      "role_en": "Fixed-point, signed integer and full-precision arithmetic",
-      "verdict": "safe",
-      "version": "v7",
-      "address": "0xdfaadf86be9af246900d1e3f3b996cf549e7948e662a9977bdd7646d8fa3a778",
-      "url": "https://suiscan.xyz/mainnet/object/0xdfaadf86be9af246900d1e3f3b996cf549e7948e662a9977bdd7646d8fa3a778",
-      "note": "有上游提供方安全依据，具体包版本待核实。",
-      "note_en": "Provider-level assurance available; package version unconfirmed.",
-      "evidence": [
-        "https://suiscan.xyz/mainnet/object/0xdfaadf86be9af246900d1e3f3b996cf549e7948e662a9977bdd7646d8fa3a778",
-        "https://github.com/CetusProtocol/integer-mate",
-        "https://cetus.asymptotic.tech/clmm/",
-        "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=cetus"
-      ]
-    },
-    {
-      "id": "0xab8e703f093e1d3efa04cca4494bd07ab926b2a189879fc9fe62f34532657464",
-      "name": "Cetus MoveSTL",
-      "name_en": "Cetus MoveSTL",
-      "role": "位图、链表和跳表等数据结构",
-      "role_en": "Bitmaps, linked lists and skip lists",
-      "verdict": "safe",
-      "version": "v6",
-      "address": "0xab8e703f093e1d3efa04cca4494bd07ab926b2a189879fc9fe62f34532657464",
-      "url": "https://suiscan.xyz/mainnet/object/0xab8e703f093e1d3efa04cca4494bd07ab926b2a189879fc9fe62f34532657464",
-      "note": "有上游提供方安全依据，具体包版本待核实。",
-      "note_en": "Provider-level assurance available; package version unconfirmed.",
-      "evidence": [
-        "https://suiscan.xyz/mainnet/object/0xab8e703f093e1d3efa04cca4494bd07ab926b2a189879fc9fe62f34532657464",
-        "https://github.com/CetusProtocol/move-stl",
-        "https://cetus.asymptotic.tech/clmm/",
         "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=cetus"
       ]
     }

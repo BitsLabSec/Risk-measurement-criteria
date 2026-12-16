@@ -78,13 +78,39 @@ def _pkg_note(p):
     return "缺少公开可核验的安全依据。", "Verifiable security evidence unavailable."
 
 
+# 归属按主网原始包系列确定。旧回执没有 relationship，按与供应链站相同的规则重放。
+RELATED = {"navi": {"0x634511c660964940915acb37dde75963e35f2d1b0a034b41e2da8f3e9d1491ae"}}
+INTERNAL_LIBS = {"cetus": {
+    "0x714a63a0dba6da4f017b42d5d0fb78867f18bcde904868e51d951a5a6f5b7f57",  # IntegerMate
+    "0xbe21a06129308e0495431d12286127897aff07a8ade3970495a4404d97f9eaaa",  # MoveSTL
+}}
+
+
+def linked_dependencies(slug, rows):
+    """从已核验的全量回执选出项目直接使用的上游包。多入口共享一项，内部互引不计分。"""
+    related = RELATED.get(slug, set())
+    owned = (PROJECTS[slug][1] - related) | INTERNAL_LIBS.get(slug, set())
+    parents = {p["address"] for p in rows if p["entry"] and p["original"] in owned}
+    for p in rows:
+        if p["original"] in owned:
+            role = "project"
+        elif not parents.intersection(p["parents"]):
+            role = "context"
+        else:
+            role = "related" if p["original"] in related else "dependency"
+        if p.get("relationship", role) != role:
+            raise ValueError("供应链归属与项目入口及引用关系不一致")
+        if role in {"related", "dependency"}:
+            yield p
+
+
 def to_supply(receipt, project_name):
     """按 v0.4 从 Sui 主网回执生成统一的供应链依赖清单。"""
     rows = validate_receipt(receipt, project_name)
     slug = receipt["project"]
     api_url = API + slug
     deps = []
-    for p in rows:
+    for p in linked_dependencies(slug, rows):
         note_zh, note_en = _pkg_note(p)
         ev = list(dict.fromkeys([
             "https://suiscan.xyz/mainnet/object/" + p["address"],
@@ -107,8 +133,8 @@ def to_supply(receipt, project_name):
         })
     checked = receipt["checkedAt"][:19].replace("T", " ") + " UTC"
     return {
-        "scope": f"Sui 主网入口及其全部链接依赖包（按链上地址去重，共 {len(deps)} 个包；不含链下 RPC 与托管）。",
-        "scope_en": f"Sui Mainnet entry and linked packages ({len(deps)} unique packages; excludes off-chain RPC and hosting).",
+        "scope": f"Sui 主网直接引用的上游依赖共 {len(deps)} 个，按地址去重。排除项目自身模块、链下 RPC 与托管服务。",
+        "scope_en": f"{len(deps)} unique upstream packages linked on Sui Mainnet. Project components, off-chain RPC and hosting are excluded.",
         "network": receipt["network"],
         "as_of": f"Checkpoint #{receipt['checkpoint']} · {checked}",
         "dependencies": deps,
