@@ -69,33 +69,7 @@
       "sub_module": "流动性与头寸记账",
       "sub_module_en": "Liquidity & Position Accounting",
       "result_en": "Add/remove liquidity, LP position NFT accounting, tick math, and fee collection",
-      "invariants": [
-        {
-          "id": "INV-D01",
-          "statement": "池内双币实际余额 >= 全部 LP 应得本金 + 未领手续费 + 协议费",
-          "statement_en": "Actual pool balances >= total LP principal owed + uncollected fees + protocol fees",
-          "status": "audit_covered",
-          "locations": [
-            "sources/pool.move:758-843",
-            "sources/position.move:1-1025"
-          ],
-          "note": "CLMM v15 全部生产源码与审计版本 100% 匹配。",
-          "note_en": "CLMM v15 production source matches audited scope 100%."
-        },
-        {
-          "id": "INV-D02",
-          "statement": "加减流动性与 Tick 区间数学舍入始终偏向池子，零流动性不可领费且全池 liquidity_net 守恒归零",
-          "statement_en": "Liquidity/tick math rounding favors the pool, zero liquidity cannot claim fees, and net tick deltas sum to zero",
-          "status": "audit_covered",
-          "locations": [
-            "sources/tick.move:1-850",
-            "sources/math/clmm_math.move:1-467",
-            "sources/math/tick_math.move:1-260"
-          ],
-          "note": "tick / clmm_math / tick_math 覆盖率 100%。",
-          "note_en": "tick, clmm_math, and tick_math all have 100% audit coverage."
-        }
-      ]
+      "invariants": []
     },
     {
       "id": "D02",
@@ -137,30 +111,7 @@
       "sub_module": "兑换与闪电兑换",
       "sub_module_en": "Swap & Flash Swap Execution",
       "result_en": "Concentrated-liquidity swaps, flash swaps, and pool creation",
-      "invariants": [
-        {
-          "id": "INV-D03",
-          "statement": "兑换过程满足分段恒定乘积曲线守恒，零输入不得换出正输出且价格处于合法 sqrt_price 边界",
-          "statement_en": "Swaps preserve piecewise CLMM curve invariants, forbid zero-input positive output, and stay within sqrt_price bounds",
-          "status": "audit_covered",
-          "locations": [
-            "sources/pool.move:1181-1252"
-          ],
-          "note": "pool.move 与 pool_creator.move 覆盖率 100%。",
-          "note_en": "pool.move and pool_creator.move have 100% audit coverage."
-        },
-        {
-          "id": "INV-D05",
-          "statement": "FlashSwapReceipt 热土豆凭证必须在同笔交易足额归还对向币种与手续费后方可销毁",
-          "statement_en": "FlashSwapReceipt hot potato can only be destroyed after repaying required counter-asset plus fee in the same tx",
-          "status": "audit_covered",
-          "locations": [
-            "sources/pool.move:1181-1252"
-          ],
-          "note": "Sui Move 线性类型强制同笔 PTB 归还结算。",
-          "note_en": "Sui Move linear type enforces atomic repayment within the same PTB."
-        }
-      ]
+      "invariants": []
     },
     {
       "id": "D03",
@@ -202,20 +153,7 @@
       "sub_module": "全局配置、ACL 权限与紧急暂停",
       "sub_module_en": "Global Config, ACL & Emergency Pause",
       "result_en": "Global config, role-bit ACL, package version gate, and emergency pause",
-      "invariants": [
-        {
-          "id": "INV-G03",
-          "statement": "全部特权配置与角色授予严格校验 AdminCap 与 ACL 角色位，包版本校验阻断旧版本入口",
-          "statement_en": "Privileged config and role grants strictly verify AdminCap/ACL bits and package version gates",
-          "status": "audit_covered",
-          "locations": [
-            "sources/config.move:339-569",
-            "sources/acl.move:1-139"
-          ],
-          "note": "config.move 与 acl.move 覆盖率 100%。",
-          "note_en": "config.move and acl.move have 100% audit coverage."
-        }
-      ]
+      "invariants": []
     },
     {
       "id": "D04",
@@ -246,19 +184,7 @@
       "sub_module": "建池工厂与币种名单",
       "sub_module_en": "Pool Factory & Token Lists",
       "result_en": "Pool creation factory, pool registry, and coin allow/deny lists",
-      "invariants": [
-        {
-          "id": "INV-D06",
-          "statement": "同一币对与 tick_spacing 仅允许创建唯一池子，防止重复建池覆写状态",
-          "statement_en": "Each coin pair and tick_spacing maps to a unique pool preventing state overwrite",
-          "status": "audit_covered",
-          "locations": [
-            "sources/factory.move:1-1159"
-          ],
-          "note": "factory.move 覆盖率 100%。",
-          "note_en": "factory.move has 100% audit coverage."
-        }
-      ]
+      "invariants": []
     },
     {
       "id": "D05",
@@ -298,20 +224,7 @@
       "sub_module": "奖励金库与合作方返佣",
       "sub_module_en": "Rewarder Vault & Partner Rebates",
       "result_en": "Pool rewarder emission vault and partner fee referral shares",
-      "invariants": [
-        {
-          "id": "INV-S03",
-          "statement": "奖励分发与合作方返佣从独立金库/协议费支出，不挪用 LP 池内底层双币本金",
-          "statement_en": "Reward emissions and partner rebates draw from dedicated vaults/protocol fees without touching LP principal",
-          "status": "audit_covered",
-          "locations": [
-            "sources/rewarder.move:1-452",
-            "sources/partner.move:1-449"
-          ],
-          "note": "rewarder.move 与 partner.move 覆盖率 100%。",
-          "note_en": "rewarder.move and partner.move have 100% audit coverage."
-        }
-      ]
+      "invariants": []
     },
     {
       "id": "D06",
@@ -346,20 +259,7 @@
       "sub_module": "历史事件头寸快照与恢复",
       "sub_module_en": "Incident Position Snapshot & Recovery",
       "result_en": "Post-2025 incident affected-position snapshots and guarded closure",
-      "invariants": [
-        {
-          "id": "INV-D07",
-          "statement": "已登记快照的受影响头寸在补偿结算完成前禁止绕过限制关闭，且 apply_liquidity_cut 已永久禁用",
-          "statement_en": "Snapshotted affected positions cannot bypass guarded closure and apply_liquidity_cut aborts unconditionally",
-          "status": "audit_covered",
-          "locations": [
-            "sources/position_snapshot.move:1-207",
-            "sources/pool.move:1630-1650"
-          ],
-          "note": "position_snapshot.move 覆盖率 100%。",
-          "note_en": "position_snapshot.move has 100% audit coverage."
-        }
-      ]
+      "invariants": []
     },
     {
       "id": "D07",
@@ -542,30 +442,7 @@
       "sub_module": "聚合路由与多协议适配器",
       "sub_module_en": "Aggregator Routing & Venue Adapters",
       "result_en": "Aggregator V2/V3 adapters across 26 DEX/LST/lending venues and SwapContext handoff",
-      "invariants": [
-        {
-          "id": "INV-R01",
-          "statement": "聚合路由最终净输出严格 >= 用户指定 min_amount_out，否则整笔原子回滚",
-          "statement_en": "Aggregated swap net output is strictly >= user min_amount_out or reverts atomically",
-          "status": "unverified",
-          "locations": [
-            "cetus-aggregator-v2/mainnet/sources/cetus.move:1-47"
-          ],
-          "note": "cetus-aggregator-v2 26 个适配器源码尚无匹配本版本的公开审计报告（覆盖率 0%）。",
-          "note_en": "The 26 aggregator adapter files currently have 0% public audit coverage."
-        },
-        {
-          "id": "INV-R02",
-          "statement": "瞬态 SwapContext 在单笔 PTB 结束时完全清空交付，不滞留用户资产",
-          "statement_en": "Transient SwapContext settles completely within a single PTB with no stranded funds",
-          "status": "unverified",
-          "locations": [
-            "cetus-aggregator-v2/mainnet/sources/cetus.move:1-47"
-          ],
-          "note": "待公开聚合器专项审计覆盖确认。",
-          "note_en": "Pending public aggregator audit coverage."
-        }
-      ]
+      "invariants": []
     },
     {
       "id": "D16",
@@ -602,19 +479,7 @@
       "sub_module": "路由辅助校验与工具",
       "sub_module_en": "Router Helper Utilities",
       "result_en": "Aggregator helper validation, events, and type conversion utilities",
-      "invariants": [
-        {
-          "id": "INV-R06",
-          "statement": "路由辅助换算不引入精度截断或未校验币种错配",
-          "statement_en": "Router helper conversions avoid silent truncation or coin-type mismatches",
-          "status": "unverified",
-          "locations": [
-            "cetus-aggregator-v2/mainnet/sources/utils.move:1-32"
-          ],
-          "note": "聚合器辅助工具模块目前覆盖率 0%。",
-          "note_en": "Aggregator utility modules currently have 0% audit coverage."
-        }
-      ]
+      "invariants": []
     },
     {
       "id": "D08",

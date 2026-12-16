@@ -5,7 +5,7 @@
     "previousAssessmentId": "navi-20261202",
     "reason": "rule_change"
   },
-  "generatedAt": "2026-12-16T01:40:00Z",
+  "generatedAt": "2026-12-16T03:03:13Z",
   "project": {
     "name": "NAVI Protocol",
     "chains": [
@@ -224,56 +224,7 @@
                       "subModule": {
                         "zh": "存提记账与池资金托管",
                         "en": "Supply, Withdraw & Pool Custody"
-                      },
-                      "invariants": [
-                        {
-                          "id": "INV-L01",
-                          "statement": {
-                            "zh": "池偿付守恒：每资产池可用现金 + 借出余额 >= 全部用户计息存款债权",
-                            "en": "Pool solvency conservation: available cash + total borrows >= total accrued supply claims per reserve"
-                          },
-                          "status": "unverified",
-                          "locations": [
-                            "lending_core/sources/pool.move:1-468",
-                            "lending_core/sources/storage.move:1-1450"
-                          ],
-                          "note": {
-                            "zh": "lending / pool / pool_manager 存在审计后升级新增代码，部分生产行尚未覆盖复审。",
-                            "en": "Post-audit upgrades in lending, pool, and pool_manager contain uncovered production lines."
-                          }
-                        },
-                        {
-                          "id": "INV-L02",
-                          "statement": {
-                            "zh": "提款后池余额非负且借款人剩余仓位健康因子 HF >= 1.0",
-                            "en": "Withdrawals keep pool balances non-negative and borrower remaining health factor >= 1.0"
-                          },
-                          "status": "unverified",
-                          "locations": [
-                            "lending_core/sources/lending.move:241-300"
-                          ],
-                          "note": {
-                            "zh": "提款入口经多版本升级（entry_withdraw_v2），最新升级路径待完整增量审计。",
-                            "en": "Upgraded withdraw path (entry_withdraw_v2) has unreviewed post-audit changes."
-                          }
-                        },
-                        {
-                          "id": "INV-L03",
-                          "statement": {
-                            "zh": "版本检查与暂停开关阻断旧包调用及暂停状态下的资金划出",
-                            "en": "Version checks and pause switches block stale package calls and paused fund outflows"
-                          },
-                          "status": "audit_covered",
-                          "locations": [
-                            "lending_core/sources/lending.move:186-186",
-                            "lending_core/sources/version.move:1-16"
-                          ],
-                          "note": {
-                            "zh": "所有用户入口前置执行 Storage.paused 与 Version 校验。",
-                            "en": "All user entries enforce Storage.paused and Version checks upfront."
-                          }
-                        }
-                      ]
+                      }
                     },
                     "evidenceIds": [
                       "EV-e2cead5690",
@@ -20173,41 +20124,7 @@
                       "subModule": {
                         "zh": "价格校验、配置管理与读取",
                         "en": "Price Validation, Config & Reading"
-                      },
-                      "invariants": [
-                        {
-                          "id": "INV-O02",
-                          "statement": {
-                            "zh": "返回价格严格 > 0 且精度归一化一致，绝不静默返回 0 值价格",
-                            "en": "Returned prices are strictly > 0 with normalized decimals and never silently return zero"
-                          },
-                          "status": "audit_covered",
-                          "locations": [
-                            "oracle/sources/oracle.move:137-151",
-                            "oracle/sources/oracle_utils.move:1-66"
-                          ],
-                          "note": {
-                            "zh": "oracle.move (92.6%)、config.move (96.7%) 与 oracle_utils.move (100%) 已获高比例审计覆盖。",
-                            "en": "oracle.move (92.6%), config.move (96.7%), and oracle_utils.move (100%) are well audited."
-                          }
-                        },
-                        {
-                          "id": "INV-O03",
-                          "statement": {
-                            "zh": "价格年龄满足 now - updated_at <= max_delay，超时喂价在估值前直接中断",
-                            "en": "Price age satisfies now - updated_at <= max_delay; stale quotes abort before valuation"
-                          },
-                          "status": "audit_covered",
-                          "locations": [
-                            "oracle/sources/oracle_pro.move:1-402",
-                            "lending_core/sources/calculator.move:97-101"
-                          ],
-                          "note": {
-                            "zh": "oracle_pro.move 覆盖率 91.5%，价格过期触发显式断言中止。",
-                            "en": "oracle_pro.move is 91.5% covered with explicit staleness assertions."
-                          }
-                        }
-                      ]
+                      }
                     },
                     "evidenceIds": [
                       "EV-1b436342ab",
@@ -25842,24 +25759,7 @@
                       "subModule": {
                         "zh": "协议管理与清算保护控制",
                         "en": "Protocol Management & Liquidation Guard"
-                      },
-                      "invariants": [
-                        {
-                          "id": "INV-G03",
-                          "statement": {
-                            "zh": "所有特权管理入口严格校验 AdminCap / OwnerCap，无未授权旁路修改市场参数或清算名单",
-                            "en": "All privileged management entries strictly verify AdminCap/OwnerCap with no unauthorized bypass"
-                          },
-                          "status": "unverified",
-                          "locations": [
-                            "lending_core/sources/manage.move:201-208"
-                          ],
-                          "note": {
-                            "zh": "manage.move 仅 50.8% 行被审计覆盖，新增管理入口待复审。",
-                            "en": "manage.move has only 50.8% audit coverage; newer management entries remain unreviewed."
-                          }
-                        }
-                      ]
+                      }
                     },
                     "evidenceIds": [
                       "EV-48e120db1e",
@@ -28505,55 +28405,7 @@
                       "subModule": {
                         "zh": "借还、清算与前置校验",
                         "en": "Borrow, Repay, Liquidation & Validation"
-                      },
-                      "invariants": [
-                        {
-                          "id": "INV-L04",
-                          "statement": {
-                            "zh": "偿还守恒：用户结清债务所还本息 >= 借出本金与全部累计复利，不因舍入凭空免债",
-                            "en": "Repayment conservation: debt payoff amount >= borrowed principal plus accrued compound interest"
-                          },
-                          "status": "audit_covered",
-                          "locations": [
-                            "lending_core/sources/logic.move:1-857"
-                          ],
-                          "note": {
-                            "zh": "logic.move 核心借还状态机及 validation.move 已被历史审计覆盖（77.8% / 91.3%）。",
-                            "en": "Core borrow/repay logic and validation are largely covered by audits (77.8% / 91.3%)."
-                          }
-                        },
-                        {
-                          "id": "INV-L05",
-                          "statement": {
-                            "zh": "借款不超过池可用流动性与借款上限，且借款完成后健康因子 HF >= 1.0",
-                            "en": "Borrows respect available liquidity and borrow caps while keeping post-borrow HF >= 1.0"
-                          },
-                          "status": "audit_covered",
-                          "locations": [
-                            "lending_core/sources/validation.move:1-85",
-                            "lending_core/sources/logic.move:1-857"
-                          ],
-                          "note": {
-                            "zh": "validation.move 对借款上限、抵押率与健康度进行前置校验。",
-                            "en": "validation.move enforces borrow caps, LTV, and post-borrow health factor checks."
-                          }
-                        },
-                        {
-                          "id": "INV-L11",
-                          "statement": {
-                            "zh": "仅当仓位健康因子 HF < 1.0 时才允许清算，且扣押抵押品价值 <= 偿还额 × 清算倍率 β",
-                            "en": "Liquidation triggers only when HF < 1.0 and seized collateral <= repaid debt * liquidation bonus"
-                          },
-                          "status": "unverified",
-                          "locations": [
-                            "lending_core/sources/logic.move:1-857"
-                          ],
-                          "note": {
-                            "zh": "logic.move 中清算升级路径存在部分审计后改动行尚未复审。",
-                            "en": "Post-audit changes in liquidation branches of logic.move remain partially unreviewed."
-                          }
-                        }
-                      ]
+                      }
                     },
                     "evidenceIds": [
                       "EV-f2dfde077a",
@@ -33878,41 +33730,7 @@
                       "subModule": {
                         "zh": "利率模型与健康因子计算",
                         "en": "Interest Rate & Health Factor Math"
-                      },
-                      "invariants": [
-                        {
-                          "id": "INV-L07",
-                          "statement": {
-                            "zh": "复利指数随时间单调不减，分段利率模型在 [0, 100%] 利用率上非负且无溢出",
-                            "en": "Compound indexes are monotonically non-decreasing and kinked interest rates stay non-negative"
-                          },
-                          "status": "audit_covered",
-                          "locations": [
-                            "lending_core/sources/calculator.move:1-109",
-                            "lending_core/sources/ray_math.move:1-114"
-                          ],
-                          "note": {
-                            "zh": "calculator / dynamic_calculator / ray_math / safe_math 审计覆盖率均超过 92%。",
-                            "en": "calculator, dynamic_calculator, ray_math, and safe_math all exceed 92% audit coverage."
-                          }
-                        },
-                        {
-                          "id": "INV-L09",
-                          "statement": {
-                            "zh": "健康因子聚合用户全部有效抵押资产与全部未偿债务，价格过期或精度错配时拒绝通过",
-                            "en": "Health factor aggregates all active collateral and debt positions and rejects stale prices"
-                          },
-                          "status": "audit_covered",
-                          "locations": [
-                            "lending_core/sources/dynamic_calculator.move:1-424",
-                            "lending_core/sources/calculator.move:97-101"
-                          ],
-                          "note": {
-                            "zh": "估值前调用价格时效断言并使用 Ray 定点精度防截断。",
-                            "en": "Price freshness assertions and Ray fixed-point arithmetic guard valuation."
-                          }
-                        }
-                      ]
+                      }
                     },
                     "evidenceIds": [
                       "EV-699ceb9380",
@@ -36126,24 +35944,7 @@
                       "subModule": {
                         "zh": "闪电贷",
                         "en": "Flash Loan"
-                      },
-                      "invariants": [
-                        {
-                          "id": "INV-L14",
-                          "statement": {
-                            "zh": "闪电贷凭证必须在同一交易中足额归还本金与手续费（repay >= borrow + fee）方可销毁",
-                            "en": "Flash loan hot-potato receipt can only be consumed after repaying principal plus fee in the same tx"
-                          },
-                          "status": "unverified",
-                          "locations": [
-                            "lending_core/sources/flash_loan.move:1-353"
-                          ],
-                          "note": {
-                            "zh": "flash_loan.move 存在约 30% 审计后新增/修改代码（覆盖率 70.0%），待增量复核。",
-                            "en": "flash_loan.move has ~30% post-audit uncovered lines (70.0% covered)."
-                          }
-                        }
-                      ]
+                      }
                     },
                     "evidenceIds": [
                       "EV-4d2426e1dc"
@@ -38678,41 +38479,7 @@
                       "subModule": {
                         "zh": "多源外部预言机适配器",
                         "en": "Multi-Provider Oracle Adapters"
-                      },
-                      "invariants": [
-                        {
-                          "id": "INV-O01",
-                          "statement": {
-                            "zh": "各外部喂价适配器仅接受登记的合法源对象与有效喂价结构，防止伪造价格注入",
-                            "en": "Each external feed adapter accepts only registered feed objects and valid price payloads"
-                          },
-                          "status": "unverified",
-                          "locations": [
-                            "oracle/sources/adaptor_pyth.move:1-103",
-                            "oracle/sources/adaptor_switchboard.move:1-33"
-                          ],
-                          "note": {
-                            "zh": "Pyth (91.8%) 与 Supra (86.4%) 已覆盖，但 Switchboard 适配器（0/24 行）尚未完成审计。",
-                            "en": "Pyth (91.8%) and Supra (86.4%) are covered, while adaptor_switchboard.move (0/24 lines) awaits audit."
-                          }
-                        },
-                        {
-                          "id": "INV-O05",
-                          "statement": {
-                            "zh": "主备源聚合策略在偏差超限或主源异常时按策略校验或中止，不静默放行错误报价",
-                            "en": "Primary/secondary oracle strategy validates spread bounds and aborts rather than passing bad quotes"
-                          },
-                          "status": "audit_covered",
-                          "locations": [
-                            "oracle/sources/strategy.move:1-62",
-                            "oracle/sources/oracle_provider.move:1-82"
-                          ],
-                          "note": {
-                            "zh": "strategy.move 覆盖率 100%，oracle_provider.move 覆盖率 92.4%。",
-                            "en": "strategy.move is 100% covered and oracle_provider.move is 92.4% covered."
-                          }
-                        }
-                      ]
+                      }
                     },
                     "evidenceIds": [
                       "EV-8befecfe5e",
@@ -40406,40 +40173,7 @@
                       "subModule": {
                         "zh": "流动性激励记账与发放",
                         "en": "Liquidity Incentive Accrual & Claim"
-                      },
-                      "invariants": [
-                        {
-                          "id": "INV-S02",
-                          "statement": {
-                            "zh": "奖励累计指数单调不减，用户已领奖励 <= 应得累计奖励，不可重复领取",
-                            "en": "Reward indexes are monotonically non-decreasing and users cannot double-claim rewards"
-                          },
-                          "status": "unverified",
-                          "locations": [
-                            "lending_core/sources/incentive_v3.move:1-1627"
-                          ],
-                          "note": {
-                            "zh": "incentive_v2 (92.5%) 覆盖较全，但现网主入口 incentive_v3 仅覆盖 62.7%。",
-                            "en": "incentive_v2 is 92.5% covered, but active entry incentive_v3 is only 62.7% covered."
-                          }
-                        },
-                        {
-                          "id": "INV-S03",
-                          "statement": {
-                            "zh": "已发放激励总量 <= 对应奖励金库实际注入余额，不挪用借贷池用户本金",
-                            "en": "Total distributed incentives <= funded reward vault balance without touching lending pool principal"
-                          },
-                          "status": "audit_covered",
-                          "locations": [
-                            "lending_core/sources/incentive_v2.move:1-927",
-                            "lending_core/sources/incentive.move:1-422"
-                          ],
-                          "note": {
-                            "zh": "激励资金池与主借贷池存储分离，独立记账划拨。",
-                            "en": "Incentive reward pools are segregated from core lending pool custody."
-                          }
-                        }
-                      ]
+                      }
                     },
                     "evidenceIds": [
                       "EV-d4a98ec966",

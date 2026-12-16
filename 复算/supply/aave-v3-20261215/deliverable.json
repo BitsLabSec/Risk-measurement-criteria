@@ -5,7 +5,7 @@
     "previousAssessmentId": "aave-v3-20261202",
     "reason": "rule_change"
   },
-  "generatedAt": "2026-12-15T10:54:17Z",
+  "generatedAt": "2026-12-16T03:02:59Z",
   "project": {
     "name": "Aave V3",
     "chains": [
@@ -221,55 +221,7 @@
                       "subModule": {
                         "zh": "存提记账与池核心入口",
                         "en": "Supply, Withdraw & Pool Core Entry"
-                      },
-                      "invariants": [
-                        {
-                          "id": "INV-L01",
-                          "statement": {
-                            "zh": "池偿付守恒：aToken 底层可用现金 + 未偿可变债务 >= 全部 aToken 计息债权总额",
-                            "en": "Pool solvency conservation: underlying aToken cash + variable debt >= total aToken supply claims"
-                          },
-                          "status": "audit_covered",
-                          "locations": [
-                            "protocol/libraries/logic/SupplyLogic.sol:1-120",
-                            "protocol/libraries/helpers/TokenMath.sol:1-114"
-                          ],
-                          "note": {
-                            "zh": "SupplyLogic (95.2%) 与 Pool (93.9%) 经多轮主网审计覆盖，TokenMath 100% 覆盖。",
-                            "en": "SupplyLogic (95.2%), Pool (93.9%), and TokenMath (100%) are covered by multiple audits."
-                          }
-                        },
-                        {
-                          "id": "INV-L02",
-                          "statement": {
-                            "zh": "提款扣减抵押后剩余健康因子 HF >= 1.0 且不超池可用现金",
-                            "en": "Withdrawals keep remaining borrower health factor >= 1.0 and within available pool liquidity"
-                          },
-                          "status": "audit_covered",
-                          "locations": [
-                            "protocol/libraries/logic/SupplyLogic.sol:121-220"
-                          ],
-                          "note": {
-                            "zh": "executeWithdraw 校验余额并在涉及抵押资产时强制复核健康因子。",
-                            "en": "executeWithdraw checks liquidity and re-validates health factor for collateral withdrawals."
-                          }
-                        },
-                        {
-                          "id": "INV-L03",
-                          "statement": {
-                            "zh": "aToken 铸造与销毁按 TokenMath 偏向协议方向取整，防止舍入套利增发",
-                            "en": "aToken mint/burn rounding favors the protocol via TokenMath to prevent rounding arbitrage"
-                          },
-                          "status": "audit_covered",
-                          "locations": [
-                            "protocol/libraries/helpers/TokenMath.sol:1-114"
-                          ],
-                          "note": {
-                            "zh": "TokenMath.sol 100% 覆盖，统一封装 scaledAmount 向上/向下舍入规则。",
-                            "en": "TokenMath.sol is 100% covered and enforces directional scaled-amount rounding."
-                          }
-                        }
-                      ]
+                      }
                     },
                     "evidenceIds": [
                       "EV-bb238f1757",
@@ -9113,40 +9065,7 @@
                       "subModule": {
                         "zh": "利率模型与复利计息",
                         "en": "Interest Rate & Compound Index"
-                      },
-                      "invariants": [
-                        {
-                          "id": "INV-L07",
-                          "statement": {
-                            "zh": "流动性指数与借款复利指数单调不减，借款利率在全利用率区间非负",
-                            "en": "Liquidity and variable borrow indexes are monotonically non-decreasing with non-negative rates"
-                          },
-                          "status": "audit_covered",
-                          "locations": [
-                            "misc/DefaultReserveInterestRateStrategyV2.sol:125-220",
-                            "protocol/libraries/logic/ReserveLogic.sol:1-180"
-                          ],
-                          "note": {
-                            "zh": "三份利率与复利核心文件覆盖率均为 100%。",
-                            "en": "All three interest rate and compound-index files have 100% audit coverage."
-                          }
-                        },
-                        {
-                          "id": "INV-L08",
-                          "statement": {
-                            "zh": "每次储备资金变更前先同步更新复利指数，杜绝零息套利窗口",
-                            "en": "Reserve state updates accrue compound interest before balance mutations"
-                          },
-                          "status": "audit_covered",
-                          "locations": [
-                            "protocol/libraries/logic/ReserveLogic.sol:1-275"
-                          ],
-                          "note": {
-                            "zh": "ReserveLogic.updateState 在所有核心业务分支前置调用。",
-                            "en": "ReserveLogic.updateState executes prior to all reserve balance mutations."
-                          }
-                        }
-                      ]
+                      }
                     },
                     "evidenceIds": [
                       "EV-1be218c6f8",
@@ -10205,39 +10124,7 @@
                       "subModule": {
                         "zh": "资产基准估值与源路由",
                         "en": "Asset Price Valuation & Feed Routing"
-                      },
-                      "invariants": [
-                        {
-                          "id": "INV-O02",
-                          "statement": {
-                            "zh": "主喂价返回 <= 0 时自动尝试 fallbackOracle，若仍无正价格则拒绝放行估值",
-                            "en": "Prices <= 0 fall back to fallbackOracle and reject valuation rather than returning zero silently"
-                          },
-                          "status": "audit_covered",
-                          "locations": [
-                            "misc/AaveOracle.sol:104-125"
-                          ],
-                          "note": {
-                            "zh": "AaveOracle.sol 覆盖率 82.7%，核心读取与回退逻辑经历史审计验证。",
-                            "en": "AaveOracle.sol is 82.7% covered with audited read and fallback logic."
-                          }
-                        },
-                        {
-                          "id": "INV-O01",
-                          "statement": {
-                            "zh": "仅授权 owner（DAO Executor）可更新资产喂价源映射或替换 fallbackOracle",
-                            "en": "Only authorized owner (DAO Executor) may modify asset feed mappings or fallbackOracle"
-                          },
-                          "status": "audit_covered",
-                          "locations": [
-                            "misc/AaveOracle.sol:56-85"
-                          ],
-                          "note": {
-                            "zh": "源配置入口受 onlyAssetListingOrPoolAdmins 约束。",
-                            "en": "Source configuration is gated by onlyAssetListingOrPoolAdmins."
-                          }
-                        }
-                      ]
+                      }
                     },
                     "evidenceIds": [
                       "EV-dc14bb99cb",
@@ -10639,25 +10526,7 @@
                       "subModule": {
                         "zh": "风控参数配置与紧急暂停",
                         "en": "Risk Parameters & Pause Controls"
-                      },
-                      "invariants": [
-                        {
-                          "id": "INV-L15",
-                          "statement": {
-                            "zh": "仅授权 PoolAdmin / RiskAdmin / EmergencyAdmin 可修改储备位图参数与暂停状态，且参数写入校验 LTV <= LT 与清算奖励下限",
-                            "en": "Only authorized admin roles may update reserve bitmaps or pause states, enforcing LTV <= LT and bonus bounds"
-                          },
-                          "status": "audit_covered",
-                          "locations": [
-                            "protocol/pool/PoolConfigurator.sol:38-135",
-                            "protocol/libraries/configuration/ReserveConfiguration.sol:1-543"
-                          ],
-                          "note": {
-                            "zh": "PoolConfigurator (96.3%) 与 ReserveConfiguration (100%) 已完整覆盖。",
-                            "en": "PoolConfigurator (96.3%) and ReserveConfiguration (100%) are thoroughly audited."
-                          }
-                        }
-                      ]
+                      }
                     },
                     "evidenceIds": [
                       "EV-f5ef84bf6f",
@@ -14874,25 +14743,7 @@
                       "subModule": {
                         "zh": "合约升级与 ACL 权限控制",
                         "en": "Proxy Upgrades & ACL Access Control"
-                      },
-                      "invariants": [
-                        {
-                          "id": "INV-G03",
-                          "statement": {
-                            "zh": "核心代理实现升级与 ACL_ADMIN 变更严格限定为 DAO 治理 Executor，无未授权升级旁路",
-                            "en": "Core proxy upgrades and ACL_ADMIN changes are strictly restricted to DAO governance Executor"
-                          },
-                          "status": "audit_covered",
-                          "locations": [
-                            "protocol/configuration/PoolAddressesProvider.sol:81-125",
-                            "protocol/configuration/ACLManager.sol:46-85"
-                          ],
-                          "note": {
-                            "zh": "PoolAddressesProvider (94.5%) 与 ACLManager (91.4%) 经多轮审计覆盖。",
-                            "en": "PoolAddressesProvider (94.5%) and ACLManager (91.4%) are well audited."
-                          }
-                        }
-                      ]
+                      }
                     },
                     "evidenceIds": [
                       "EV-f4e60757cb",
@@ -15473,39 +15324,7 @@
                       "subModule": {
                         "zh": "借款与还款记账",
                         "en": "Borrow & Repay Accounting"
-                      },
-                      "invariants": [
-                        {
-                          "id": "INV-L04",
-                          "statement": {
-                            "zh": "偿还守恒：结清债务所还金额 >= 借出本金 + 全部累计复利，不因舍入凭空免债",
-                            "en": "Repayment conservation: full debt payoff >= borrowed principal plus all accrued compound interest"
-                          },
-                          "status": "audit_covered",
-                          "locations": [
-                            "protocol/libraries/logic/BorrowLogic.sol:120-224"
-                          ],
-                          "note": {
-                            "zh": "BorrowLogic.sol 覆盖率 95.3%，还款与债务销毁按统一复利指数结算。",
-                            "en": "BorrowLogic.sol is 95.3% covered with compound-index debt burn accounting."
-                          }
-                        },
-                        {
-                          "id": "INV-L05",
-                          "statement": {
-                            "zh": "借款不超过借款上限与池流动性，且借款后健康因子 HF >= 1.0 且符合隔离/E-Mode 规则",
-                            "en": "Borrows respect borrow caps and liquidity while maintaining HF >= 1.0 and isolation/E-Mode rules"
-                          },
-                          "status": "audit_covered",
-                          "locations": [
-                            "protocol/libraries/logic/BorrowLogic.sol:1-119"
-                          ],
-                          "note": {
-                            "zh": "executeBorrow 前置调用 ValidationLogic.validateBorrow 完成全部风控校验。",
-                            "en": "executeBorrow delegates full pre-checks to ValidationLogic.validateBorrow."
-                          }
-                        }
-                      ]
+                      }
                     },
                     "evidenceIds": [
                       "EV-f39c0ac9c2",
@@ -16264,54 +16083,7 @@
                       "subModule": {
                         "zh": "清算执行与坏账结算",
                         "en": "Liquidation & Bad Debt Settlement"
-                      },
-                      "invariants": [
-                        {
-                          "id": "INV-L11",
-                          "statement": {
-                            "zh": "仅当借款人健康因子 HF < 1.0 时才允许清算",
-                            "en": "Liquidation is permitted only when the borrower's health factor is strictly below 1.0"
-                          },
-                          "status": "audit_covered",
-                          "locations": [
-                            "protocol/libraries/logic/LiquidationLogic.sol:1-250"
-                          ],
-                          "note": {
-                            "zh": "LiquidationLogic.sol 审计覆盖率 100%。",
-                            "en": "LiquidationLogic.sol has 100% audit line coverage."
-                          }
-                        },
-                        {
-                          "id": "INV-L12",
-                          "statement": {
-                            "zh": "清算扣押抵押品价值 <= 实际偿还债务价值 × 清算奖励倍率 β，且协议费从清算奖励中扣取",
-                            "en": "Seized collateral value <= repaid debt value * liquidation bonus, with protocol fee taken from bonus"
-                          },
-                          "status": "audit_covered",
-                          "locations": [
-                            "protocol/libraries/logic/LiquidationLogic.sol:251-520"
-                          ],
-                          "note": {
-                            "zh": "扣押计算与协议费分成经多轮独立审计完整覆盖。",
-                            "en": "Collateral seizure and liquidation protocol fee math are 100% audit covered."
-                          }
-                        },
-                        {
-                          "id": "INV-L13",
-                          "statement": {
-                            "zh": "出现穿仓坏账时准确计入 reserve.deficit，不虚增其他存款人可兑付余额",
-                            "en": "Insolvent positions record reserve.deficit accurately without inflating depositor claims"
-                          },
-                          "status": "audit_covered",
-                          "locations": [
-                            "protocol/libraries/logic/LiquidationLogic.sol:521-679"
-                          ],
-                          "note": {
-                            "zh": "Aave V3.3+ 坏账 deficit 逻辑已纳入审计范围。",
-                            "en": "Aave V3.3+ deficit bad-debt accounting is fully within audited scope."
-                          }
-                        }
-                      ]
+                      }
                     },
                     "evidenceIds": [
                       "EV-94eda2f840",
@@ -16820,41 +16592,7 @@
                       "subModule": {
                         "zh": "健康因子估值与前置风控校验",
                         "en": "Health Factor, E-Mode & Risk Validation"
-                      },
-                      "invariants": [
-                        {
-                          "id": "INV-L09",
-                          "statement": {
-                            "zh": "健康因子遍历用户位图中全部活跃抵押与债务资产，不遗漏任一借入头寸",
-                            "en": "Health factor iterates over every active collateral and debt asset in the user bitmap"
-                          },
-                          "status": "audit_covered",
-                          "locations": [
-                            "protocol/libraries/logic/GenericLogic.sol:1-258",
-                            "protocol/libraries/configuration/UserConfiguration.sol:1-258"
-                          ],
-                          "note": {
-                            "zh": "GenericLogic (96.5%) 与 UserConfiguration (100%) 审计覆盖充分。",
-                            "en": "GenericLogic (96.5%) and UserConfiguration (100%) are well audited."
-                          }
-                        },
-                        {
-                          "id": "INV-L10",
-                          "statement": {
-                            "zh": "所有操作强制校验 0 < LTV <= LT <= 1、供借上限、E-Mode 资产边界与隔离债务限额",
-                            "en": "Operations enforce 0 < LTV <= LT <= 1, supply/borrow caps, E-Mode bitmaps, and isolation debt ceilings"
-                          },
-                          "status": "audit_covered",
-                          "locations": [
-                            "protocol/libraries/logic/ValidationLogic.sol:1-550",
-                            "protocol/libraries/configuration/EModeConfiguration.sol:1-53"
-                          ],
-                          "note": {
-                            "zh": "ValidationLogic.sol 与 EModeConfiguration.sol 覆盖率均为 100%。",
-                            "en": "ValidationLogic.sol and EModeConfiguration.sol both have 100% audit coverage."
-                          }
-                        }
-                      ]
+                      }
                     },
                     "evidenceIds": [
                       "EV-1440e92b80",
@@ -19178,24 +18916,7 @@
                       "subModule": {
                         "zh": "闪电贷",
                         "en": "Flash Loan"
-                      },
-                      "invariants": [
-                        {
-                          "id": "INV-L14",
-                          "statement": {
-                            "zh": "闪电贷结束时必须足额收回本金 + 手续费（或合规转为有足额抵押的债务）",
-                            "en": "Flash loans must recover principal + premium at transaction end or open a fully collateralized debt"
-                          },
-                          "status": "audit_covered",
-                          "locations": [
-                            "protocol/libraries/logic/FlashLoanLogic.sol:1-253"
-                          ],
-                          "note": {
-                            "zh": "FlashLoanLogic.sol 覆盖率 99.4%。",
-                            "en": "FlashLoanLogic.sol has 99.4% audit coverage."
-                          }
-                        }
-                      ]
+                      }
                     },
                     "evidenceIds": [
                       "EV-6ffb3e5fa6",
