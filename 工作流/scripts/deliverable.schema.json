@@ -1221,6 +1221,9 @@
               "type": "number"
             }
           }
+        },
+        "provisional": {
+          "type": "boolean"
         }
       }
     },
@@ -1268,8 +1271,153 @@
         "max": {
           "type": "integer"
         },
+        "inventoryScore": {
+          "type": "number"
+        },
+        "supply": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "score",
+            "max",
+            "deduction",
+            "unsafePenalty",
+            "total",
+            "counts",
+            "scope",
+            "scopeEn",
+            "dependencies"
+          ],
+          "properties": {
+            "score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 50
+            },
+            "max": {
+              "const": 50
+            },
+            "deduction": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unsafePenalty": {
+              "enum": [
+                0,
+                2
+              ]
+            },
+            "total": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "counts": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "safe",
+                "outdated",
+                "insufficient",
+                "unsafe",
+                "unknown"
+              ],
+              "properties": {
+                "safe": { "type": "integer", "minimum": 0 },
+                "outdated": { "type": "integer", "minimum": 0 },
+                "insufficient": { "type": "integer", "minimum": 0 },
+                "unsafe": { "type": "integer", "minimum": 0 },
+                "unknown": { "type": "integer", "minimum": 0 }
+              }
+            },
+            "scope": { "type": "string" },
+            "scopeEn": { "type": "string" },
+            "network": { "type": "string" },
+            "asOf": { "type": "string" },
+            "dependencies": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "name",
+                  "role",
+                  "verdict",
+                  "evidenceIds"
+                ],
+                "properties": {
+                  "id": { "type": "string" },
+                  "name": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["zh", "en"],
+                    "properties": { "zh": { "type": "string" }, "en": { "type": "string" } }
+                  },
+                  "role": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["zh", "en"],
+                    "properties": { "zh": { "type": "string" }, "en": { "type": "string" } }
+                  },
+                  "verdict": {
+                    "enum": ["safe", "outdated", "insufficient", "unsafe", "unknown"]
+                  },
+                  "version": { "type": "string" },
+                  "address": { "type": "string" },
+                  "url": { "type": "string" },
+                  "note": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["zh", "en"],
+                    "properties": { "zh": { "type": "string" }, "en": { "type": "string" } }
+                  },
+                  "evidenceIds": {
+                    "type": "array",
+                    "items": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        },
         "operatorFlags": {
           "type": "array"
+        },
+        "provisional": {
+          "type": "boolean"
+        },
+        "supplyCheck": {
+          "type": "object",
+          "required": [
+            "schema",
+            "network",
+            "project",
+            "checkpoint",
+            "checkedAt",
+            "packages"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "schema": {
+              "type": "integer"
+            },
+            "network": {
+              "type": "string"
+            },
+            "project": {
+              "type": "string"
+            },
+            "checkpoint": {
+              "type": "integer"
+            },
+            "checkedAt": {
+              "type": "string"
+            },
+            "packages": {
+              "type": "array"
+            }
+          }
         }
       }
     },
@@ -1355,6 +1503,84 @@
         },
         "q2Evidence": {
           "type": "string"
+        },
+        "category": {
+          "enum": [
+            "lending",
+            "oracle",
+            "dex_amm",
+            "dex_routing",
+            "vault",
+            "staking_incentive",
+            "liquid_staking",
+            "bridge",
+            "perps",
+            "cdp",
+            "rwa",
+            "token",
+            "prediction_insurance",
+            "governance"
+          ]
+        },
+        "categoryLabel": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["zh", "en"],
+          "properties": {
+            "zh": { "type": "string" },
+            "en": { "type": "string" }
+          }
+        },
+        "subModule": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["zh", "en"],
+          "properties": {
+            "zh": { "type": "string" },
+            "en": { "type": "string" }
+          }
+        },
+        "invariants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "statement", "status", "locations"],
+            "properties": {
+              "id": { "type": "string" },
+              "statement": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["zh", "en"],
+                "properties": {
+                  "zh": { "type": "string" },
+                  "en": { "type": "string" }
+                }
+              },
+              "status": {
+                "enum": [
+                  "fv_proved",
+                  "audit_covered",
+                  "fuzz_tested",
+                  "unverified",
+                  "not_applicable"
+                ]
+              },
+              "locations": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "note": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["zh", "en"],
+                "properties": {
+                  "zh": { "type": "string" },
+                  "en": { "type": "string" }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1512,6 +1738,23 @@
         },
         "retained": {
           "type": "boolean"
+        },
+        "sourceSeverity": {
+          "type": "string"
+        },
+        "reviewBasis": {
+          "enum": [
+            "independent",
+            "document",
+            "pending",
+            "scan"
+          ]
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "reviewDate": {
+          "type": "string"
         }
       }
     },
@@ -1940,6 +2183,7 @@
           "items": {
             "enum": [
               "pentest",
+              "automated_scan",
               "external_audit",
               "bug_bounty",
               "compliance_attestation"
@@ -2019,6 +2263,7 @@
           "items": {
             "enum": [
               "pentest",
+              "automated_scan",
               "external_audit",
               "bug_bounty",
               "compliance_attestation"
@@ -2053,6 +2298,9 @@
           ]
         },
         "reason": {
+          "type": "string"
+        },
+        "reasonEn": {
           "type": "string"
         },
         "points": {

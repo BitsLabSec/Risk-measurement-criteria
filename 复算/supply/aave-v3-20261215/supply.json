@@ -1,0 +1,73 @@
+{
+  "scope": "Aave V3 以太坊主网核心市场外部预言机、CAPO 适配器、核心抵押品汇率与前端基础设施依赖。",
+  "scope_en": "Aave V3 Ethereum Mainnet core market external price feeds, CAPO adapters, key collateral rate dependencies, and off-chain infrastructure.",
+  "network": "ethereum:mainnet",
+  "as_of": "2026-12-02 UTC",
+  "dependencies": [
+    {
+      "id": "chainlink-feeds",
+      "name": "Chainlink Price Feeds（ETH/USD 等主喂价）",
+      "name_en": "Chainlink Price Feeds (ETH/USD and core feeds)",
+      "role": "为 WETH、WBTC、USDC、USDT 等核心储备提供链上参考喂价",
+      "role_en": "Provides on-chain reference price feeds for WETH, WBTC, USDC, USDT and other core reserves",
+      "verdict": "safe",
+      "version": "AggregatorV3",
+      "address": "0x5424384b256154046e9667ddfaaa5e550145215e",
+      "url": "https://etherscan.io/address/0x5424384b256154046e9667ddfaaa5e550145215e",
+      "note": "Chainlink 官方主网喂价源，具备公开多轮审计与长期运行保障。",
+      "note_en": "Official Chainlink mainnet feeds with public security audits and active upstream assurance.",
+      "evidence": [
+        "https://etherscan.io/address/0x5424384b256154046e9667ddfaaa5e550145215e",
+        "file:评估记录/aave-v3/aave-v3-20261202/证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "aave-capo-adapters",
+      "name": "Aave CAPO 预言机适配器（wstETH / USDC / USDT）",
+      "name_en": "Aave CAPO Oracle Adapters (wstETH / USDC / USDT)",
+      "role": "对相关资产价格和汇率施加增长上限保护的封装适配器",
+      "role_en": "Correlated-asset price oracle adapters capping exchange-rate and stablecoin deviations",
+      "verdict": "safe",
+      "version": "CAPO v1",
+      "address": "0xe1d97bf61901b075e9626c8a2340a7de385861ef",
+      "url": "https://etherscan.io/address/0xe1d97bf61901b075e9626c8a2340a7de385861ef",
+      "note": "由 BGD Labs / Aave 治理维护并纳入 Aave 公开合约审计与赏金范围。",
+      "note_en": "Maintained by BGD Labs under Aave governance with public audit and bounty coverage.",
+      "evidence": [
+        "https://etherscan.io/address/0xe1d97bf61901b075e9626c8a2340a7de385861ef",
+        "https://immunefi.com/bug-bounty/aave/",
+        "file:评估记录/aave-v3/aave-v3-20261202/证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "lido-wsteth",
+      "name": "Lido wstETH（抵押资产与汇率来源）",
+      "name_en": "Lido wstETH (Collateral asset and exchange-rate source)",
+      "role": "以太坊主市场最大 LST 抵押资产及其底层 stETH/ETH 兑换率来源",
+      "role_en": "Largest LST collateral asset on Ethereum mainnet and its underlying stETH/ETH rate source",
+      "verdict": "safe",
+      "version": "Mainnet",
+      "address": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+      "url": "https://etherscan.io/address/0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+      "note": "Lido 协议具备公开多轮审计记录与活跃 Immunefi 赏金计划。",
+      "note_en": "Lido maintains multiple public security audits and an active Immunefi bug bounty program.",
+      "evidence": [
+        "https://etherscan.io/address/0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+        "file:评估记录/aave-v3/aave-v3-20261202/证据/raw/reserves-and-oracles.json"
+      ]
+    },
+    {
+      "id": "offchain-rpc-cdn",
+      "name": "链下 RPC、CDN 与前端托管服务",
+      "name_en": "Off-chain RPC, CDN and frontend hosting",
+      "role": "支撑 app.aave.com 前端分发与主网节点读写访问",
+      "role_en": "Supports app.aave.com web delivery and Ethereum mainnet RPC read/write traffic",
+      "verdict": "unknown",
+      "note": "公开渠道未披露完整第三方基础设施清单及对应保障范围，仅作提示不扣分。",
+      "note_en": "Full third-party infrastructure vendor inventory and assurance scope are not publicly disclosed; informational only.",
+      "evidence": [
+        "https://aave.com/security"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "reports": {
+    "PT01": {
+      "report_kind": "automated_scan",
+      "firm": "RISK_INF",
+      "title": "NAVI Protocol · Automated scan, reviewed 2026-12-15",
+      "environment": "Web and API assessment, archived scan of 2026-11-02"
+    },
+    "PT02": {
+      "report_kind": "automated_scan",
+      "firm": "RISK_INF",
+      "title": "Severity revision · 2026-11-03"
+    },
+    "PT03": {
+      "report_kind": "automated_scan",
+      "firm": "RISK_INF",
+      "date": "2026-11-03"
+    }
+  },
+  "reviews": [
+    {
+      "report_id": "PT01",
+      "finding_id": "vuln-0005",
+      "original": "high",
+      "title": "Staging data access · user attribution unconfirmed",
+      "review": {
+        "basis": "document",
+        "severity": "medium",
+        "reviewer": "Codex · document review",
+        "date": "2026-12-15",
+        "reference": "file:RISK_Report_Frontend/public/navi/NAVI_Protocol_Security_Assessment_Report_EN.pdf#page=2",
+        "reason": "扫描记录了不同环境的访问控制差异。主网记录不能证明地址属于真实用户，也不能单独证明非公开数据泄露。保留风险，暂按中危计分，未独立复测。",
+        "reason_en": "The scan reports different access controls across environments. Mainnet activity alone proves neither end-user ownership nor disclosure of private data. Medium is provisional. No independent retest was performed."
+      }
+    }
+  ]
+}

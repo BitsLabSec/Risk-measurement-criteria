@@ -1,0 +1,50 @@
+{
+  "scope": "Sui 主网直接引用的上游依赖共 2 个，按地址去重。排除项目自身模块、链下 RPC 与托管服务。",
+  "scope_en": "2 unique upstream packages linked on Sui Mainnet. Project components, off-chain RPC and hosting are excluded.",
+  "network": "sui:mainnet",
+  "as_of": "Checkpoint #356169203 · 2026-12-15 08:40:00 UTC",
+  "dependencies": [
+    {
+      "id": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "name": "MoveStdlib",
+      "name_en": "MoveStdlib",
+      "role": "标准类型与基础数据结构",
+      "role_en": "Standard types and core data structures",
+      "verdict": "safe",
+      "version": "v26",
+      "address": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "url": "https://suiscan.xyz/mainnet/object/0x0000000000000000000000000000000000000000000000000000000000000001",
+      "note": "有上游提供方安全依据，具体包版本待核实。",
+      "note_en": "Provider-level assurance available; package version unconfirmed.",
+      "evidence": [
+        "https://suiscan.xyz/mainnet/object/0x0000000000000000000000000000000000000000000000000000000000000001",
+        "https://www.sui.io/security",
+        "https://github.com/sui-foundation/security-audits",
+        "https://hackenproof.com/programs/sui-protocol",
+        "https://github.com/MystenLabs/sui/tree/main/crates/sui-framework/packages/move-stdlib",
+        "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=cetus"
+      ]
+    },
+    {
+      "id": "0x0000000000000000000000000000000000000000000000000000000000000002",
+      "name": "Sui Framework",
+      "name_en": "Sui Framework",
+      "role": "对象、币、转账等 Sui 基础合约能力",
+      "role_en": "Sui objects, coins and transfers",
+      "verdict": "safe",
+      "version": "v62",
+      "address": "0x0000000000000000000000000000000000000000000000000000000000000002",
+      "url": "https://suiscan.xyz/mainnet/object/0x0000000000000000000000000000000000000000000000000000000000000002",
+      "note": "有上游提供方安全依据，具体包版本待核实。",
+      "note_en": "Provider-level assurance available; package version unconfirmed.",
+      "evidence": [
+        "https://suiscan.xyz/mainnet/object/0x0000000000000000000000000000000000000000000000000000000000000002",
+        "https://www.sui.io/security",
+        "https://github.com/sui-foundation/security-audits",
+        "https://hackenproof.com/programs/sui-protocol",
+        "https://github.com/MystenLabs/sui/tree/main/crates/sui-framework/packages/sui-framework",
+        "https://tool-supply-preview.vercel.app/api/sui/reviews?view=inventory&project=cetus"
+      ]
+    }
+  ]
+}

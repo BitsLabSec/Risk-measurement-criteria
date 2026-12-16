@@ -45,7 +45,7 @@ def _valid_ev(urls: list[str | None]) -> list[str]:
 
 
 def convert_intel_to_i1(intel: dict[str, Any]) -> dict[str, Any]:
-    """按照盘外情报评级标准 v0.1 固定 14 项顺序输出 schema 合法的 I1-intelligence.json。"""
+    """按照盘外情报评级标准 v0.4 输出 14 项信息清单及可选供应链清单。"""
     fetched_at = intel.get("fetchedAt")
     ident = intel.get("identity") or {}
     tvl = intel.get("tvl") or {}
@@ -213,7 +213,6 @@ def convert_intel_to_i1(intel: dict[str, Any]) -> dict[str, Any]:
         repo_urls,
     )
 
-    # 严格按 schema.INTEL_ITEMS 固定 14 项顺序输出
     ordered = []
     for iid, _, _ in INTEL_ITEMS:
         item = by_id[iid]
@@ -229,4 +228,7 @@ def convert_intel_to_i1(intel: dict[str, Any]) -> dict[str, Any]:
             seen_codes.add(key)
             dedup_flags.append(fl)
 
-    return {"items": ordered, "operator_flags": dedup_flags}
+    out: dict[str, Any] = {"items": ordered, "operator_flags": dedup_flags}
+    if isinstance(intel.get("supply"), dict) and intel["supply"].get("dependencies"):
+        out["supply"] = intel["supply"]
+    return out

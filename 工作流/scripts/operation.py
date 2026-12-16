@@ -2,24 +2,27 @@
 """业务攻防（B1）和盘外情报（I1）的校验与计分。
 
 规则依据：
-- 业务攻防评级标准 v0.9：九类资产 × 六项安全服务；S = min(C, G, R)；unknown 暂按 N/A（第 5.3 节，临时规则）；
+- 业务攻防评级标准 v0.11：八类资产 × 六项安全服务；S = min(C, G, R)；unknown 暂按 N/A（第 5.3 节，临时规则）；
   支持活跃且范围明确覆盖对应资产/服务的 Bug Bounty 计划与公开第三方 Web/应用安全审计（第 5.4 节），
   以及经核验标准变体、AICPA Trust Services Criteria 与核验深度的第三方合规鉴证（第 5.5 节：SOC 2 各变体 / ISO 27001）。
-- 盘外情报评级标准 v0.1：14 个固定小项，O = 得分 ÷ (2 × 适用项数) × 100。
+- 盘外情报评级标准 v0.4：信息清单（14 项，50 分）+ 供应链依赖清单（50 分，从 50 分起扣：存在不安全 -2，不够安全/已过时各 -1，未知不扣分）。
 所有分数按精确分数（Fraction）计算。
 """
+from datetime import date
 from fractions import Fraction
 import re
 
-from schema import CELL_STATUS, INTEL_ITEMS, OPERATION_ASSETS, OPERATION_SERVICES
+from schema import CELL_STATUS, INTEL_ITEMS, OPERATION_ASSETS, OPERATION_SERVICES, SUPPLY_VERDICTS
 
-OPERATION_VERSION = "0.9"
-INTEL_VERSION = "0.1"
+OPERATION_VERSION = "0.11"
+INTEL_VERSION = "0.4"
+SUPPLY_MAX = 50
+SUPPLY_UNSAFE_PENALTY = 2
 SEVERITY_CAP = {"critical": 0, "high": 49, "medium": 79, "low": 94}
 CRITICAL_CAP = 59
 INTEL_POINTS = {"conform": 2, "partial": 1, "nonconform": 0}
 NON_CONTRACT_ASSETS = {"api", "app", "plugin", "frontend", "hardware", "backend", "ops"}
-CANONICAL_COVERAGE_SOURCES = ("pentest", "external_audit", "bug_bounty", "compliance_attestation")
+CANONICAL_COVERAGE_SOURCES = ("pentest", "automated_scan", "external_audit", "bug_bounty", "compliance_attestation")
 
 ATTESTATION_ALLOWED_ASSETS = {"ops", "backend"}
 SOC1_STANDARDS = {"soc1_type1", "soc1_type2"}
@@ -133,6 +136,13 @@ def validate(data, ctx, is_blank):
                     ctx.err(f, "$.bounties[%d].covered_asset_ids" % bi,
                             "smart_contract_only 赏金不可声明覆盖非合约业务资产：%s" % ", ".join(bad))
         report_map = {r["id"]: r for r in (b1.get("reports") or []) if isinstance(r, dict) and isinstance(r.get("id"), str)}
+        for i, finding in enumerate(b1.get("findings") or []):
+            if not isinstance(finding, dict):
+                continue
+            try:
+                scan_decision(finding, report_map.get(finding.get("report_id"), {}))
+            except ValueError as exc:
+                ctx.err(f, "$.findings[%d].review" % i, str(exc))
         att_map = {}
         for ai, at in enumerate(b1.get("attestations", []) or []):
             if not isinstance(at, dict):
@@ -160,7 +170,7 @@ def validate(data, ctx, is_blank):
         want = [a for a, _, _ in OPERATION_ASSETS]
         got = [a.get("asset_id") for a in b1.get("assets", []) if isinstance(a, dict)]
         if got != want:
-            ctx.err(f, "$.assets", "九类资产必须按固定顺序列全：%s（现在是 %s）" % (want, got))
+            ctx.err(f, "$.assets", "八类资产必须按固定顺序列全：%s（现在是 %s）" % (want, got))
         svcs = [x for x, _ in OPERATION_SERVICES]
         for i, a in enumerate(b1.get("assets", [])):
             if not isinstance(a, dict):
@@ -237,7 +247,41 @@ def validate(data, ctx, is_blank):
         want = [i for i, _, _ in INTEL_ITEMS]
         got = [x.get("item_id") for x in i1.get("items", []) if isinstance(x, dict)]
         if got != want:
-            ctx.err("I1-intelligence.json", "$.items", "14 个小项必须按固定顺序列全：%s（现在是 %s）" % (want, got))
+            ctx.err("I1-intelligence.json", "$.items", "14 个信息清单小项必须按固定顺序列全：%s（现在是 %s）" % (want, got))
+
+        for message in supply_issues(i1.get("supply")):
+            ctx.err("I1-intelligence.json", "$.supply", message)
+
+
+def supply_issues(supply):
+    """检查供应链依赖清单的唯一性、状态合法性与必填说明。"""
+    if supply is None:
+        return
+    if not isinstance(supply, dict):
+        yield "supply 必须是对象"
+        return
+    deps = supply.get("dependencies")
+    if not isinstance(deps, list) or not deps:
+        yield "供应链依赖清单不能为空"
+        return
+    seen = set()
+    for idx, dep in enumerate(deps):
+        if not isinstance(dep, dict):
+            yield "dependencies[%d] 必须是对象" % idx
+            continue
+        did = str(dep.get("id") or "").strip()
+        if not did:
+            yield "dependencies[%d] 缺少 id" % idx
+        elif did in seen:
+            yield "供应链依赖 ID 重复：%s" % did
+        else:
+            seen.add(did)
+        if dep.get("verdict") not in SUPPLY_VERDICTS:
+            yield "依赖 %s 的结论无效：%r" % (did or idx, dep.get("verdict"))
+        if not str(dep.get("name") or "").strip():
+            yield "依赖 %s 缺少名称" % (did or idx)
+        if not str(dep.get("role") or "").strip():
+            yield "依赖 %s 缺少用途说明" % (did or idx)
 
 
 # ---------------------------------------------------------------- 业务攻防计分
@@ -256,7 +300,9 @@ def cell_coverage_sources(item, report_map):
     found = set()
     for rid in (item.get("report_ids") or []):
         rep = report_map.get(rid) or {}
-        if rep.get("report_kind") == "external_web_audit":
+        if rep.get("report_kind") == "automated_scan":
+            found.add("automated_scan")
+        elif rep.get("report_kind") == "external_web_audit":
             found.add("external_audit")
         else:
             found.add("pentest")
@@ -267,7 +313,43 @@ def cell_coverage_sources(item, report_map):
     return [src for src in CANONICAL_COVERAGE_SOURCES if src in found]
 
 
-def score_operation(b1):
+def scan_decision(finding, report):
+    """核验自动扫描 High/Critical 的计分依据，返回原始、暂评或独立复核等级。
+
+    缺少结论返回 None，不能将缺证视为无风险。文档审阅只允许明确暂评 Medium，
+    不提供自动降档。独立复核必须另附可定位的材料，原始等级保留在输入中。
+    """
+    severity = finding.get("severity")
+    review = finding.get("review")
+    if report.get("report_kind") != "automated_scan" or severity not in ("high", "critical"):
+        if review is not None:
+            raise ValueError("仅自动扫描的 High/Critical 可以填写扫描复核记录")
+        return severity
+    if review is None:
+        return None
+    fields = ("reviewer", "date", "reference", "reason", "reason_en", "basis", "severity")
+    if not isinstance(review, dict) or not all(isinstance(review.get(k), str) and review[k].strip() for k in fields):
+        raise ValueError("扫描复核缺少人员、日期、证据、等级或双语判定理由")
+    if date.fromisoformat(review["date"]) < date.fromisoformat(report["date"]):
+        raise ValueError("复核日期早于扫描日期")
+    basis, effective = review["basis"], review["severity"]
+    ref = review["reference"].strip().split("#")[0]
+    if not ref.startswith(("https://", "file:")) or ref in {"file:", "https://"}:
+        raise ValueError("复核须引用可定位的文件或 HTTPS 记录")
+    if basis == "independent":
+        if ref == report.get("url", "").split("#")[0] or effective not in SEVERITY_CAP:
+            raise ValueError("独立复核必须引用独立证据并确认计分等级")
+    elif basis != "document" or effective != "medium":
+        raise ValueError("仅凭文档无法确认高危或严重，暂评 Medium 必须明确说明依据")
+    return effective
+
+
+def score_operation(b1, *, version=OPERATION_VERSION):
+    """按经校验的资产行计分。历史复算须显式给出原版本，防止旧行在新分母中被重复使用。"""
+    if version not in {OPERATION_VERSION, "0.10", "0.7", "0.8", "0.9"}:
+        raise ValueError("不支持的业务攻防规则版本")
+    if version in {OPERATION_VERSION, "0.10"} and any(a["asset_id"] == "dependencies" for a in b1["assets"]):
+        raise ValueError("当前 B1 不接收 dependencies 行，请先按现行标准迁移并单独评估 Supply")
     report_map = {r["id"]: r for r in (b1.get("reports") or []) if isinstance(r, dict) and "id" in r}
     counts = {k: 0 for k in CELL_STATUS}
     rows, total_w, acc = [], 0, Fraction(0)
@@ -298,24 +380,37 @@ def score_operation(b1):
             triggers.append(k["id"])
     gate = CRITICAL_CAP if triggers else 100
 
-    cap, capping, central = 100, [], []
+    cap, capping, central, pending = 100, [], [], []
+    provisional = False
     for x in b1["findings"]:
         if not x["retained"]:
             continue
         if x["centralization_only"]:
             central.append(x)
             continue
-        c = SEVERITY_CAP.get(x["severity"], 100)
+        report = report_map.get(x.get("report_id"), {})
+        effective = scan_decision(x, report) if version == OPERATION_VERSION else x["severity"]
+        if effective is None:
+            pending.append(x)
+            continue
+        if report.get("report_kind") == "automated_scan" and version == OPERATION_VERSION:
+            # 保留来源等级，以独立字段输出暂评结论，禁止覆盖原发现或推断已整改。
+            x = dict(x, source_severity=x["severity"], severity=effective)
+            provisional |= (x.get("review") or {}).get("basis") == "document"
+        c = SEVERITY_CAP.get(effective, 100)
         if c < 100:
             capping.append(x)
             cap = min(cap, c)
-    if coverage is None:
+    if pending:
+        cap = None
+    if coverage is None or pending:
         status, final = "incomplete", None
     else:
         status, final = "rated", min(coverage, Fraction(gate), Fraction(cap))
-    return {"rule_version": OPERATION_VERSION, "status": status, "final": final, "coverage": coverage,
+    return {"rule_version": version, "status": status, "final": final, "coverage": coverage,
             "gate": gate, "gate_triggers": triggers, "gate_skipped_unknown": skipped,
             "cap": cap, "capping": capping, "centralization": central,
+            "pending": pending, "provisional": provisional,
             "bounties": list(b1.get("bounties") or []),
             "attestations": list(b1.get("attestations") or []),
             "counts": counts, "total_weight": total_w, "rows": rows}
@@ -323,13 +418,64 @@ def score_operation(b1):
 
 # ---------------------------------------------------------------- 盘外情报计分
 
-def score_intelligence(i1):
+def score_supply(supply):
+    """供应链占盘外情报 50 分：从 50 起扣，存在不安全一次性扣 2 分，不够安全与已过时每个扣 1 分，未知不扣分，最低 0 分。"""
+    issue = next(supply_issues(supply), None)
+    if issue:
+        raise ValueError(issue)
+    deps = supply["dependencies"]
+    counts = {v: 0 for v in SUPPLY_VERDICTS}
+    for dep in deps:
+        counts[dep["verdict"]] += 1
+    unsafe_penalty = SUPPLY_UNSAFE_PENALTY if counts["unsafe"] > 0 else 0
+    deduction = unsafe_penalty + counts["insufficient"] + counts["outdated"]
+    score = max(0, SUPPLY_MAX - deduction)
+    return {
+        "score": score,
+        "max": SUPPLY_MAX,
+        "deduction": deduction,
+        "unsafePenalty": unsafe_penalty,
+        "total": len(deps),
+        "counts": counts,
+        "scope": supply.get("scope", ""),
+        "scopeEn": supply.get("scope_en") or supply.get("scope", ""),
+        "network": supply.get("network"),
+        "asOf": supply.get("as_of"),
+        "dependencies": deps,
+    }
+
+
+def score_intelligence(i1, *, version=INTEL_VERSION):
+    """v0.4：信息清单（14 项，50 分）+ 供应链清单（50 分）。无供应链清单时按信息清单占 100 分。"""
+    if version not in {INTEL_VERSION, "0.3", "0.2", "0.1"}:
+        raise ValueError("不支持的盘外情报规则版本")
+    if version == INTEL_VERSION:
+        if [x.get("item_id") for x in i1["items"]] != list(INTEL_GROUP):
+            raise ValueError("当前 Intel 必须按顺序包含全部 14 项信息清单")
     earned, n, counts = 0, 0, {"conform": 0, "partial": 0, "nonconform": 0, "not_applicable": 0}
     for x in i1["items"]:
         counts[x["status"]] += 1
         if x["status"] != "not_applicable":
             n += 1
             earned += INTEL_POINTS[x["status"]]
-    final = Fraction(100 * earned, 2 * n) if n else None
-    return {"rule_version": INTEL_VERSION, "status": "rated" if n else "incomplete", "final": final,
-            "earned": earned, "max": 2 * n, "applicable": n, "counts": counts}
+    supply = score_supply(i1["supply"]) if i1.get("supply") is not None else None
+    if not n:
+        final = None
+        inventory_score = None
+    elif supply is not None:
+        inventory_score = Fraction(50 * earned, 2 * n)
+        final = inventory_score + Fraction(supply["score"])
+    else:
+        inventory_score = Fraction(100 * earned, 2 * n)
+        final = inventory_score
+    return {
+        "rule_version": version,
+        "supply": supply,
+        "inventory_score": inventory_score,
+        "status": "rated" if n else "incomplete",
+        "final": final,
+        "earned": earned,
+        "max": 2 * n,
+        "applicable": n,
+        "counts": counts,
+    }

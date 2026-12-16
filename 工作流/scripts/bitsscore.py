@@ -24,7 +24,7 @@
   python3 bitsscore.py history <项目目录> 扫描项目下的各次评估，生成 index.json 和 index.md
   python3 bitsscore.py export <目录>      重新计分并生成交付 JSON deliverable.json（前端数据源）
 
-规则依据：评分骨架 v1.2（第 4 节总分），代码安全评分标准 v1.1，链上安全评估标准 v1.1，业务攻防评级标准 v0.7，盘外情报评级标准 v0.1。
+规则依据：评分骨架 v1.2（第 4 节总分），代码安全评分标准 v1.1，链上安全评估标准 v1.1，业务攻防评级标准 v0.11，盘外情报评级标准 v0.3。
 计分只在本脚本、onchain.py 和 operation.py 中实现。
 """
 import fnmatch
@@ -42,6 +42,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from schema import BLANK, FILES, ID_PATTERNS, ONCHAIN_ORDER, OTHER_ORDER, STEP_ORDER  # noqa: E402
 import onchain  # noqa: E402
 import operation  # noqa: E402
+import supply_sync  # noqa: E402
 
 RULE_VERSION = "code-security-v1.1 / skeleton-v1.2 / workflow-v1.0"
 TIER_WEIGHT = {5: 5, 3: 3, 1: 1}
@@ -1296,7 +1297,18 @@ def cmd_export(d):
         b2 = operation.score_operation(b1)
     if "intelligence" in dims:
         i1 = need_valid(d, "I1")["I1-intelligence.json"]
-        i2 = operation.score_intelligence(i1)
+        # 带主网回执的批次必须能够从同一检查点重建供应链清单，禁止手工改分或沿用过期说明。
+        receipt_path = fp(d, "supply-check.json")
+        if os.path.exists(receipt_path):
+            receipt = jload(receipt_path)
+            if not any(chain["chain_id"] == receipt["network"] for chain in t0["chains"]):
+                die("供应链网络与当前任务不符")
+            if supply_sync.to_supply(receipt, t0["project"]) != i1.get("supply"):
+                die("供应链回执与 I1.supply 依赖清单不一致")
+            i2 = operation.score_intelligence(i1)
+            i2["supplyCheck"] = receipt
+        else:
+            i2 = operation.score_intelligence(i1)
     if "code_security" in dims:
         cmd_score(d)
         c6 = jload(fp(d, "C6-score.json"))

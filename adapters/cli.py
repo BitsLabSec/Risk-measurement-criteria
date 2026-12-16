@@ -40,7 +40,7 @@ def build_parser() -> argparse.ArgumentParser:
     pi.add_argument("--out", required=True, help="输出 I1-intelligence.json 路径")
     pi.add_argument("--validate", help="可选：调用 bitsscore.py validate 的评估目录")
 
-    pb = sub.add_parser("b1", help="渗透报告 / 赏金作用域 / 外部 Web 审计 / 合规鉴证 → B1-operation.json (v0.9)")
+    pb = sub.add_parser("b1", help="渗透报告 / 赏金作用域 / 外部 Web 审计 / 合规鉴证 → B1-operation.json (v0.10)")
     pb.add_argument("--base", help="已有 B1-operation.json 路径")
     pb.add_argument("--risk-run", help="RISK_Inf risk-run.json 路径")
     pb.add_argument("--bounties", help="collectors bounty 输出 JSON 路径")
@@ -68,7 +68,7 @@ def main(argv: list[str] | None = None) -> int:
     if ns.cmd == "i1":
         i1 = convert_intel_to_i1(_jload(ns.input))
         _jsave(ns.out, i1)
-        print(f"已生成 {ns.out}（14 项，{len(i1['operator_flags'])} 个操作员旗标）")
+        print(f"已生成 {ns.out}（{len(i1['items'])} 项，{len(i1['operator_flags'])} 个操作员旗标）")
         return _maybe_validate(ns.validate, "I1")
 
     if ns.cmd == "b1":

@@ -21,8 +21,8 @@
     },
     "dimension.intelligence": {
       "en": "Off-chain intelligence",
-      "zh_desc": "公开信息的完整度：身份、安全披露、市场背景、治理和攻击面共 14 个小项。",
-      "en_desc": "Completeness of public information across 14 items: identity, security disclosure, market context, governance and attack surface.",
+      "zh_desc": "公开信息的完整度：身份、安全披露、市场背景、治理、攻击面和供应链共 17 个小项。",
+      "en_desc": "Completeness of public information across 17 items covering identity, security disclosure, market context, governance, attack surface and supply chain.",
       "source": "盘外情报/offchain-intelligence-rating-standard.md"
     },
     "code.coverage": {
@@ -629,8 +629,8 @@
     },
     "business.coverage": {
       "en": "Test coverage",
-      "zh_desc": "九类资产 × 六项安全服务的矩阵里，终审渗透报告覆盖了多少适用的格子，按资产权重汇总。",
-      "en_desc": "Share of applicable cells in the 9 asset types × 6 security services matrix covered by final penetration-test reports, weighted by asset.",
+      "zh_desc": "八类资产与六项安全服务组成矩阵，按资产权重汇总有合格证据的适用格子。",
+      "en_desc": "Share of applicable checks covered by eligible evidence across eight asset types and six security services, weighted by asset.",
       "source": "业务攻防/web3-business-security-rating-standard.md"
     },
     "business.gate": {
@@ -648,47 +648,42 @@
     "business.asset.api": {
       "en": "API",
       "en_desc": "REST, GraphQL, WebSocket and RPC interfaces.",
-      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵八类资产"
     },
     "business.asset.sdk": {
       "en": "SDK",
       "en_desc": "The project's own protocol SDKs, transaction-building libraries and integration packages.",
-      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵八类资产"
     },
     "business.asset.app": {
       "en": "App",
       "en_desc": "The project's own native mobile and desktop apps.",
-      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵八类资产"
     },
     "business.asset.plugin": {
       "en": "Plugins & connectors",
       "en_desc": "Wallets, browser extensions, wallet connectors and agent plugins.",
-      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵八类资产"
     },
     "business.asset.frontend": {
       "en": "Frontend",
       "en_desc": "Web dApps, single-page apps and code bundles served to the browser.",
-      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵八类资产"
     },
     "business.asset.hardware": {
       "en": "Hardware",
       "en_desc": "Hardware wallets, HSMs and physical signing devices.",
-      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵八类资产"
     },
     "business.asset.backend": {
       "en": "Backend",
       "en_desc": "Off-chain services, indexers, relayers, keepers and data stores.",
-      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵八类资产"
     },
     "business.asset.ops": {
       "en": "Operations & infrastructure",
       "en_desc": "Production servers, KMS, CI/CD, DNS / CDN, and organization and repository permissions.",
-      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
-    },
-    "business.asset.dependencies": {
-      "en": "Dependencies",
-      "en_desc": "Third-party libraries, external RPCs, oracle data sources and hosted services.",
-      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵九类资产"
+      "source": "业务攻防/web3-business-security-rating-standard.md#2-计分矩阵八类资产"
     },
     "business.service.auth": {
       "en": "Authentication & account permissions",
@@ -795,6 +790,27 @@
       "en": "Open-source repository candidates",
       "en_desc": "Conforms when the official org or repository is cross-confirmed.",
       "source": "盘外情报/offchain-intelligence-rating-standard.md#2-评级小项清单"
+    },
+    "intel.supply": {
+      "en": "Supply chain",
+      "zh_desc": "占盘外情报 50 分：从 50 分起扣，存在不安全依赖扣 2 分，每个不够安全或已过时依赖扣 1 分，未知仅提示不扣分。",
+      "en_desc": "50% of Off-chain Intelligence: starts at 50 points; -2 once if any unsafe dependency exists, -1 per insufficient or outdated dependency, 0 for unknown.",
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#26-供应链-supply"
+    },
+    "intel.item.SC1": {
+      "en": "Dependency inventory and roles",
+      "en_desc": "Conforms when the names, roles and business scope of all critical dependencies are verifiable.",
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#26-供应链-supply"
+    },
+    "intel.item.SC2": {
+      "en": "Sources and versions",
+      "en_desc": "Conforms when all critical dependencies can be traced to the versions, revisions, deployments or services actually used.",
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#26-供应链-supply"
+    },
+    "intel.item.SC3": {
+      "en": "Upstream assurance scope",
+      "en_desc": "Conforms when applicable audits, active bounty scopes or equivalent assurance are verifiable for all critical dependencies.",
+      "source": "盘外情报/offchain-intelligence-rating-standard.md#26-供应链-supply"
     }
   }
 }

@@ -85,6 +85,13 @@ def REFS(kind, desc, min_items=0, **kw):
 
 LOC = S("源码位置，格式 路径:起始行-结束行，例如 sources/lending.move:120-168")
 
+CODE_CATEGORIES = [
+    "lending", "oracle", "dex_amm", "dex_routing", "vault", "staking_incentive",
+    "liquid_staking", "bridge", "perps", "cdp", "rwa", "token",
+    "prediction_insurance", "governance",
+]
+INVARIANT_STATUSES = ["fv_proved", "audit_covered", "fuzz_tested", "unverified", "not_applicable"]
+
 RANGE = O("一段源码区间", {
     "source_id": REF("source", "所属源码记录 ID（P2）"),
     "file": S("相对于源码根目录的文件路径"),
@@ -183,10 +190,11 @@ FILES = {
             "businesses": L("每项用户能用的业务功能一条", O("业务", {
                 "id": S("业务 ID，格式 BZ01", id="business"),
                 "name": S("业务名称，例如 借贷、现货交易"),
-                "specialty": E("对应的链上专项", [
-                    "lending", "dex_amm", "dex_aggregator", "dex_rfq", "yield_vault", "margin",
+                "specialty": E("对应的链上专项或基础大类", [
+                    "lending", "oracle", "dex_amm", "dex_aggregator", "dex_rfq", "yield_vault", "margin",
                     "order_limit", "order_dca", "farm", "staking_redemption", "launchpad",
-                    "lp_burn", "compensation", "perpetuals", "token", "cdp", "liquid_staking", "bridge", "other"]),
+                    "lp_burn", "compensation", "perpetuals", "token", "cdp", "liquid_staking", "bridge",
+                    "rwa", "prediction_insurance", "governance", "other"]),
                 "user_entries": L("用户入口函数，格式 模块::函数", S("函数"), min_items=1),
                 "assets_or_state": L("涉及的资产或关键状态", S("描述"), min_items=1),
             }), min_items=1),
@@ -207,10 +215,23 @@ FILES = {
         "root": O("代码职责与档位", {
             "responsibilities": L("每个可独立核查的结果一条", O("职责", {
                 "id": S("职责 ID，格式 D01", id="responsibility"),
+                "category": E("所属业务大类（参考 code-architecture-invariants-catalog.md）", CODE_CATEGORIES, optional=True),
+                "sub_module": S("大类下的标准子模块名称（中文）", optional=True),
+                "sub_module_en": S("大类下的标准子模块名称（英文）", optional=True),
                 "result": S("这段代码负责的结果，例如 新增借款债务并从池中划款"),
+                "result_en": S("职责结果英文说明", optional=True),
                 "business_ids": REFS("business", "相关业务 ID", min_items=1),
                 "module_ids": REFS("module", "相关模块 ID", min_items=1),
                 "ranges": L("实现这个结果的全部源码区间", RANGE, min_items=1),
+                "invariants": L("该子模块必须满足的核心不变量清单（结构化追踪，不改计分公式）", O("单条不变量", {
+                    "id": S("不变量编号，如 INV-L01"),
+                    "statement": S("不变量性质描述（中文）"),
+                    "statement_en": S("不变量性质描述（英文）", optional=True),
+                    "status": E("验证状态：fv_proved 形式化证明；audit_covered 审计覆盖；fuzz_tested 模糊测试；unverified 待核验；not_applicable 不适用", INVARIANT_STATUSES),
+                    "locations": L("强制执行该不变量的源码位置", EV),
+                    "note": S("验证依据或差异说明（中文）", optional=True),
+                    "note_en": S("验证依据或差异说明（英文）", optional=True),
+                }), optional=True),
                 "q1_assets_or_authority": E("问题 1：这段代码是否直接改变资产、余额、价值计算或授权边界，或决定核心实现及其升级？", ["yes", "no"]),
                 "q1_evidence": S("问题 1 的依据说明：这几行做了什么；答 no 写 无"),
                 "q1_locations": L("问题 1 的源码位置，格式 路径:起-止；答 no 留空 []", EV),
@@ -571,12 +592,12 @@ ONCHAIN_ORDER = ["O1", "O2", "O3", "O4", "O5", "O6", "O7", "O8"]
 
 
 # ================================================================ 业务攻防（B1）与盘外情报（I1）
-# 规则：业务攻防评级标准 v0.9、盘外情报评级标准 v0.1。资产、服务、小项的固定清单只在这里定义一次。
+# 规则：业务攻防评级标准 v0.11、盘外情报评级标准 v0.4。资产、服务、小项的固定清单只在这里定义一次。
 
 OPERATION_ASSETS = [
     ("api", "API", 5), ("sdk", "SDK", 3), ("app", "App", 5), ("plugin", "插件与连接器", 5),
     ("frontend", "前端", 5), ("hardware", "硬件", 5), ("backend", "后端", 5),
-    ("ops", "运维与基础设施", 5), ("dependencies", "依赖", 3),
+    ("ops", "运维与基础设施", 5),
 ]
 OPERATION_SERVICES = [
     ("auth", "身份认证与账户权限"), ("signing", "钱包连接、授权与签名"), ("transaction", "交易构造、提交与执行"),
@@ -584,7 +605,7 @@ OPERATION_SERVICES = [
 ]
 CELL_STATUS = ["covered", "partial", "uncovered", "unknown", "na"]
 SEVERITY = ["critical", "high", "medium", "low", "informational"]
-REPORT_KINDS = ["internal_pentest", "external_pentest", "external_web_audit"]
+REPORT_KINDS = ["automated_scan", "internal_pentest", "external_pentest", "external_web_audit"]
 BOUNTY_SCOPE_KINDS = [
     "web_app", "api", "sdk", "mobile_app", "plugin", "full_stack", "smart_contract_only",
 ]
@@ -601,6 +622,7 @@ ATTESTATION_VERIFICATION_LEVELS = [
 ATTESTATION_OPINIONS = [
     "unqualified", "qualified", "adverse", "disclaimer", "unknown",
 ]
+SUPPLY_VERDICTS = ["safe", "outdated", "insufficient", "unsafe", "unknown"]
 INTEL_ITEMS = [
     ("I1", "identity", "官网"), ("I2", "identity", "官方 Twitter／X"), ("I3", "identity", "社区入口"),
     ("S1", "security_disclosure", "公开审计索引"), ("S2", "security_disclosure", "Bug bounty／contest"),
@@ -614,7 +636,7 @@ OTHER_ORDER = ["B1", "I1"]
 FILES["B1-operation.json"] = {
     "step": "B1",
     "root": O("业务攻防：终审渗透报告与核验赏金／外部审计映射到资产 × 服务矩阵", {
-        "reports": L("本轮采信的终审渗透报告或外部 Web／应用安全审计报告", O("报告", {
+        "reports": L("本轮采信的终审、自动扫描或外部 Web／应用安全审计报告", O("报告", {
             "id": S("报告 ID，格式 PT01", id="pentest_report"),
             "title": S("报告标题"),
             "firm": S("出具方"),
@@ -633,7 +655,7 @@ FILES["B1-operation.json"] = {
             "max_reward_usd": F("最高赏金（美元），未知填 0", min=0),
             "in_scope_targets": L("明确列出的范围内目标（URL、域名、仓库或应用）", S("目标"), min_items=1),
             "out_of_scope": L("明确排除的范围说明", S("排除项")),
-            "covered_asset_ids": L("该赏金实际覆盖的九类资产 ID", E("资产类型", [a for a, _, _ in OPERATION_ASSETS])),
+            "covered_asset_ids": L("该赏金实际覆盖的八类资产 ID", E("资产类型", [a for a, _, _ in OPERATION_ASSETS])),
             "covered_services": L("该赏金实际覆盖的六项安全服务 ID", E("安全服务", [x for x, _ in OPERATION_SERVICES])),
             "verified_date": S("核验日期 YYYY-MM-DD", pattern=r"^\d{4}-\d{2}-\d{2}$"),
             "evidence": L("范围核验证据（URL 或原始抓取文件）", EV, min_items=1),
@@ -656,9 +678,9 @@ FILES["B1-operation.json"] = {
             "url": S("官方信任中心或安全披露链接"),
             "evidence": L("核验证据（URL 或原始抓取文件）", EV, min_items=1),
         }), optional=True),
-        "assets": L("九类资产，必须按固定顺序列全：%s" % "、".join(a for a, _, _ in OPERATION_ASSETS), O("一类资产", {
+        "assets": L("八类资产，必须按固定顺序列全：%s" % "、".join(a for a, _, _ in OPERATION_ASSETS), O("一类资产", {
             "asset_id": E("资产类型", [a for a, _, _ in OPERATION_ASSETS]),
-            "weight": E("权重：默认 API／App／插件／前端／硬件／后端／运维 5，SDK／依赖 3；改了要写依据", [5, 3, 1]),
+            "weight": E("权重：默认 API／App／插件／前端／硬件／后端／运维 5，SDK 3；改了要写依据", [5, 3, 1]),
             "weight_basis": S("权重依据；用默认权重写 默认"),
             "scope": S("这个项目里这类资产具体是什么（域名、仓库、服务名）；没有写 无"),
             "cells": L("六项安全服务，每项一格：%s" % "、".join(x for x, _ in OPERATION_SERVICES), O("一个格子", {
@@ -672,7 +694,7 @@ FILES["B1-operation.json"] = {
                 "attestation_ids": REFS("attestation", "依据的合规鉴证 ID（仅限 ops/backend）", optional=True),
                 "evidence": L("证据：报告章节、页面、赏金或鉴证链接或文件", EV),
             }), min_items=6),
-        }), min_items=9),
+        }), min_items=len(OPERATION_ASSETS)),
         "critical_checks": L("关键验证项（按项目确定）", O("关键验证项", {
             "id": S("短 ID，小写字母和连字符，例如 wallet-submit", pattern=r"^[a-z][a-z0-9-]*$"),
             "label": S("关键验证项名称"),
@@ -688,8 +710,17 @@ FILES["B1-operation.json"] = {
             "report_id": REF("pentest_report", "报告 ID"),
             "finding_id": S("报告里的编号"),
             "title": S("标题"),
-            "severity": E("终审等级", SEVERITY),
-            "retained": B("终审是否仍保留"),
+            "severity": E("原报告等级，自动扫描不得覆写原始判级", SEVERITY),
+            "retained": B("保留在评估范围内，扫描记录不代表已完成终审"),
+            "review": O("自动扫描高危以上发现的复核依据", {
+                "basis": E("文档暂评或独立复核", ["document", "independent"]),
+                "severity": E("本次用于计分的等级", SEVERITY),
+                "reviewer": S("复核人或负责团队"),
+                "date": S("复核日期 YYYY-MM-DD", pattern=r"^\d{4}-\d{2}-\d{2}$"),
+                "reference": EV,
+                "reason": S("依据、已确认范围与未证实的关键假设"),
+                "reason_en": S("英文复核说明"),
+            }, optional=True),
             "centralization_only": B("是否纯中心化问题（是则不参与封顶，交给链上权限评价）"),
             "evidence": L("证据", EV),
         })),
@@ -698,14 +729,35 @@ FILES["B1-operation.json"] = {
 
 FILES["I1-intelligence.json"] = {
     "step": "I1",
-    "root": O("盘外情报：14 个固定小项的符合度", {
-        "items": L("14 个小项，必须按固定顺序列全：%s" % "、".join(i for i, _, _ in INTEL_ITEMS), O("一个小项", {
+    "root": O("盘外情报：14 个信息清单小项（50 分）+ 供应链依赖清单（50 分）", {
+        "items": L("14 个信息清单小项，必须按固定顺序列全：%s" % "、".join(i for i, _, _ in INTEL_ITEMS), O("一个小项", {
             "item_id": E("小项", [i for i, _, _ in INTEL_ITEMS]),
             "status": E("conform 符合（2 分）；partial 部分符合（1 分）；nonconform 不符合（0 分）；not_applicable 不适用（不计入分母，必须写理由）",
                         ["conform", "partial", "nonconform", "not_applicable"]),
             "reason": S("判定依据"),
+            "reason_en": S("同一判定依据的英文译文，未提供时保留原文", optional=True),
             "evidence": L("证据", EV),
-        }), min_items=14),
+        }), min_items=len(INTEL_ITEMS)),
+        "supply": O("供应链依赖清单（占盘外情报 50 分：从 50 分起扣，存在不安全一次性扣 2 分，每个不够安全或已过时扣 1 分，未知不扣分）", {
+            "scope": S("检查范围说明"),
+            "scope_en": S("英文检查范围说明", optional=True),
+            "network": S("网络标识，如 sui:mainnet 或 ethereum:mainnet", optional=True),
+            "as_of": S("检查时间、区块或检查点说明", optional=True),
+            "dependencies": L("外部依赖清单", O("单个外部依赖", {
+                "id": S("依赖唯一标识（如链上地址或短 ID）"),
+                "name": S("依赖名称（中文）"),
+                "name_en": S("依赖名称（英文）", optional=True),
+                "role": S("用途说明（中文）"),
+                "role_en": S("用途说明（英文）", optional=True),
+                "verdict": E("safe 安全；outdated 已过时(-1)；insufficient 不够安全(-1)；unsafe 不安全(存在即-2)；unknown 未知(不扣分)", SUPPLY_VERDICTS),
+                "version": S("版本或部署标识", optional=True),
+                "address": S("链上地址", optional=True),
+                "url": S("参考或浏览器链接", optional=True),
+                "note": S("判定说明（中文）", optional=True),
+                "note_en": S("判定说明（英文）", optional=True),
+                "evidence": L("证据", EV),
+            }), min_items=1),
+        }, optional=True),
         "operator_flags": L("操作员旗标（不计分），例如 ATTACK_HISTORY", O("旗标", {
             "code": S("旗标代码"),
             "detail": S("说明"),

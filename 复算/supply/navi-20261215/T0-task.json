@@ -1,0 +1,34 @@
+{
+  "assessment_id": "navi-20261215",
+  "previous_assessment_id": "navi-20261202",
+  "reason": "rule_change",
+  "project": "NAVI Protocol",
+  "dimensions": [
+    "code_security",
+    "onchain",
+    "business_security",
+    "intelligence"
+  ],
+  "chains": [
+    {
+      "chain_id": "sui:mainnet",
+      "name": "Sui Mainnet"
+    }
+  ],
+  "scope_statement": "按新规则复算 2026-12-02 归档材料，沿用原快照。原范围为工作流试跑：NAVI Lending 主市场（lending_core + oracle）的链上安全（2026-12-02 补采未暂停主网检查点与 v0.8 活跃赏金范围）。供应链独立检查点 356169249（2026-12-15T08:40:09+00:00），仅计入 Sui 项目直接引用的上游包，排除项目自身模块。",
+  "known_entries": [
+    "0xd899cf7d2b5db716bd2cf55599fb0d5ee38a3061e7b6bb6eebf73fa5bc4c81ca",
+    "0xca441b44943c16be0e6e23c5a955bb971537ea3289ae8016fbf33fffe1fd210f"
+  ],
+  "known_repos": [
+    "https://github.com/naviprotocol/navi-smart-contracts"
+  ],
+  "out_of_scope": [
+    "激励（incentive_v2/v3）奖励业务：本次试跑只评借贷",
+    "NAVI 的 9 个非主市场 Storage（market_id 1–12）",
+    "Volo 流动性质押",
+    "前端与聚合器"
+  ],
+  "assessor": "Codex",
+  "date": "2026-12-15"
+}

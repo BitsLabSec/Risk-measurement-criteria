@@ -1,0 +1,1389 @@
+{
+  "schema": 1,
+  "network": "sui:mainnet",
+  "project": "navi",
+  "checkpoint": 356169249,
+  "checkedAt": "2026-12-15T08:40:09+00:00",
+  "packages": [
+    {
+      "address": "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089",
+      "original": "0xd899cf7d2b5db716bd2cf55599fb0d5ee38a3061e7b6bb6eebf73fa5bc4c81ca",
+      "version": 27,
+      "name": {
+        "zh": "NAVI 借贷",
+        "en": "NAVI Lending"
+      },
+      "role": {
+        "zh": "管理存款、借款、还款和清算",
+        "en": "Deposits, borrowing, repayments and liquidations"
+      },
+      "identified": true,
+      "state": "verified",
+      "entry": true,
+      "parents": [],
+      "verdict": "safe",
+      "level": "module_backed",
+      "sources": [
+        {
+          "title": {
+            "zh": "NAVI 借贷池增量审计 · 2025",
+            "en": "NAVI lending pool incremental audit · 2025"
+          },
+          "url": "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Pool_Increment_Audit_OtterSec_2025.pdf",
+          "kind": "audit",
+          "detail": {
+            "zh": "报告摘要已匹配",
+            "en": "PDF hash matched"
+          },
+          "audit": {
+            "repository": "naviprotocol/protocol",
+            "component": "借贷池增量变更",
+            "document_sha256": "8499f6da5f6e54c68e0a0b425a2f7b3bbc0966341c207aca5909cb1e94c5c267",
+            "commits": [
+              {
+                "label": "审计提交（短 SHA）",
+                "ref": "f8f6118"
+              }
+            ],
+            "comparison_ref": "",
+            "date": "2025-12-05",
+            "ageDays": 375,
+            "deploymentMatched": false,
+            "releaseGapDays": 356
+          },
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "NAVI Protocol 智能合约赏金",
+            "en": "NAVI Protocol smart contract bounty"
+          },
+          "url": "https://hackenproof.com/programs/navi-protocol",
+          "kind": "bounty",
+          "detail": {
+            "zh": "活跃赏金覆盖模块",
+            "en": "Active bounty includes this module"
+          },
+          "audit": null,
+          "bounty": {
+            "target": "https://github.com/naviprotocol/navi-smart-contracts/tree/main/lending_core",
+            "active": true,
+            "excluded": [
+              "https://github.com/naviprotocol/navi-smart-contracts/blob/main/lending_core/sources/incentive_v2.move",
+              "https://github.com/naviprotocol/navi-smart-contracts/blob/main/lending_core/sources/incentive.move"
+            ]
+          }
+        },
+        {
+          "title": {
+            "zh": "公开上游资料",
+            "en": "Public upstream source"
+          },
+          "url": "https://github.com/naviprotocol/navi-smart-contracts/tree/main/lending_core",
+          "kind": "source",
+          "detail": {
+            "zh": "已读取并匹配公开来源",
+            "en": "Public source matched"
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "NAVI 审计目录",
+            "en": "NAVI audits"
+          },
+          "url": "https://docs.naviprotocol.io/docs/protocol/security/audit-report",
+          "kind": "source",
+          "detail": {
+            "zh": "提供方级公开资料，具体包的审计范围待确认。",
+            "en": "Provider-level information. Check coverage of this specific package."
+          },
+          "audit": null,
+          "bounty": null
+        }
+      ],
+      "publishedAt": "2026-11-26T03:01:06.842Z",
+      "transaction": "5Nb6Z6dWZpoK8K1u3usc8B9BEobeKiFTck2fgkSexYtt",
+      "moduleDiff": {
+        "basis": "published_to_mainnet",
+        "baseVersion": 26,
+        "baseAddress": "0x512f28261c1a293f49416d8885b8d5d32bde6dd68a99a0be36fe42b248e6833a",
+        "manifest": "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/HEAD/lending_core/Published.toml",
+        "baseSize": 21,
+        "currentSize": 21,
+        "added": 0,
+        "removed": 0,
+        "changed": 14
+      },
+      "modules": [
+        "account",
+        "calculator",
+        "constants",
+        "dynamic_calculator",
+        "error",
+        "event",
+        "flash_loan",
+        "incentive",
+        "incentive_v2",
+        "incentive_v3",
+        "lending",
+        "logic"
+      ]
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "original": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "version": 26,
+      "name": {
+        "zh": "MoveStdlib",
+        "en": "MoveStdlib"
+      },
+      "role": {
+        "zh": "标准类型与基础数据结构",
+        "en": "Standard types and core data structures"
+      },
+      "identified": true,
+      "state": "verified",
+      "entry": false,
+      "parents": [
+        "0x634511c660964940915acb37dde75963e35f2d1b0a034b41e2da8f3e9d1491ae",
+        "0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
+        "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089"
+      ],
+      "verdict": "safe",
+      "level": "upstream",
+      "sources": [
+        {
+          "title": {
+            "zh": "Sui 官方安全与审计目录",
+            "en": "Sui security and audit directory"
+          },
+          "url": "https://www.sui.io/security",
+          "kind": "audit",
+          "detail": {
+            "zh": "项目级资料，包含 Sui Framework 等评估入口。",
+            "en": "Project-level resources including Sui Framework assessments."
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "Sui Foundation 公开审计档案",
+            "en": "Sui Foundation public audits"
+          },
+          "url": "https://github.com/sui-foundation/security-audits",
+          "kind": "audit",
+          "detail": {
+            "zh": "基金会发布的审计档案，报告和审计机构可在原目录核对。",
+            "en": "Foundation archives list reports and auditors."
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "Sui Protocol 漏洞赏金",
+            "en": "Sui Protocol bounty"
+          },
+          "url": "https://hackenproof.com/programs/sui-protocol",
+          "kind": "bounty",
+          "detail": {
+            "zh": "平台项目页，条款和资产范围以平台页面为准。",
+            "en": "The platform defines terms and eligible assets."
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "公开上游资料",
+            "en": "Public upstream source"
+          },
+          "url": "https://github.com/MystenLabs/sui/tree/main/crates/sui-framework/packages/move-stdlib",
+          "kind": "source",
+          "detail": {
+            "zh": "已读取并匹配公开来源",
+            "en": "Public source matched"
+          },
+          "audit": null,
+          "bounty": null
+        }
+      ],
+      "publishedAt": "2026-11-06T00:05:44.619Z",
+      "transaction": "CAVKj6LiJ4V8YSpaSLgTYazKtNSjkXQLR4z1t28eZsR3",
+      "moduleDiff": null,
+      "modules": [
+        "address",
+        "ascii",
+        "bcs",
+        "bit_vector",
+        "bool",
+        "debug",
+        "fixed_point32",
+        "hash",
+        "internal",
+        "macros",
+        "option",
+        "string"
+      ]
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000000000000000000000000000002",
+      "original": "0x0000000000000000000000000000000000000000000000000000000000000002",
+      "version": 62,
+      "name": {
+        "zh": "Sui Framework",
+        "en": "Sui Framework"
+      },
+      "role": {
+        "zh": "对象、币、转账等 Sui 基础合约能力",
+        "en": "Sui objects, coins and transfers"
+      },
+      "identified": true,
+      "state": "verified",
+      "entry": false,
+      "parents": [
+        "0x634511c660964940915acb37dde75963e35f2d1b0a034b41e2da8f3e9d1491ae",
+        "0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
+        "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089"
+      ],
+      "verdict": "safe",
+      "level": "upstream",
+      "sources": [
+        {
+          "title": {
+            "zh": "Sui 官方安全与审计目录",
+            "en": "Sui security and audit directory"
+          },
+          "url": "https://www.sui.io/security",
+          "kind": "audit",
+          "detail": {
+            "zh": "项目级资料，包含 Sui Framework 等评估入口。",
+            "en": "Project-level resources including Sui Framework assessments."
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "Sui Foundation 公开审计档案",
+            "en": "Sui Foundation public audits"
+          },
+          "url": "https://github.com/sui-foundation/security-audits",
+          "kind": "audit",
+          "detail": {
+            "zh": "基金会发布的审计档案，报告和审计机构可在原目录核对。",
+            "en": "Foundation archives list reports and auditors."
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "Sui Protocol 漏洞赏金",
+            "en": "Sui Protocol bounty"
+          },
+          "url": "https://hackenproof.com/programs/sui-protocol",
+          "kind": "bounty",
+          "detail": {
+            "zh": "平台项目页，条款和资产范围以平台页面为准。",
+            "en": "The platform defines terms and eligible assets."
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "公开上游资料",
+            "en": "Public upstream source"
+          },
+          "url": "https://github.com/MystenLabs/sui/tree/main/crates/sui-framework/packages/sui-framework",
+          "kind": "source",
+          "detail": {
+            "zh": "已读取并匹配公开来源",
+            "en": "Public source matched"
+          },
+          "audit": null,
+          "bounty": null
+        }
+      ],
+      "publishedAt": "2026-11-20T00:05:45.324Z",
+      "transaction": "GhuAQWjDFNKy16JXpeGWVpZPVJaSwXrsJW9VrijSZG8C",
+      "moduleDiff": null,
+      "modules": [
+        "accumulator",
+        "accumulator_metadata",
+        "accumulator_settlement",
+        "address",
+        "address_alias",
+        "allowance",
+        "authenticator_state",
+        "bag",
+        "balance",
+        "bcs",
+        "bls12381",
+        "borrow"
+      ]
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000000000000000000000000000003",
+      "original": "0x0000000000000000000000000000000000000000000000000000000000000003",
+      "version": 34,
+      "name": {
+        "zh": "Sui System",
+        "en": "Sui System"
+      },
+      "role": {
+        "zh": "验证者集合、epoch 与原生委托质押",
+        "en": "Validator sets, epochs and delegated staking"
+      },
+      "identified": true,
+      "state": "verified",
+      "entry": false,
+      "parents": [
+        "0x634511c660964940915acb37dde75963e35f2d1b0a034b41e2da8f3e9d1491ae",
+        "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089"
+      ],
+      "verdict": "safe",
+      "level": "upstream",
+      "sources": [
+        {
+          "title": {
+            "zh": "Sui 官方安全与审计目录",
+            "en": "Sui security and audit directory"
+          },
+          "url": "https://www.sui.io/security",
+          "kind": "audit",
+          "detail": {
+            "zh": "项目级资料，包含 Sui Framework 等评估入口。",
+            "en": "Project-level resources including Sui Framework assessments."
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "Sui Foundation 公开审计档案",
+            "en": "Sui Foundation public audits"
+          },
+          "url": "https://github.com/sui-foundation/security-audits",
+          "kind": "audit",
+          "detail": {
+            "zh": "基金会发布的审计档案，报告和审计机构可在原目录核对。",
+            "en": "Foundation archives list reports and auditors."
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "Sui Protocol 漏洞赏金",
+            "en": "Sui Protocol bounty"
+          },
+          "url": "https://hackenproof.com/programs/sui-protocol",
+          "kind": "bounty",
+          "detail": {
+            "zh": "平台项目页，条款和资产范围以平台页面为准。",
+            "en": "The platform defines terms and eligible assets."
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "公开上游资料",
+            "en": "Public upstream source"
+          },
+          "url": "https://github.com/MystenLabs/sui/tree/main/crates/sui-framework/packages/sui-system",
+          "kind": "source",
+          "detail": {
+            "zh": "已读取并匹配公开来源",
+            "en": "Public source matched"
+          },
+          "audit": null,
+          "bounty": null
+        }
+      ],
+      "publishedAt": "2026-11-06T00:05:44.619Z",
+      "transaction": "CAVKj6LiJ4V8YSpaSLgTYazKtNSjkXQLR4z1t28eZsR3",
+      "moduleDiff": null,
+      "modules": [
+        "genesis",
+        "stake_subsidy",
+        "staking_pool",
+        "storage_fund",
+        "sui_system",
+        "sui_system_state_inner",
+        "validator",
+        "validator_cap",
+        "validator_set",
+        "validator_wrapper",
+        "voting_power"
+      ]
+    },
+    {
+      "address": "0x1ee7b04f04ef049a6d711d0c0446d7b67b63c27c1397efa9536145085a4d1b7c",
+      "original": "0x1ee7b04f04ef049a6d711d0c0446d7b67b63c27c1397efa9536145085a4d1b7c",
+      "version": 1,
+      "name": {
+        "zh": "Supra 工具库",
+        "en": "Supra utilities"
+      },
+      "role": {
+        "zh": "Supra 的公共工具，随 NAVI 的价格适配链接",
+        "en": "Shared utilities linked through NAVI’s price adapter"
+      },
+      "identified": true,
+      "state": "verified",
+      "entry": false,
+      "parents": [
+        "0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
+        "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089"
+      ],
+      "verdict": "safe",
+      "level": "upstream",
+      "sources": [
+        {
+          "title": {
+            "zh": "Supra 官方审计目录",
+            "en": "Supra audit directory"
+          },
+          "url": "https://docs.supra.com/audit-reports",
+          "kind": "audit",
+          "detail": {
+            "zh": "提供方公开资料。NAVI 仓库引用的提交与报告范围待核对。",
+            "en": "Check the commit used by NAVI against the provider’s reports."
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "Supra 官方赏金规则",
+            "en": "Supra bounty rules"
+          },
+          "url": "https://supra.com/bug-bounty/",
+          "kind": "bounty",
+          "detail": {
+            "zh": "提供方公开规则，当前依赖提交的适用性需核对。",
+            "en": "Coverage of this dependency commit remains unverified."
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "公开上游资料",
+            "en": "Public upstream source"
+          },
+          "url": "https://github.com/naviprotocol/supra-oracle",
+          "kind": "source",
+          "detail": {
+            "zh": "已读取并匹配公开来源",
+            "en": "Public source matched"
+          },
+          "audit": null,
+          "bounty": null
+        }
+      ],
+      "publishedAt": "2024-01-04T07:31:21.742Z",
+      "transaction": "HZSo1pNz2B1rBVPdZ76iYfJqM6UpE2mYgbRXPmnPKsxm",
+      "moduleDiff": null,
+      "modules": [
+        "utils"
+      ]
+    },
+    {
+      "address": "0x3a75968d0951fc99e7b336b26088d0f6888efd691b9cf2ac61c3958cfaa6d41b",
+      "original": "0x3a75968d0951fc99e7b336b26088d0f6888efd691b9cf2ac61c3958cfaa6d41b",
+      "version": 1,
+      "name": {
+        "zh": "Supra Validator",
+        "en": "Supra Validator"
+      },
+      "role": {
+        "zh": "Supra 价格系统的验证器相关组件",
+        "en": "Validator components in the Supra pricing system"
+      },
+      "identified": true,
+      "state": "verified",
+      "entry": false,
+      "parents": [
+        "0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
+        "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089"
+      ],
+      "verdict": "safe",
+      "level": "upstream",
+      "sources": [
+        {
+          "title": {
+            "zh": "Supra 官方审计目录",
+            "en": "Supra audit directory"
+          },
+          "url": "https://docs.supra.com/audit-reports",
+          "kind": "audit",
+          "detail": {
+            "zh": "提供方公开资料。NAVI 仓库引用的提交与报告范围待核对。",
+            "en": "Check the commit used by NAVI against the provider’s reports."
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "Supra 官方赏金规则",
+            "en": "Supra bounty rules"
+          },
+          "url": "https://supra.com/bug-bounty/",
+          "kind": "bounty",
+          "detail": {
+            "zh": "提供方公开规则，当前依赖提交的适用性需核对。",
+            "en": "Coverage of this dependency commit remains unverified."
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "公开上游资料",
+            "en": "Public upstream source"
+          },
+          "url": "https://github.com/naviprotocol/supra-oracle",
+          "kind": "source",
+          "detail": {
+            "zh": "已读取并匹配公开来源",
+            "en": "Public source matched"
+          },
+          "audit": null,
+          "bounty": null
+        }
+      ],
+      "publishedAt": "2024-01-04T07:34:23.719Z",
+      "transaction": "BcL9VjBLjLXnj6PyjgoGnprzLxo4MNjHDtcoq9GfVg77",
+      "moduleDiff": null,
+      "modules": [
+        "validator"
+      ]
+    },
+    {
+      "address": "0x5306f64e312b581766351c07af79c72fcb1cd25147157fdc2f8ad76de9a3fb6a",
+      "original": "0x5306f64e312b581766351c07af79c72fcb1cd25147157fdc2f8ad76de9a3fb6a",
+      "version": 1,
+      "name": {
+        "zh": "Wormhole",
+        "en": "Wormhole"
+      },
+      "role": {
+        "zh": "验证签名消息及其发布者，常随预言机进入链接表",
+        "en": "Verifies signed messages and publishers. Often linked through oracles"
+      },
+      "identified": true,
+      "state": "verified",
+      "entry": false,
+      "parents": [
+        "0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
+        "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089"
+      ],
+      "verdict": "safe",
+      "level": "upstream",
+      "sources": [
+        {
+          "title": {
+            "zh": "Wormhole 安全与审计目录",
+            "en": "Wormhole security and audit directory"
+          },
+          "url": "https://wormhole.com/docs/protocol/security/",
+          "kind": "audit",
+          "detail": {
+            "zh": "Wormhole 上游项目的审计资料，对分叉需另核版本。",
+            "en": "Upstream Wormhole audits. Verify fork versions separately."
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "Wormhole 官方对 Immunefi 赏金的说明",
+            "en": "Wormhole Immunefi bounty announcement"
+          },
+          "url": "https://wormhole.com/docs/protocol/security/",
+          "kind": "bounty",
+          "detail": {
+            "zh": "项目官方说明，平台状态和资产范围以平台为准。",
+            "en": "Check the platform for current status and eligible assets."
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "公开上游资料",
+            "en": "Public upstream source"
+          },
+          "url": "https://github.com/wormhole-foundation/wormhole/tree/main/sui",
+          "kind": "source",
+          "detail": {
+            "zh": "已读取并匹配公开来源",
+            "en": "Public source matched"
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "Wormhole 审计与赏金",
+            "en": "Wormhole audits and bounty"
+          },
+          "url": "https://docs.wormhole.com/protocol/security/",
+          "kind": "source",
+          "detail": {
+            "zh": "提供方级公开资料，具体包的审计范围待确认。",
+            "en": "Provider-level information. Check coverage of this specific package."
+          },
+          "audit": null,
+          "bounty": null
+        }
+      ],
+      "publishedAt": "2023-05-02T01:26:18.498Z",
+      "transaction": "C3wFcACFqgmaDqW3BArZBbb8gKc6MSrjHUYft6d7FWa3",
+      "moduleDiff": null,
+      "modules": [
+        "bytes",
+        "bytes20",
+        "bytes32",
+        "consumed_vaas",
+        "cursor",
+        "emitter",
+        "external_address",
+        "fee_collector",
+        "governance_message",
+        "guardian",
+        "guardian_set",
+        "guardian_signature"
+      ]
+    },
+    {
+      "address": "0x55300367a2d40813727ccac4ecee977a39fb9cdb46f2e6b2c354b9798f5de2c0",
+      "original": "0x55300367a2d40813727ccac4ecee977a39fb9cdb46f2e6b2c354b9798f5de2c0",
+      "version": 1,
+      "name": {
+        "zh": "Pyth 兼容包",
+        "en": "Pyth-compatible package"
+      },
+      "role": {
+        "zh": "验证和解析 Pyth 签名价格消息",
+        "en": "Verifies and parses signed Pyth prices"
+      },
+      "identified": true,
+      "state": "verified",
+      "entry": false,
+      "parents": [
+        "0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
+        "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089"
+      ],
+      "verdict": "safe",
+      "level": "upstream",
+      "sources": [
+        {
+          "title": {
+            "zh": "Pyth 安全与审计目录",
+            "en": "Pyth security and audit directory"
+          },
+          "url": "https://docs.pyth.network/security",
+          "kind": "audit",
+          "detail": {
+            "zh": "Pyth 上游项目的审计资料，对分叉需另核版本。",
+            "en": "Upstream Pyth audits. Verify fork versions separately."
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "Pyth 公开审计报告仓库",
+            "en": "Pyth public audit archive"
+          },
+          "url": "https://github.com/pyth-network/audit-reports",
+          "kind": "audit",
+          "detail": {
+            "zh": "Pyth 发布的报告档案，需核对报告锁定的实现。",
+            "en": "Check the implementation specified in each report."
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "Pyth Network 漏洞赏金",
+            "en": "Pyth Network bounty"
+          },
+          "url": "https://immunefi.com/bug-bounty/pythnetwork/information/",
+          "kind": "bounty",
+          "detail": {
+            "zh": "平台项目页，资产范围以平台页面为准。",
+            "en": "See the platform for eligible assets."
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "Pyth 官方赏金政策入口",
+            "en": "Pyth bounty policy"
+          },
+          "url": "https://docs.pyth.network/security",
+          "kind": "bounty",
+          "detail": {
+            "zh": "项目官方说明，提供平台项目页及规则入口。",
+            "en": "The official policy links to the program and rules."
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "公开上游资料",
+            "en": "Public upstream source"
+          },
+          "url": "https://github.com/pyth-network/pyth-crosschain",
+          "kind": "source",
+          "detail": {
+            "zh": "已读取并匹配公开来源",
+            "en": "Public source matched"
+          },
+          "audit": null,
+          "bounty": null
+        }
+      ],
+      "publishedAt": "2026-05-07T22:46:08.802Z",
+      "transaction": "3GzeBUu3it6twbGu7kemfnvkQUtxZmAETQBsu2hmkzWP",
+      "moduleDiff": null,
+      "modules": [
+        "accumulator",
+        "batch_price_attestation",
+        "contract_upgrade",
+        "data_source",
+        "deserialize",
+        "event",
+        "governance",
+        "governance_action",
+        "governance_instruction",
+        "hot_potato_vector",
+        "i64",
+        "merkle_tree"
+      ]
+    },
+    {
+      "address": "0xc7abe17a209fcab08e2d7d939cf3df11f5b80cf03d10b50893f38df12fdebb07",
+      "original": "0x5d8fbbf6f908a4af8c6d072669a462d53e03eb3c1d863bd0359dc818c69ea706",
+      "version": 2,
+      "name": {
+        "zh": "Supra",
+        "en": "Supra"
+      },
+      "role": {
+        "zh": "读取和验证 Supra 价格数据",
+        "en": "Reads and verifies Supra price data"
+      },
+      "identified": true,
+      "state": "verified",
+      "entry": false,
+      "parents": [
+        "0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
+        "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089"
+      ],
+      "verdict": "safe",
+      "level": "upstream",
+      "sources": [
+        {
+          "title": {
+            "zh": "Supra 官方审计目录",
+            "en": "Supra audit directory"
+          },
+          "url": "https://docs.supra.com/audit-reports",
+          "kind": "audit",
+          "detail": {
+            "zh": "提供方公开资料。NAVI 仓库引用的提交与报告范围待核对。",
+            "en": "Check the commit used by NAVI against the provider’s reports."
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "Supra 官方赏金规则",
+            "en": "Supra bounty rules"
+          },
+          "url": "https://supra.com/bug-bounty/",
+          "kind": "bounty",
+          "detail": {
+            "zh": "提供方公开规则，当前依赖提交的适用性需核对。",
+            "en": "Coverage of this dependency commit remains unverified."
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "公开上游资料",
+            "en": "Public upstream source"
+          },
+          "url": "https://github.com/naviprotocol/supra-oracle",
+          "kind": "source",
+          "detail": {
+            "zh": "已读取并匹配公开来源",
+            "en": "Public source matched"
+          },
+          "audit": null,
+          "bounty": null
+        }
+      ],
+      "publishedAt": "2024-01-04T07:37:11.493Z",
+      "transaction": "HcaM7qtTQPPqMLHADVTHUKKevD6Akac9XJwt5V3EWrWS",
+      "moduleDiff": null,
+      "modules": [
+        "SupraSValueFeed",
+        "price_data_pull"
+      ]
+    },
+    {
+      "address": "0x634511c660964940915acb37dde75963e35f2d1b0a034b41e2da8f3e9d1491ae",
+      "original": "0x634511c660964940915acb37dde75963e35f2d1b0a034b41e2da8f3e9d1491ae",
+      "version": 1,
+      "name": {
+        "zh": "Volo 流动质押",
+        "en": "Volo liquid staking"
+      },
+      "role": {
+        "zh": "vSUI 质押池与验证者池管理",
+        "en": "Manages vSUI staking and validator pools"
+      },
+      "identified": true,
+      "state": "verified",
+      "entry": true,
+      "parents": [
+        "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089"
+      ],
+      "verdict": "outdated",
+      "level": "upstream",
+      "sources": [
+        {
+          "title": {
+            "zh": "OtterSec · Volo 流动质押审计",
+            "en": "OtterSec · Volo liquid staking audit"
+          },
+          "url": "https://www.volosui.com/volo-audit-final.pdf",
+          "kind": "audit",
+          "detail": {
+            "zh": "2023 年流动质押合约审计。仅证明报告所列提交接受过审计。",
+            "en": "The 2023 review covers the listed liquid staking commits only."
+          },
+          "audit": {
+            "repository": "Sui-Volo/volo-liquid-staking-contracts",
+            "component": "Volo 流动质押",
+            "document_sha256": "2dca0c1e0436d556ab02bbd2d7fbb4b89cbe2bc2c4f0fee2a030e803037eabd5",
+            "commits": [
+              {
+                "label": "审计提交（短 SHA）",
+                "ref": "5f8aef2"
+              },
+              {
+                "label": "审计提交（短 SHA）",
+                "ref": "53ce9ab"
+              }
+            ],
+            "comparison_ref": "",
+            "date": "2023-10-20",
+            "ageDays": 1152,
+            "deploymentMatched": false,
+            "releaseGapDays": 759,
+            "sourceDiff": {
+              "basis": "audit_to_repository",
+              "base": "53ce9ab2e9167c473355afc54b4382bcc281222f",
+              "head": "fa65c331644f92dc80935a9fab9cfe2cb23daf18",
+              "url": "https://github.com/Sui-Volo/volo-liquid-staking-contracts/compare/53ce9ab2e9167c473355afc54b4382bcc281222f...fa65c331644f92dc80935a9fab9cfe2cb23daf18",
+              "baseSize": 6,
+              "currentSize": 6,
+              "added": 0,
+              "removed": 0,
+              "changed": 3
+            }
+          },
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "Hacken · Volo 流动质押复审",
+            "en": "Hacken · Volo liquid staking follow-up"
+          },
+          "url": "https://skynet.certik.com/third-party-audit-reports/jqfm0se0f03r/4und4WVL1VhQIFGcCFElpo/e5155df4335647a964837080662f4af2/VOLO-SC_Audit_Report-2023.08.22-SA-1583.pdf",
+          "kind": "audit",
+          "detail": {
+            "zh": "Hacken 第二次审阅所列质押合约提交，未核实当前部署对应关系。",
+            "en": "Hacken’s second review identifies a staking commit. Deployment equivalence has not been established."
+          },
+          "audit": {
+            "repository": "Sui-Volo/volo-liquid-staking-contracts",
+            "component": "Volo 流动质押",
+            "document_sha256": "f1417c1760b3eb92c4b5e9bc44776c5ddc1377dcdd162575ce7af45ea27e0fb1",
+            "commits": [
+              {
+                "label": "复审提交",
+                "ref": "d088758139f34f27a2acf65cdc3e1f89dfcd6596"
+              }
+            ],
+            "comparison_ref": "d088758139f34f27a2acf65cdc3e1f89dfcd6596",
+            "date": "2023-09-22",
+            "ageDays": 1180,
+            "deploymentMatched": false,
+            "releaseGapDays": 787,
+            "sourceDiff": {
+              "basis": "audit_to_repository",
+              "base": "d088758139f34f27a2acf65cdc3e1f89dfcd6596",
+              "head": "fa65c331644f92dc80935a9fab9cfe2cb23daf18",
+              "url": "https://github.com/Sui-Volo/volo-liquid-staking-contracts/compare/d088758139f34f27a2acf65cdc3e1f89dfcd6596...fa65c331644f92dc80935a9fab9cfe2cb23daf18",
+              "baseSize": 6,
+              "currentSize": 6,
+              "added": 0,
+              "removed": 0,
+              "changed": 3
+            }
+          },
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "公开上游资料",
+            "en": "Public upstream source"
+          },
+          "url": "https://github.com/naviprotocol/navi-smart-contracts/tree/main/volo_liquid_staking",
+          "kind": "source",
+          "detail": {
+            "zh": "已读取并匹配公开来源",
+            "en": "Public source matched"
+          },
+          "audit": null,
+          "bounty": null
+        }
+      ],
+      "publishedAt": "2025-11-17T23:39:32.426Z",
+      "transaction": "EnFnjtg5iRXHsz2grSQj13SFDP17ifaua7AhXWX5gXgh",
+      "moduleDiff": null,
+      "modules": [
+        "cert",
+        "fee_config",
+        "manage",
+        "stake_pool",
+        "validator_pool"
+      ]
+    },
+    {
+      "address": "0x04e20ddf36af412a4096f9014f4a565af9e812db9a05cc40254846cf6ed0ad91",
+      "original": "0x8d97f1cd6ac663735be08d1d2b6d02a159e711586461306ce60a2b7a6a565a9e",
+      "version": 2,
+      "name": {
+        "zh": "Pyth",
+        "en": "Pyth"
+      },
+      "role": {
+        "zh": "价格证明及链上喂价对象",
+        "en": "Price proofs and on-chain feed objects"
+      },
+      "identified": true,
+      "state": "verified",
+      "entry": false,
+      "parents": [
+        "0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
+        "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089"
+      ],
+      "verdict": "safe",
+      "level": "upstream",
+      "sources": [
+        {
+          "title": {
+            "zh": "Pyth 安全与审计目录",
+            "en": "Pyth security and audit directory"
+          },
+          "url": "https://docs.pyth.network/security",
+          "kind": "audit",
+          "detail": {
+            "zh": "Pyth 上游项目的审计资料，对分叉需另核版本。",
+            "en": "Upstream Pyth audits. Verify fork versions separately."
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "Pyth 公开审计报告仓库",
+            "en": "Pyth public audit archive"
+          },
+          "url": "https://github.com/pyth-network/audit-reports",
+          "kind": "audit",
+          "detail": {
+            "zh": "Pyth 发布的报告档案，需核对报告锁定的实现。",
+            "en": "Check the implementation specified in each report."
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "Pyth Network 漏洞赏金",
+            "en": "Pyth Network bounty"
+          },
+          "url": "https://immunefi.com/bug-bounty/pythnetwork/information/",
+          "kind": "bounty",
+          "detail": {
+            "zh": "平台项目页，资产范围以平台页面为准。",
+            "en": "See the platform for eligible assets."
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "Pyth 官方赏金政策入口",
+            "en": "Pyth bounty policy"
+          },
+          "url": "https://docs.pyth.network/security",
+          "kind": "bounty",
+          "detail": {
+            "zh": "项目官方说明，提供平台项目页及规则入口。",
+            "en": "The official policy links to the program and rules."
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "公开上游资料",
+            "en": "Public upstream source"
+          },
+          "url": "https://docs.sui.io/onchain-finance/oracles/",
+          "kind": "source",
+          "detail": {
+            "zh": "已读取并匹配公开来源",
+            "en": "Public source matched"
+          },
+          "audit": null,
+          "bounty": null
+        }
+      ],
+      "publishedAt": "2023-10-02T08:16:01.084Z",
+      "transaction": "9aXs2UJPyeQHV8gq15yXHU91LDjaetPvNRZAVonX2TUh",
+      "moduleDiff": null,
+      "modules": [
+        "accumulator",
+        "batch_price_attestation",
+        "contract_upgrade",
+        "data_source",
+        "deserialize",
+        "event",
+        "governance",
+        "governance_action",
+        "governance_instruction",
+        "hot_potato_vector",
+        "i64",
+        "merkle_tree"
+      ]
+    },
+    {
+      "address": "0x99de5c967d8206ef4b75c0afab3df2a59eb02b05c282821db803831008ac25b4",
+      "original": "0x99de5c967d8206ef4b75c0afab3df2a59eb02b05c282821db803831008ac25b4",
+      "version": 1,
+      "name": {
+        "zh": "Wormhole 兼容包",
+        "en": "Wormhole-compatible package"
+      },
+      "role": {
+        "zh": "验证价格链路的签名消息",
+        "en": "Verifies signed messages in the price feed"
+      },
+      "identified": true,
+      "state": "verified",
+      "entry": false,
+      "parents": [
+        "0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
+        "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089"
+      ],
+      "verdict": "safe",
+      "level": "upstream",
+      "sources": [
+        {
+          "title": {
+            "zh": "Wormhole 安全与审计目录",
+            "en": "Wormhole security and audit directory"
+          },
+          "url": "https://wormhole.com/docs/protocol/security/",
+          "kind": "audit",
+          "detail": {
+            "zh": "Wormhole 上游项目的审计资料，对分叉需另核版本。",
+            "en": "Upstream Wormhole audits. Verify fork versions separately."
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "Wormhole 官方对 Immunefi 赏金的说明",
+            "en": "Wormhole Immunefi bounty announcement"
+          },
+          "url": "https://wormhole.com/docs/protocol/security/",
+          "kind": "bounty",
+          "detail": {
+            "zh": "项目官方说明，平台状态和资产范围以平台为准。",
+            "en": "Check the platform for current status and eligible assets."
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "公开上游资料",
+            "en": "Public upstream source"
+          },
+          "url": "https://github.com/pyth-network/pyth-crosschain",
+          "kind": "source",
+          "detail": {
+            "zh": "已读取并匹配公开来源",
+            "en": "Public source matched"
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "Wormhole 审计与赏金",
+            "en": "Wormhole audits and bounty"
+          },
+          "url": "https://docs.wormhole.com/protocol/security/",
+          "kind": "source",
+          "detail": {
+            "zh": "提供方级公开资料，具体包的审计范围待确认。",
+            "en": "Provider-level information. Check coverage of this specific package."
+          },
+          "audit": null,
+          "bounty": null
+        }
+      ],
+      "publishedAt": "2026-05-07T17:12:31.960Z",
+      "transaction": "8RDeCiYyR71hyreqchF7qGmuva72a9txDEyJNUKtxdgW",
+      "moduleDiff": null,
+      "modules": [
+        "bytes",
+        "bytes20",
+        "bytes32",
+        "consumed_vaas",
+        "cursor",
+        "emitter",
+        "external_address",
+        "fee_collector",
+        "governance_message",
+        "guardian",
+        "guardian_set",
+        "guardian_signature"
+      ]
+    },
+    {
+      "address": "0xe6717fb7c9d44706bf8ce8a651e25c0a7902d32cb0ff40c0976251ce8ac25655",
+      "original": "0xc3c7e6eb7202e9fb0389a2f7542b91cc40e4f7a33c02554fec11c4c92f938ea3",
+      "version": 2,
+      "name": {
+        "zh": "Switchboard",
+        "en": "Switchboard"
+      },
+      "role": {
+        "zh": "聚合价格和验证喂价签名",
+        "en": "Aggregates prices and verifies feed signatures"
+      },
+      "identified": true,
+      "state": "verified",
+      "entry": false,
+      "parents": [
+        "0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
+        "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089"
+      ],
+      "verdict": "insufficient",
+      "level": "audit_pending",
+      "sources": [
+        {
+          "title": {
+            "zh": "Sui 文档记录的 Switchboard 适配器审计状态",
+            "en": "Switchboard adapter audit status in Sui docs"
+          },
+          "url": "https://docs.sui.io/onchain-finance/oracles/",
+          "kind": "reference",
+          "detail": {
+            "zh": "本次读取的文档引用上游仓库，注明 Sui 链上适配器的审计仍待完成。",
+            "en": "The retrieved documentation links to the upstream repository and marks the Sui on-chain adapter audit as pending."
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "公开上游资料",
+            "en": "Public upstream source"
+          },
+          "url": "https://github.com/switchboard-xyz/sui",
+          "kind": "source",
+          "detail": {
+            "zh": "已读取并匹配公开来源",
+            "en": "Public source matched"
+          },
+          "audit": null,
+          "bounty": null
+        }
+      ],
+      "publishedAt": "2025-01-21T19:53:51.411Z",
+      "transaction": "FpgZKyXYCLkcAX5bhjzCEUxvhkkCHMU5TrQKeYVkGsPW",
+      "moduleDiff": null,
+      "modules": [
+        "aggregator",
+        "aggregator_delete_action",
+        "aggregator_init_action",
+        "aggregator_set_authority_action",
+        "aggregator_set_configs_action",
+        "aggregator_submit_result_action",
+        "decimal",
+        "guardian_queue_init_action",
+        "hash",
+        "on_demand",
+        "oracle",
+        "oracle_attest_action"
+      ]
+    },
+    {
+      "address": "0xaadae8013396f705a170d758854f348ac2be137cdbeb96e44e92bc52d9f739b5",
+      "original": "0xca441b44943c16be0e6e23c5a955bb971537ea3289ae8016fbf33fffe1fd210f",
+      "version": 6,
+      "name": {
+        "zh": "NAVI Oracle",
+        "en": "NAVI Oracle"
+      },
+      "role": {
+        "zh": "按配置处理 Pyth、Supra 和 Switchboard 价格",
+        "en": "Handles Pyth, Supra and Switchboard prices according to configuration"
+      },
+      "identified": true,
+      "state": "verified",
+      "entry": true,
+      "parents": [
+        "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089"
+      ],
+      "verdict": "safe",
+      "level": "module_backed",
+      "sources": [
+        {
+          "title": {
+            "zh": "NAVI Pyth Pro 预言机增量审计 · 2026",
+            "en": "NAVI Pyth Pro incremental audit · 2026"
+          },
+          "url": "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/main/audits/NAVI_Oracle_PythPro_Increment_Audit_MoveBit_2026.pdf",
+          "kind": "audit",
+          "detail": {
+            "zh": "报告摘要已匹配",
+            "en": "PDF hash matched"
+          },
+          "audit": {
+            "repository": "naviprotocol/protocol",
+            "component": "Pyth Pro 预言机增量变更",
+            "document_sha256": "832d959ed63dd8d6918961a05740d08b349f8cb6924ed341399a90f1b8bbfa2a",
+            "commits": [
+              {
+                "label": "差异起点",
+                "ref": "762f00aa1d8881a30fb41168015cc815299ce8e1"
+              },
+              {
+                "label": "审计差异终点",
+                "ref": "eab7a4e2dc5133b941b792ae5cc66f494c9e4137"
+              }
+            ],
+            "comparison_ref": "eab7a4e2dc5133b941b792ae5cc66f494c9e4137",
+            "date": "2026-07-23",
+            "ageDays": 145,
+            "deploymentMatched": false,
+            "releaseGapDays": 126
+          },
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "NAVI Protocol 智能合约赏金",
+            "en": "NAVI Protocol smart contract bounty"
+          },
+          "url": "https://hackenproof.com/programs/navi-protocol",
+          "kind": "bounty",
+          "detail": {
+            "zh": "活跃赏金覆盖模块",
+            "en": "Active bounty includes this module"
+          },
+          "audit": null,
+          "bounty": {
+            "target": "https://github.com/naviprotocol/navi-smart-contracts/tree/main/oracle",
+            "active": true,
+            "excluded": []
+          }
+        },
+        {
+          "title": {
+            "zh": "公开上游资料",
+            "en": "Public upstream source"
+          },
+          "url": "https://github.com/naviprotocol/navi-smart-contracts/tree/main/oracle",
+          "kind": "source",
+          "detail": {
+            "zh": "已读取并匹配公开来源",
+            "en": "Public source matched"
+          },
+          "audit": null,
+          "bounty": null
+        },
+        {
+          "title": {
+            "zh": "NAVI 审计目录",
+            "en": "NAVI audits"
+          },
+          "url": "https://docs.naviprotocol.io/docs/protocol/security/audit-report",
+          "kind": "source",
+          "detail": {
+            "zh": "提供方级公开资料，具体包的审计范围待确认。",
+            "en": "Provider-level information. Check coverage of this specific package."
+          },
+          "audit": null,
+          "bounty": null
+        }
+      ],
+      "publishedAt": "2026-11-26T02:51:01.803Z",
+      "transaction": "AC2CqdGrgbMYYYk9KnK7FXu3HW3kh4BJGZKwd1vscwb7",
+      "moduleDiff": {
+        "basis": "published_to_mainnet",
+        "baseVersion": 5,
+        "baseAddress": "0x4837ae94425107554c8847721cf9954c1ad8e10520433b9e37dc11c507148bea",
+        "manifest": "https://raw.githubusercontent.com/naviprotocol/navi-smart-contracts/HEAD/oracle/Published.toml",
+        "baseSize": 14,
+        "currentSize": 14,
+        "added": 0,
+        "removed": 0,
+        "changed": 6
+      },
+      "modules": [
+        "adaptor_pyth",
+        "adaptor_supra",
+        "adaptor_switchboard",
+        "config",
+        "oracle",
+        "oracle_constants",
+        "oracle_dynamic_getter",
+        "oracle_error",
+        "oracle_manage",
+        "oracle_pro",
+        "oracle_provider",
+        "oracle_utils"
+      ]
+    }
+  ]
+}

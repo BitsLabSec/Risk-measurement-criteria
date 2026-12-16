@@ -1,0 +1,384 @@
+{
+  "responsibilities": [
+    {
+      "id": "D01",
+      "category": "lending",
+      "sub_module": "存提记账与池核心入口",
+      "sub_module_en": "Supply, Withdraw & Pool Core Entry",
+      "result": "存款铸造 aToken、提款赎回底层资产与 Pool 核心路由存储",
+      "result_en": "Supply minting aTokens, withdrawal redemption, and Pool core routing and storage",
+      "business_ids": ["BZ01"],
+      "module_ids": ["M01", "M02", "M03", "M06", "M07", "M20", "M22", "M24"],
+      "ranges": [
+        {"source_id": "S01", "file": "protocol/pool/Pool.sol", "start": 1, "end": 960},
+        {"source_id": "S01", "file": "instances/PoolInstance.sol", "start": 1, "end": 36},
+        {"source_id": "S01", "file": "protocol/pool/PoolStorage.sol", "start": 1, "end": 57},
+        {"source_id": "S01", "file": "protocol/libraries/logic/PoolLogic.sol", "start": 1, "end": 194},
+        {"source_id": "S01", "file": "protocol/libraries/logic/SupplyLogic.sol", "start": 1, "end": 337},
+        {"source_id": "S01", "file": "protocol/libraries/helpers/TokenMath.sol", "start": 1, "end": 114},
+        {"source_id": "S01", "file": "protocol/libraries/types/DataTypes.sol", "start": 1, "end": 331},
+        {"source_id": "S01", "file": "protocol/libraries/helpers/Errors.sol", "start": 1, "end": 99}
+      ],
+      "invariants": [
+        {
+          "id": "INV-L01",
+          "statement": "池偿付守恒：aToken 底层可用现金 + 未偿可变债务 >= 全部 aToken 计息债权总额",
+          "statement_en": "Pool solvency conservation: underlying aToken cash + variable debt >= total aToken supply claims",
+          "status": "audit_covered",
+          "locations": ["protocol/libraries/logic/SupplyLogic.sol:1-120", "protocol/libraries/helpers/TokenMath.sol:1-114"],
+          "note": "SupplyLogic (95.2%) 与 Pool (93.9%) 经多轮主网审计覆盖，TokenMath 100% 覆盖。",
+          "note_en": "SupplyLogic (95.2%), Pool (93.9%), and TokenMath (100%) are covered by multiple audits."
+        },
+        {
+          "id": "INV-L02",
+          "statement": "提款扣减抵押后剩余健康因子 HF >= 1.0 且不超池可用现金",
+          "statement_en": "Withdrawals keep remaining borrower health factor >= 1.0 and within available pool liquidity",
+          "status": "audit_covered",
+          "locations": ["protocol/libraries/logic/SupplyLogic.sol:121-220"],
+          "note": "executeWithdraw 校验余额并在涉及抵押资产时强制复核健康因子。",
+          "note_en": "executeWithdraw checks liquidity and re-validates health factor for collateral withdrawals."
+        },
+        {
+          "id": "INV-L03",
+          "statement": "aToken 铸造与销毁按 TokenMath 偏向协议方向取整，防止舍入套利增发",
+          "statement_en": "aToken mint/burn rounding favors the protocol via TokenMath to prevent rounding arbitrage",
+          "status": "audit_covered",
+          "locations": ["protocol/libraries/helpers/TokenMath.sol:1-114"],
+          "note": "TokenMath.sol 100% 覆盖，统一封装 scaledAmount 向上/向下舍入规则。",
+          "note_en": "TokenMath.sol is 100% covered and enforces directional scaled-amount rounding."
+        }
+      ],
+      "q1_assets_or_authority": "yes",
+      "q1_evidence": "Pool 通过 SupplyLogic 托管全部 aToken 底层资金并铸造/销毁 aToken",
+      "q1_locations": ["protocol/pool/Pool.sol:133-385", "protocol/libraries/logic/SupplyLogic.sol:1-120"],
+      "q2_preconditions_or_availability": "yes",
+      "q2_evidence": "所有存提入口均校验储备活跃、未冻结与未暂停状态",
+      "q2_locations": ["protocol/pool/Pool.sol:133-260"],
+      "impact_object": "全局储备资金与 aToken 存款头寸",
+      "failure_consequence": "H1"
+    },
+    {
+      "id": "D06",
+      "category": "lending",
+      "sub_module": "借款与还款记账",
+      "sub_module_en": "Borrow & Repay Accounting",
+      "result": "新增可变利率债务、划出借款资金及部分/全额还款销毁债务凭证",
+      "result_en": "Variable debt minting, borrow disbursement, and partial/full debt repayment",
+      "business_ids": ["BZ01"],
+      "module_ids": ["M08"],
+      "ranges": [
+        {"source_id": "S01", "file": "protocol/libraries/logic/BorrowLogic.sol", "start": 1, "end": 224}
+      ],
+      "invariants": [
+        {
+          "id": "INV-L04",
+          "statement": "偿还守恒：结清债务所还金额 >= 借出本金 + 全部累计复利，不因舍入凭空免债",
+          "statement_en": "Repayment conservation: full debt payoff >= borrowed principal plus all accrued compound interest",
+          "status": "audit_covered",
+          "locations": ["protocol/libraries/logic/BorrowLogic.sol:120-224"],
+          "note": "BorrowLogic.sol 覆盖率 95.3%，还款与债务销毁按统一复利指数结算。",
+          "note_en": "BorrowLogic.sol is 95.3% covered with compound-index debt burn accounting."
+        },
+        {
+          "id": "INV-L05",
+          "statement": "借款不超过借款上限与池流动性，且借款后健康因子 HF >= 1.0 且符合隔离/E-Mode 规则",
+          "statement_en": "Borrows respect borrow caps and liquidity while maintaining HF >= 1.0 and isolation/E-Mode rules",
+          "status": "audit_covered",
+          "locations": ["protocol/libraries/logic/BorrowLogic.sol:1-119"],
+          "note": "executeBorrow 前置调用 ValidationLogic.validateBorrow 完成全部风控校验。",
+          "note_en": "executeBorrow delegates full pre-checks to ValidationLogic.validateBorrow."
+        }
+      ],
+      "q1_assets_or_authority": "yes",
+      "q1_evidence": "BorrowLogic 增减 variableDebtToken 并从 aToken 划出/收回底层借款资产",
+      "q1_locations": ["protocol/libraries/logic/BorrowLogic.sol:1-224"],
+      "q2_preconditions_or_availability": "yes",
+      "q2_evidence": "借款受借款上限、隔离债务上限及健康因子约束",
+      "q2_locations": ["protocol/libraries/logic/BorrowLogic.sol:1-119"],
+      "impact_object": "用户可变利率债务与池可借资金",
+      "failure_consequence": "H1"
+    },
+    {
+      "id": "D07",
+      "category": "lending",
+      "sub_module": "清算执行与坏账结算",
+      "sub_module_en": "Liquidation & Bad Debt Settlement",
+      "result": "不健康仓位清算、抵押品扣押与清算奖励分配及坏账记账",
+      "result_en": "Unhealthy position liquidation, collateral seizure with bonus, and deficit/bad-debt handling",
+      "business_ids": ["BZ01"],
+      "module_ids": ["M09"],
+      "ranges": [
+        {"source_id": "S01", "file": "protocol/libraries/logic/LiquidationLogic.sol", "start": 1, "end": 679}
+      ],
+      "invariants": [
+        {
+          "id": "INV-L11",
+          "statement": "仅当借款人健康因子 HF < 1.0 时才允许清算",
+          "statement_en": "Liquidation is permitted only when the borrower's health factor is strictly below 1.0",
+          "status": "audit_covered",
+          "locations": ["protocol/libraries/logic/LiquidationLogic.sol:1-250"],
+          "note": "LiquidationLogic.sol 审计覆盖率 100%。",
+          "note_en": "LiquidationLogic.sol has 100% audit line coverage."
+        },
+        {
+          "id": "INV-L12",
+          "statement": "清算扣押抵押品价值 <= 实际偿还债务价值 × 清算奖励倍率 β，且协议费从清算奖励中扣取",
+          "statement_en": "Seized collateral value <= repaid debt value * liquidation bonus, with protocol fee taken from bonus",
+          "status": "audit_covered",
+          "locations": ["protocol/libraries/logic/LiquidationLogic.sol:251-520"],
+          "note": "扣押计算与协议费分成经多轮独立审计完整覆盖。",
+          "note_en": "Collateral seizure and liquidation protocol fee math are 100% audit covered."
+        },
+        {
+          "id": "INV-L13",
+          "statement": "出现穿仓坏账时准确计入 reserve.deficit，不虚增其他存款人可兑付余额",
+          "statement_en": "Insolvent positions record reserve.deficit accurately without inflating depositor claims",
+          "status": "audit_covered",
+          "locations": ["protocol/libraries/logic/LiquidationLogic.sol:521-679"],
+          "note": "Aave V3.3+ 坏账 deficit 逻辑已纳入审计范围。",
+          "note_en": "Aave V3.3+ deficit bad-debt accounting is fully within audited scope."
+        }
+      ],
+      "q1_assets_or_authority": "yes",
+      "q1_evidence": "LiquidationLogic 核销债务并强制划转抵押品 aToken 或底层资产",
+      "q1_locations": ["protocol/libraries/logic/LiquidationLogic.sol:1-679"],
+      "q2_preconditions_or_availability": "yes",
+      "q2_evidence": "清算受健康因子阈值与近端清算比例（close factor）限制",
+      "q2_locations": ["protocol/libraries/logic/LiquidationLogic.sol:1-250"],
+      "impact_object": "被清算抵押品与协议偿付安全",
+      "failure_consequence": "H1"
+    },
+    {
+      "id": "D08",
+      "category": "lending",
+      "sub_module": "健康因子估值与前置风控校验",
+      "sub_module_en": "Health Factor, E-Mode & Risk Validation",
+      "result": "账户抵押/债务估值、健康因子计算、E-Mode 与隔离模式及全操作前置校验",
+      "result_en": "Account collateral/debt valuation, health factor calculation, E-Mode/isolation bitmap checks, and validation",
+      "business_ids": ["BZ01"],
+      "module_ids": ["M10", "M11", "M15", "M17", "M18", "M21"],
+      "ranges": [
+        {"source_id": "S01", "file": "protocol/libraries/logic/GenericLogic.sol", "start": 1, "end": 258},
+        {"source_id": "S01", "file": "protocol/libraries/logic/ValidationLogic.sol", "start": 1, "end": 550},
+        {"source_id": "S01", "file": "protocol/libraries/configuration/EModeConfiguration.sol", "start": 1, "end": 53},
+        {"source_id": "S01", "file": "protocol/libraries/configuration/UserConfiguration.sol", "start": 1, "end": 258},
+        {"source_id": "S01", "file": "protocol/libraries/math/PercentageMath.sol", "start": 1, "end": 120},
+        {"source_id": "S01", "file": "protocol/libraries/math/WadRayMath.sol", "start": 1, "end": 126}
+      ],
+      "invariants": [
+        {
+          "id": "INV-L09",
+          "statement": "健康因子遍历用户位图中全部活跃抵押与债务资产，不遗漏任一借入头寸",
+          "statement_en": "Health factor iterates over every active collateral and debt asset in the user bitmap",
+          "status": "audit_covered",
+          "locations": ["protocol/libraries/logic/GenericLogic.sol:1-258", "protocol/libraries/configuration/UserConfiguration.sol:1-258"],
+          "note": "GenericLogic (96.5%) 与 UserConfiguration (100%) 审计覆盖充分。",
+          "note_en": "GenericLogic (96.5%) and UserConfiguration (100%) are well audited."
+        },
+        {
+          "id": "INV-L10",
+          "statement": "所有操作强制校验 0 < LTV <= LT <= 1、供借上限、E-Mode 资产边界与隔离债务限额",
+          "statement_en": "Operations enforce 0 < LTV <= LT <= 1, supply/borrow caps, E-Mode bitmaps, and isolation debt ceilings",
+          "status": "audit_covered",
+          "locations": ["protocol/libraries/logic/ValidationLogic.sol:1-550", "protocol/libraries/configuration/EModeConfiguration.sol:1-53"],
+          "note": "ValidationLogic.sol 与 EModeConfiguration.sol 覆盖率均为 100%。",
+          "note_en": "ValidationLogic.sol and EModeConfiguration.sol both have 100% audit coverage."
+        }
+      ],
+      "q1_assets_or_authority": "yes",
+      "q1_evidence": "GenericLogic 与 ValidationLogic 决定全部借贷、提款与清算的合法性边界",
+      "q1_locations": ["protocol/libraries/logic/ValidationLogic.sol:1-200"],
+      "q2_preconditions_or_availability": "yes",
+      "q2_evidence": "强制校验储备 paused/frozen 状态、供借上限及健康因子",
+      "q2_locations": ["protocol/libraries/logic/ValidationLogic.sol:1-200"],
+      "impact_object": "账户健康因子与风控门禁",
+      "failure_consequence": "H1"
+    },
+    {
+      "id": "D09",
+      "category": "lending",
+      "sub_module": "闪电贷",
+      "sub_module_en": "Flash Loan",
+      "result": "单资产/多资产闪电贷借出、接收方回调及本息归还或转债务记账",
+      "result_en": "Single/multi-asset flash loans, receiver callbacks, and fee repayment or debt conversion",
+      "business_ids": ["BZ01"],
+      "module_ids": ["M13"],
+      "ranges": [
+        {"source_id": "S01", "file": "protocol/libraries/logic/FlashLoanLogic.sol", "start": 1, "end": 253}
+      ],
+      "invariants": [
+        {
+          "id": "INV-L14",
+          "statement": "闪电贷结束时必须足额收回本金 + 手续费（或合规转为有足额抵押的债务）",
+          "statement_en": "Flash loans must recover principal + premium at transaction end or open a fully collateralized debt",
+          "status": "audit_covered",
+          "locations": ["protocol/libraries/logic/FlashLoanLogic.sol:1-253"],
+          "note": "FlashLoanLogic.sol 覆盖率 99.4%。",
+          "note_en": "FlashLoanLogic.sol has 99.4% audit coverage."
+        }
+      ],
+      "q1_assets_or_authority": "yes",
+      "q1_evidence": "FlashLoanLogic 从 aToken 池划出资产并在回调结束后收回本金与保费",
+      "q1_locations": ["protocol/libraries/logic/FlashLoanLogic.sol:1-253"],
+      "q2_preconditions_or_availability": "yes",
+      "q2_evidence": "受储备 paused/active 及闪电贷启用标志控制",
+      "q2_locations": ["protocol/libraries/logic/FlashLoanLogic.sol:1-120"],
+      "impact_object": "储备池流动性与闪电贷费率收入",
+      "failure_consequence": "H1"
+    },
+    {
+      "id": "D02",
+      "category": "lending",
+      "sub_module": "利率模型与复利计息",
+      "sub_module_en": "Interest Rate & Compound Index",
+      "result": "依利用率实时计算并更新储备存借利率与复利指数",
+      "result_en": "Utilization-based reserve supply/borrow interest rate and compound index updates",
+      "business_ids": ["BZ01"],
+      "module_ids": ["M12", "M19", "M28"],
+      "ranges": [
+        {"source_id": "S01", "file": "misc/DefaultReserveInterestRateStrategyV2.sol", "start": 1, "end": 241},
+        {"source_id": "S01", "file": "protocol/libraries/logic/ReserveLogic.sol", "start": 1, "end": 275},
+        {"source_id": "S01", "file": "protocol/libraries/math/MathUtils.sol", "start": 1, "end": 116}
+      ],
+      "invariants": [
+        {
+          "id": "INV-L07",
+          "statement": "流动性指数与借款复利指数单调不减，借款利率在全利用率区间非负",
+          "statement_en": "Liquidity and variable borrow indexes are monotonically non-decreasing with non-negative rates",
+          "status": "audit_covered",
+          "locations": ["misc/DefaultReserveInterestRateStrategyV2.sol:125-220", "protocol/libraries/logic/ReserveLogic.sol:1-180"],
+          "note": "三份利率与复利核心文件覆盖率均为 100%。",
+          "note_en": "All three interest rate and compound-index files have 100% audit coverage."
+        },
+        {
+          "id": "INV-L08",
+          "statement": "每次储备资金变更前先同步更新复利指数，杜绝零息套利窗口",
+          "statement_en": "Reserve state updates accrue compound interest before balance mutations",
+          "status": "audit_covered",
+          "locations": ["protocol/libraries/logic/ReserveLogic.sol:1-275"],
+          "note": "ReserveLogic.updateState 在所有核心业务分支前置调用。",
+          "note_en": "ReserveLogic.updateState executes prior to all reserve balance mutations."
+        }
+      ],
+      "q1_assets_or_authority": "yes",
+      "q1_evidence": "DefaultReserveInterestRateStrategyV2 计算当前流动性和借款利率并更新 ReserveLogic 索引",
+      "q1_locations": ["misc/DefaultReserveInterestRateStrategyV2.sol:125-220"],
+      "q2_preconditions_or_availability": "yes",
+      "q2_evidence": "仅 onlyPoolConfigurator 可更新利率策略参数且模型对利用率保持单调非负",
+      "q2_locations": ["misc/DefaultReserveInterestRateStrategyV2.sol:67-85"],
+      "impact_object": "存借款利息累积速率",
+      "failure_consequence": "H2"
+    },
+    {
+      "id": "D04",
+      "category": "lending",
+      "sub_module": "风控参数配置与紧急暂停",
+      "sub_module_en": "Risk Parameters & Pause Controls",
+      "result": "储备抵押系数、供借上限、只读数据查询及全池/单池紧急暂停控制",
+      "result_en": "Reserve collateral factors, supply/borrow caps, data views, and global/reserve pause controls",
+      "business_ids": ["BZ01"],
+      "module_ids": ["M04", "M05", "M14", "M16", "M23", "M29"],
+      "ranges": [
+        {"source_id": "S01", "file": "protocol/pool/PoolConfigurator.sol", "start": 1, "end": 622},
+        {"source_id": "S01", "file": "instances/PoolConfiguratorInstance.sol", "start": 1, "end": 23},
+        {"source_id": "S01", "file": "protocol/libraries/logic/ConfiguratorLogic.sol", "start": 1, "end": 191},
+        {"source_id": "S01", "file": "protocol/libraries/configuration/ReserveConfiguration.sol", "start": 1, "end": 543},
+        {"source_id": "S01", "file": "protocol/libraries/types/ConfiguratorInputTypes.sol", "start": 1, "end": 32},
+        {"source_id": "S01", "file": "helpers/AaveProtocolDataProvider.sol", "start": 1, "end": 288}
+      ],
+      "invariants": [
+        {
+          "id": "INV-L15",
+          "statement": "仅授权 PoolAdmin / RiskAdmin / EmergencyAdmin 可修改储备位图参数与暂停状态，且参数写入校验 LTV <= LT 与清算奖励下限",
+          "statement_en": "Only authorized admin roles may update reserve bitmaps or pause states, enforcing LTV <= LT and bonus bounds",
+          "status": "audit_covered",
+          "locations": ["protocol/pool/PoolConfigurator.sol:38-135", "protocol/libraries/configuration/ReserveConfiguration.sol:1-543"],
+          "note": "PoolConfigurator (96.3%) 与 ReserveConfiguration (100%) 已完整覆盖。",
+          "note_en": "PoolConfigurator (96.3%) and ReserveConfiguration (100%) are thoroughly audited."
+        }
+      ],
+      "q1_assets_or_authority": "yes",
+      "q1_evidence": "PoolConfigurator 修改 ReserveConfiguration 位图（LTV/LT/LB/Cap/Paused）从而控制全部储备参数",
+      "q1_locations": ["protocol/pool/PoolConfigurator.sol:118-135", "protocol/pool/PoolConfigurator.sol:474-490"],
+      "q2_preconditions_or_availability": "yes",
+      "q2_evidence": "入口受 onlyPoolAdmin、onlyRiskOrPoolAdmins、onlyEmergencyAdmin 修饰器保护",
+      "q2_locations": ["protocol/pool/PoolConfigurator.sol:38-75"],
+      "impact_object": "储备风控参数与市场可操作性",
+      "failure_consequence": "H2"
+    },
+    {
+      "id": "D03",
+      "category": "oracle",
+      "sub_module": "资产基准估值与源路由",
+      "sub_module_en": "Asset Price Valuation & Feed Routing",
+      "result": "为借贷与清算校验提供各资产 USD/ETH 基准估值与回退路由",
+      "result_en": "USD/ETH reference asset valuation, feed mapping, and fallback routing for borrow/liquidation checks",
+      "business_ids": ["BZ01"],
+      "module_ids": ["M27"],
+      "ranges": [
+        {"source_id": "S01", "file": "misc/AaveOracle.sol", "start": 1, "end": 152}
+      ],
+      "invariants": [
+        {
+          "id": "INV-O02",
+          "statement": "主喂价返回 <= 0 时自动尝试 fallbackOracle，若仍无正价格则拒绝放行估值",
+          "statement_en": "Prices <= 0 fall back to fallbackOracle and reject valuation rather than returning zero silently",
+          "status": "audit_covered",
+          "locations": ["misc/AaveOracle.sol:104-125"],
+          "note": "AaveOracle.sol 覆盖率 82.7%，核心读取与回退逻辑经历史审计验证。",
+          "note_en": "AaveOracle.sol is 82.7% covered with audited read and fallback logic."
+        },
+        {
+          "id": "INV-O01",
+          "statement": "仅授权 owner（DAO Executor）可更新资产喂价源映射或替换 fallbackOracle",
+          "statement_en": "Only authorized owner (DAO Executor) may modify asset feed mappings or fallbackOracle",
+          "status": "audit_covered",
+          "locations": ["misc/AaveOracle.sol:56-85"],
+          "note": "源配置入口受 onlyAssetListingOrPoolAdmins 约束。",
+          "note_en": "Source configuration is gated by onlyAssetListingOrPoolAdmins."
+        }
+      ],
+      "q1_assets_or_authority": "yes",
+      "q1_evidence": "AaveOracle.getAssetPrice 为 Borrow/Withdraw/Liquidation 计算抵押品与债务资产总价值",
+      "q1_locations": ["misc/AaveOracle.sol:104-125"],
+      "q2_preconditions_or_availability": "yes",
+      "q2_evidence": "仅 AaveOracle owner 可修改喂价源映射，<=0 价格回退或拒付",
+      "q2_locations": ["misc/AaveOracle.sol:56-85"],
+      "impact_object": "借贷估值与清算判定",
+      "failure_consequence": "H1"
+    },
+    {
+      "id": "D05",
+      "category": "governance",
+      "sub_module": "合约升级与 ACL 权限控制",
+      "sub_module_en": "Proxy Upgrades & ACL Access Control",
+      "result": "核心合约实现升级与 ACL 权限角色管理",
+      "result_en": "Core contract proxy implementation upgrades and ACL role management",
+      "business_ids": ["BZ01"],
+      "module_ids": ["M25", "M26"],
+      "ranges": [
+        {"source_id": "S01", "file": "protocol/configuration/PoolAddressesProvider.sol", "start": 1, "end": 210},
+        {"source_id": "S01", "file": "protocol/configuration/ACLManager.sol", "start": 1, "end": 134}
+      ],
+      "invariants": [
+        {
+          "id": "INV-G03",
+          "statement": "核心代理实现升级与 ACL_ADMIN 变更严格限定为 DAO 治理 Executor，无未授权升级旁路",
+          "statement_en": "Core proxy upgrades and ACL_ADMIN changes are strictly restricted to DAO governance Executor",
+          "status": "audit_covered",
+          "locations": ["protocol/configuration/PoolAddressesProvider.sol:81-125", "protocol/configuration/ACLManager.sol:46-85"],
+          "note": "PoolAddressesProvider (94.5%) 与 ACLManager (91.4%) 经多轮审计覆盖。",
+          "note_en": "PoolAddressesProvider (94.5%) and ACLManager (91.4%) are well audited."
+        }
+      ],
+      "q1_assets_or_authority": "yes",
+      "q1_evidence": "PoolAddressesProvider 可替换 Pool/Configurator/Oracle 实现地址；ACLManager 控制角色授予与撤销",
+      "q1_locations": ["protocol/configuration/PoolAddressesProvider.sol:81-125"],
+      "q2_preconditions_or_availability": "yes",
+      "q2_evidence": "仅 PoolAddressesProvider.owner（Aave DAO Executor_lvl1）可执行升级与修改 ACL_ADMIN",
+      "q2_locations": ["protocol/configuration/ACLManager.sol:46-85"],
+      "impact_object": "全部主网核心合约逻辑与权限树",
+      "failure_consequence": "H1"
+    }
+  ]
+}
