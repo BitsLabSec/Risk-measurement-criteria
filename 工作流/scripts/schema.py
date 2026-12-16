@@ -88,7 +88,7 @@ LOC = S("源码位置，格式 路径:起始行-结束行，例如 sources/lendi
 CODE_CATEGORIES = [
     "lending", "oracle", "dex_amm", "dex_orderbook", "dex_routing", "vault",
     "staking_incentive", "liquid_staking", "bridge", "perps", "cdp", "rwa",
-    "nft", "token", "prediction_market", "insurance", "governance",
+    "nft", "token", "prediction_market", "insurance", "wallet_aa", "governance",
 ]
 INVARIANT_STATUSES = ["fv_proved", "audit_covered", "fuzz_tested", "unverified", "not_applicable"]
 

@@ -3,11 +3,11 @@
 - 版本：v1.0（2026-12-16）
 - 定位：配合 [代码安全评分标准 v1.1](./code-security-rating-standard.md) 与 [步骤卡 P4](../工作流/步骤卡/P4-职责与档位.md)，建立「**业务大类 → 核心子模块（代码职责）**」两层标准拆分目录，并预留第三层「不变量性质（`invariants`）」字段供后续阶段启用。
 - 计分口径：**仅做结构化拆分与展示，不修改现有代码安全 90 + 10 / 风险封顶计分公式**；不变量当前统一留空，暂不在前端展示。
-- 分类基准：对齐 DefiLlama 主流 DeFi 合约大类与 BitsScore 链上专项，覆盖以下 **17 个标准大类**。
+- 分类基准：对齐 DefiLlama 主流 DeFi 合约大类与 BitsScore 链上专项，覆盖以下 **18 个标准大类**。
 
 ---
 
-## 一、17 个标准大类 × 核心子模块目录
+## 一、18 个标准大类 × 核心子模块目录
 
 ### 1. `lending` — 借贷（Lending / Money Market）
 覆盖超额抵押借贷池、隔离借贷对、利率模型、清算与闪电贷（对应 DefiLlama `Lending`）。
@@ -191,7 +191,19 @@
 
 ---
 
-### 17. `governance` — 治理、时间锁与权限底座（Governance / Timelock / Access Control）
+### 17. `wallet_aa` — 智能钱包、多签与账户抽象（Smart Wallet / Multisig / Account Abstraction）
+覆盖多签金库合约与账户抽象钱包（如 Safe、Squads、ZeroDev Kernel、Biconomy、ERC-4337 / EIP-7702）。
+
+| 标准子模块 | 典型职责 | 不变量（暂留空，待后续补充） |
+| --- | --- | --- |
+| `threshold_signature` 多签门限与签名校验 | 签名人集合与门限维护、EIP-1271/Passkey 验签、Nonce 防重放 | — |
+| `modules_guards` 模块、Guard 与权限插件 | Module 委托执行、交易前后 Guard 钩子、Fallback Handler 鉴权 | — |
+| `paymaster_userop` Paymaster 与 EntryPoint 回调 | ERC-4337 UserOp 验签、Gas 代付押金与结算回调 | — |
+| `session_recovery` 会话密钥与社交恢复 | 限额/有效期 Session Key、守护人延时恢复与取消 | — |
+
+---
+
+### 18. `governance` — 治理、时间锁与权限底座（Governance / Timelock / Access Control）
 覆盖 DAO 投票治理、Timelock 延时执行、RBAC 角色权限表与合约升级代理。
 
 | 标准子模块 | 典型职责 | 不变量（暂留空，待后续补充） |

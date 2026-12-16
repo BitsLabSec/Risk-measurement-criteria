@@ -114,6 +114,7 @@ CATEGORY_LABEL = {
     "token": ("代币与发行", "Token & Launchpad"),
     "prediction_market": ("预测市场", "Prediction Market"),
     "insurance": ("链上保险", "On-chain Insurance"),
+    "wallet_aa": ("智能钱包与多签", "Smart Wallet & Multisig"),
     "governance": ("治理与权限控制", "Governance & Access Control"),
 }
 STATUS_CN = {"rated": "已评分", "incomplete": "评估未完成", "pending_review": "待人工确认",
