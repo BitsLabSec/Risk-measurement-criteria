@@ -1,0 +1,157 @@
+{
+  "tvl_available": "yes",
+  "tvl_source": "onchain_balances",
+  "market_tvl_source": "onchain_balances",
+  "price_source": "RedStone 推送价格源，经 zerrowOracleRedstone.getPrice 在快照区块 53349702 读出（1e18 = 1 美元）",
+  "tvl_time_utc": "2026-12-18T06:51:43Z",
+  "businesses": [
+    {
+      "business_id": "BZ01",
+      "tvl_usd": 169062.56,
+      "basis": "选定池 MK01 的 W0G 余额 1603163.295351 × 0.07024459 + a0G 余额 692386.888935 × 0.08152813；其余 18 个池余额为零头（file:证据/raw/pools-getpool.json，P1 快照），未计入",
+      "reading_ids": [
+        "RD211",
+        "RD214",
+        "RD134",
+        "RD136"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c 'balanceOf(address)(uint256)' 0x592ca1bff009e6c350a2e05cd55f219f808b8551",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4b3c2f55fa67679b382c979a082df1b32079b4cb 'balanceOf(address)(uint256)' 0x592ca1bff009e6c350a2e05cd55f219f808b8551",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x4b3c2f55fa67679b382c979a082df1b32079b4cb",
+        "file:证据/raw/pools-getpool.json"
+      ]
+    },
+    {
+      "business_id": "BZ02",
+      "tvl_usd": 86.97,
+      "basis": "6 个借贷市场 lendingVaults 余额 × 预言机价格之和（见 markets）",
+      "reading_ids": [
+        "RD202",
+        "RD126",
+        "RD204",
+        "RD128",
+        "RD206",
+        "RD130",
+        "RD208",
+        "RD132",
+        "RD210",
+        "RD134",
+        "RD213",
+        "RD136"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x0555e30da8f98308edb960aa94c0db47230d2b9c 'balanceOf(address)(uint256)' 0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c 'balanceOf(address)(uint256)' 0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x1f3aa82227281ca364bfb3d253b0f1af1da6473e 'balanceOf(address)(uint256)' 0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4b3c2f55fa67679b382c979a082df1b32079b4cb 'balanceOf(address)(uint256)' 0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x564770837ef8bbf077cfe54e5f6106538c815b22 'balanceOf(address)(uint256)' 0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xa5613ac7f1e83a68719b1398c8f6aaa25581db82 'balanceOf(address)(uint256)' 0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x0555e30da8f98308edb960aa94c0db47230d2b9c",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x1f3aa82227281ca364bfb3d253b0f1af1da6473e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x4b3c2f55fa67679b382c979a082df1b32079b4cb",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x564770837ef8bbf077cfe54e5f6106538c815b22",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0xa5613ac7f1e83a68719b1398c8f6aaa25581db82"
+      ]
+    }
+  ],
+  "markets": [
+    {
+      "market_id": "MK01",
+      "tvl_usd": 169062.56,
+      "basis": "同 BZ01",
+      "reading_ids": [
+        "RD211",
+        "RD214",
+        "RD134",
+        "RD136"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c 'balanceOf(address)(uint256)' 0x592ca1bff009e6c350a2e05cd55f219f808b8551",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4b3c2f55fa67679b382c979a082df1b32079b4cb 'balanceOf(address)(uint256)' 0x592ca1bff009e6c350a2e05cd55f219f808b8551",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x4b3c2f55fa67679b382c979a082df1b32079b4cb"
+      ]
+    },
+    {
+      "market_id": "MK02",
+      "tvl_usd": 9.74,
+      "basis": "lendingVaults 持有的 USDC.e 余额 9.744923（精度 6）× 预言机 getPrice[USDC.e] 0.99978257 美元",
+      "reading_ids": [
+        "RD202",
+        "RD126"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x1f3aa82227281ca364bfb3d253b0f1af1da6473e 'balanceOf(address)(uint256)' 0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x1f3aa82227281ca364bfb3d253b0f1af1da6473e"
+      ]
+    },
+    {
+      "market_id": "MK03",
+      "tvl_usd": 3.72,
+      "basis": "lendingVaults 持有的 WETH 余额 0.002613270638（精度 18）× 预言机 getPrice[WETH] 1425.2918 美元",
+      "reading_ids": [
+        "RD204",
+        "RD128"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x564770837ef8bbf077cfe54e5f6106538c815b22 'balanceOf(address)(uint256)' 0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x564770837ef8bbf077cfe54e5f6106538c815b22"
+      ]
+    },
+    {
+      "market_id": "MK04",
+      "tvl_usd": 69.85,
+      "basis": "lendingVaults 持有的 cbBTC 余额 0.00155298（精度 8）× 预言机 getPrice[cbBTC] 44975.706 美元",
+      "reading_ids": [
+        "RD206",
+        "RD130"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xa5613ac7f1e83a68719b1398c8f6aaa25581db82 'balanceOf(address)(uint256)' 0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0xa5613ac7f1e83a68719b1398c8f6aaa25581db82"
+      ]
+    },
+    {
+      "market_id": "MK05",
+      "tvl_usd": 0.8,
+      "basis": "lendingVaults 持有的 WBTC 余额 1.782e-05（精度 8）× 预言机 getPrice[WBTC] 44975.706 美元",
+      "reading_ids": [
+        "RD208",
+        "RD132"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x0555e30da8f98308edb960aa94c0db47230d2b9c 'balanceOf(address)(uint256)' 0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x0555e30da8f98308edb960aa94c0db47230d2b9c"
+      ]
+    },
+    {
+      "market_id": "MK06",
+      "tvl_usd": 0.28,
+      "basis": "lendingVaults 持有的 W0G 余额 4（精度 18）× 预言机 getPrice[W0G] 0.07024459 美元",
+      "reading_ids": [
+        "RD210",
+        "RD134"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c 'balanceOf(address)(uint256)' 0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c"
+      ]
+    },
+    {
+      "market_id": "MK07",
+      "tvl_usd": 2.57,
+      "basis": "lendingVaults 持有的 a0G 余额 31.53（精度 18）× 预言机 getPrice[a0G] 0.08152813 美元",
+      "reading_ids": [
+        "RD213",
+        "RD136"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4b3c2f55fa67679b382c979a082df1b32079b4cb 'balanceOf(address)(uint256)' 0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x4b3c2f55fa67679b382c979a082df1b32079b4cb"
+      ]
+    }
+  ]
+}

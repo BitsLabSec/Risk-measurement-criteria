@@ -1644,6 +1644,31 @@
       "properties": {
         "max": {
           "type": "number"
+        },
+        "reference": {
+          "type": "number"
+        },
+        "suggested": {
+          "type": "number"
+        },
+        "review": {
+          "enum": [
+            "pending",
+            "confirmed",
+            "adjusted"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "humanScore": {
+          "type": "number"
+        },
+        "humanReason": {
+          "type": "string"
+        },
+        "reviewer": {
+          "type": "string"
         }
       }
     },

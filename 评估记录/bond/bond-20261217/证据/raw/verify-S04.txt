@@ -1,0 +1,48 @@
+S04 核验：链上已验证源码（chainscan getsourcecode，解出到 证据/src/<合约>/）与 https://github.com/Bond-xyz/zerrow@eac0332f422b4c6f3e2f938a6cf7c79191ecdb76 逐文件 sha256 比对
+范围：verified 源码中落在 in_scope_globs 且不在 excluded_globs 的文件
+
+lendingmanager-impl/contracts/LendingManagerModeLib.sol -> contracts/LendingManagerModeLib.sol: 一致 69cd984543fae291f794cd846caa646a898946f197712e1a2e85dd21594f0717
+lendingmanager-impl/contracts/lendingManager.sol -> contracts/lendingManager.sol: 一致 41c2fcab50259b6f2e0cea62d62bf3ae7bbadae0dc598dc80dec2b58d9ae2da2
+lendingmanager-impl/contracts/LendingManagerRIMLib.sol -> contracts/LendingManagerRIMLib.sol: 一致 88d65bd41710c33be2d0a9b71f2bbbdc32a9f9e9a27609b2e7b794323a9797bb
+lendingmanager-impl/contracts/LendingManagerLib.sol -> contracts/LendingManagerLib.sol: 一致 ab21e129d3c8188059675a6c79d4bd2b4352c78eb056e3371f96329d6abf9705
+lendingmanager-impl/contracts/LendingManagerAdminLib.sol -> contracts/LendingManagerAdminLib.sol: 一致 a0d45836cb30fb3e2485d3b406b48e3d1f2d8b5b09887925faaa0f91e8524c17
+lendingmanager-impl/contracts/LendingManagerTypes.sol -> contracts/LendingManagerTypes.sol: 一致 6737a46d891452681b6836cf2b29e6566435efd9eac1de3bd404c798e9e6840e
+lendingmanager-impl/contracts/LendingManagerSnapshotLib.sol -> contracts/LendingManagerSnapshotLib.sol: 一致 64e2eb9cd0ee973c1855c9076abcb60d4194a249f9443ad61728eda9bd32f89e
+lendingmanager-impl/contracts/LendingManagerAssetLib.sol -> contracts/LendingManagerAssetLib.sol: 一致 b7cb6d1cae1e33f22c761276f28b3e8ef015d95a54b229f5d4fa1a7298bb2376
+lendingmanager-impl/contracts/interfaces/iCoinFactory.sol -> contracts/interfaces/iCoinFactory.sol: 一致 33981158b988327c78d8f97500df1828c26627c33204692c9f1d3a888de0d8e2
+lendingmanager-impl/contracts/interfaces/iDecimals.sol -> contracts/interfaces/iDecimals.sol: 一致 e6bccb412b68eaa8ecc2f5945e22e314c6c584598af5e12ea73e792fc66e3131
+lendingmanager-impl/contracts/interfaces/iLendingVaults.sol -> contracts/interfaces/iLendingVaults.sol: 一致 d76895e9768f303f146e1a1d98307f52533d55993dea478e20018cf65243e021
+lendingmanager-impl/contracts/interfaces/iDepositOrLoanCoin.sol -> contracts/interfaces/iDepositOrLoanCoin.sol: 一致 2c420a20afa98801912309d82e864ecbe3dfa50787b3725f5836c70fe18d820d
+lendingmanager-impl/contracts/interfaces/iUserFlashLoan.sol -> contracts/interfaces/iUserFlashLoan.sol: 一致 0c292a16954c6933763adb3f2c517d503035247ffadfc332e742fbf57e5b3e7b
+lendingmanager-impl/contracts/interfaces/iLendingCoreAlgorithm.sol -> contracts/interfaces/iLendingCoreAlgorithm.sol: 一致 c5e5c3358cc3e6860e73de1c4634dcb3f571478619eba248e58d4920e537b560
+lendingmanager-impl/contracts/interfaces/islcoracle.sol -> contracts/interfaces/islcoracle.sol: 一致 ff82437e954cce1dea8d0d23de3a46e4451efe801a753e70aa76742443d5b064
+lendinginterface-impl/contracts/LendingInterfaceLib.sol -> contracts/LendingInterfaceLib.sol: 一致 ff2e308348a9b503a7267c1fd3c221d1f2041f0dd70eb81df0bf974759335be1
+lendinginterface-impl/contracts/lendingInterface.sol -> contracts/lendingInterface.sol: 一致 6552c62e095767377af5f55830bf6c3fa287ac774eab8531e3ec93874ae7a3fb
+lendinginterface-impl/contracts/interfaces/iLendingManager.sol -> contracts/interfaces/iLendingManager.sol: 一致 d2440c7a855e5f72c7e5ae87719ac8cb3357f36b562f21755fff78a4780b1a63
+lendinginterface-impl/contracts/interfaces/iDecimals.sol -> contracts/interfaces/iDecimals.sol: 一致 e6bccb412b68eaa8ecc2f5945e22e314c6c584598af5e12ea73e792fc66e3131
+lendinginterface-impl/contracts/interfaces/iDepositOrLoanCoin.sol -> contracts/interfaces/iDepositOrLoanCoin.sol: 一致 2c420a20afa98801912309d82e864ecbe3dfa50787b3725f5836c70fe18d820d
+lendinginterface-impl/contracts/interfaces/iLendingCoreAlgorithm.sol -> contracts/interfaces/iLendingCoreAlgorithm.sol: 一致 c5e5c3358cc3e6860e73de1c4634dcb3f571478619eba248e58d4920e537b560
+lendinginterface-impl/contracts/interfaces/islcoracle.sol -> contracts/interfaces/islcoracle.sol: 一致 ff82437e954cce1dea8d0d23de3a46e4451efe801a753e70aa76742443d5b064
+lendinginterface-impl/contracts/interfaces/iw0G.sol -> contracts/interfaces/iw0G.sol: 一致 49f5459aa0d44ea7748239d7f8a1c42776bb4492dd3531ed0db1b7d5b8712a90
+lendingvaults-impl/contracts/lendingVaults.sol -> contracts/lendingVaults.sol: 一致 726772f5ab1a59f0dbd98bf5d75dd27028f62d7c84a8b188326508d3810a7f38
+lendingvaults-impl/contracts/interfaces/iLendingManager.sol -> contracts/interfaces/iLendingManager.sol: 一致 d2440c7a855e5f72c7e5ae87719ac8cb3357f36b562f21755fff78a4780b1a63
+lendingvaults-impl/contracts/interfaces/iDecimals.sol -> contracts/interfaces/iDecimals.sol: 一致 e6bccb412b68eaa8ecc2f5945e22e314c6c584598af5e12ea73e792fc66e3131
+lendingvaults-impl/contracts/interfaces/iDepositOrLoanCoin.sol -> contracts/interfaces/iDepositOrLoanCoin.sol: 一致 2c420a20afa98801912309d82e864ecbe3dfa50787b3725f5836c70fe18d820d
+oracle-impl/contracts/zerrowOracleRedstone.sol -> contracts/zerrowOracleRedstone.sol: 一致 676f9c82cbb8036094710e3a35474f7aa5e3f36ea207773b6bdb7cb7809b6144
+oracle-impl/contracts/interfaces/iAggregatorV3.sol -> contracts/interfaces/iAggregatorV3.sol: 一致 955153ee129c7fb370ff4a160814315abd9a6e95865ec2ec9b599f48ad1b4af1
+oracle-impl/contracts/interfaces/iLstGimo.sol -> contracts/interfaces/iLstGimo.sol: 一致 aa8c11e6e984251900cb990cd31c473702e7d86652d7a66ab8a610b132799328
+coinfactory-impl/contracts/coinFactory.sol -> contracts/coinFactory.sol: 一致 caf254b08ef614eaca50a93d152ab19f5942be459f9dae1852ec5ee07a727f32
+coinfactory-impl/contracts/template/ERC20NoTransferUpgradeable.sol -> contracts/template/ERC20NoTransferUpgradeable.sol: 一致 bce98b9de657216ddec851c95fbbd4b1eada4f4d45874726e1f02a580ec9bcb8
+coinfactory-impl/contracts/template/depositOrLoanCoin.sol -> contracts/template/depositOrLoanCoin.sol: 一致 7922202a8ee5e9f8cff6d893cb00f0c2e30215ee53cf88b8a135d487c20b7148
+coinfactory-impl/contracts/interfaces/iLendingManager.sol -> contracts/interfaces/iLendingManager.sol: 一致 d2440c7a855e5f72c7e5ae87719ac8cb3357f36b562f21755fff78a4780b1a63
+coinfactory-impl/contracts/interfaces/iRewardMini.sol -> contracts/interfaces/iRewardMini.sol: 一致 23516bc31e56edf37bda88b84ac51fd42584941ecdee1a621371535464441fc6
+lendingcorealgorithm/contracts/lendingCoreAlgorithm.sol -> contracts/lendingCoreAlgorithm.sol: 一致 ed3861e06fb30438e5accdaaee87fc7f4302c496048a686fbb9452b083f0f7b7
+lendingcorealgorithm/contracts/interfaces/iLendingManager.sol -> contracts/interfaces/iLendingManager.sol: 一致 d2440c7a855e5f72c7e5ae87719ac8cb3357f36b562f21755fff78a4780b1a63
+lendingcorealgorithm/contracts/interfaces/iDepositOrLoanCoin.sol -> contracts/interfaces/iDepositOrLoanCoin.sol: 一致 2c420a20afa98801912309d82e864ecbe3dfa50787b3725f5836c70fe18d820d
+beacon-impl/contracts/template/ERC20NoTransferUpgradeable.sol -> contracts/template/ERC20NoTransferUpgradeable.sol: 一致 bce98b9de657216ddec851c95fbbd4b1eada4f4d45874726e1f02a580ec9bcb8
+beacon-impl/contracts/template/depositOrLoanCoin.sol -> contracts/template/depositOrLoanCoin.sol: 一致 7922202a8ee5e9f8cff6d893cb00f0c2e30215ee53cf88b8a135d487c20b7148
+beacon-impl/contracts/interfaces/iLendingManager.sol -> contracts/interfaces/iLendingManager.sol: 一致 d2440c7a855e5f72c7e5ae87719ac8cb3357f36b562f21755fff78a4780b1a63
+beacon-impl/contracts/interfaces/iRewardMini.sol -> contracts/interfaces/iRewardMini.sol: 一致 23516bc31e56edf37bda88b84ac51fd42584941ecdee1a621371535464441fc6
+rewardcontract/contracts/rewardRecordMock.sol -> contracts/rewardRecordMock.sol: 一致 bf09c160e745569f1c9365683c26da582988e1b2a9307a4eacd5a7e2a31bc398
+
+比对 43 个文件，不一致或缺失 0 个

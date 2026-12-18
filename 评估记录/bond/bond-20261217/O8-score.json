@@ -1,0 +1,1079 @@
+{
+  "rule_version": "onchain-v1.1 / skeleton-v1.2 / workflow-v1.0",
+  "status": "已评分",
+  "project_score": 57.141457381347486,
+  "project_score_exact": "6762502400/118346691",
+  "dimension_view": {
+    "permissions": 0.0,
+    "configuration": 97.65798489991265,
+    "funds_dependencies": 100.0
+  },
+  "dimension_view_exact": {
+    "permissions": "0",
+    "configuration": "37689005421545/385928559351",
+    "funds_dependencies": "100"
+  },
+  "weight_note": "max(TVL 占比, 5%) 后归一",
+  "blocking_gaps": [],
+  "businesses": [
+    {
+      "business_id": "BZ01",
+      "specialty": "dex_amm",
+      "dimensions": {
+        "permissions": {
+          "score": 0,
+          "by_consequence": {
+            "H1": 100,
+            "H2": 0,
+            "H3": 100
+          },
+          "paths": [
+            {
+              "path_id": "PA01",
+              "business_ids": [
+                "BZ01"
+              ],
+              "declared": "H2",
+              "consequence": "H2",
+              "description": "Factory owner（EOA 0xcbb3…）直接调用池子 setFeeProtocol 开启或调整协议费分成，作用于已有 LP 头寸之后的手续费；也可 setOwner 一步转移，无时间锁",
+              "keys": 1,
+              "effective_delay_s": 0,
+              "score": 0,
+              "x1_candidate": false
+            }
+          ],
+          "key_concentration": {
+            "paths_considered": 1,
+            "levels": [
+              {
+                "keys": 1,
+                "addresses": [
+                  "0xcbb3f4f47d3530318a09e86b80e032d865ece82c"
+                ],
+                "controlled_paths": [
+                  "PA01"
+                ],
+                "uncontrolled_paths": [],
+                "member_of": {
+                  "0xcbb3f4f47d3530318a09e86b80e032d865ece82c": []
+                }
+              }
+            ],
+            "all_paths_keys": 1
+          },
+          "temporary_block": null,
+          "score_exact": "0"
+        },
+        "configuration": {
+          "score": 100.0,
+          "markets": [
+            {
+              "market_id": "MK01",
+              "score": 100,
+              "tvl_usd": 169062.56
+            }
+          ],
+          "checks": [
+            {
+              "check": "CK01",
+              "check_id": "DX-C1.1",
+              "business_id": "BZ01",
+              "market_id": "MK01",
+              "reason": "池子 token0=W0G、token1=a0G（按地址排序正确），fee=3000、tickSpacing=60 与 Factory 的 3000 档一致，Factory.getPool(W0G,a0G,3000) 返回该池，池子、NPM、SwapRouter02 都绑定同一个 Factory；协议费接收方在 collectProtocol 时由 owner 指定，当前未开启协议费",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK02",
+              "check_id": "DX-C2.1",
+              "business_id": "BZ01",
+              "market_id": "MK01",
+              "reason": "生效费率为 fee=3000（0.3%），是 Factory 已启用的固定费率档，代码中池子费率不可变；slot0.feeProtocol=0，协议分成关闭，未超出代码上限（协议分成只能取 0 或 4–10）",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK03",
+              "check_id": "DX-C3.1",
+              "business_id": "BZ01",
+              "market_id": "MK01",
+              "reason": "Uniswap V3 池子、NPM 没有全局或池级暂停开关；撤资、领费、交易只受重入锁约束（slot0.unlocked=true）",
+              "result": "N/A",
+              "dimension": "configuration"
+            }
+          ],
+          "disclosures": [],
+          "score_exact": "100"
+        },
+        "funds_dependencies": {
+          "score": 100.0,
+          "markets": [
+            {
+              "market_id": "MK01",
+              "score": 100,
+              "tvl_usd": 169062.56
+            }
+          ],
+          "checks": [
+            {
+              "check": "CK35",
+              "check_id": "DX-F1.1",
+              "business_id": "BZ01",
+              "market_id": "MK01",
+              "reason": "按 DEX 专项用 tick 表重建全部头寸本金应得，与池子可用余额（真实余额 − 未领协议费）逐币种比较",
+              "formula": "amm_cover",
+              "calc": {
+                "available[coin_a]": "1603163295350612743520534",
+                "surplus[coin_a]": "7388563495041695095751",
+                "结果[coin_a]": "通过",
+                "available[coin_b]": "692386888935049088568955",
+                "surplus[coin_b]": "2365547479810479734388",
+                "结果[coin_b]": "通过"
+              },
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK36",
+              "check_id": "DX-F2.1",
+              "business_id": "BZ01",
+              "market_id": "MK01",
+              "reason": "池子资产全部由池合约自己持有，没有外部资金组件",
+              "result": "N/A",
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK37",
+              "check_id": "DX-D1.1",
+              "business_id": "BZ01",
+              "market_id": "MK01",
+              "reason": "撤资（burn）和领费（collect）只用池内状态，不需要外部报价",
+              "result": "N/A",
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK38",
+              "check_id": "DX-D2.2",
+              "business_id": "BZ01",
+              "market_id": "MK01",
+              "reason": "Uniswap V3 没有 Hook 或资产管理器；撤资不依赖外部组件",
+              "result": "N/A",
+              "dimension": "funds_dependencies"
+            }
+          ],
+          "disclosures": [],
+          "score_exact": "100"
+        }
+      },
+      "incomplete": [],
+      "zero_markets": [],
+      "notes": [
+        "市场 MK01 的清单取自官方列表（链上无法枚举），可能不完整",
+        "选定的 1 个市场 TVL 合计 169062.56 美元，占业务 TVL 的 100.0%；配置和资金两个大项只代表这部分资金"
+      ],
+      "fatal": [],
+      "raw_score": 60.0,
+      "score": 60.0,
+      "status": "已评分",
+      "score_exact": "60",
+      "tvl_usd": 169062.56,
+      "weight": 0.9523576230224581,
+      "weight_exact": "338125120/355040073",
+      "market_coverage": {
+        "selected_tvl_usd": 169062.56,
+        "business_tvl_usd": 169062.56,
+        "ratio": 1.0,
+        "same_source": true
+      }
+    },
+    {
+      "business_id": "BZ02",
+      "specialty": "lending",
+      "dimensions": {
+        "permissions": {
+          "score": 0,
+          "by_consequence": {
+            "H1": 0,
+            "H2": 0,
+            "H3": 0
+          },
+          "paths": [
+            {
+              "path_id": "PA02",
+              "business_ids": [
+                "BZ02"
+              ],
+              "declared": "H1",
+              "consequence": "H1",
+              "description": "时间锁（唯一已知提议者兼执行者为 EOA 0x76cb…，最短等待 14400 秒）作为 lendingManager／lendingVaults／预言机的 setter、lendingInterface 的 admin、凭证 beacon 的 owner，可排期后升级合约（UUPS／beacon）、替换组件地址或金库 manager，处分全部借贷资产",
+              "keys": 1,
+              "effective_delay_s": 14400,
+              "score": 0,
+              "x1_candidate": true
+            },
+            {
+              "path_id": "PA03",
+              "business_ids": [
+                "BZ02"
+              ],
+              "declared": "H1",
+              "consequence": "H1",
+              "description": "间接路径：部署者 EOA 0x6e83… 持有时间锁 TIMELOCK_ADMIN_ROLE，可直接 grantRole 给自己 PROPOSER／EXECUTOR，再经 14400 秒排期执行同样的升级；它同时是 lendingManager 和金库的 guardian，可在等待期内立即暂停，关掉用户的提款与还款",
+              "keys": 1,
+              "effective_delay_s": 0,
+              "score": 0,
+              "x1_candidate": true
+            },
+            {
+              "path_id": "PA04",
+              "business_ids": [
+                "BZ02"
+              ],
+              "declared": "H2",
+              "consequence": "H2",
+              "description": "时间锁排期后调整健康因子下限、已登记资产的 LTV／清算罚金／利率参数、价格源绑定、最大价格年龄、st0G 换算来源，作用于已有仓位",
+              "keys": 1,
+              "effective_delay_s": 14400,
+              "score": 0,
+              "x1_candidate": false
+            },
+            {
+              "path_id": "PA05",
+              "business_ids": [
+                "BZ02"
+              ],
+              "declared": "H2",
+              "consequence": "H2",
+              "description": "间接路径：部署者 EOA 持有 TIMELOCK_ADMIN_ROLE，可给自己授予提议／执行角色后排期同样的参数调整；它同时是 guardian，可在等待期内暂停退出",
+              "keys": 1,
+              "effective_delay_s": 0,
+              "score": 0,
+              "x1_candidate": false
+            },
+            {
+              "path_id": "PA06",
+              "business_ids": [
+                "BZ02"
+              ],
+              "declared": "H3",
+              "consequence": "H3",
+              "description": "guardian（部署者 EOA）或 setter 可暂停 lendingManager（还款、提款、清算均 whenNotPaused）与金库（vaultsERC20Approve 失败，提款与清算转出失败）；只有 setter（时间锁）能解除暂停并更换 guardian，阻断能否持续取决于时间锁",
+              "keys": 1,
+              "effective_delay_s": 14400,
+              "score": 0,
+              "initiator_keys": 1,
+              "initiator_ids": [
+                "PR01",
+                "PR04"
+              ],
+              "x1_candidate": false
+            },
+            {
+              "path_id": "PA07",
+              "business_ids": [
+                "BZ02"
+              ],
+              "declared": "H3",
+              "consequence": "H3",
+              "description": "间接路径：部署者 EOA 是 guardian，可立即暂停；它又持有 TIMELOCK_ADMIN_ROLE，可撤销提议者 0x76cb… 的角色、使时间锁无法排期解除暂停，阻断由这一把密钥维持",
+              "keys": 1,
+              "effective_delay_s": 0,
+              "score": 0,
+              "x1_candidate": false
+            }
+          ],
+          "key_concentration": {
+            "paths_considered": 6,
+            "levels": [
+              {
+                "keys": 1,
+                "addresses": [
+                  "0x6e8367114af04c6615e13142248c2cd3e26bfc6e"
+                ],
+                "controlled_paths": [
+                  "PA03",
+                  "PA05",
+                  "PA07"
+                ],
+                "uncontrolled_paths": [
+                  "PA02",
+                  "PA04",
+                  "PA06"
+                ],
+                "member_of": {
+                  "0x6e8367114af04c6615e13142248c2cd3e26bfc6e": []
+                }
+              },
+              {
+                "keys": 2,
+                "addresses": [
+                  "0x6e8367114af04c6615e13142248c2cd3e26bfc6e",
+                  "0x76cb4faf35708debadcb8eacffc4c050bf2c281e"
+                ],
+                "controlled_paths": [
+                  "PA02",
+                  "PA03",
+                  "PA04",
+                  "PA05",
+                  "PA06",
+                  "PA07"
+                ],
+                "uncontrolled_paths": [],
+                "member_of": {
+                  "0x6e8367114af04c6615e13142248c2cd3e26bfc6e": [],
+                  "0x76cb4faf35708debadcb8eacffc4c050bf2c281e": [
+                    "PR04 1/1"
+                  ]
+                }
+              }
+            ],
+            "all_paths_keys": 2
+          },
+          "temporary_block": {
+            "min_keys": 1,
+            "paths": [
+              "PA06"
+            ]
+          },
+          "score_exact": "0"
+        },
+        "configuration": {
+          "score": 50.841766329346825,
+          "markets": [
+            {
+              "market_id": "MK02",
+              "score": 0,
+              "tvl_usd": 9.74
+            },
+            {
+              "market_id": "MK03",
+              "score": 0,
+              "tvl_usd": 3.72
+            },
+            {
+              "market_id": "MK04",
+              "score": 60,
+              "tvl_usd": 69.85
+            },
+            {
+              "market_id": "MK05",
+              "score": 60,
+              "tvl_usd": 0.8
+            },
+            {
+              "market_id": "MK06",
+              "score": 100,
+              "tvl_usd": 0.28
+            },
+            {
+              "market_id": "MK07",
+              "score": 60,
+              "tvl_usd": 2.57
+            }
+          ],
+          "checks": [
+            {
+              "check": "CK04",
+              "check_id": "L-C1.1",
+              "business_id": "BZ02",
+              "market_id": "MK02",
+              "reason": "USDC.e 已登记（licensedAssets.assetAddr 与资产地址一致），精度读数用于 _rawToNormalized，价格源绑定为 0x6f57Ff507735BcD3d86af83aF77ABD10395b2904",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK05",
+              "check_id": "L-C2.1",
+              "business_id": "BZ02",
+              "market_id": "MK02",
+              "reason": "普通模式（模式 0／风险隔离模式 1 同样使用 maximumLTV 与 normalFloor）下以 USDC.e 作抵押的组合",
+              "formula": "lending_buffer",
+              "calc": {
+                "D_open": "0.166667",
+                "M": "0.01",
+                "B_buf": "0.01",
+                "d1": "0.05"
+              },
+              "result": 60,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK06",
+              "check_id": "L-C2.3",
+              "business_id": "BZ02",
+              "market_id": "MK02",
+              "reason": "同质模式 2：用户只能存入和借出 lendingModeNum=2 的资产（lendingManager.sol:656、785）",
+              "formula": "lending_buffer",
+              "calc": {
+                "D_open": "0.029126",
+                "M": "-0.045",
+                "B_buf": "-0.045",
+                "d1": "0.01"
+              },
+              "result": 0,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK07",
+              "check_id": "L-C2.2",
+              "business_id": "BZ02",
+              "market_id": "MK02",
+              "reason": "USDC.e 的借款利率曲线，三个点都由部署的 lendingCoreAlgorithm 在快照上计算返回",
+              "formula": "rate_curve",
+              "calc": {
+                "r0": "0",
+                "r_kink": "0.0486",
+                "r1": "9.9274",
+                "k_low": "0.06075",
+                "k_high": "49.394"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK08",
+              "check_id": "L-C2.4",
+              "business_id": "BZ02",
+              "market_id": "MK02",
+              "reason": "USDC.e 不是主流资产：不是 0G 原生代币；0G 官方文档的代币地址页（docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/token-addresses，2026-12-15 更新，2026-12-18 查询）只列出 W0G 和 a0G，没有列出 USDC、WETH、WBTC、cbBTC 的规范桥接版本，链上版本也不是发行方原生发行。该资产 maximumLTV>0 可作抵押，而协议的资产参数（LicensedAsset）没有任何供应上限字段，存款不受上限约束 → 触发警戒",
+              "result": 60,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK09",
+              "check_id": "L-C1.1",
+              "business_id": "BZ02",
+              "market_id": "MK03",
+              "reason": "WETH 已登记（licensedAssets.assetAddr 与资产地址一致），精度读数用于 _rawToNormalized，价格源绑定为 0xeC7C6AdcC867E1C22713D14797339750E36538E4",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK10",
+              "check_id": "L-C2.1",
+              "business_id": "BZ02",
+              "market_id": "MK03",
+              "reason": "普通模式（模式 0／风险隔离模式 1 同样使用 maximumLTV 与 normalFloor）下以 WETH 作抵押的组合",
+              "formula": "lending_buffer",
+              "calc": {
+                "D_open": "0.166667",
+                "M": "0.216",
+                "B_buf": "0.166667",
+                "d1": "0.05"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK11",
+              "check_id": "L-C2.3",
+              "business_id": "BZ02",
+              "market_id": "MK03",
+              "reason": "同质模式 5：用户只能存入和借出 lendingModeNum=5 的资产（lendingManager.sol:656、785）",
+              "formula": "lending_buffer",
+              "calc": {
+                "D_open": "0.029126",
+                "M": "-0.008",
+                "B_buf": "-0.008",
+                "d1": "0.01"
+              },
+              "result": 0,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK12",
+              "check_id": "L-C2.2",
+              "business_id": "BZ02",
+              "market_id": "MK03",
+              "reason": "WETH 的借款利率曲线，三个点都由部署的 lendingCoreAlgorithm 在快照上计算返回",
+              "formula": "rate_curve",
+              "calc": {
+                "r0": "0",
+                "r_kink": "0.3264",
+                "r1": "58.408",
+                "k_low": "0.408",
+                "k_high": "290.408"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK13",
+              "check_id": "L-C2.4",
+              "business_id": "BZ02",
+              "market_id": "MK03",
+              "reason": "WETH 不是主流资产：不是 0G 原生代币；0G 官方文档的代币地址页（docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/token-addresses，2026-12-15 更新，2026-12-18 查询）只列出 W0G 和 a0G，没有列出 USDC、WETH、WBTC、cbBTC 的规范桥接版本，链上版本也不是发行方原生发行。该资产 maximumLTV>0 可作抵押，而协议的资产参数（LicensedAsset）没有任何供应上限字段，存款不受上限约束 → 触发警戒",
+              "result": 60,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK14",
+              "check_id": "L-C1.1",
+              "business_id": "BZ02",
+              "market_id": "MK04",
+              "reason": "cbBTC 已登记（licensedAssets.assetAddr 与资产地址一致），精度读数用于 _rawToNormalized，价格源绑定为 0x98DC6E90D4c2f212ed9d124aD2aFBa4833268633；注意：cbBTC 绑定的是 RedStone「WBTC」价格源（与 WBTC 共用），不是 cbBTC 自己的价格源。专项只把「错配且影响估值」记为硬约束，cbBTC 与 WBTC 都是 1:1 BTC 包装，这里没有答 yes，交人工复核",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK15",
+              "check_id": "L-C2.1",
+              "business_id": "BZ02",
+              "market_id": "MK04",
+              "reason": "普通模式（模式 0／风险隔离模式 1 同样使用 maximumLTV 与 normalFloor）下以 cbBTC 作抵押的组合",
+              "formula": "lending_buffer",
+              "calc": {
+                "D_open": "0.166667",
+                "M": "0.23",
+                "B_buf": "0.166667",
+                "d1": "0.05"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK16",
+              "check_id": "L-C2.3",
+              "business_id": "BZ02",
+              "market_id": "MK04",
+              "reason": "同质模式 4：用户只能存入和借出 lendingModeNum=4 的资产（lendingManager.sol:656、785）",
+              "formula": "lending_buffer",
+              "calc": {
+                "D_open": "0.029126",
+                "M": "0.01",
+                "B_buf": "0.01",
+                "d1": "0.01"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK17",
+              "check_id": "L-C2.2",
+              "business_id": "BZ02",
+              "market_id": "MK04",
+              "reason": "cbBTC 的借款利率曲线，三个点都由部署的 lendingCoreAlgorithm 在快照上计算返回",
+              "formula": "rate_curve",
+              "calc": {
+                "r0": "0",
+                "r_kink": "0.36",
+                "r1": "64.337",
+                "k_low": "0.45",
+                "k_high": "319.885"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK18",
+              "check_id": "L-C2.4",
+              "business_id": "BZ02",
+              "market_id": "MK04",
+              "reason": "cbBTC 不是主流资产：不是 0G 原生代币；0G 官方文档的代币地址页（docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/token-addresses，2026-12-15 更新，2026-12-18 查询）只列出 W0G 和 a0G，没有列出 USDC、WETH、WBTC、cbBTC 的规范桥接版本，链上版本也不是发行方原生发行。该资产 maximumLTV>0 可作抵押，而协议的资产参数（LicensedAsset）没有任何供应上限字段，存款不受上限约束 → 触发警戒",
+              "result": 60,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK19",
+              "check_id": "L-C1.1",
+              "business_id": "BZ02",
+              "market_id": "MK05",
+              "reason": "WBTC 已登记（licensedAssets.assetAddr 与资产地址一致），精度读数用于 _rawToNormalized，价格源绑定为 0x98DC6E90D4c2f212ed9d124aD2aFBa4833268633",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK20",
+              "check_id": "L-C2.1",
+              "business_id": "BZ02",
+              "market_id": "MK05",
+              "reason": "普通模式（模式 0／风险隔离模式 1 同样使用 maximumLTV 与 normalFloor）下以 WBTC 作抵押的组合",
+              "formula": "lending_buffer",
+              "calc": {
+                "D_open": "0.166667",
+                "M": "0.23",
+                "B_buf": "0.166667",
+                "d1": "0.05"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK21",
+              "check_id": "L-C2.3",
+              "business_id": "BZ02",
+              "market_id": "MK05",
+              "reason": "同质模式 4：用户只能存入和借出 lendingModeNum=4 的资产（lendingManager.sol:656、785）",
+              "formula": "lending_buffer",
+              "calc": {
+                "D_open": "0.029126",
+                "M": "0.01",
+                "B_buf": "0.01",
+                "d1": "0.01"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK22",
+              "check_id": "L-C2.2",
+              "business_id": "BZ02",
+              "market_id": "MK05",
+              "reason": "WBTC 的借款利率曲线，三个点都由部署的 lendingCoreAlgorithm 在快照上计算返回",
+              "formula": "rate_curve",
+              "calc": {
+                "r0": "0",
+                "r_kink": "0.36",
+                "r1": "64.337",
+                "k_low": "0.45",
+                "k_high": "319.885"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK23",
+              "check_id": "L-C2.4",
+              "business_id": "BZ02",
+              "market_id": "MK05",
+              "reason": "WBTC 不是主流资产：不是 0G 原生代币；0G 官方文档的代币地址页（docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/token-addresses，2026-12-15 更新，2026-12-18 查询）只列出 W0G 和 a0G，没有列出 USDC、WETH、WBTC、cbBTC 的规范桥接版本，链上版本也不是发行方原生发行。该资产 maximumLTV>0 可作抵押，而协议的资产参数（LicensedAsset）没有任何供应上限字段，存款不受上限约束 → 触发警戒",
+              "result": 60,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK24",
+              "check_id": "L-C1.1",
+              "business_id": "BZ02",
+              "market_id": "MK06",
+              "reason": "W0G 已登记（licensedAssets.assetAddr 与资产地址一致），精度读数用于 _rawToNormalized，价格源绑定为 0xefe76D1C11F267d8735D240f53317F238D8C77c9",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK25",
+              "check_id": "L-C2.1",
+              "business_id": "BZ02",
+              "market_id": "MK06",
+              "reason": "普通模式（模式 0／风险隔离模式 1 同样使用 maximumLTV 与 normalFloor）下以 W0G 作抵押的组合",
+              "formula": "lending_buffer",
+              "calc": {
+                "D_open": "0.166667",
+                "M": "0.328",
+                "B_buf": "0.166667",
+                "d1": "0.05"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK26",
+              "check_id": "L-C2.3",
+              "business_id": "BZ02",
+              "market_id": "MK06",
+              "reason": "同质模式 3：用户只能存入和借出 lendingModeNum=3 的资产（lendingManager.sol:656、785）",
+              "formula": "lending_buffer",
+              "calc": {
+                "D_open": "0.029126",
+                "M": "0.104",
+                "B_buf": "0.029126",
+                "d1": "0.01"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK27",
+              "check_id": "L-C2.2",
+              "business_id": "BZ02",
+              "market_id": "MK06",
+              "reason": "W0G 的借款利率曲线，三个点都由部署的 lendingCoreAlgorithm 在快照上计算返回",
+              "formula": "rate_curve",
+              "calc": {
+                "r0": "0",
+                "r_kink": "0.07",
+                "r1": "20.1733",
+                "k_low": "0.0875",
+                "k_high": "100.5165"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK28",
+              "check_id": "L-C2.4",
+              "business_id": "BZ02",
+              "market_id": "MK06",
+              "reason": "W0G 是 0G 原生代币的 ERC-20 形式（0G 官方文档 token-addresses 页：由 WrappedOGBase 预编译支撑），按通用标准 4.3 第 1 条视为原生代币，属于主流资产",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK29",
+              "check_id": "L-C1.1",
+              "business_id": "BZ02",
+              "market_id": "MK07",
+              "reason": "a0G 已登记（licensedAssets.assetAddr 与资产地址一致），精度读数用于 _rawToNormalized，价格源绑定为 0xB2a6d9a5A88118B608aEbb78DccBB914aCd3a9a0",
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK30",
+              "check_id": "L-C2.1",
+              "business_id": "BZ02",
+              "market_id": "MK07",
+              "reason": "普通模式（模式 0／风险隔离模式 1 同样使用 maximumLTV 与 normalFloor）下以 a0G 作抵押的组合",
+              "formula": "lending_buffer",
+              "calc": {
+                "D_open": "0.166667",
+                "M": "0.2125",
+                "B_buf": "0.166667",
+                "d1": "0.05"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK31",
+              "check_id": "L-C2.3",
+              "business_id": "BZ02",
+              "market_id": "MK07",
+              "reason": "同质模式 3：用户只能存入和借出 lendingModeNum=3 的资产（lendingManager.sol:656、785）",
+              "formula": "lending_buffer",
+              "calc": {
+                "D_open": "0.029126",
+                "M": "0.16",
+                "B_buf": "0.029126",
+                "d1": "0.01"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK32",
+              "check_id": "L-C2.2",
+              "business_id": "BZ02",
+              "market_id": "MK07",
+              "reason": "a0G 的借款利率曲线，三个点都由部署的 lendingCoreAlgorithm 在快照上计算返回",
+              "formula": "rate_curve",
+              "calc": {
+                "r0": "0",
+                "r_kink": "0.0781",
+                "r1": "29.89",
+                "k_low": "0.097625",
+                "k_high": "149.0595"
+              },
+              "result": 100,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK33",
+              "check_id": "L-C2.4",
+              "business_id": "BZ02",
+              "market_id": "MK07",
+              "reason": "a0G 不是主流资产：不是 0G 原生代币；0G 官方文档的代币地址页（docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/token-addresses，2026-12-15 更新，2026-12-18 查询）只列出 W0G 和 a0G，没有列出 USDC、WETH、WBTC、cbBTC 的规范桥接版本（a0G 是 Ascend 的流动性质押凭证，不是原生代币，也不在 CoinGecko 前 20 或稳定币前 5）。该资产 maximumLTV>0 可作抵押，而协议的资产参数（LicensedAsset）没有任何供应上限字段，存款不受上限约束 → 触发警戒",
+              "result": 60,
+              "dimension": "configuration"
+            },
+            {
+              "check": "CK34",
+              "check_id": "L-C3.1",
+              "business_id": "BZ02",
+              "market_id": "ALL",
+              "reason": "全局只有两个开关：lendingManager.paused（还款、提款、清算均 whenNotPaused）和 lendingVaults.paused（阻断金库转出）。快照时两者均为 false，没有资产级冻结开关；必要操作均可用",
+              "result": 100,
+              "dimension": "configuration"
+            }
+          ],
+          "disclosures": [],
+          "score_exact": "55265/1087"
+        },
+        "funds_dependencies": {
+          "score": 100.0,
+          "markets": [
+            {
+              "market_id": "MK02",
+              "score": 100,
+              "tvl_usd": 9.74
+            },
+            {
+              "market_id": "MK03",
+              "score": 100,
+              "tvl_usd": 3.72
+            },
+            {
+              "market_id": "MK04",
+              "score": 100,
+              "tvl_usd": 69.85
+            },
+            {
+              "market_id": "MK05",
+              "score": 100,
+              "tvl_usd": 0.8
+            },
+            {
+              "market_id": "MK06",
+              "score": 100,
+              "tvl_usd": 0.28
+            },
+            {
+              "market_id": "MK07",
+              "score": 100,
+              "tvl_usd": 2.57
+            }
+          ],
+          "checks": [
+            {
+              "check": "CK39",
+              "check_id": "L-F1.1",
+              "business_id": "BZ02",
+              "market_id": "ALL",
+              "reason": "借贷存款随时可取，协议没有明确到期的应付 D(t)（无定期存款、赎回队列）；按 O6 卡，只有存在明确到期的应付时 L-F1.1 才有义务。各市场 S、B、C 已读出，只披露",
+              "result": "N/A",
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK40",
+              "check_id": "L-F1.2",
+              "business_id": "BZ02",
+              "market_id": "ALL",
+              "reason": "协议没有专门的储备或保险金，也没有公开承诺最低储备额度（储备因子计提的利差留在凭证代币的 coinValue 中，不单独存放）",
+              "result": "N/A",
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK41",
+              "check_id": "L-F2.1",
+              "business_id": "BZ02",
+              "market_id": "ALL",
+              "reason": "资金全部存在 lendingVaults；能把超额资产转出的 rebalancer 当前为 0 地址，没有外部策略或管理器",
+              "result": "N/A",
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK42",
+              "check_id": "L-D2.1",
+              "business_id": "BZ02",
+              "market_id": "ALL",
+              "reason": "价格适配器 zerrowOracleRedstone：价格 ≤0、超过 maxStaleness 或为 0 时一律 revert（拒绝交易，不继续执行）；快照时 6 个资产 getPrice 均正常返回",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK43",
+              "check_id": "OR-1",
+              "business_id": "BZ02",
+              "market_id": "ALL",
+              "reason": "读价函数 getRedstonePrice 使用 latestRoundData，并要求 block.timestamp − updatedAt ≤ maxStaleness，有时效上限",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK44",
+              "check_id": "OR-3",
+              "business_id": "BZ02",
+              "market_id": "ALL",
+              "reason": "RedStone 推送价格源（AggregatorV3 接口）不提供置信区间",
+              "result": "N/A",
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK45",
+              "check_id": "OR-4",
+              "business_id": "BZ02",
+              "market_id": "ALL",
+              "reason": "0G 是 L1，不是 EVM L2，没有排序器",
+              "result": "N/A",
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK46",
+              "check_id": "L-D1.1",
+              "business_id": "BZ02",
+              "market_id": "MK02",
+              "reason": "USDC.e 价格源快照时有效：更新时间 1797563578，快照时间 1797576703（2026-12-18T06:51:43Z），价格年龄小于 maxStaleness 25200 秒，getPrice 正常返回；没有备用价格源",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK47",
+              "check_id": "OR-2",
+              "business_id": "BZ02",
+              "market_id": "MK02",
+              "reason": "USDC.e 价格源的最大允许年龄与推送心跳比较",
+              "formula": "oracle_age",
+              "calc": {
+                "limit_s": "43200"
+              },
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK48",
+              "check_id": "L-D1.1",
+              "business_id": "BZ02",
+              "market_id": "MK03",
+              "reason": "WETH 价格源快照时有效：更新时间 1797575749，快照时间 1797576703（2026-12-18T06:51:43Z），价格年龄小于 maxStaleness 25200 秒，getPrice 正常返回；没有备用价格源",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK49",
+              "check_id": "OR-2",
+              "business_id": "BZ02",
+              "market_id": "MK03",
+              "reason": "WETH 价格源的最大允许年龄与推送心跳比较",
+              "formula": "oracle_age",
+              "calc": {
+                "limit_s": "43200"
+              },
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK50",
+              "check_id": "L-D1.1",
+              "business_id": "BZ02",
+              "market_id": "MK04",
+              "reason": "cbBTC 价格源快照时有效：更新时间 1797574704，快照时间 1797576703（2026-12-18T06:51:43Z），价格年龄小于 maxStaleness 25200 秒，getPrice 正常返回；没有备用价格源",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK51",
+              "check_id": "OR-2",
+              "business_id": "BZ02",
+              "market_id": "MK04",
+              "reason": "cbBTC 价格源的最大允许年龄与推送心跳比较",
+              "formula": "oracle_age",
+              "calc": {
+                "limit_s": "43200"
+              },
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK52",
+              "check_id": "L-D1.1",
+              "business_id": "BZ02",
+              "market_id": "MK05",
+              "reason": "WBTC 价格源快照时有效：更新时间 1797574704，快照时间 1797576703（2026-12-18T06:51:43Z），价格年龄小于 maxStaleness 25200 秒，getPrice 正常返回；没有备用价格源",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK53",
+              "check_id": "OR-2",
+              "business_id": "BZ02",
+              "market_id": "MK05",
+              "reason": "WBTC 价格源的最大允许年龄与推送心跳比较",
+              "formula": "oracle_age",
+              "calc": {
+                "limit_s": "43200"
+              },
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK54",
+              "check_id": "L-D1.1",
+              "business_id": "BZ02",
+              "market_id": "MK06",
+              "reason": "W0G 价格源快照时有效：更新时间 1797570625，快照时间 1797576703（2026-12-18T06:51:43Z），价格年龄小于 maxStaleness 25200 秒，getPrice 正常返回；没有备用价格源",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK55",
+              "check_id": "OR-2",
+              "business_id": "BZ02",
+              "market_id": "MK06",
+              "reason": "W0G 价格源的最大允许年龄与推送心跳比较",
+              "formula": "oracle_age",
+              "calc": {
+                "limit_s": "43200"
+              },
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK56",
+              "check_id": "L-D1.1",
+              "business_id": "BZ02",
+              "market_id": "MK07",
+              "reason": "a0G 价格源快照时有效：更新时间 1797570625，快照时间 1797576703（2026-12-18T06:51:43Z），价格年龄小于 maxStaleness 25200 秒，getPrice 正常返回；没有备用价格源",
+              "result": 100,
+              "dimension": "funds_dependencies"
+            },
+            {
+              "check": "CK57",
+              "check_id": "OR-2",
+              "business_id": "BZ02",
+              "market_id": "MK07",
+              "reason": "a0G 价格源不在 RedStone 官方列表里，是读价时现算的适配合约（快照区块本地分叉追踪）：现算 0G/USD × a0G/FUNDAMENTAL，心跳等于组成源的 6h，与最大允许年龄比较。披露（不计分）：组合源返回的 updatedAt 取的是 0G/USD 的时间（快照时两者中较新的那个），a0G/FUNDAMENTAL 自身的价格年龄不会体现在协议的时效检查里",
+              "formula": "oracle_age",
+              "calc": {
+                "limit_s": "43200"
+              },
+              "result": 100,
+              "dimension": "funds_dependencies"
+            }
+          ],
+          "disclosures": [],
+          "score_exact": "100"
+        }
+      },
+      "incomplete": [],
+      "zero_markets": [
+        {
+          "market_id": "MK02",
+          "dimension": "configuration"
+        },
+        {
+          "market_id": "MK03",
+          "dimension": "configuration"
+        }
+      ],
+      "notes": [
+        "选定的 6 个市场 TVL 合计 86.96 美元，占业务 TVL 的 100.0%；配置和资金两个大项只代表这部分资金"
+      ],
+      "fatal": [
+        {
+          "id": "XF01",
+          "kind": "X1",
+          "decision": "confirmed",
+          "fact": "借贷业务的全部升级与资金权限（lendingManager／lendingVaults／预言机 setter、lendingInterface admin、凭证 beacon owner）都由同一个 OZ TimelockController 持有；时间锁最短等待 14400 秒（4 小时），快照时已知的提议者兼执行者是单个 EOA 0x76cb4faf…。一把密钥在 4 小时后即可升级金库并转走全部借贷资产。注：AccessControl 角色不可枚举，只核对了已知地址"
+        },
+        {
+          "id": "XF02",
+          "kind": "X1",
+          "decision": "confirmed",
+          "fact": "部署者 EOA 0x6e8367…持有时间锁 TIMELOCK_ADMIN_ROLE，可直接给自己授予提议／执行角色，再经 4 小时排期升级借贷合约；它同时是 lendingManager 与金库的 guardian，可在等待期内立即暂停、关掉用户退出。与 XF01 是两把不同的密钥、各自独立成立：同样一把密钥、不足 24 小时、覆盖全部借贷资产；作为管理员它还能即时撤销其他提议者的角色"
+        }
+      ],
+      "raw_score": 45.25252989880405,
+      "score": 0,
+      "status": "已评分（致命项）",
+      "score_exact": "0",
+      "tvl_usd": 86.97,
+      "weight": 0.047642376977541916,
+      "weight_exact": "16914953/355040073",
+      "market_coverage": {
+        "selected_tvl_usd": 86.96,
+        "business_tvl_usd": 86.97,
+        "ratio": 0.9998850178222375,
+        "same_source": true
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "chain_id": "evm:16661",
+      "block_or_checkpoint": "53349702",
+      "block_hash_or_digest": "0xce660321006ccd940ec82530f605a00a0276eaedbdf2eb5307b763409f0dc657",
+      "time_utc": "2026-12-18T06:51:43Z",
+      "evidence": "file:证据/raw/snapshot-onchain.json"
+    }
+  ],
+  "validity": "分数只代表快照时点的状态。权限持有人或门限变更、合约升级、核心参数改动后，结果过期，需要重评。",
+  "budget": 60
+}

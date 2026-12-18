@@ -1,0 +1,236 @@
+{
+ "baseline_id": "B01",
+ "snapshots": [
+  {
+   "chain_id": "evm:16661",
+   "block_or_checkpoint": "53337994",
+   "block_hash_or_digest": "0xcdab82170370c951d5cf2df6f28dbfe3994a8caee543bf442985e22553631bea",
+   "time_utc": "2026-12-18T02:51:15Z",
+   "evidence": "file:证据/raw/snapshot.json"
+  }
+ ],
+ "deployments": [
+  {
+   "id": "I01",
+   "chain_id": "evm:16661",
+   "entry": "0xbddb3acf0a90029a1e7ebc3f82c7d9391c429a75",
+   "proxy_kind": "none",
+   "actual_code": "0xbddb3acf0a90029a1e7ebc3f82c7d9391c429a75",
+   "version": "0xaa2cb0771b651abd9eecf9bceaa25712120d81697c7e315ba5565ed268ef889a",
+   "how_found": "UniswapV3Factory：池子 a0G/W0G 0.3%（0x592ca1…）由地址 0x5ddd5b… 的交易 0x9d85ba… 经该 Factory 创建（chainscan getcontractcreation 的 contractFactory 字段），该池被下方用户兑换交易调用；EIP-1967 实现槽、admin 槽、beacon 槽在快照区块均为 0（file:证据/raw/proxy-slots.json），非代理；chainscan 已验证源码，编译目标 lib/v3-core/contracts/UniswapV3Factory.sol",
+   "evidence": [
+    "tx:evm:16661:0x9d85ba70ed252f2a3af9d8d107bfde0257a6740312cd2f9b32b9fe6748b7e86f",
+    "file:证据/raw/contract-creation.json",
+    "file:证据/raw/proxy-slots.json",
+    "file:证据/raw/verified-uniswapv3factory.json"
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "I02",
+   "chain_id": "evm:16661",
+   "entry": "0xca8dec339bd9fef9b3707f559b741a0a542a1d71",
+   "proxy_kind": "none",
+   "actual_code": "0xca8dec339bd9fef9b3707f559b741a0a542a1d71",
+   "version": "0xc0867711e1b4f5e21839d2d60b2ec9f7d9b6130f5850efb295d139c904781e87",
+   "how_found": "NonfungiblePositionManager：真实交易 0x1d491f…（发送方 0x5ddd5b…）直接调用该地址 collect(0xfc6f7865)，状态成功，回执含池 0x592ca1… 的事件；快照前最近 100 笔调用来自 11 个地址；EIP-1967 实现槽、admin 槽、beacon 槽在快照区块均为 0（file:证据/raw/proxy-slots.json），非代理",
+   "evidence": [
+    "tx:evm:16661:0x1d491fa6460d9775f83e4bbb01d4937c892ba9e725db752bd9d99668875d19b4",
+    "file:证据/raw/tx/npm.json",
+    "file:证据/raw/txlist-npm.json",
+    "file:证据/raw/proxy-slots.json"
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "I03",
+   "chain_id": "evm:16661",
+   "entry": "0xb8d13405f16e76638404c1d758a090271a88e4e2",
+   "proxy_kind": "none",
+   "actual_code": "0xb8d13405f16e76638404c1d758a090271a88e4e2",
+   "version": "0xdc6652d01c33c1ea0f89fbbbdabbdd3f11275a70261cfbc028cf656426718394",
+   "how_found": "SwapRouter02：真实用户交易 0xb60ef0…（区块 53318921，发送方 0x621ced…）直接调用该地址 multicall(0x5ae401dc)，状态成功，回执中池 0x592ca1… 发出 Swap 事件；快照前最近 100 笔调用来自 9 个地址；EIP-1967 实现槽、admin 槽、beacon 槽在快照区块均为 0（file:证据/raw/proxy-slots.json），非代理",
+   "evidence": [
+    "tx:evm:16661:0xb60ef0a41f58b13ed3ddc23b7cba987f55004fcfe48490b21628b68087015f97",
+    "file:证据/raw/tx/swap.json",
+    "file:证据/raw/txlist-swaprouter02.json",
+    "file:证据/raw/proxy-slots.json"
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "I04",
+   "chain_id": "evm:16661",
+   "entry": "0x5eebf0959012274da149adc64cf37a43f264c330",
+   "proxy_kind": "none",
+   "actual_code": "0x5eebf0959012274da149adc64cf37a43f264c330",
+   "version": "0xc54ce2cd34642a304e49e389d6fb96bcc110d276f23bfbbf2064146935d11725",
+   "how_found": "QuoterV2，非代理（EIP-1967 实现槽、beacon 槽在快照区块为 0）。链上：chainscan txlist 到快照区块只有部署交易一笔；txlistinternal 返回 0 条（对照：同接口查 SwapRouter02 只返回带原生币金额的内部转账，零金额合约间调用是否被索引无法确认）。链下：官方应用 beta.bond.xyz 的前端打包代码把该地址配置为 quoter（chunks 06euef3ltcwso.js、0_0qn5_fl4kif.js），兑换页报价来源标为「On-chain QuoterV2」；2026-12-18 未登录在兑换页输入数量，抓到前端对该地址的 eth_call：quoteExactInputSingle(0xc6a5026a) 8 次、quoteExactInput(0xcdca1753) 21 次，最少收到由报价按滑点算出。按 P1 卡填 confirmed_offchain",
+   "evidence": [
+    "file:证据/raw/txlist-quoterv2.json",
+    "file:证据/raw/txlistinternal-quoterv2.json",
+    "file:证据/raw/frontend-quoter-ethcall.json",
+    "file:证据/raw/proxy-slots.json",
+    "https://beta.bond.xyz/swap"
+   ],
+   "status": "confirmed_offchain"
+  },
+  {
+   "id": "I05",
+   "chain_id": "evm:16661",
+   "entry": "0x592ca1bff009e6c350a2e05cd55f219f808b8551",
+   "proxy_kind": "none",
+   "actual_code": "0x592ca1bff009e6c350a2e05cd55f219f808b8551",
+   "version": "0x9d85ba70ed252f2a3af9d8d107bfde0257a6740312cd2f9b32b9fe6748b7e86f",
+   "how_found": "UniswapV3Pool 代表样本（a0G/W0G 0.3%，快照时余额最大的池）：用户兑换交易 0xb60ef0… 中发出 Swap 事件；Factory.getPool 返回该地址；全部 19 个池由 Factory 内嵌的 UniswapV3Pool 创建码 CREATE2 部署，运行时字节码均为 22142 字节（差异只在 immutable：factory、token0/1、fee、tickSpacing），见 file:证据/raw/pools-getpool.json；EIP-1967 实现槽、admin 槽、beacon 槽在快照区块均为 0（file:证据/raw/proxy-slots.json），非代理；version 填该池的创建交易",
+   "evidence": [
+    "tx:evm:16661:0xb60ef0a41f58b13ed3ddc23b7cba987f55004fcfe48490b21628b68087015f97",
+    "file:证据/raw/pools-getpool.json",
+    "file:证据/raw/contract-creation.json"
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "I06",
+   "chain_id": "evm:16661",
+   "entry": "0xc7a0b95ea4b7db08a6ab7566d2e32d32655e0bb8",
+   "proxy_kind": "eip1967_proxy",
+   "actual_code": "0xb678fee6ebb79f862ddb0e648249a2b1d23a146f",
+   "version": "0x943686a048b3b285bd430000a65d7d4d1bf574029269857d0e83a8e2eb7751ba",
+   "how_found": "LendingInterface：真实用户交易 0x1bd164…（区块 52655129，发送方 0x5ddd5b…）直接调用该代理 withdrawDeposit(0x7f07bfdc)，状态成功；快照前 64 笔调用来自 15 个地址；读 EIP-1967 实现槽 0x3608…2bbc（快照区块 53337994），见 file:证据/raw/proxy-slots.json，实现 0xb678fee6ebb79f862ddb0e648249a2b1d23a146f（chainscan 已验证）；admin 槽为 0，为 UUPS（升级权在实现的 _authorizeUpgrade）",
+   "evidence": [
+    "tx:evm:16661:0x1bd1648288e86fae84cd815bc8418be821801bbd1ef6a56d780a8d14311c6a92",
+    "file:证据/raw/tx/lend-iface.json",
+    "file:证据/raw/proxy-slots.json",
+    "file:证据/raw/txlist-deployer.json"
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "I07",
+   "chain_id": "evm:16661",
+   "entry": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "proxy_kind": "eip1967_proxy",
+   "actual_code": "0x565d26092f94340c8d502dd3b8bbad47bfd0035c",
+   "version": "0x28ae5c0ebe22b0af5aaed4a1495b71bbf0996bc982bf6484c31e5c840d678371",
+   "how_found": "LendingManager：真实交易 0x960326…（发送方 0x761a57…）直接调用该代理；上方取款交易回执中该代理发出事件（0x676755cc、0x6aeac479）；LendingInterface 内部调用它；读 EIP-1967 实现槽 0x3608…2bbc（快照区块 53337994），见 file:证据/raw/proxy-slots.json，实现 0x565d26092f94340c8d502dd3b8bbad47bfd0035c（chainscan 已验证）；admin 槽为 0，为 UUPS（升级权在实现的 _authorizeUpgrade）",
+   "evidence": [
+    "tx:evm:16661:0x960326846e801d01d62453901ba495e19304e79a13cab64aedfe8fcd3d005708",
+    "file:证据/raw/tx/lend-mgr.json",
+    "file:证据/raw/proxy-slots.json",
+    "file:证据/raw/txlist-deployer.json"
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "I08",
+   "chain_id": "evm:16661",
+   "entry": "0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+   "proxy_kind": "eip1967_proxy",
+   "actual_code": "0x2080e2ea3843d28b6ef66e813aa0e58ef4663507",
+   "version": "0x87482a5d97666728bddf26b0be1a87148089fa77edaa2a009a399461ec61b998",
+   "how_found": "LendingVaults：用户取款交易 0x1bd164… 回执中 USDC.e 从该代理转给用户（Transfer from 0x4e9843…）；LendingManager.lendingVault() 在快照返回该地址；读 EIP-1967 实现槽 0x3608…2bbc（快照区块 53337994），见 file:证据/raw/proxy-slots.json，实现 0x2080e2ea3843d28b6ef66e813aa0e58ef4663507（chainscan 已验证）；admin 槽为 0，为 UUPS（升级权在实现的 _authorizeUpgrade）",
+   "evidence": [
+    "tx:evm:16661:0x1bd1648288e86fae84cd815bc8418be821801bbd1ef6a56d780a8d14311c6a92",
+    "file:证据/raw/tx/lend-iface.json",
+    "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53337994 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'lendingVault()(address)'",
+    "file:证据/raw/proxy-slots.json",
+    "file:证据/raw/txlist-deployer.json"
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "I09",
+   "chain_id": "evm:16661",
+   "entry": "0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb",
+   "proxy_kind": "eip1967_proxy",
+   "actual_code": "0x69ae971825f4aa8575b649368dede881088df5a2",
+   "version": "0x27de3ae10e65dcd0ce4c32c6524117d72b558fc416e5b9a7e5ae9235dc53c21b",
+   "how_found": "Oracle (zerrowOracleRedstone)：LendingManager.oracleAddr() 在快照返回该代理；部署者交易 setTokenFeed(0x87ef019a) ×4 与 transferSetter 直接调用该代理并成功；读 EIP-1967 实现槽 0x3608…2bbc（快照区块 53337994），见 file:证据/raw/proxy-slots.json，实现 0x69ae971825f4aa8575b649368dede881088df5a2（chainscan 已验证）；admin 槽为 0，为 UUPS（升级权在实现的 _authorizeUpgrade）",
+   "evidence": [
+    "tx:evm:16661:0x0413244a951736e1d532603ccce01b522e6c3f28a03788b03b2b3ad557dc615d",
+    "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53337994 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'oracleAddr()(address)'",
+    "file:证据/raw/proxy-slots.json",
+    "file:证据/raw/txlist-deployer.json"
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "I10",
+   "chain_id": "evm:16661",
+   "entry": "0x8b7939ba488ff916257404461cf5be535100f262",
+   "proxy_kind": "eip1967_proxy",
+   "actual_code": "0x6a2274884c6a6432714baf93acdf06ccc644db94",
+   "version": "0xecd45996cdc73a826fff1fe6a38f3b40bf9d18769916a0510f0ca557a90083e9",
+   "how_found": "CoinFactory：LendingManager.coinFactory() 在快照返回该代理；USDC.e 存款凭证 0x0fe34f… 的创建交易 0x7a56c6… 的 contractFactory 为该地址；docs 给出的地址校验和不正确，小写地址可正常读取；读 EIP-1967 实现槽 0x3608…2bbc（快照区块 53337994），见 file:证据/raw/proxy-slots.json，实现 0x6a2274884c6a6432714baf93acdf06ccc644db94（chainscan 已验证）；admin 槽为 0，为 UUPS（升级权在实现的 _authorizeUpgrade）",
+   "evidence": [
+    "tx:evm:16661:0x7a56c63902a2a62775187bce0a4003db2d4ff4160528f184e48e203b53c289cf",
+    "file:证据/raw/contract-creation.json",
+    "file:证据/raw/proxy-slots.json",
+    "file:证据/raw/txlist-deployer.json"
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "I11",
+   "chain_id": "evm:16661",
+   "entry": "0x48588b412add3e04bff7fba3be82f673a9d85b8f",
+   "proxy_kind": "none",
+   "actual_code": "0x48588b412add3e04bff7fba3be82f673a9d85b8f",
+   "version": "0x263b122ecec417e7bf7b1b75a914b4b144f9379387bfa93716a38284ee3123c6",
+   "how_found": "LendingCoreAlgorithm：LendingManager.coreAlgorithm() 在快照返回该地址，LendingManager 更新利息时调用它（lendingManager.sol:485）；EIP-1967 实现槽、admin 槽、beacon 槽在快照区块均为 0（file:证据/raw/proxy-slots.json），非代理",
+   "evidence": [
+    "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53337994 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'coreAlgorithm()(address)'",
+    "file:证据/raw/proxy-slots.json",
+    "file:证据/raw/verified-lendingcorealgorithm.json"
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "I12",
+   "chain_id": "evm:16661",
+   "entry": "0x0fe34f42911026a27646f5b52d7f95b3fb14334f",
+   "proxy_kind": "beacon_proxy",
+   "actual_code": "0x81149c511f260ae9bc8ea3ffb8bea2e3deee500a",
+   "version": "0xe124559a2cf6b471f94af7b1fb313ef1ed116a05c6a0d9fbe69c0b67f9838416",
+   "how_found": "存款/借款凭证代币（depositOrLoanCoin，以 USDC.e 存款凭证 0x0fe34f… 为代表样本）：用户取款交易 0x1bd164… 回执中该地址销毁凭证（Transfer to 0）；beacon 槽 0xa3f0…3d50 在快照指向 UpgradeableBeacon 0x8c4cd3…，该 beacon 的 implementation() 返回 0x81149c…（chainscan 已验证 depositOrLoanCoin）；6 个资产共 12 个凭证代理，字节码相同（833 字节），beacon 槽均指向同一 beacon（assetsDepositAndLendAddrs 枚举，见 file:证据/raw/lending-coins.json）",
+   "evidence": [
+    "tx:evm:16661:0x1bd1648288e86fae84cd815bc8418be821801bbd1ef6a56d780a8d14311c6a92",
+    "file:证据/raw/proxy-slots.json",
+    "file:证据/raw/verified-beacon-impl.json",
+    "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53337994 0x8c4cd3ea063e3755470ae9fd12d25f17e3dd16cb 'implementation()(address)'"
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "I13",
+   "chain_id": "evm:16661",
+   "entry": "0x8c4cd3ea063e3755470ae9fd12d25f17e3dd16cb",
+   "proxy_kind": "none",
+   "actual_code": "0x8c4cd3ea063e3755470ae9fd12d25f17e3dd16cb",
+   "version": "0x3d1649c666ebd086e380334dad0ecf3c6992e37fcac861eb9d0faaead37df0cc",
+   "how_found": "DepositOrLoanCoinBeacon（UpgradeableBeacon）：凭证代理的 beacon 槽在快照指向该地址；owner 经交易 transferOwnership 转给 TimelockController 0x005d73…；EIP-1967 实现槽、admin 槽、beacon 槽在快照区块均为 0（file:证据/raw/proxy-slots.json），非代理",
+   "evidence": [
+    "file:证据/raw/proxy-slots.json",
+    "file:证据/raw/verified-depositorloancoinbeacon.json",
+    "file:证据/raw/txlist-deployer.json"
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "I14",
+   "chain_id": "evm:16661",
+   "entry": "0x973ea4496ea7c127d2bbf0f378ca12510d3056f4",
+   "proxy_kind": "none",
+   "actual_code": "0x973ea4496ea7c127d2bbf0f378ca12510d3056f4",
+   "version": "0x161245f3febce41a9913c46d15624a610d34490f7e10b065bfbe9e85fdc4f736",
+   "how_found": "RewardContract：chainscan 验证合约名 rewardRecordMock；快照时 CoinFactory.rewardContract() 与凭证代币 0x0fe34f…、0xeb6f8f… 的 rewardContract() 均返回该地址，凭证每次铸造/销毁都会 try 调用它的 recordUpdate（depositOrLoanCoin.sol:125、160）；EIP-1967 实现槽、admin 槽、beacon 槽在快照区块均为 0（file:证据/raw/proxy-slots.json），非代理",
+   "evidence": [
+    "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53337994 0x0fe34f42911026a27646f5b52d7f95b3fb14334f 'rewardContract()(address)'",
+    "file:证据/raw/verified-rewardcontract.json",
+    "file:证据/raw/proxy-slots.json"
+   ],
+   "status": "confirmed"
+  }
+ ]
+}

@@ -1,0 +1,776 @@
+{
+  "checks": [
+    {
+      "id": "CK35",
+      "business_id": "BZ01",
+      "market_id": "MK01",
+      "check_id": "DX-F1.1",
+      "inputs": [
+        {
+          "name": "due",
+          "reading_id": "RD28",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "全部头寸 W0G 本金应得：evm_read.py clmm-due 用 TickLens 读出的 tick 表重建（6 个 tick，重建流动性与池子记录一致）",
+          "group": "coin_a"
+        },
+        {
+          "name": "balance",
+          "reading_id": "RD211",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "池子持有的 W0G 真实余额",
+          "group": "coin_a"
+        },
+        {
+          "name": "reserved",
+          "reading_id": "RD26",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "未领取的 token0 协议费，不属于 LP",
+          "group": "coin_a"
+        },
+        {
+          "name": "due",
+          "reading_id": "RD29",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "全部头寸 a0G 本金应得：同上",
+          "group": "coin_b"
+        },
+        {
+          "name": "balance",
+          "reading_id": "RD214",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "池子持有的 a0G 真实余额",
+          "group": "coin_b"
+        },
+        {
+          "name": "reserved",
+          "reading_id": "RD27",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "未领取的 token1 协议费",
+          "group": "coin_b"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD28",
+        "RD211",
+        "RD26",
+        "RD29",
+        "RD214",
+        "RD27",
+        "RD25",
+        "RD23",
+        "RD24"
+      ],
+      "reason": "按 DEX 专项用 tick 表重建全部头寸本金应得，与池子可用余额（真实余额 − 未领协议费）逐币种比较",
+      "evidence": [
+        "file:证据/raw/onchain-reads.json",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c 'balanceOf(address)(uint256)' 0x592ca1bff009e6c350a2e05cd55f219f808b8551",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x592ca1bff009e6c350a2e05cd55f219f808b8551 'protocolFees()(uint128,uint128)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4b3c2f55fa67679b382c979a082df1b32079b4cb 'balanceOf(address)(uint256)' 0x592ca1bff009e6c350a2e05cd55f219f808b8551",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x592ca1bff009e6c350a2e05cd55f219f808b8551 'liquidity()(uint128)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x592ca1bff009e6c350a2e05cd55f219f808b8551 'slot0()(uint160,int24,uint16,uint16,uint16,uint8,bool)' ",
+        "file:证据/raw/clmm-due-mk01.json"
+      ]
+    },
+    {
+      "id": "CK36",
+      "business_id": "BZ01",
+      "market_id": "MK01",
+      "check_id": "DX-F2.1",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD17"
+      ],
+      "reason": "池子资产全部由池合约自己持有，没有外部资金组件",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x592ca1bff009e6c350a2e05cd55f219f808b8551 'token0()(address)' "
+      ]
+    },
+    {
+      "id": "CK37",
+      "business_id": "BZ01",
+      "market_id": "MK01",
+      "check_id": "DX-D1.1",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD24"
+      ],
+      "reason": "撤资（burn）和领费（collect）只用池内状态，不需要外部报价",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x592ca1bff009e6c350a2e05cd55f219f808b8551 'slot0()(uint160,int24,uint16,uint16,uint16,uint8,bool)' ",
+        "contracts/UniswapV3Pool.sol:848-868"
+      ]
+    },
+    {
+      "id": "CK38",
+      "business_id": "BZ01",
+      "market_id": "MK01",
+      "check_id": "DX-D2.2",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD20"
+      ],
+      "reason": "Uniswap V3 没有 Hook 或资产管理器；撤资不依赖外部组件",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x592ca1bff009e6c350a2e05cd55f219f808b8551 'factory()(address)' "
+      ]
+    },
+    {
+      "id": "CK39",
+      "business_id": "BZ02",
+      "market_id": "ALL",
+      "check_id": "L-F1.1",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD165",
+        "RD168",
+        "RD171",
+        "RD174",
+        "RD177",
+        "RD180",
+        "RD183",
+        "RD186",
+        "RD189",
+        "RD192",
+        "RD195",
+        "RD198",
+        "RD202",
+        "RD204",
+        "RD206",
+        "RD208",
+        "RD210",
+        "RD213"
+      ],
+      "reason": "借贷存款随时可取，协议没有明确到期的应付 D(t)（无定期存款、赎回队列）；按 O6 卡，只有存在明确到期的应付时 L-F1.1 才有义务。各市场 S、B、C 已读出，只披露",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x0fe34f42911026a27646f5b52d7f95b3fb14334f 'totalSupply()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x84438c6267c2c142813c7d715c6a38fe8d455c6f 'totalSupply()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x694a37fa5c094c9fe0ce41d9ae38837d7ea0dcbb 'totalSupply()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xcb971cfc161728ce10741d9aa22cab8f95dc76d0 'totalSupply()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x54b3969b8ad67517082ebdcabedc64afdde92077 'totalSupply()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xbd5d6e53457c7dfc7926edf0ffa1d65477dce3b3 'totalSupply()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x2b2c5648c6a1ae166353f5e264ff6e6168aa170a 'totalSupply()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x23e04e9ccedc4116fa9b0018f08ef23e0509cb48 'totalSupply()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4705d29ca9b21db7fd52871358b2d430472626d3 'totalSupply()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x47404549af748c9ccb2f232fe6ace0a3a9727bf6 'totalSupply()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xe14ad319f0e9cdd8272f89571ddd59718d228f76 'totalSupply()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xeb6f8f56596afecacab0eee95eecca97dcecefe7 'totalSupply()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x1f3aa82227281ca364bfb3d253b0f1af1da6473e 'balanceOf(address)(uint256)' 0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x564770837ef8bbf077cfe54e5f6106538c815b22 'balanceOf(address)(uint256)' 0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xa5613ac7f1e83a68719b1398c8f6aaa25581db82 'balanceOf(address)(uint256)' 0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x0555e30da8f98308edb960aa94c0db47230d2b9c 'balanceOf(address)(uint256)' 0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c 'balanceOf(address)(uint256)' 0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4b3c2f55fa67679b382c979a082df1b32079b4cb 'balanceOf(address)(uint256)' 0x4e98435a8aaf5208985a2cf996271ba08c58f24e"
+      ]
+    },
+    {
+      "id": "CK40",
+      "business_id": "BZ02",
+      "market_id": "ALL",
+      "check_id": "L-F1.2",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD54"
+      ],
+      "reason": "协议没有专门的储备或保险金，也没有公开承诺最低储备额度（储备因子计提的利差留在凭证代币的 coinValue 中，不单独存放）",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0x1f3AA82227281cA364bFb3d253B0f1af1Da6473E"
+      ]
+    },
+    {
+      "id": "CK41",
+      "business_id": "BZ02",
+      "market_id": "ALL",
+      "check_id": "L-F2.1",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD118",
+        "RD117"
+      ],
+      "reason": "资金全部存在 lendingVaults；能把超额资产转出的 rebalancer 当前为 0 地址，没有外部策略或管理器",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4e98435a8aaf5208985a2cf996271ba08c58f24e 'rebalancer()(address)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4e98435a8aaf5208985a2cf996271ba08c58f24e 'lendingManager()(address)' ",
+        "contracts/lendingVaults.sol:96-132"
+      ]
+    },
+    {
+      "id": "CK42",
+      "business_id": "BZ02",
+      "market_id": "ALL",
+      "check_id": "L-D2.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD121",
+        "RD126",
+        "RD128",
+        "RD130",
+        "RD132",
+        "RD134",
+        "RD136"
+      ],
+      "reason": "价格适配器 zerrowOracleRedstone：价格 ≤0、超过 maxStaleness 或为 0 时一律 revert（拒绝交易，不继续执行）；快照时 6 个资产 getPrice 均正常返回",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'maxStaleness()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x1f3aa82227281ca364bfb3d253b0f1af1da6473e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x564770837ef8bbf077cfe54e5f6106538c815b22",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0xa5613ac7f1e83a68719b1398c8f6aaa25581db82",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x0555e30da8f98308edb960aa94c0db47230d2b9c",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x4b3c2f55fa67679b382c979a082df1b32079b4cb",
+        "contracts/zerrowOracleRedstone.sol:107-139"
+      ]
+    },
+    {
+      "id": "CK43",
+      "business_id": "BZ02",
+      "market_id": "ALL",
+      "check_id": "OR-1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD121"
+      ],
+      "reason": "读价函数 getRedstonePrice 使用 latestRoundData，并要求 block.timestamp − updatedAt ≤ maxStaleness，有时效上限",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'maxStaleness()(uint256)' ",
+        "contracts/zerrowOracleRedstone.sol:107-128"
+      ]
+    },
+    {
+      "id": "CK44",
+      "business_id": "BZ02",
+      "market_id": "ALL",
+      "check_id": "OR-3",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD125"
+      ],
+      "reason": "RedStone 推送价格源（AggregatorV3 接口）不提供置信区间",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'tokenToFeed(address)(address)' 0x1f3aa82227281ca364bfb3d253b0f1af1da6473e"
+      ]
+    },
+    {
+      "id": "CK45",
+      "business_id": "BZ02",
+      "market_id": "ALL",
+      "check_id": "OR-4",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [],
+      "reason": "0G 是 L1，不是 EVM L2，没有排序器",
+      "evidence": [
+        "https://docs.0gfoundation.ai/developer-hub/mainnet/mainnet-overview"
+      ]
+    },
+    {
+      "id": "CK46",
+      "business_id": "BZ02",
+      "market_id": "MK02",
+      "check_id": "L-D1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD215",
+        "RD216",
+        "RD121",
+        "RD126"
+      ],
+      "reason": "USDC.e 价格源快照时有效：更新时间 1797563578，快照时间 1797576703（2026-12-18T06:51:43Z），价格年龄小于 maxStaleness 25200 秒，getPrice 正常返回；没有备用价格源",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x6f57ff507735bcd3d86af83af77abd10395b2904 'latestRoundData()(uint80,int256,uint256,uint256,uint80)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'maxStaleness()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x1f3aa82227281ca364bfb3d253b0f1af1da6473e"
+      ]
+    },
+    {
+      "id": "CK47",
+      "business_id": "BZ02",
+      "market_id": "MK02",
+      "check_id": "OR-2",
+      "inputs": [
+        {
+          "name": "oracle_type",
+          "reading_id": "无",
+          "constant": "push",
+          "divide_by": 1,
+          "note": "RedStone 推送型价格源（AggregatorV3 接口，链上定时或按偏离推送）",
+          "group": "无"
+        },
+        {
+          "name": "max_age_s",
+          "reading_id": "RD121",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "zerrowOracleRedstone.maxStaleness，单位秒",
+          "group": "无"
+        },
+        {
+          "name": "heartbeat_s",
+          "reading_id": "无",
+          "constant": "21600",
+          "divide_by": 1,
+          "note": "RedStone 官方推送列表（https://app.redstone.finance/push-feeds?networks=0g，2026-12-18 查询）列出该 feed 地址，心跳 6h、偏离 0.5%",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD121",
+        "RD218"
+      ],
+      "reason": "USDC.e 价格源的最大允许年龄与推送心跳比较",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'maxStaleness()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x6f57ff507735bcd3d86af83af77abd10395b2904 'description()(string)' ",
+        "https://app.redstone.finance/push-feeds?networks=0g"
+      ]
+    },
+    {
+      "id": "CK48",
+      "business_id": "BZ02",
+      "market_id": "MK03",
+      "check_id": "L-D1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD219",
+        "RD220",
+        "RD121",
+        "RD128"
+      ],
+      "reason": "WETH 价格源快照时有效：更新时间 1797575749，快照时间 1797576703（2026-12-18T06:51:43Z），价格年龄小于 maxStaleness 25200 秒，getPrice 正常返回；没有备用价格源",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xec7c6adcc867e1c22713d14797339750e36538e4 'latestRoundData()(uint80,int256,uint256,uint256,uint80)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'maxStaleness()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x564770837ef8bbf077cfe54e5f6106538c815b22"
+      ]
+    },
+    {
+      "id": "CK49",
+      "business_id": "BZ02",
+      "market_id": "MK03",
+      "check_id": "OR-2",
+      "inputs": [
+        {
+          "name": "oracle_type",
+          "reading_id": "无",
+          "constant": "push",
+          "divide_by": 1,
+          "note": "RedStone 推送型价格源（AggregatorV3 接口，链上定时或按偏离推送）",
+          "group": "无"
+        },
+        {
+          "name": "max_age_s",
+          "reading_id": "RD121",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "zerrowOracleRedstone.maxStaleness，单位秒",
+          "group": "无"
+        },
+        {
+          "name": "heartbeat_s",
+          "reading_id": "无",
+          "constant": "21600",
+          "divide_by": 1,
+          "note": "RedStone 官方推送列表（https://app.redstone.finance/push-feeds?networks=0g，2026-12-18 查询）列出该 feed 地址，心跳 6h、偏离 0.5%",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD121",
+        "RD222"
+      ],
+      "reason": "WETH 价格源的最大允许年龄与推送心跳比较",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'maxStaleness()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xec7c6adcc867e1c22713d14797339750e36538e4 'description()(string)' ",
+        "https://app.redstone.finance/push-feeds?networks=0g"
+      ]
+    },
+    {
+      "id": "CK50",
+      "business_id": "BZ02",
+      "market_id": "MK04",
+      "check_id": "L-D1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD223",
+        "RD224",
+        "RD121",
+        "RD130"
+      ],
+      "reason": "cbBTC 价格源快照时有效：更新时间 1797574704，快照时间 1797576703（2026-12-18T06:51:43Z），价格年龄小于 maxStaleness 25200 秒，getPrice 正常返回；没有备用价格源",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x98dc6e90d4c2f212ed9d124ad2afba4833268633 'latestRoundData()(uint80,int256,uint256,uint256,uint80)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'maxStaleness()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0xa5613ac7f1e83a68719b1398c8f6aaa25581db82"
+      ]
+    },
+    {
+      "id": "CK51",
+      "business_id": "BZ02",
+      "market_id": "MK04",
+      "check_id": "OR-2",
+      "inputs": [
+        {
+          "name": "oracle_type",
+          "reading_id": "无",
+          "constant": "push",
+          "divide_by": 1,
+          "note": "RedStone 推送型价格源（AggregatorV3 接口，链上定时或按偏离推送）",
+          "group": "无"
+        },
+        {
+          "name": "max_age_s",
+          "reading_id": "RD121",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "zerrowOracleRedstone.maxStaleness，单位秒",
+          "group": "无"
+        },
+        {
+          "name": "heartbeat_s",
+          "reading_id": "无",
+          "constant": "21600",
+          "divide_by": 1,
+          "note": "RedStone 官方推送列表（https://app.redstone.finance/push-feeds?networks=0g，2026-12-18 查询）列出该 feed 地址，心跳 6h、偏离 0.5%",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD121",
+        "RD226"
+      ],
+      "reason": "cbBTC 价格源的最大允许年龄与推送心跳比较",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'maxStaleness()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x98dc6e90d4c2f212ed9d124ad2afba4833268633 'description()(string)' ",
+        "https://app.redstone.finance/push-feeds?networks=0g"
+      ]
+    },
+    {
+      "id": "CK52",
+      "business_id": "BZ02",
+      "market_id": "MK05",
+      "check_id": "L-D1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD223",
+        "RD224",
+        "RD121",
+        "RD132"
+      ],
+      "reason": "WBTC 价格源快照时有效：更新时间 1797574704，快照时间 1797576703（2026-12-18T06:51:43Z），价格年龄小于 maxStaleness 25200 秒，getPrice 正常返回；没有备用价格源",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x98dc6e90d4c2f212ed9d124ad2afba4833268633 'latestRoundData()(uint80,int256,uint256,uint256,uint80)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'maxStaleness()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x0555e30da8f98308edb960aa94c0db47230d2b9c"
+      ]
+    },
+    {
+      "id": "CK53",
+      "business_id": "BZ02",
+      "market_id": "MK05",
+      "check_id": "OR-2",
+      "inputs": [
+        {
+          "name": "oracle_type",
+          "reading_id": "无",
+          "constant": "push",
+          "divide_by": 1,
+          "note": "RedStone 推送型价格源（AggregatorV3 接口，链上定时或按偏离推送）",
+          "group": "无"
+        },
+        {
+          "name": "max_age_s",
+          "reading_id": "RD121",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "zerrowOracleRedstone.maxStaleness，单位秒",
+          "group": "无"
+        },
+        {
+          "name": "heartbeat_s",
+          "reading_id": "无",
+          "constant": "21600",
+          "divide_by": 1,
+          "note": "RedStone 官方推送列表（https://app.redstone.finance/push-feeds?networks=0g，2026-12-18 查询）列出该 feed 地址，心跳 6h、偏离 0.5%",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD121",
+        "RD226"
+      ],
+      "reason": "WBTC 价格源的最大允许年龄与推送心跳比较",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'maxStaleness()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x98dc6e90d4c2f212ed9d124ad2afba4833268633 'description()(string)' ",
+        "https://app.redstone.finance/push-feeds?networks=0g"
+      ]
+    },
+    {
+      "id": "CK54",
+      "business_id": "BZ02",
+      "market_id": "MK06",
+      "check_id": "L-D1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD227",
+        "RD228",
+        "RD121",
+        "RD134"
+      ],
+      "reason": "W0G 价格源快照时有效：更新时间 1797570625，快照时间 1797576703（2026-12-18T06:51:43Z），价格年龄小于 maxStaleness 25200 秒，getPrice 正常返回；没有备用价格源",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xefe76d1c11f267d8735d240f53317f238d8c77c9 'latestRoundData()(uint80,int256,uint256,uint256,uint80)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'maxStaleness()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c"
+      ]
+    },
+    {
+      "id": "CK55",
+      "business_id": "BZ02",
+      "market_id": "MK06",
+      "check_id": "OR-2",
+      "inputs": [
+        {
+          "name": "oracle_type",
+          "reading_id": "无",
+          "constant": "push",
+          "divide_by": 1,
+          "note": "RedStone 推送型价格源（AggregatorV3 接口，链上定时或按偏离推送）",
+          "group": "无"
+        },
+        {
+          "name": "max_age_s",
+          "reading_id": "RD121",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "zerrowOracleRedstone.maxStaleness，单位秒",
+          "group": "无"
+        },
+        {
+          "name": "heartbeat_s",
+          "reading_id": "无",
+          "constant": "21600",
+          "divide_by": 1,
+          "note": "RedStone 官方推送列表（https://app.redstone.finance/push-feeds?networks=0g，2026-12-18 查询）列出该 feed 地址，心跳 6h、偏离 0.5%",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD121",
+        "RD230"
+      ],
+      "reason": "W0G 价格源的最大允许年龄与推送心跳比较",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'maxStaleness()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xefe76d1c11f267d8735d240f53317f238d8c77c9 'description()(string)' ",
+        "https://app.redstone.finance/push-feeds?networks=0g"
+      ]
+    },
+    {
+      "id": "CK56",
+      "business_id": "BZ02",
+      "market_id": "MK07",
+      "check_id": "L-D1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD231",
+        "RD232",
+        "RD121",
+        "RD136"
+      ],
+      "reason": "a0G 价格源快照时有效：更新时间 1797570625，快照时间 1797576703（2026-12-18T06:51:43Z），价格年龄小于 maxStaleness 25200 秒，getPrice 正常返回；没有备用价格源",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xb2a6d9a5a88118b608aebb78dccbb914acd3a9a0 'latestRoundData()(uint80,int256,uint256,uint256,uint80)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'maxStaleness()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x4b3c2f55fa67679b382c979a082df1b32079b4cb"
+      ]
+    },
+    {
+      "id": "CK57",
+      "business_id": "BZ02",
+      "market_id": "MK07",
+      "check_id": "OR-2",
+      "inputs": [
+        {
+          "name": "oracle_type",
+          "reading_id": "无",
+          "constant": "push",
+          "divide_by": 1,
+          "note": "RedStone 推送型价格源（AggregatorV3 接口，链上定时或按偏离推送）",
+          "group": "无"
+        },
+        {
+          "name": "max_age_s",
+          "reading_id": "RD121",
+          "constant": "无",
+          "divide_by": 1,
+          "note": "zerrowOracleRedstone.maxStaleness，单位秒",
+          "group": "无"
+        },
+        {
+          "name": "heartbeat_s",
+          "reading_id": "无",
+          "constant": "21600",
+          "divide_by": 1,
+          "note": "该组合源没有自己的心跳：本地分叉在快照区块追踪 latestRoundData：它实时调用 RedStone 的 0G/USD（0xefe76…）和 a0G/FUNDAMENTAL（0xb81131…）两个推送源，价格为两者相乘，返回的 updatedAt 就是 0G/USD 的更新时间。两个组成源在 RedStone 官方 0G 推送列表中心跳都是 6h，所以按 6h",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD121",
+        "RD234"
+      ],
+      "reason": "a0G 价格源不在 RedStone 官方列表里，是读价时现算的适配合约（快照区块本地分叉追踪）：现算 0G/USD × a0G/FUNDAMENTAL，心跳等于组成源的 6h，与最大允许年龄比较。披露（不计分）：组合源返回的 updatedAt 取的是 0G/USD 的时间（快照时两者中较新的那个），a0G/FUNDAMENTAL 自身的价格年龄不会体现在协议的时效检查里",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'maxStaleness()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xb2a6d9a5a88118b608aebb78dccbb914acd3a9a0 'description()(string)' ",
+        "https://app.redstone.finance/push-feeds?networks=0g",
+        "file:证据/raw/a0g-composite-feed-trace.json"
+      ]
+    }
+  ]
+}

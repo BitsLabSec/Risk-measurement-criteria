@@ -1,0 +1,4125 @@
+{
+  "changes": [
+    {
+      "change_id": "CH-86a6972c00",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "12-14",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- import \"./interfaces/iDecimals.sol\"; / - import \"./interfaces/iCoinFactory.sol\";",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只增删 import 导入语句，调用处的变化另算"
+    },
+    {
+      "change_id": "CH-68d63cab37",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "17-23",
+      "enclosing_symbol": "未知",
+      "diff_preview": "+ import \"./LendingManagerAdminLib.sol\"; / + import \"./LendingManagerAssetLib.sol\"; / + import \"./LendingManagerLib.sol\"; / + import \"./LendingManagerModeLib.sol\";",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只增删 import 导入语句，调用处的变化另算"
+    },
+    {
+      "change_id": "CH-b2fb786a27",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "26-26",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "contract lendingManager",
+      "diff_preview": "- uint public constant MAX_BEST_DEPOSIT_INTEREST_RATE = 1000;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "MAX_BEST_DEPOSIT_INTEREST_RATE"
+      ],
+      "reason": "删除了存款利率参数上限常量，参数校验改由 LendingManagerAssetLib 完成"
+    },
+    {
+      "change_id": "CH-b870b93266",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "54-72",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "struct licensedAsset",
+      "diff_preview": "- struct licensedAsset{ / - address assetAddr; / - uint    maximumLTV;               // loan-to-value (LTV) ratio / - uint    liquidationPenalty;       // MAX = UPPER_SYSTEM_LIMIT/5 ,default is 500(5%)",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "结构体 licensedAsset、assetInfo 移到 LendingManagerTypes 库并改名，字段名、类型和顺序完全相同，存储布局不变"
+    },
+    {
+      "change_id": "CH-2a3c0ddcab",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "78-78",
+      "production_lines": "62-62",
+      "enclosing_symbol": "contract lendingManager",
+      "diff_preview": "- mapping(address => licensedAsset) public licensedAssets; / + mapping(address => LendingManagerTypes.LicensedAsset) public licensedAssets;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只把映射值类型改为移出后同字段的 LendingManagerTypes.LicensedAsset"
+    },
+    {
+      "change_id": "CH-5822c4cbb8",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "82-82",
+      "production_lines": "66-66",
+      "enclosing_symbol": "contract lendingManager",
+      "diff_preview": "- mapping(address => assetInfo) public assetInfos; / + mapping(address => LendingManagerTypes.AssetInfo) public assetInfos;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只把映射值类型改为移出后同字段的 LendingManagerTypes.AssetInfo"
+    },
+    {
+      "change_id": "CH-09237f9f43",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "90-103",
+      "production_lines": "73-122",
+      "enclosing_symbol": "contract lendingManager",
+      "diff_preview": "- uint256[50] private __gap; / - modifier onlySetter() { / - require(msg.sender == setter, 'Lending Manager: Only Setter Use'); / - _; / + address public guardian; / + mapping(address => uint256) public interfaceVersion; / + mapping(address => mapping(address => uint256)) public interfaceApprovalVersion; / + uint256[47] private __gap;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "onlySetter",
+        "onlyInterface",
+        "guardian",
+        "interfaceVersion",
+        "interfaceApprovalVersion",
+        "__gap"
+      ],
+      "reason": "删除 onlySetter、onlyInterface 修饰符，新增 guardian 和接口授权版本号状态变量并把 __gap 从 50 缩到 47，存储布局变化"
+    },
+    {
+      "change_id": "CH-30e2420d52",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "148-162",
+      "enclosing_symbol": "event LicensedAssetsDeregistered",
+      "diff_preview": "+ event LicensedAssetsDeregistered(address indexed _asset); / + event TransferSetterCancelled(address indexed cancelledPending); / + function _requireSetter() internal view { / + if (msg.sender != setter) revert OnlySetter();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_requireSetter",
+        "_requireInterface"
+      ],
+      "reason": "新增权限检查函数，_requireInterface 比原修饰符多了授权版本号检查"
+    },
+    {
+      "change_id": "CH-4cfd8694b3",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "145-146",
+      "production_lines": "178-179",
+      "enclosing_symbol": "function _authorizeUpgrade",
+      "diff_preview": "- function _authorizeUpgrade(address) internal override { / - require(msg.sender == setter, \"not setter\"); / + function _authorizeUpgrade(address) internal view override { / + _requireSetter();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_authorizeUpgrade"
+      ],
+      "reason": "改写了 _authorizeUpgrade 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-21aaef3ef2",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "150-150",
+      "production_lines": "183-184",
+      "enclosing_symbol": "function pause",
+      "diff_preview": "- function pause() external onlySetter { / + function pause() external { / + if (msg.sender != setter && msg.sender != guardian) revert NotSetterOrGuardian();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "pause"
+      ],
+      "reason": "改写了 pause 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-ff1b5664d0",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "155-155",
+      "production_lines": "189-190",
+      "enclosing_symbol": "function unpause",
+      "diff_preview": "- function unpause() external onlySetter { / + function unpause() external { / + _requireSetter();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "unpause"
+      ],
+      "reason": "改写了 unpause 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-cd81b80085",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "159-159",
+      "production_lines": "194-195",
+      "enclosing_symbol": "function setFlashLoanFeesAddress",
+      "diff_preview": "- function setFlashLoanFeesAddress(address _flashLoanFeesAddress) external onlySetter{ / + function setFlashLoanFeesAddress(address _flashLoanFeesAddress) external { / + _requireSetter();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "setFlashLoanFeesAddress"
+      ],
+      "reason": "改写了 setFlashLoanFeesAddress 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-d19aac4f67",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "163-165",
+      "production_lines": "199-205",
+      "enclosing_symbol": "function setGuardian",
+      "diff_preview": "- function transferSetter(address _set) external onlySetter{ / - require(_set != address(0), \"Lending Manager: Cannot transfer to zero\"); / - newsetter = _set; / + function setGuardian(address _guardian) external { / + _requireSetter(); / + guardian = _guardian; / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "setGuardian",
+        "transferSetter"
+      ],
+      "reason": "改写了 setGuardian、transferSetter 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-a900190f42",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "168-170",
+      "production_lines": "208-208",
+      "enclosing_symbol": "function acceptSetter",
+      "diff_preview": "- require(msg.sender == newsetter, 'Lending Manager: Permission FORBIDDEN'); / - if(_TorF){ / - setter = newsetter; / + (setter, newsetter) = LendingManagerAdminLib.acceptSetter(msg.sender, newsetter, setter, _TorF);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "acceptSetter"
+      ],
+      "reason": "改写了 acceptSetter 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-5f9966ac89",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "211-212",
+      "enclosing_symbol": "function cancelTransferSetter",
+      "diff_preview": "+ function cancelTransferSetter() external { / + LendingManagerAdminLib.cancelTransferSetter(msg.sender, setter, newsetter);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "cancelTransferSetter"
+      ],
+      "reason": "新增代码（cancelTransferSetter），受审版本中没有"
+    },
+    {
+      "change_id": "CH-0ab5b31491",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "179-183",
+      "production_lines": "220-233",
+      "enclosing_symbol": "function setup",
+      "diff_preview": "- address _oracleAddr ) external onlySetter{ / - require(_coinFactory != address(0), \"Lending Manager: Zero address\"); / - require(_lendingVault != address(0), \"Lending Manager: Zero address\"); / - require(_coreAlgorithm != address(0), \"Lending Manager: Zero address\"); / + address _oracleAddr ) external { / + LendingManagerAdminLib.validateSetup( / + licensedAssets, / + assetsSerialNumber,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "setup"
+      ],
+      "reason": "改写了 setup 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-0d3e8e7d28",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "191-206",
+      "production_lines": "241-250",
+      "enclosing_symbol": "function xInterfacesetting",
+      "diff_preview": "- function xInterfacesetting(address _xInterface, bool _ToF)external onlySetter{ / - uint lengthTemp = interfaceArray.length; / - if(_ToF == false){ / - xInterface[_xInterface] = false; / + function xInterfacesetting(address _xInterface, bool _ToF)external { / + LendingManagerAdminLib.setInterface( / + xInterface, / + interfaceArray,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "xInterfacesetting"
+      ],
+      "reason": "改写了 xInterfacesetting 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-60e00b6b76",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "210-213",
+      "production_lines": "254-261",
+      "enclosing_symbol": "function setInterfaceApproval",
+      "diff_preview": "- uint lengthTemp = interfaceArray.length; / - for(uint i = 0; i != lengthTemp; i++){ / - interfaceApproval[msg.sender][interfaceArray[i]] = approved; / - emit InterfaceApproval(msg.sender, interfaceArray[i], approved); / + LendingManagerAdminLib.setInterfaceApproval( / + interfaceArray, / + interfaceApproval, / + interfaceVersion,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "setInterfaceApproval"
+      ],
+      "reason": "改写了 setInterfaceApproval 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-caa79ef889",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "215-220",
+      "production_lines": "264-265",
+      "enclosing_symbol": "function setFloorOfHealthFactor",
+      "diff_preview": "- } / - function setFloorOfHealthFactor(uint normal, uint homogeneous) external onlySetter{ / - require(normal >= 1 ether, \"Lending Manager: Normal floor too low\"); / - require(homogeneous >= 1 ether, \"Lending Manager: Homogeneous floor too low\"); / + function setFloorOfHealthFactor(uint normal, uint homogeneous) external { / + LendingManagerAdminLib.validateFloorOfHealthFactor(msg.sender, setter, normal, homogeneous);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "setFloorOfHealthFactor"
+      ],
+      "reason": "改写了 setFloorOfHealthFactor 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-19e5fd62ac",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "223-223",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function setFloorOfHealthFactor",
+      "diff_preview": "- emit FloorOfHealthFactorSetup( normal, homogeneous);",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只删除事件发出语句，函数逻辑变化另见相邻改动"
+    },
+    {
+      "change_id": "CH-a70435f530",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "226-262",
+      "production_lines": "270-271",
+      "enclosing_symbol": "function coinMintLockerSetup",
+      "diff_preview": "- function licensedAssetsRegister(address _asset, / - uint  _maxLTV, / - uint  _liqPenalty, / - uint  _maxLendingAmountInRIM, / + function coinMintLockerSetup(address coinAddr, bool tOF) external { / + LendingManagerAdminLib.coinMintLockerSetup(msg.sender, setter, coinAddr, tOF);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "coinMintLockerSetup",
+        "licensedAssetsRegister"
+      ],
+      "reason": "改写了 coinMintLockerSetup、licensedAssetsRegister 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-cd53bd0b40",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "265-273",
+      "production_lines": "280-316",
+      "enclosing_symbol": "function coinRewardContractSetup",
+      "diff_preview": "- emit LicensedAssetsSetup(_asset, / - _maxLTV, / - _liqPenalty, / - _maxLendingAmountInRIM, / + function coinRewardContractSetup(address _coin, address _rewardContract) external { / + LendingManagerAdminLib.coinRewardContractSetup(msg.sender, setter, _coin, _rewardContract); / + } / + function coinTransferSetter(address _coin, address _newSetter) external {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "coinRewardContractSetup",
+        "coinTransferSetter",
+        "licensedAssetsDeregister",
+        "licensedAssetsRegister"
+      ],
+      "reason": "改写了 coinRewardContractSetup、coinTransferSetter、licensedAssetsDeregister、licensedAssetsRegister 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-376ca0d950",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "277-294",
+      "production_lines": "320-328",
+      "enclosing_symbol": "function licensedAssetsReset",
+      "diff_preview": "- uint _maxLTV, / - uint _liqPenalty, / - uint _maxLendingAmountInRIM, / - uint _bestLendingRatio, / + uint, / + uint, / + uint, / + uint,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "licensedAssetsReset"
+      ],
+      "reason": "改写了 licensedAssetsReset 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-e5b49036e1",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "296-303",
+      "production_lines": "330-333",
+      "enclosing_symbol": "function licensedAssetsReset",
+      "diff_preview": "- licensedAssets[_asset].maximumLTV = _maxLTV; / - licensedAssets[_asset].liquidationPenalty = _liqPenalty; / - licensedAssets[_asset].maxLendingAmountInRIM = _maxLendingAmountInRIM; / - licensedAssets[_asset].bestLendingRatio = _bestLendingRatio; / + LendingManagerAssetLib.resetFromCalldata( / + licensedAssets, / + msg.data / + );",
+      "semantic_change": "yes",
+      "identifiers": [
+        "licensedAssetsReset"
+      ],
+      "reason": "改写了 licensedAssetsReset 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-48e51b6e06",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "305-313",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function licensedAssetsReset",
+      "diff_preview": "- emit LicensedAssetsSetup(_asset, / - _maxLTV, / - _liqPenalty, / - _maxLendingAmountInRIM,",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只删除事件发出语句，函数逻辑变化另见相邻改动"
+    },
+    {
+      "change_id": "CH-a144d35a2a",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "316-323",
+      "production_lines": "337-349",
+      "enclosing_symbol": "function userModeSetting",
+      "diff_preview": "- function userModeSetting(uint8 _mode,address _userRIMAssetsAddress, address user) public onlyInterface(user){ / - require(_userTotalLendingValue(user) == 0 && _userTotalDepositValue(user) == 0,\"Lending Manager: should return all Lending Assets and withdraw all Deposit Assets.\"); / - require(_mode <= 1 || _modeIsRegistered(_mode),\"Lending Manager: Unknown mode\"); / - if(_mode == 1){ / + function userModeSetting(uint8 _mode,address _userRIMAssetsAddress, address user) external { / + _requireInterface(user); / + LendingManagerModeLib.userModeSetting( / + licensedAssets,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "userModeSetting"
+      ],
+      "reason": "改写了 userModeSetting 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-2761382350",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "326-328",
+      "production_lines": "353-354",
+      "enclosing_symbol": "function _loadAssetSnapshots",
+      "diff_preview": "- userMode[user] = _mode; / - userRIMAssetsAddress[user] = _userRIMAssetsAddress; / - emit UserModeSetting(user, _mode, _userRIMAssetsAddress); / + function _loadAssetSnapshots() internal view returns (LendingManagerLib.AssetSnapshot[] memory s) { / + return LendingManagerSnapshotLib.loadAssetSnapshots(licensedAssets, assetsDepositAndLend, assetsSerialNumber);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_loadAssetSnapshots"
+      ],
+      "reason": "改写了 _loadAssetSnapshots 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-65f0eafa74",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "332-332",
+      "production_lines": "357-366",
+      "enclosing_symbol": "function _requireLicensed",
+      "diff_preview": "- function assetsBaseInfo(address token) public view returns(uint maximumLTV, / + function _requireLicensed(address tokenAddr) internal view { / + if (licensedAssets[tokenAddr].assetAddr != tokenAddr) revert TokenNotLicensed(); / + } / + function _requireNonZeroAmount(uint amount) internal pure {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_requireLicensed",
+        "_requireNonZeroAmount",
+        "assetsBaseInfo"
+      ],
+      "reason": "改写了 _requireLicensed、_requireNonZeroAmount、assetsBaseInfo 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-9fd5c860a5",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "339-345",
+      "production_lines": "373-375",
+      "enclosing_symbol": "function assetsBaseInfo",
+      "diff_preview": "- return (licensedAssets[token].maximumLTV, / - licensedAssets[token].liquidationPenalty, / - licensedAssets[token].maxLendingAmountInRIM, / - licensedAssets[token].bestLendingRatio, / + LendingManagerTypes.LicensedAsset storage a = licensedAssets[token]; / + return (a.maximumLTV, a.liquidationPenalty, a.maxLendingAmountInRIM, / + a.bestLendingRatio, a.lendingModeNum, a.homogeneousModeLTV, a.bestDepositInterestRate);",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "改为先取 storage 引用再返回，返回的 7 个字段和顺序与受审版本相同"
+    },
+    {
+      "change_id": "CH-bf45d50447",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "347-347",
+      "production_lines": "377-377",
+      "enclosing_symbol": "function assetsReserveFactor",
+      "diff_preview": "- function assetsReserveFactor(address token) public view returns(uint reserveFactor){ / + function assetsReserveFactor(address token) external view returns(uint reserveFactor){",
+      "semantic_change": "yes",
+      "identifiers": [
+        "assetsReserveFactor"
+      ],
+      "reason": "只把 assetsReserveFactor 的可见性从 public 改为 external；表中没有这一类，拿不准按卡片规则填 yes"
+    },
+    {
+      "change_id": "CH-50f833d190",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "351-351",
+      "production_lines": "381-381",
+      "enclosing_symbol": "function assetsTimeDependentParameter",
+      "diff_preview": "- function assetsTimeDependentParameter(address token) public view returns(uint latestDepositCoinValue, / + function assetsTimeDependentParameter(address token) external view returns(uint latestDepositCoinValue,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "assetsTimeDependentParameter"
+      ],
+      "reason": "只把 assetsTimeDependentParameter 的可见性从 public 改为 external；表中没有这一类，拿不准按卡片规则填 yes"
+    },
+    {
+      "change_id": "CH-ebfa5ab3d6",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "355-358",
+      "production_lines": "385-386",
+      "enclosing_symbol": "function assetsTimeDependentParameter",
+      "diff_preview": "- return (assetInfos[token].latestDepositCoinValue, / - assetInfos[token].latestLendingCoinValue, / - assetInfos[token].latestDepositInterest, / - assetInfos[token].latestLendingInterest); / + LendingManagerTypes.AssetInfo storage a = assetInfos[token]; / + return (a.latestDepositCoinValue, a.latestLendingCoinValue, a.latestDepositInterest, a.latestLendingInterest);",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "改为先取 storage 引用再返回，返回的 4 个字段和顺序与受审版本相同"
+    },
+    {
+      "change_id": "CH-d1c654be64",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "361-361",
+      "production_lines": "389-389",
+      "enclosing_symbol": "function assetsDepositAndLendAddrs",
+      "diff_preview": "- function assetsDepositAndLendAddrs(address token) public view returns(address[2] memory addrs){ / + function assetsDepositAndLendAddrs(address token) external view returns(address[2] memory addrs){",
+      "semantic_change": "yes",
+      "identifiers": [
+        "assetsDepositAndLendAddrs"
+      ],
+      "reason": "只把 assetsDepositAndLendAddrs 的可见性从 public 改为 external；表中没有这一类，拿不准按卡片规则填 yes"
+    },
+    {
+      "change_id": "CH-30998ec2d4",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "365-365",
+      "production_lines": "393-393",
+      "enclosing_symbol": "function licensedAssetAmount",
+      "diff_preview": "- function licensedAssetAmount() public view returns(uint assetLength){ / + function licensedAssetAmount() external view returns(uint assetLength){",
+      "semantic_change": "yes",
+      "identifiers": [
+        "licensedAssetAmount"
+      ],
+      "reason": "只把 licensedAssetAmount 的可见性从 public 改为 external；表中没有这一类，拿不准按卡片规则填 yes"
+    },
+    {
+      "change_id": "CH-ff08abeebe",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "370-370",
+      "production_lines": "398-398",
+      "enclosing_symbol": "function _rawToNormalized",
+      "diff_preview": "- amountNorm18 = amountRaw * 1 ether / (10 ** iDecimals(tokenAddr).decimals()); / + return LendingManagerLib.rawToNormalized(tokenAddr, amountRaw);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_rawToNormalized"
+      ],
+      "reason": "改写了 _rawToNormalized 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-a87ff31bd9",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "374-374",
+      "production_lines": "402-402",
+      "enclosing_symbol": "function _normalizedToRaw",
+      "diff_preview": "- amountRaw = amountNorm18 * (10 ** iDecimals(tokenAddr).decimals()) / 1 ether; / + return LendingManagerLib.normalizedToRaw(tokenAddr, amountNorm18);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_normalizedToRaw"
+      ],
+      "reason": "改写了 _normalizedToRaw 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-e0cbbc32ee",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "381-384",
+      "production_lines": "409-538",
+      "enclosing_symbol": "function userDepositAndLendingValue",
+      "diff_preview": "- function _modeIsRegistered(uint8 mode) internal view returns (bool registered) { / - for (uint i = 0; i != assetsSerialNumber.length; i++) { / - if (licensedAssets[assetsSerialNumber[i]].lendingModeNum == mode) { / - return true; / + function userDepositAndLendingValue(address user) external view returns(uint _amountDeposit,uint _amountLending){ / + LendingManagerLib.AssetSnapshot[] memory s = _loadAssetSnapshots(); / + return LendingManagerLib.depositAndLendingValue(s, user, userMode[user], oracleAddr); / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_assetsValueUpdate",
+        "_beforeUpdate",
+        "_decrementRIMDebt",
+        "_modeIsRegistered",
+        "_socializeBadDebt",
+        "getCoinValues",
+        "userAssetOverview",
+        "userDepositAndLendingValue",
+        "viewUsersHealthFactor"
+      ],
+      "reason": "改写了 _assetsValueUpdate、_beforeUpdate、_decrementRIMDebt、_modeIsRegistered、_socializeBadDebt、getCoinValues、userAssetOverview、userDepositAndLendingValue、viewUsersHealthFactor 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-1d440a5d47",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "389-392",
+      "production_lines": "542-542",
+      "enclosing_symbol": "function _socializeBadDebt",
+      "diff_preview": "- function _userTotalLendingValue(address _user) internal view returns(uint values){ / - for(uint i=0;i<assetsSerialNumber.length;i++){ / - values += IERC20(assetsDepositAndLend[assetsSerialNumber[i]][1]).balanceOf(_user) / - * iSlcOracle(oracleAddr).getPrice(assetsSerialNumber[i]) / 1 ether; / + _assetsValueUpdate(s[i].asset);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_socializeBadDebt",
+        "_userTotalLendingValue"
+      ],
+      "reason": "改写了 _socializeBadDebt、_userTotalLendingValue 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-ec3471c1fc",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "394-492",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function _userTotalLendingValue",
+      "diff_preview": "- } / - function _userTotalDepositValue(address _user) internal view returns(uint values){ / - for(uint i=0;i!=assetsSerialNumber.length;i++){ / - values += IERC20(assetsDepositAndLend[assetsSerialNumber[i]][0]).balanceOf(_user)",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_assetsValueUpdate",
+        "_beforeUpdate",
+        "_socializeBadDebt",
+        "_userTotalDepositValue",
+        "_userTotalLendingValue",
+        "getCoinValues",
+        "userAssetOverview",
+        "userDepositAndLendingValue",
+        "viewUsersHealthFactor"
+      ],
+      "reason": "删除了受审版本中的代码（_assetsValueUpdate、_beforeUpdate、_socializeBadDebt、_userTotalDepositValue、_userTotalLendingValue、getCoinValues、userAssetOverview、userDepositAndLendingValue、viewUsersHealthFactor）"
+    },
+    {
+      "change_id": "CH-931f151fc7",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "498-513",
+      "production_lines": "548-555",
+      "enclosing_symbol": "function _checkHealthFactor",
+      "diff_preview": "- function _previewLiquidation(address user, / - address liquidateToken, / - uint liquidateAmountNormalize, / - address depositToken) internal view returns(uint healthFactorBefore, / + function _checkHealthFactor(address user) internal view { / + uint factor = viewUsersHealthFactor(user); / + LendingManagerLib.requireHealthy( / + factor,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_checkHealthFactor",
+        "_previewLiquidation"
+      ],
+      "reason": "改写了 _checkHealthFactor、_previewLiquidation 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-785a5abc76",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "515-532",
+      "production_lines": "562-589",
+      "enclosing_symbol": "function _updateRIMAccounting",
+      "diff_preview": "- require(liquidateAmountNormalize <= amountLending,\"Lending Manager: Repay exceeds user debt\"); / - require(liquidateAmountNormalize <= maxCloseAmount,\"Lending Manager: Repay exceeds close factor\"); / - uint debtPrice = iSlcOracle(oracleAddr).getPrice(liquidateToken); / - uint collateralPrice = iSlcOracle(oracleAddr).getPrice(depositToken); / + function _updateRIMAccounting(address user, address tokenAddr, uint amountNormalize, bool isLend) internal { / + uint coinValue = getCoinValues(riskIsolationModeAcceptAssets)[1]; / + if (isLend) { / + LendingManagerRIMLib.updateBorrow(",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_updateRIMAccounting"
+      ],
+      "reason": "改写了 _updateRIMAccounting 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-f0bbeb5080",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "536-546",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function assetsDeposit",
+      "diff_preview": "- function assetsDeposit(address tokenAddr, uint amount, address user) public whenNotPaused nonReentrant onlyInterface(user) { / - uint amountNormalize = amount * 1 ether / (10**iDecimals(tokenAddr).decimals()); / - require(amount > 0,\"Lending Manager: Cant Pledge 0 amount\"); / - require(licensedAssets[tokenAddr].assetAddr == tokenAddr,\"Lending Manager: Token not licensed\");",
+      "semantic_change": "yes",
+      "identifiers": [
+        "assetsDeposit"
+      ],
+      "reason": "删除了受审版本中的代码（assetsDeposit）"
+    },
+    {
+      "change_id": "CH-132a80c611",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "593-603",
+      "enclosing_symbol": "function _checkDepositMode",
+      "diff_preview": "+ function _checkDepositMode(address tokenAddr, address user) internal view { / + LendingManagerRIMLib.checkDepositMode(licensedAssets, tokenAddr, userMode[user], userRIMAssetsAddress[user]); / + } / + function assetsDeposit(address tokenAddr, uint amount, address user) external whenNotPaused nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_checkDepositMode",
+        "assetsDeposit"
+      ],
+      "reason": "新增代码（_checkDepositMode、assetsDeposit），受审版本中没有"
+    },
+    {
+      "change_id": "CH-c1256572b2",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "606-606",
+      "enclosing_symbol": "function assetsDeposit",
+      "diff_preview": "+ uint balBefore = IERC20(tokenAddr).balanceOf(lendingVault);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "assetsDeposit"
+      ],
+      "reason": "新增代码（assetsDeposit），受审版本中没有"
+    },
+    {
+      "change_id": "CH-139fb76ade",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "608-610",
+      "enclosing_symbol": "function assetsDeposit",
+      "diff_preview": "+ uint balAfter = IERC20(tokenAddr).balanceOf(lendingVault); / + uint actualReceived = balAfter - balBefore; / + uint amountNormalize = _rawToNormalized(tokenAddr, actualReceived);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "assetsDeposit"
+      ],
+      "reason": "新增代码（assetsDeposit），受审版本中没有"
+    },
+    {
+      "change_id": "CH-30560a3441",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "557-558",
+      "production_lines": "617-619",
+      "enclosing_symbol": "function withdrawDeposit",
+      "diff_preview": "- function withdrawDeposit(address tokenAddr, uint amount, address user) public whenNotPaused nonReentrant onlyInterface(user) { / - uint amountNormalize = amount * 1 ether / (10**iDecimals(tokenAddr).decimals()); / + function withdrawDeposit(address tokenAddr, uint amount, address user) external whenNotPaused nonReentrant { / + _requireInterface(user); / + uint amountNormalize = _rawToNormalized(tokenAddr, amount);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdrawDeposit"
+      ],
+      "reason": "改写了 withdrawDeposit 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-a0cb287b17",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "561-566",
+      "production_lines": "622-630",
+      "enclosing_symbol": "function withdrawDeposit",
+      "diff_preview": "- require(amount > 0,\"Lending Manager: Cant Pledge 0 amount\"); / - require(licensedAssets[tokenAddr].assetAddr == tokenAddr,\"Lending Manager: Token not licensed\"); / - require(VaultTokensAmount(tokenAddr) >= amountNormalize,\"Lending Manager: Vault Token amount NOT enough\"); / - require(amountTokenMax >= amountNormalize,\"Lending Manager: User Token amount NOT enough\"); / + _requireNonZeroAmount(amount); / + _requireLicensed(tokenAddr); / + if (VaultTokensAmount(tokenAddr) < amountNormalize) revert VaultInsufficient(); / + if (amountTokenMax < amountNormalize) revert UserBalanceInsufficient();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdrawDeposit"
+      ],
+      "reason": "改写了 withdrawDeposit 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-4480f6da41",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "575-581",
+      "production_lines": "639-639",
+      "enclosing_symbol": "function withdrawDeposit",
+      "diff_preview": "- uint factor; / - (factor) = viewUsersHealthFactor(user); / - if(userMode[user] > 1){ / - require( factor >= homogeneousFloorOfHealthFactor,\"Your Health Factor <= homogeneous Floor Of Health Factor, Cant redeem assets\"); / + _checkHealthFactor(user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdrawDeposit"
+      ],
+      "reason": "改写了 withdrawDeposit 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-aac00e6185",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "586-591",
+      "production_lines": "644-650",
+      "enclosing_symbol": "function lendAsset",
+      "diff_preview": "- function lendAsset(address tokenAddr, uint amount, address user) public whenNotPaused nonReentrant onlyInterface(user) { / - uint amountNormalize = amount * 1 ether / (10**iDecimals(tokenAddr).decimals()); / - require(amount > 0,\"Lending Manager: Cant Pledge 0 amount\"); / - require(licensedAssets[tokenAddr].assetAddr == tokenAddr,\"Lending Manager: Token not licensed\"); / + function lendAsset(address tokenAddr, uint amount, address user) external whenNotPaused nonReentrant { / + _requireInterface(user); / + uint amountNormalize = _rawToNormalized(tokenAddr, amount); / + _requireNonZeroAmount(",
+      "semantic_change": "yes",
+      "identifiers": [
+        "lendAsset"
+      ],
+      "reason": "改写了 lendAsset 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-de2d4f3c50",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "594-600",
+      "production_lines": "653-653",
+      "enclosing_symbol": "function lendAsset",
+      "diff_preview": "- require(tokenAddr == riskIsolationModeAcceptAssets,\"Lending Manager: Wrong Token in Risk Isolation Mode\"); / - uint tempAmount = IERC20(assetsDepositAndLend[riskIsolationModeAcceptAssets][1]).balanceOf(user) + amountNormalize; / - riskIsolationModeLendingNetAmount[userRIMAssetsAddress[user]] = riskIsolationModeLendingNetAmount[userRIMAssetsAddress[user]] / - - userRIMAssetsLendingNetAmount[user][tokenAddr] / + _updateRIMAccounting(user, tokenAddr, amountNormalize, true);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "lendAsset"
+      ],
+      "reason": "改写了 lendAsset 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-c9fa8df118",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "603-603",
+      "production_lines": "656-656",
+      "enclosing_symbol": "function lendAsset",
+      "diff_preview": "- require((licensedAssets[tokenAddr].lendingModeNum == userMode[user]),\"Lending Manager: Wrong Mode, Need in same homogeneous Mode\"); / + if (licensedAssets[tokenAddr].lendingModeNum != userMode[user]) revert WrongHomogeneousMode();",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "require(a == b) 改写为 if (a != b) revert 自定义错误，条件逻辑等价，只换了错误码形式"
+    },
+    {
+      "change_id": "CH-70ff44db83",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "611-618",
+      "production_lines": "664-665",
+      "enclosing_symbol": "function lendAsset",
+      "diff_preview": "- uint factor; / - (factor) = viewUsersHealthFactor(user); / - if(userMode[user] > 1){ / - require( factor >= homogeneousFloorOfHealthFactor,\"Your Health Factor <= homogeneous Floor Of Health Factor, Cant redeem assets\"); / + _checkHealthFactor(user); / + if (IERC20(assetsDepositAndLend[tokenAddr][0]).totalSupply() * 99 / 100 < IERC20(assetsDepositAndLend[tokenAddr][1]).totalSupply()) revert BorrowExceeds99Pct();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "lendAsset"
+      ],
+      "reason": "改写了 lendAsset 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-abe4fe03d5",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "623-624",
+      "production_lines": "670-671",
+      "enclosing_symbol": "function repayLoan",
+      "diff_preview": "- function repayLoan(address tokenAddr,uint amount, address user) public whenNotPaused nonReentrant onlyInterface(user) { / - uint amountNormalize = amount * 1 ether / (10**iDecimals(tokenAddr).decimals()); / + function repayLoan(address tokenAddr,uint amount, address user) external whenNotPaused nonReentrant { / + _requireInterface(user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "repayLoan"
+      ],
+      "reason": "改写了 repayLoan 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-90b7e05961",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "627-628",
+      "production_lines": "674-682",
+      "enclosing_symbol": "function repayLoan",
+      "diff_preview": "- require(amount > 0,\"Lending Manager: Cant Pledge 0 amount\"); / - require(licensedAssets[tokenAddr].assetAddr == tokenAddr,\"Lending Manager: Token not licensed\"); / + _requireNonZeroAmount(amount); / + _requireLicensed(tokenAddr); / + _beforeUpdate(tokenAddr); / + uint balBefore = IERC20(tokenAddr).balanceOf(lendingVault);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "repayLoan"
+      ],
+      "reason": "改写了 repayLoan 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-0219901aa3",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "630-630",
+      "production_lines": "685-685",
+      "enclosing_symbol": "function repayLoan",
+      "diff_preview": "- require(amountNormalize - amountTokenMax < 1 ether / (10**iDecimals(tokenAddr).decimals())); / + if(amountNormalize - amountTokenMax >= _rawToNormalized(tokenAddr, 1)) revert RepayExceedsDebt();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "repayLoan"
+      ],
+      "reason": "改写了 repayLoan 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-7fff12dcef",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "635-641",
+      "production_lines": "690-690",
+      "enclosing_symbol": "function repayLoan",
+      "diff_preview": "- require(licensedAssets[userRIMAssetsAddress[user]].maxLendingAmountInRIM > 0,\"Lending Manager: Wrong Token in Risk Isolation Mode\"); / - require((tokenAddr == riskIsolationModeAcceptAssets),\"Lending Manager: Wrong Token in Risk Isolation Mode\"); / - uint tempAmount = IERC20(assetsDepositAndLend[riskIsolationModeAcceptAssets][1]).balanceOf(user) - amountNormalize; / - riskIsolationModeLendingNetAmount[userRIMAssetsAddress[user]] = riskIsolationModeLendingNetAmount[userRIMAssetsAddress[user]] / + _updateRIMAccounting(user, tokenAddr, amountNormalize, false);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "repayLoan"
+      ],
+      "reason": "改写了 repayLoan 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-fa0211a69e",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "643-643",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function repayLoan",
+      "diff_preview": "- _beforeUpdate(tokenAddr);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "repayLoan"
+      ],
+      "reason": "删除了受审版本中的代码（repayLoan）"
+    },
+    {
+      "change_id": "CH-4a1c67ed44",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "646-646",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function repayLoan",
+      "diff_preview": "- IERC20(tokenAddr).safeTransferFrom(msg.sender,lendingVault,amount);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "repayLoan"
+      ],
+      "reason": "删除了受审版本中的代码（repayLoan）"
+    },
+    {
+      "change_id": "CH-b3b9aa8ea2",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "656-670",
+      "production_lines": "703-719",
+      "enclosing_symbol": "function executeFlashLoan",
+      "diff_preview": "- address user) public whenNotPaused onlyInterface(user) nonReentrant { / - uint borrowAmountNormalize = borrowAmount * 1 ether / (10**iDecimals(borrowTokenAddr).decimals()); / - uint userMaxPaid = iDepositOrLoanCoin(assetsDepositAndLend[useTokenAddr][0]).balanceOf(user) / - * iSlcOracle(oracleAddr).getPrice(useTokenAddr) ; / + address user) external whenNotPaused nonReentrant { / + _requireInterface(user); / + _requireNonZeroAmount(borrowAmount); / + _requireLicensed(useTokenAddr);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "executeFlashLoan"
+      ],
+      "reason": "改写了 executeFlashLoan 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-3f63f6fddc",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "680-686",
+      "production_lines": "729-729",
+      "enclosing_symbol": "function executeFlashLoan",
+      "diff_preview": "- uint factor; / - (factor) = viewUsersHealthFactor(user); / - if(userMode[user] > 1){ / - require( factor >= homogeneousFloorOfHealthFactor,\"Your Health Factor <= homogeneous Floor Of Health Factor, Cant redeem assets\"); / + _checkHealthFactor(user);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "executeFlashLoan"
+      ],
+      "reason": "改写了 executeFlashLoan 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-536195f138",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "695-695",
+      "production_lines": "738-738",
+      "enclosing_symbol": "function _tokenLiquidate",
+      "diff_preview": "- uint liquidateAmountNormalize = liquidateAmount * 1 ether / (10**iDecimals(liquidateToken).decimals()); / + uint liquidateAmountNormalize = _rawToNormalized(liquidateToken, liquidateAmount);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_tokenLiquidate"
+      ],
+      "reason": "改写了 _tokenLiquidate 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-159e4eb023",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "699-702",
+      "production_lines": "742-754",
+      "enclosing_symbol": "function _tokenLiquidate",
+      "diff_preview": "- require(liquidateAmountNormalize > 0,\"Lending Manager: Cant Pledge 0 amount\"); / - require(msg.sender != user,\"Lending Manager: Self liquidation not allowed\"); / - require(licensedAssets[liquidateToken].assetAddr == liquidateToken,\"Lending Manager: Debt token not licensed\"); / - require(licensedAssets[depositToken].assetAddr == depositToken,\"Lending Manager: Collateral token not licensed\"); / + _requireNonZeroAmount(liquidateAmountNormalize); / + if (msg.sender == user) revert SelfLiquidation(); / + if (licensedAssets[liquidateToken].assetAddr != liquidateToken) revert DebtTokenNotLicensed()",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_tokenLiquidate"
+      ],
+      "reason": "改写了 _tokenLiquidate 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-2b86414c32",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "706-710",
+      "production_lines": "758-769",
+      "enclosing_symbol": "function _tokenLiquidate",
+      "diff_preview": "- (healthFactorBefore, seizedCollateralNormalize) = _previewLiquidation( / - user, / - liquidateToken, / - liquidateAmountNormalize, / + (healthFactorBefore, seizedCollateralNormalize) = LendingManagerLib.previewLiquidation( / + LendingManagerLib.LiquidationParams({ / + user: user, / + liquidateToken: liquidateToken,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_tokenLiquidate"
+      ],
+      "reason": "改写了 _tokenLiquidate 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-910d2edf1c",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "713-713",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function _tokenLiquidate",
+      "diff_preview": "- IERC20(liquidateToken).safeTransferFrom(msg.sender, lendingVault, liquidateAmount);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_tokenLiquidate"
+      ],
+      "reason": "删除了受审版本中的代码（_tokenLiquidate）"
+    },
+    {
+      "change_id": "CH-5c1c51241d",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "773-773",
+      "enclosing_symbol": "function _tokenLiquidate",
+      "diff_preview": "+ _decrementRIMDebt(user, liquidateToken, liquidateAmountNormalize);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_tokenLiquidate"
+      ],
+      "reason": "新增代码（_tokenLiquidate），受审版本中没有"
+    },
+    {
+      "change_id": "CH-5c41d582a5",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "779-786",
+      "enclosing_symbol": "function _tokenLiquidate",
+      "diff_preview": "+ uint8 liquidatorMode = userMode[msg.sender]; / + if (liquidatorMode == 0) { / + if (licensedAssets[depositToken].maxLendingAmountInRIM != 0) revert WrongRIMToken(); / + } else if (liquidatorMode == 1) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_tokenLiquidate"
+      ],
+      "reason": "新增代码（_tokenLiquidate），受审版本中没有"
+    },
+    {
+      "change_id": "CH-d7d7a2830d",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "789-789",
+      "enclosing_symbol": "function _tokenLiquidate",
+      "diff_preview": "+ if (VaultTokensAmount(depositToken) < seizedCollateralNormalize) revert VaultInsufficient();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_tokenLiquidate"
+      ],
+      "reason": "新增代码（_tokenLiquidate），受审版本中没有"
+    },
+    {
+      "change_id": "CH-a21d898ffe",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "730-733",
+      "production_lines": "806-815",
+      "enclosing_symbol": "function _tokenLiquidate",
+      "diff_preview": "- require( / - _userTotalLendingValue(user) == 0 || healthFactorAfter > healthFactorBefore, / - \"Lending Manager: Liquidation must improve health factor\" / - ); / + uint remainingDebt = LendingManagerLib.totalLendingValue(_loadAssetSnapshots(), user, oracleAddr); / + if (remainingDebt != 0 && healthFactorAfter < 1 ether) { / + if (healthFactorBefore >= 1 ether && healthFactorAfter < healthFactorBefore) { / + revert LiquidationMustImproveHF();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_tokenLiquidate"
+      ],
+      "reason": "改写了 _tokenLiquidate 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-279231a59d",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "741-741",
+      "production_lines": "823-823",
+      "enclosing_symbol": "function tokenLiquidate",
+      "diff_preview": "- address depositToken) public whenNotPaused nonReentrant returns(uint usedAmount) { / + address depositToken) external whenNotPaused nonReentrant returns(uint usedAmount) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "tokenLiquidate"
+      ],
+      "reason": "只把 tokenLiquidate 的可见性从 public 改为 external；表中没有这一类，拿不准按卡片规则填 yes"
+    },
+    {
+      "change_id": "CH-9b1e78bb9e",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "748-748",
+      "production_lines": "830-830",
+      "enclosing_symbol": "function tokenLiquidateToDepositCoin",
+      "diff_preview": "- address depositToken) public whenNotPaused nonReentrant returns(uint usedAmount) { / + address depositToken) external whenNotPaused nonReentrant returns(uint usedAmount) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "tokenLiquidateToDepositCoin"
+      ],
+      "reason": "只把 tokenLiquidateToDepositCoin 的可见性从 public 改为 external；表中没有这一类，拿不准按卡片规则填 yes"
+    },
+    {
+      "change_id": "CH-7d72966a00",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingInterface.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "15-15",
+      "enclosing_symbol": "未知",
+      "diff_preview": "+ import \"./LendingInterfaceLib.sol\";",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只增删 import 导入语句，调用处的变化另算"
+    },
+    {
+      "change_id": "CH-345b9481eb",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingInterface.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "35-35",
+      "enclosing_symbol": "event RepayLoanMaxDust",
+      "diff_preview": "+ event RepayLoanMaxDust(address indexed user, address indexed tokenAddr, uint dustNormalized);",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只新增事件声明"
+    },
+    {
+      "change_id": "CH-639935e756",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingInterface.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "79-86",
+      "enclosing_symbol": "function cancelTransferAdmin",
+      "diff_preview": "+ function cancelTransferAdmin() external { / + require(msg.sender == admin, \"not admin\"); / + address cancelled = pendingAdmin; / + pendingAdmin = address(0);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "TransferAdminCancelled",
+        "cancelTransferAdmin"
+      ],
+      "reason": "新增代码（TransferAdminCancelled、cancelTransferAdmin），受审版本中没有"
+    },
+    {
+      "change_id": "CH-c6f9dca9f6",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingInterface.sol",
+      "audited_lines": "282-364",
+      "production_lines": "299-301",
+      "enclosing_symbol": "function usersHealthFactorAndInterestEstimate",
+      "diff_preview": "- uint tokenPrice = iSlcOracle(oracleAddr).getPrice(token); / - uint modeLTV; / - uint8 _userMode = iLendingManager(lendingManager).userMode(user); / - if(_userMode>1){ / + return LendingInterfaceLib.computeHealthFactorEstimate( / + user, token, amount, operator, / + lendingManager, oracleAddr, lCoreAddr",
+      "semantic_change": "yes",
+      "identifiers": [
+        "usersHealthFactorAndInterestEstimate"
+      ],
+      "reason": "改写了 usersHealthFactorAndInterestEstimate 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-99651beb8b",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingInterface.sol",
+      "audited_lines": "434-438",
+      "production_lines": "373-376",
+      "enclosing_symbol": "function userRIMAssetsLendingNetAmount",
+      "diff_preview": "- return / - iLendingManager(lendingManager).userRIMAssetsLendingNetAmount( / - user, / - token / + uint shares = iLendingManager(lendingManager).userRIMAssetsLendingNetAmount(user, token); / + if (shares == 0) return 0; / + uint coinValue = iLendingManager(lendingManager).getCoinValues(token)[1]; / + return shares * coinValue / 1 ether;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "userRIMAssetsLendingNetAmount"
+      ],
+      "reason": "改写了 userRIMAssetsLendingNetAmount 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-2eca27fbe2",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingInterface.sol",
+      "audited_lines": "443-446",
+      "production_lines": "384-388",
+      "enclosing_symbol": "function riskIsolationModeLendingNetAmount",
+      "diff_preview": "- return / - iLendingManager(lendingManager).riskIsolationModeLendingNetAmount( / - token / - ); / + uint shares = iLendingManager(lendingManager).riskIsolationModeLendingNetAmount(token); / + if (shares == 0) return 0; / + address acceptAsset = iLendingManager(lendingManager).riskIsolationModeAcceptAssets(); / + uint coinValue = iLendingManager(lendingManager).getCoinValues(acceptAsset)[1];",
+      "semantic_change": "yes",
+      "identifiers": [
+        "riskIsolationModeLendingNetAmount"
+      ],
+      "reason": "改写了 riskIsolationModeLendingNetAmount 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-bd101b6ca0",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingInterface.sol",
+      "audited_lines": "460-562",
+      "production_lines": "402-402",
+      "enclosing_symbol": "function usersRiskDetails",
+      "diff_preview": "- uint[3] memory tempRustFactor; / - uint8 _mode; / - address _userRIMSetAssets; / - (_mode, _userRIMSetAssets) = userMode(user); / + return LendingInterfaceLib.computeUsersRiskDetails(user, lendingManager, oracleAddr);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "usersRiskDetails"
+      ],
+      "reason": "改写了 usersRiskDetails 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-0ba8d94d9e",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingInterface.sol",
+      "audited_lines": "568-612",
+      "production_lines": "408-408",
+      "enclosing_symbol": "function userProfile",
+      "diff_preview": "- uint[5] memory tempRustFactor; / - uint8 _mode; / - address _userRIMSetAssets; / - int fullWorth; / + return LendingInterfaceLib.computeUserProfile(user, lendingManager, oracleAddr);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "userProfile"
+      ],
+      "reason": "改写了 userProfile 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-0fd7083344",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingInterface.sol",
+      "audited_lines": "628-649",
+      "production_lines": "424-424",
+      "enclosing_symbol": "function generalParametersOfAllAssets",
+      "diff_preview": "- (tokens, , ) = iLendingManager(lendingManager).userAssetOverview( / - address(0) / - ); / - totalSupplied = new uint[](tokens.length); / + return LendingInterfaceLib.computeGeneralParameters(lendingManager, oracleAddr);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "generalParametersOfAllAssets"
+      ],
+      "reason": "改写了 generalParametersOfAllAssets 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-fe47455960",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingInterface.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "459-473",
+      "enclosing_symbol": "function _refundNativeCompatible",
+      "diff_preview": "+ } / + function _pullUnwrapAndSendNative(uint amount) internal { / + IERC20(W0G).safeTransferFrom(msg.sender, address(this), amount); / + iw0G(W0G).withdraw(amount);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_pullUnwrapAndSendNative",
+        "_refundNativeCompatible"
+      ],
+      "reason": "新增代码（_pullUnwrapAndSendNative、_refundNativeCompatible），受审版本中没有"
+    },
+    {
+      "change_id": "CH-11a9ec316f",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingInterface.sol",
+      "audited_lines": "771-771",
+      "production_lines": "561-569",
+      "enclosing_symbol": "function withdrawDeposit2",
+      "diff_preview": "- uint tokenBefore = tokenAddr == W0G ? 0 : IERC20(tokenAddr).balanceOf(address(this)); / + if (tokenAddr == W0G) { / + iLendingManager(lendingManager).withdrawDeposit( / + tokenAddr, / + amount,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdrawDeposit2"
+      ],
+      "reason": "改写了 withdrawDeposit2 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-365da665e9",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingInterface.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "579-579",
+      "enclosing_symbol": "function withdrawDeposit2",
+      "diff_preview": "+ }",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只多出或少了闭合括号，是周围代码移动或改写导致，逻辑改动已在相邻改动中判断"
+    },
+    {
+      "change_id": "CH-2a0d7b2028",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingInterface.sol",
+      "audited_lines": "782-784",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function withdrawDepositMax2",
+      "diff_preview": "- uint tokenBefore = tokenAddr == W0G ? 0 : IERC20(tokenAddr).balanceOf(address(this)); / - uint wrappedBefore = IERC20(W0G).balanceOf(address(this)); / - uint nativeBefore = address(this).balance;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdrawDepositMax2"
+      ],
+      "reason": "删除了受审版本中的代码（withdrawDepositMax2）"
+    },
+    {
+      "change_id": "CH-65b0dc11bc",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingInterface.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "586-596",
+      "enclosing_symbol": "function withdrawDepositMax2",
+      "diff_preview": "+ if (tokenAddr == W0G) { / + iLendingManager(lendingManager).withdrawDeposit( / + tokenAddr, / + tokenBalance,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdrawDepositMax2"
+      ],
+      "reason": "新增代码（withdrawDepositMax2），受审版本中没有"
+    },
+    {
+      "change_id": "CH-d753e3af12",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingInterface.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "604-604",
+      "enclosing_symbol": "function withdrawDepositMax2",
+      "diff_preview": "+ }",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只多出或少了闭合括号，是周围代码移动或改写导致，逻辑改动已在相邻改动中判断"
+    },
+    {
+      "change_id": "CH-df952c9027",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingInterface.sol",
+      "audited_lines": "799-799",
+      "production_lines": "607-615",
+      "enclosing_symbol": "function lendAsset2",
+      "diff_preview": "- uint tokenBefore = tokenAddr == W0G ? 0 : IERC20(tokenAddr).balanceOf(address(this)); / + if (tokenAddr == W0G) { / + iLendingManager(lendingManager).lendAsset( / + tokenAddr, / + amount,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "lendAsset2"
+      ],
+      "reason": "改写了 lendAsset2 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-3251aa5417",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingInterface.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "624-624",
+      "enclosing_symbol": "function lendAsset2",
+      "diff_preview": "+ }",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只多出或少了闭合括号，是周围代码移动或改写导致，逻辑改动已在相邻改动中判断"
+    },
+    {
+      "change_id": "CH-d1a16e4ee2",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingInterface.sol",
+      "audited_lines": "841-841",
+      "production_lines": "658-658",
+      "enclosing_symbol": "function repayLoanMax2",
+      "diff_preview": "- uint tokenBalance = IERC20(depositAndLend[1]).balanceOf( / + uint debtNormalized = IERC20(depositAndLend[1]).balanceOf(",
+      "semantic_change": "yes",
+      "identifiers": [
+        "repayLoanMax2"
+      ],
+      "reason": "改写了 repayLoanMax2 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-4046854b84",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingInterface.sol",
+      "audited_lines": "844-847",
+      "production_lines": "665-665",
+      "enclosing_symbol": "function repayLoanMax2",
+      "diff_preview": "- uint tokenBackAmount = tokenBalance * (10**iDecimals(tokenAddr).decimals()) / 1 ether; / - if(tokenBalance > tokenBackAmount * 1 ether / (10**iDecimals(tokenAddr).decimals())) { / - tokenBackAmount = tokenBackAmount + 1; / - } / + uint tokenBackAmount = debtNormalized * (10**iDecimals(tokenAddr).decimals()) / 1 ether;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "repayLoanMax2"
+      ],
+      "reason": "改写了 repayLoanMax2 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-4e127adeb1",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingInterface.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "688-691",
+      "enclosing_symbol": "event if",
+      "diff_preview": "+ uint remainingDebt = IERC20(depositAndLend[1]).balanceOf(msg.sender); / + if (remainingDebt > 0) { / + emit RepayLoanMaxDust(msg.sender, tokenAddr, remainingDebt); / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "repayLoanMax2"
+      ],
+      "reason": "repayLoanMax2 新增剩余债务读取和分支"
+    },
+    {
+      "change_id": "CH-dd3e7d75ba",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingVaults.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "22-22",
+      "enclosing_symbol": "contract lendingVaults",
+      "diff_preview": "+ address public guardian;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "guardian"
+      ],
+      "reason": "新增 guardian 状态变量"
+    },
+    {
+      "change_id": "CH-df88b67625",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingVaults.sol",
+      "audited_lines": "26-26",
+      "production_lines": "27-27",
+      "enclosing_symbol": "contract lendingVaults",
+      "diff_preview": "- uint256[50] private __gap; / + uint256[49] private __gap;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "__gap"
+      ],
+      "reason": "__gap 从 50 改为 49，存储布局变化"
+    },
+    {
+      "change_id": "CH-6fa59f6db9",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingVaults.sol",
+      "audited_lines": "45-45",
+      "production_lines": "46-47",
+      "enclosing_symbol": "function pause",
+      "diff_preview": "- function pause() external onlySetter { / + function pause() external { / + require(msg.sender == setter || msg.sender == guardian, \"not setter or guardian\");",
+      "semantic_change": "yes",
+      "identifiers": [
+        "pause"
+      ],
+      "reason": "改写了 pause 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-d2d2e7d49c",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingVaults.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "54-57",
+      "enclosing_symbol": "function unpause",
+      "diff_preview": "+ } / + function setGuardian(address _guardian) external onlySetter { / + guardian = _guardian;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "setGuardian",
+        "unpause"
+      ],
+      "reason": "新增代码（setGuardian、unpause），受审版本中没有"
+    },
+    {
+      "change_id": "CH-7a93fd2db9",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingVaults.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "89-91",
+      "enclosing_symbol": "function cancelTransferSetter",
+      "diff_preview": "+ function cancelTransferSetter() external onlySetter { / + newsetter = address(0); / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "cancelTransferSetter"
+      ],
+      "reason": "新增代码（cancelTransferSetter），受审版本中没有"
+    },
+    {
+      "change_id": "CH-99bb3cc6b0",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingVaults.sol",
+      "audited_lines": "93-97",
+      "production_lines": "113-118",
+      "enclosing_symbol": "function excessDisposal",
+      "diff_preview": "- uint amountD18 = iDepositOrLoanCoin(pair[0]).totalSupply(); / - uint amountL18 = iDepositOrLoanCoin(pair[1]).totalSupply(); / - require(amountD18 >= amountL18, \"Lending Vault: Protocol underwater\"); / - uint netNorm18 = amountD18 - amountL18; / + uint totalLiveDeposits = iDepositOrLoanCoin(pair[0]).totalSupply(); / + uint totalLiveLoans   = iDepositOrLoanCoin(pair[1]).totalSupply(); / + require(totalLiveDeposits >= totalLiveLoans, \"Lending Vault: Protocol underwater\"); / + uint backedAmount = totalLiveDeposits - totalLiveLoans;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "excessDisposal"
+      ],
+      "reason": "改写了 excessDisposal 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-7e202e483b",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingVaults.sol",
+      "audited_lines": "102-105",
+      "production_lines": "124-131",
+      "enclosing_symbol": "function excessDisposal",
+      "diff_preview": "- require(balNorm18 > netNorm18,\"Lending Vault: Cant Do Excess Disposal, asset not enough!\"); / - uint exNorm18 = balNorm18 - netNorm18; / - uint exRaw = (exNorm18 * (10 ** d)) / 1 ether; / - IERC20(token).safeTransfer(msg.sender, exRaw); / + require(balNorm18 > backedAmount,\"Lending Vault: Cant Do Excess Disposal, asset not enough!\"); / + uint excessNorm18 = balNorm18 - backedAmount; / + uint excessRaw    = (excessNorm18 * (10 ** d)) / 1 ether; / + require(excessRaw <= balRaw, \"Lending Vault: excess exceeds vault balance\");",
+      "semantic_change": "yes",
+      "identifiers": [
+        "excessDisposal"
+      ],
+      "reason": "改写了 excessDisposal 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-fa5918dcda",
+      "report_id": "AR01",
+      "production_path": "contracts/lendingVaults.sol",
+      "audited_lines": "109-109",
+      "production_lines": "144-145",
+      "enclosing_symbol": "function vaultsERC20Approve",
+      "diff_preview": "- IERC20(ERC20Addr).safeIncreaseAllowance(lendingManager,amount); / + IERC20(ERC20Addr).safeApprove(lendingManager, 0); / + IERC20(ERC20Addr).safeApprove(lendingManager, amount);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "vaultsERC20Approve"
+      ],
+      "reason": "改写了 vaultsERC20Approve 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-4824cfba82",
+      "report_id": "AR01",
+      "production_path": "contracts/coinFactory.sol",
+      "audited_lines": "122-125",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function coinMintLockerSetup",
+      "diff_preview": "- function coinMintLockerSetup(address coinAddr, bool tOF) external { / - require(msg.sender == setPermissionAddress, 'Coin Factory: Permission FORBIDDEN'); / - depositOrLoanCoin(coinAddr).mintLockerSetup(tOF); / - }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "coinMintLockerSetup"
+      ],
+      "reason": "删除了受审版本中的代码（coinMintLockerSetup）"
+    },
+    {
+      "change_id": "CH-739a19db46",
+      "report_id": "AR01",
+      "production_path": "contracts/coinFactory.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "145-147",
+      "enclosing_symbol": "function cancelSetPA",
+      "diff_preview": "+ function cancelSetPA() external { / + require(msg.sender == setPermissionAddress, 'Coin Factory: Permission FORBIDDEN'); / + newPermissionAddress = address(0);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "cancelSetPA"
+      ],
+      "reason": "新增代码（cancelSetPA），受审版本中没有"
+    },
+    {
+      "change_id": "CH-42f4de3202",
+      "report_id": "AR01",
+      "production_path": "contracts/coinFactory.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "150-150",
+      "enclosing_symbol": "function cancelSetPA",
+      "diff_preview": "+ }",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只多出或少了闭合括号，是周围代码移动或改写导致，逻辑改动已在相邻改动中判断"
+    },
+    {
+      "change_id": "CH-efd6328d87",
+      "report_id": "AR01",
+      "production_path": "contracts/template/depositOrLoanCoin.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "104-106",
+      "enclosing_symbol": "function cancelTransferSetter",
+      "diff_preview": "+ function cancelTransferSetter() external onlySetter { / + newsetter = address(0); / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "cancelTransferSetter"
+      ],
+      "reason": "新增代码（cancelTransferSetter），受审版本中没有"
+    },
+    {
+      "change_id": "CH-1c71a84a57",
+      "report_id": "AR01",
+      "production_path": "contracts/template/depositOrLoanCoin.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "121-121",
+      "enclosing_symbol": "function mintCoin",
+      "diff_preview": "+ require(addTokens > 0, \"Deposit Or Loan Coin: amount too small\");",
+      "semantic_change": "yes",
+      "identifiers": [
+        "mintCoin"
+      ],
+      "reason": "新增代码（mintCoin），受审版本中没有"
+    },
+    {
+      "change_id": "CH-9df31c1d99",
+      "report_id": "AR01",
+      "production_path": "contracts/template/depositOrLoanCoin.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "145-145",
+      "enclosing_symbol": "function burnCoin",
+      "diff_preview": "+ require(burnTokens > 0, \"Deposit Or Loan Coin: amount too small\");",
+      "semantic_change": "yes",
+      "identifiers": [
+        "burnCoin"
+      ],
+      "reason": "新增代码（burnCoin），受审版本中没有"
+    },
+    {
+      "change_id": "CH-b01fc21558",
+      "report_id": "AR01",
+      "production_path": "contracts/zerrowOracleRedstone.sol",
+      "audited_lines": "22-22",
+      "production_lines": "22-27",
+      "enclosing_symbol": "contract address",
+      "diff_preview": "- uint256[50] private __gap; / + address public st0gRateProvider; / + uint256[49] private __gap; / + event TransferSetterCancelled(address indexed cancelledPending);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "st0gRateProvider",
+        "__gap"
+      ],
+      "reason": "新增 st0gRateProvider 状态变量并把 __gap 从 50 缩到 49"
+    },
+    {
+      "change_id": "CH-16c3b2c9fe",
+      "report_id": "AR01",
+      "production_path": "contracts/zerrowOracleRedstone.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "64-68",
+      "enclosing_symbol": "function cancelTransferSetter",
+      "diff_preview": "+ function cancelTransferSetter() external onlySetter { / + address cancelled = newsetter; / + newsetter = address(0); / + emit TransferSetterCancelled(cancelled);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "cancelTransferSetter"
+      ],
+      "reason": "新增代码（cancelTransferSetter），受审版本中没有"
+    },
+    {
+      "change_id": "CH-b9bc2664b4",
+      "report_id": "AR01",
+      "production_path": "contracts/zerrowOracleRedstone.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "95-102",
+      "enclosing_symbol": "function setSt0gAdr",
+      "diff_preview": "+ if (st0gRateProvider == address(0)) { / + st0gRateProvider = _st0gAdr; / + } / + }",
+      "semantic_change": "yes",
+      "identifiers": [
+        "setSt0gAdr",
+        "setSt0gRateProvider"
+      ],
+      "reason": "新增代码（setSt0gAdr、setSt0gRateProvider），受审版本中没有"
+    },
+    {
+      "change_id": "CH-8581bba766",
+      "report_id": "AR01",
+      "production_path": "contracts/zerrowOracleRedstone.sol",
+      "audited_lines": "113-113",
+      "production_lines": "132-133",
+      "enclosing_symbol": "function getPrice",
+      "diff_preview": "- price = getRedstonePrice(token) * iLstGimo(st0gAdr).getRate() / 1 ether; / + address rateProvider = st0gRateProvider != address(0) ? st0gRateProvider : st0gAdr; / + price = getRedstonePrice(token) * iLstGimo(rateProvider).getRate() / 1 ether;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "getPrice"
+      ],
+      "reason": "改写了 getPrice 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-3dc7442a6f",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "12-14",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- import \"./interfaces/iDecimals.sol\"; / - import \"./interfaces/iCoinFactory.sol\";",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只增删 import 导入语句，调用处的变化另算"
+    },
+    {
+      "change_id": "CH-8420dd0590",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "17-18",
+      "enclosing_symbol": "未知",
+      "diff_preview": "+ import \"./LendingManagerAdminLib.sol\"; / + import \"./LendingManagerAssetLib.sol\";",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只增删 import 导入语句，调用处的变化另算"
+    },
+    {
+      "change_id": "CH-372efbfe72",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "20-23",
+      "enclosing_symbol": "未知",
+      "diff_preview": "+ import \"./LendingManagerModeLib.sol\"; / + import \"./LendingManagerRIMLib.sol\"; / + import \"./LendingManagerSnapshotLib.sol\"; / + import \"./LendingManagerTypes.sol\";",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只增删 import 导入语句，调用处的变化另算"
+    },
+    {
+      "change_id": "CH-30eb3f7e27",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "54-72",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "struct licensedAsset",
+      "diff_preview": "- struct licensedAsset{ / - address assetAddr; / - uint    maximumLTV;               // loan-to-value (LTV) ratio / - uint    liquidationPenalty;       // MAX = UPPER_SYSTEM_LIMIT/5 ,default is 500(5%)",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "结构体 licensedAsset、assetInfo 移到 LendingManagerTypes 库并改名，字段名、类型和顺序完全相同，存储布局不变"
+    },
+    {
+      "change_id": "CH-533c128538",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "78-78",
+      "production_lines": "62-62",
+      "enclosing_symbol": "contract lendingManager",
+      "diff_preview": "- mapping(address => licensedAsset) public licensedAssets; / + mapping(address => LendingManagerTypes.LicensedAsset) public licensedAssets;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只把映射值类型改为移出后同字段的 LendingManagerTypes.LicensedAsset"
+    },
+    {
+      "change_id": "CH-302b5aec5c",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "82-82",
+      "production_lines": "66-66",
+      "enclosing_symbol": "contract lendingManager",
+      "diff_preview": "- mapping(address => assetInfo) public assetInfos; / + mapping(address => LendingManagerTypes.AssetInfo) public assetInfos;",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只把映射值类型改为移出后同字段的 LendingManagerTypes.AssetInfo"
+    },
+    {
+      "change_id": "CH-ae6236f942",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "194-194",
+      "production_lines": "178-178",
+      "enclosing_symbol": "function _authorizeUpgrade",
+      "diff_preview": "- function _authorizeUpgrade(address) internal override { / + function _authorizeUpgrade(address) internal view override {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_authorizeUpgrade"
+      ],
+      "reason": "改写了 _authorizeUpgrade 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-7409dd2237",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "221-223",
+      "production_lines": "205-205",
+      "enclosing_symbol": "function transferSetter",
+      "diff_preview": "- _requireSetter(); / - if (_set == address(0)) revert CannotTransferToZero(); / - newsetter = _set; / + newsetter = LendingManagerAdminLib.transferSetter(msg.sender, setter, _set);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "transferSetter"
+      ],
+      "reason": "改写了 transferSetter 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-21e0805c8c",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "226-230",
+      "production_lines": "208-208",
+      "enclosing_symbol": "function acceptSetter",
+      "diff_preview": "- if (msg.sender != newsetter) revert PermissionForbidden(); / - if(_TorF){ / - setter = newsetter; / - } / + (setter, newsetter) = LendingManagerAdminLib.acceptSetter(msg.sender, newsetter, setter, _TorF);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "acceptSetter"
+      ],
+      "reason": "改写了 acceptSetter 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-adf8085b5c",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "234-235",
+      "production_lines": "212-212",
+      "enclosing_symbol": "function cancelTransferSetter",
+      "diff_preview": "- _requireSetter(); / - address cancelled = newsetter; / + LendingManagerAdminLib.cancelTransferSetter(msg.sender, setter, newsetter);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "cancelTransferSetter"
+      ],
+      "reason": "改写了 cancelTransferSetter 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-23d42cc7e5",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "237-237",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function cancelTransferSetter",
+      "diff_preview": "- emit TransferSetterCancelled(cancelled);",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只删除事件发出语句，函数逻辑变化另见相邻改动"
+    },
+    {
+      "change_id": "CH-05691f3272",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "245-247",
+      "production_lines": "221-233",
+      "enclosing_symbol": "function setup",
+      "diff_preview": "- _requireSetter(); / - if (_coinFactory == address(0) || _lendingVault == address(0) / - || _coreAlgorithm == address(0) || _oracleAddr == address(0)) revert ZeroAddress(); / + LendingManagerAdminLib.validateSetup( / + licensedAssets, / + assetsSerialNumber, / + riskIsolationModeLendingNetAmount,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "setup"
+      ],
+      "reason": "改写了 setup 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-1c5235f937",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "256-263",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function setup",
+      "diff_preview": "- if (_riskIsolationModeAcceptAssets != riskIsolationModeAcceptAssets && riskIsolationModeAcceptAssets != address(0)) { / - for (uint i = 0; i < assetsSerialNumber.length; i++) { / - address asset = assetsSerialNumber[i]; / - if (licensedAssets[asset].maxLendingAmountInRIM > 0) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "setup"
+      ],
+      "reason": "删除了受审版本中的代码（setup）"
+    },
+    {
+      "change_id": "CH-7a5f20ea03",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "268-285",
+      "production_lines": "242-250",
+      "enclosing_symbol": "function xInterfacesetting",
+      "diff_preview": "- _requireSetter(); / - uint lengthTemp = interfaceArray.length; / - if(_ToF == false){ / - xInterface[_xInterface] = false; / + LendingManagerAdminLib.setInterface( / + xInterface, / + interfaceArray, / + interfaceVersion,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "xInterfacesetting"
+      ],
+      "reason": "改写了 xInterfacesetting 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-2772477189",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "289-294",
+      "production_lines": "254-261",
+      "enclosing_symbol": "function setInterfaceApproval",
+      "diff_preview": "- uint lengthTemp = interfaceArray.length; / - for(uint i = 0; i != lengthTemp; i++){ / - interfaceApproval[msg.sender][interfaceArray[i]] = approved; / - interfaceApprovalVersion[msg.sender][interfaceArray[i]] = interfaceVersion[interfaceArray[i]]; / + LendingManagerAdminLib.setInterfaceApproval( / + interfaceArray, / + interfaceApproval, / + interfaceVersion,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "setInterfaceApproval"
+      ],
+      "reason": "改写了 setInterfaceApproval 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-aab50cdd9a",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "298-303",
+      "production_lines": "265-265",
+      "enclosing_symbol": "function setFloorOfHealthFactor",
+      "diff_preview": "- _requireSetter(); / - if (normal < 1 ether) revert NormalFloorTooLow(); / - if (homogeneous < 1 ether) revert HomogeneousFloorTooLow(); / - if (normal > 100 ether) revert NormalFloorTooHigh(); / + LendingManagerAdminLib.validateFloorOfHealthFactor(msg.sender, setter, normal, homogeneous);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "setFloorOfHealthFactor"
+      ],
+      "reason": "改写了 setFloorOfHealthFactor 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-ae3401e073",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "306-306",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function setFloorOfHealthFactor",
+      "diff_preview": "- emit FloorOfHealthFactorSetup( normal, homogeneous);",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只删除事件发出语句，函数逻辑变化另见相邻改动"
+    },
+    {
+      "change_id": "CH-8dac22cb5f",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "310-311",
+      "production_lines": "271-271",
+      "enclosing_symbol": "function coinMintLockerSetup",
+      "diff_preview": "- _requireSetter(); / - iDepositOrLoanCoin(coinAddr).mintLockerSetup(tOF); / + LendingManagerAdminLib.coinMintLockerSetup(msg.sender, setter, coinAddr, tOF);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "coinMintLockerSetup"
+      ],
+      "reason": "改写了 coinMintLockerSetup 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-0bde5da84c",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "321-322",
+      "production_lines": "281-281",
+      "enclosing_symbol": "function coinRewardContractSetup",
+      "diff_preview": "- _requireSetter(); / - iDepositOrLoanCoin(_coin).rewardContractSetup(_rewardContract); / + LendingManagerAdminLib.coinRewardContractSetup(msg.sender, setter, _coin, _rewardContract);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "coinRewardContractSetup"
+      ],
+      "reason": "改写了 coinRewardContractSetup 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-09a7932e6e",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "332-333",
+      "production_lines": "291-291",
+      "enclosing_symbol": "function coinTransferSetter",
+      "diff_preview": "- _requireSetter(); / - iDepositOrLoanCoin(_coin).transferSetter(_newSetter); / + LendingManagerAdminLib.coinTransferSetter(msg.sender, setter, _coin, _newSetter);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "coinTransferSetter"
+      ],
+      "reason": "改写了 coinTransferSetter 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-e178a7a3ba",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "338-348",
+      "production_lines": "296-296",
+      "enclosing_symbol": "function licensedAssetsDeregister",
+      "diff_preview": "- if (licensedAssets[_asset].assetAddr != _asset) revert AssetNotRegistered(); / - if (IERC20(assetsDepositAndLend[_asset][0]).totalSupply() != 0 / - || IERC20(assetsDepositAndLend[_asset][1]).totalSupply() != 0) revert OutstandingPositions(); / - delete licensedAssets[_asset]; / + LendingManagerAssetLib.deregister(licensedAssets, assetsDepositAndLend, assetInfos, assetsSerialNumber, _asset);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "licensedAssetsDeregister"
+      ],
+      "reason": "改写了 licensedAssetsDeregister 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-bbeabaad04",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "350-363",
+      "production_lines": "299-308",
+      "enclosing_symbol": "function licensedAssetsRegister",
+      "diff_preview": "- } / - emit LicensedAssetsDeregistered(_asset); / - } / - function licensedAssetsRegister(address _asset, / + function licensedAssetsRegister(address, / + uint, / + uint, / + uint,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "licensedAssetsRegister"
+      ],
+      "reason": "改写了 licensedAssetsRegister 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-486807f250",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "365-380",
+      "production_lines": "310-316",
+      "enclosing_symbol": "function licensedAssetsRegister",
+      "diff_preview": "- LendingManagerLib.validateAssetParams(_maxLTV, _liqPenalty, _bestLendingRatio, _homogeneousModeLTV, _bestDepositInterestRate, _reserveFactor); / - if (licensedAssets[_asset].assetAddr != address(0)) revert AssetAlreadyRegistered(); / - if (assetsSerialNumber.length >= 49) revert TooManyAssets(); / - assetsSerialNumber.push(_asset); / + LendingManagerAssetLib.registerFromCalldata( / + licensedAssets, / + assetsDepositAndLend, / + assetsSerialNumber,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "licensedAssetsRegister"
+      ],
+      "reason": "改写了 licensedAssetsRegister 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-c74b6cd164",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "384-391",
+      "production_lines": "320-327",
+      "enclosing_symbol": "function licensedAssetsReset",
+      "diff_preview": "- uint _maxLTV, / - uint _liqPenalty, / - uint _maxLendingAmountInRIM, / - uint _bestLendingRatio, / + uint, / + uint, / + uint, / + uint,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "licensedAssetsReset"
+      ],
+      "reason": "改写了 licensedAssetsReset 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-d1127b824d",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "393-394",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function licensedAssetsReset",
+      "diff_preview": "- if (licensedAssets[_asset].assetAddr != _asset) revert AssetNotRegistered(); / - LendingManagerLib.validateAssetParams(_maxLTV, _liqPenalty, _bestLendingRatio, _homogeneousModeLTV, _bestDepositInterestRate, _reserveFactor);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "licensedAssetsReset"
+      ],
+      "reason": "删除了受审版本中的代码（licensedAssetsReset）"
+    },
+    {
+      "change_id": "CH-75399f34eb",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "396-396",
+      "production_lines": "330-333",
+      "enclosing_symbol": "function licensedAssetsReset",
+      "diff_preview": "- _setAssetParams(_asset, _maxLTV, _liqPenalty, _maxLendingAmountInRIM, _bestLendingRatio, _reserveFactor, _lendingModeNum, _homogeneousModeLTV, _bestDepositInterestRate); / + LendingManagerAssetLib.resetFromCalldata( / + licensedAssets, / + msg.data / + );",
+      "semantic_change": "yes",
+      "identifiers": [
+        "licensedAssetsReset"
+      ],
+      "reason": "改写了 licensedAssetsReset 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-079bad1949",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "400-414",
+      "production_lines": "337-337",
+      "enclosing_symbol": "function userModeSetting",
+      "diff_preview": "- function _setAssetParams(address _asset, uint _maxLTV, uint _liqPenalty, uint _maxLendingAmountInRIM, uint _bestLendingRatio, uint _reserveFactor, uint8 _lendingModeNum, uint _homogeneousModeLTV, uint _bestDepositInterestRate) internal { / - licensedAsset storage la = licensedAssets[_asset]; / - la.assetAddr = _asset; / - la.maximumLTV = _maxLTV; / + function userModeSetting(uint8 _mode,address _userRIMAssetsAddress, address user) external {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_setAssetParams",
+        "userModeSetting"
+      ],
+      "reason": "改写了 _setAssetParams、userModeSetting 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-4a6eb291e7",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "416-429",
+      "production_lines": "339-349",
+      "enclosing_symbol": "function userModeSetting",
+      "diff_preview": "- LendingManagerLib.AssetSnapshot[] memory s = _loadAssetSnapshots(); / - if (LendingManagerLib.totalLendingValue(s, user, oracleAddr) != 0 / - || LendingManagerLib.totalDepositValue(s, user, oracleAddr) != 0) revert PositionsNotCleared(); / - if (_mode > 1 && !LendingManagerLib.modeIsRegistered(s, _mode)) revert UnknownMode(); / + LendingManagerModeLib.userModeSetting( / + licensedAssets, / + assetsDepositAndLend, / + assetsSerialNumber,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "userModeSetting"
+      ],
+      "reason": "改写了 userModeSetting 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-808cd73045",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "434-447",
+      "production_lines": "354-354",
+      "enclosing_symbol": "function _loadAssetSnapshots",
+      "diff_preview": "- uint len = assetsSerialNumber.length; / - s = new LendingManagerLib.AssetSnapshot[](len); / - for (uint i = 0; i < len; i++) { / - address asset = assetsSerialNumber[i]; / + return LendingManagerSnapshotLib.loadAssetSnapshots(licensedAssets, assetsDepositAndLend, assetsSerialNumber);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_loadAssetSnapshots"
+      ],
+      "reason": "改写了 _loadAssetSnapshots 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-4dfedba485",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "459-459",
+      "production_lines": "366-366",
+      "enclosing_symbol": "function assetsBaseInfo",
+      "diff_preview": "- function assetsBaseInfo(address token) public view returns(uint maximumLTV, / + function assetsBaseInfo(address token) external view returns(uint maximumLTV,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "assetsBaseInfo"
+      ],
+      "reason": "只把 assetsBaseInfo 的可见性从 public 改为 external；表中没有这一类，拿不准按卡片规则填 yes"
+    },
+    {
+      "change_id": "CH-5527286f11",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "466-466",
+      "production_lines": "373-373",
+      "enclosing_symbol": "function assetsBaseInfo",
+      "diff_preview": "- licensedAsset storage a = licensedAssets[token]; / + LendingManagerTypes.LicensedAsset storage a = licensedAssets[token];",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只把结构体类型名改为移出后同字段的 LendingManagerTypes 类型"
+    },
+    {
+      "change_id": "CH-44e9b2977c",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "470-470",
+      "production_lines": "377-377",
+      "enclosing_symbol": "function assetsReserveFactor",
+      "diff_preview": "- function assetsReserveFactor(address token) public view returns(uint reserveFactor){ / + function assetsReserveFactor(address token) external view returns(uint reserveFactor){",
+      "semantic_change": "yes",
+      "identifiers": [
+        "assetsReserveFactor"
+      ],
+      "reason": "只把 assetsReserveFactor 的可见性从 public 改为 external；表中没有这一类，拿不准按卡片规则填 yes"
+    },
+    {
+      "change_id": "CH-6aca9e5150",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "474-474",
+      "production_lines": "381-381",
+      "enclosing_symbol": "function assetsTimeDependentParameter",
+      "diff_preview": "- function assetsTimeDependentParameter(address token) public view returns(uint latestDepositCoinValue, / + function assetsTimeDependentParameter(address token) external view returns(uint latestDepositCoinValue,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "assetsTimeDependentParameter"
+      ],
+      "reason": "只把 assetsTimeDependentParameter 的可见性从 public 改为 external；表中没有这一类，拿不准按卡片规则填 yes"
+    },
+    {
+      "change_id": "CH-37be19d5e1",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "478-478",
+      "production_lines": "385-385",
+      "enclosing_symbol": "function assetsTimeDependentParameter",
+      "diff_preview": "- assetInfo storage a = assetInfos[token]; / + LendingManagerTypes.AssetInfo storage a = assetInfos[token];",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只把结构体类型名改为移出后同字段的 LendingManagerTypes 类型"
+    },
+    {
+      "change_id": "CH-fda14a4376",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "482-482",
+      "production_lines": "389-389",
+      "enclosing_symbol": "function assetsDepositAndLendAddrs",
+      "diff_preview": "- function assetsDepositAndLendAddrs(address token) public view returns(address[2] memory addrs){ / + function assetsDepositAndLendAddrs(address token) external view returns(address[2] memory addrs){",
+      "semantic_change": "yes",
+      "identifiers": [
+        "assetsDepositAndLendAddrs"
+      ],
+      "reason": "只把 assetsDepositAndLendAddrs 的可见性从 public 改为 external；表中没有这一类，拿不准按卡片规则填 yes"
+    },
+    {
+      "change_id": "CH-03fa6ba8af",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "486-486",
+      "production_lines": "393-393",
+      "enclosing_symbol": "function licensedAssetAmount",
+      "diff_preview": "- function licensedAssetAmount() public view returns(uint assetLength){ / + function licensedAssetAmount() external view returns(uint assetLength){",
+      "semantic_change": "yes",
+      "identifiers": [
+        "licensedAssetAmount"
+      ],
+      "reason": "只把 licensedAssetAmount 的可见性从 public 改为 external；表中没有这一类，拿不准按卡片规则填 yes"
+    },
+    {
+      "change_id": "CH-a325dda34a",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "491-491",
+      "production_lines": "398-398",
+      "enclosing_symbol": "function _rawToNormalized",
+      "diff_preview": "- amountNorm18 = amountRaw * 1 ether / (10 ** iDecimals(tokenAddr).decimals()); / + return LendingManagerLib.rawToNormalized(tokenAddr, amountRaw);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_rawToNormalized"
+      ],
+      "reason": "改写了 _rawToNormalized 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-700aa08a9a",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "495-495",
+      "production_lines": "402-402",
+      "enclosing_symbol": "function _normalizedToRaw",
+      "diff_preview": "- amountRaw = amountNorm18 * (10 ** iDecimals(tokenAddr).decimals()) / 1 ether; / + return LendingManagerLib.normalizedToRaw(tokenAddr, amountNorm18);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_normalizedToRaw"
+      ],
+      "reason": "改写了 _normalizedToRaw 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-f59520da31",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "502-502",
+      "production_lines": "409-409",
+      "enclosing_symbol": "function userDepositAndLendingValue",
+      "diff_preview": "- function userDepositAndLendingValue(address user) public view returns(uint _amountDeposit,uint _amountLending){ / + function userDepositAndLendingValue(address user) external view returns(uint _amountDeposit,uint _amountLending){",
+      "semantic_change": "yes",
+      "identifiers": [
+        "userDepositAndLendingValue"
+      ],
+      "reason": "只把 userDepositAndLendingValue 的可见性从 public 改为 external；表中没有这一类，拿不准按卡片规则填 yes"
+    },
+    {
+      "change_id": "CH-d3e0f4d09a",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "513-513",
+      "production_lines": "420-420",
+      "enclosing_symbol": "function getCoinValues",
+      "diff_preview": "- assetInfo storage a = assetInfos[token]; / + LendingManagerTypes.AssetInfo storage a = assetInfos[token];",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只把结构体类型名改为移出后同字段的 LendingManagerTypes 类型"
+    },
+    {
+      "change_id": "CH-5a6e8ffb46",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "520-520",
+      "production_lines": "427-427",
+      "enclosing_symbol": "function userAssetOverview",
+      "diff_preview": "- function userAssetOverview(address user) public view returns(address[] memory tokens, uint[] memory _amountDeposit, uint[] memory _amountLending){ / + function userAssetOverview(address user) external view returns(address[] memory tokens, uint[] memory _amountDeposit, uint[] memory _amountLending){",
+      "semantic_change": "yes",
+      "identifiers": [
+        "userAssetOverview"
+      ],
+      "reason": "只把 userAssetOverview 的可见性从 public 改为 external；表中没有这一类，拿不准按卡片规则填 yes"
+    },
+    {
+      "change_id": "CH-a38701dd25",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "528-528",
+      "production_lines": "435-435",
+      "enclosing_symbol": "function _beforeUpdate",
+      "diff_preview": "- assetInfo storage a = assetInfos[token]; / + LendingManagerTypes.AssetInfo storage a = assetInfos[token];",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只把结构体类型名改为移出后同字段的 LendingManagerTypes 类型"
+    },
+    {
+      "change_id": "CH-54d03cd0d4",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "540-540",
+      "production_lines": "447-447",
+      "enclosing_symbol": "function _assetsValueUpdate",
+      "diff_preview": "- assetInfo storage a = assetInfos[token]; / + LendingManagerTypes.AssetInfo storage a = assetInfos[token];",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只把结构体类型名改为移出后同字段的 LendingManagerTypes 类型"
+    },
+    {
+      "change_id": "CH-50df9bb318",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "592-613",
+      "production_lines": "499-508",
+      "enclosing_symbol": "function _decrementRIMDebt",
+      "diff_preview": "- if (userMode[user] != 1 || token != riskIsolationModeAcceptAssets) { / - return; / - } / - address rimAsset = userRIMAssetsAddress[user]; / + LendingManagerRIMLib.decrementDebt( / + assetsDepositAndLend, / + userRIMAssetsLendingNetAmount, / + riskIsolationModeLendingNetAmount,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_decrementRIMDebt"
+      ],
+      "reason": "改写了 _decrementRIMDebt 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-86934ad8a0",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "631-631",
+      "production_lines": "526-526",
+      "enclosing_symbol": "function _socializeBadDebt",
+      "diff_preview": "- assetInfo storage a = assetInfos[s[i].asset]; / + LendingManagerTypes.AssetInfo storage a = assetInfos[s[i].asset];",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只把结构体类型名改为移出后同字段的 LendingManagerTypes 类型"
+    },
+    {
+      "change_id": "CH-91a7e2067f",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "668-678",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function _updateRIMAccounting",
+      "diff_preview": "- address rimAsset = userRIMAssetsAddress[user]; / - uint maxRIM = licensedAssets[rimAsset].maxLendingAmountInRIM; / - if (!isLend) { / - if (maxRIM == 0) revert WrongRIMToken();",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_updateRIMAccounting"
+      ],
+      "reason": "删除了受审版本中的代码（_updateRIMAccounting）"
+    },
+    {
+      "change_id": "CH-23351c1e9b",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "684-694",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function _updateRIMAccounting",
+      "diff_preview": "- uint sharesDelta = amountNormalize * 1 ether / coinValue; / - uint newShares = isLend ? currentShares + sharesDelta : currentShares - sharesDelta; / - riskIsolationModeLendingNetAmount[rimAsset] = riskIsolationModeLendingNetAmount[rimAsset] / - - userRIMAssetsLendingNetAmount[user][tokenAddr]",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_updateRIMAccounting"
+      ],
+      "reason": "删除了受审版本中的代码（_updateRIMAccounting）"
+    },
+    {
+      "change_id": "CH-f0774f895b",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "700-701",
+      "production_lines": "565-589",
+      "enclosing_symbol": "function _updateRIMAccounting",
+      "diff_preview": "- uint totalDebtValue = riskIsolationModeLendingNetAmount[rimAsset] * coinValue / 1 ether; / - if (totalDebtValue > maxRIM) revert RIMBorrowLimitExceeded(); / + LendingManagerRIMLib.updateBorrow( / + licensedAssets, / + assetsDepositAndLend, / + userRIMAssetsLendingNetAmount,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_updateRIMAccounting"
+      ],
+      "reason": "改写了 _updateRIMAccounting 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-837f19afd7",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "706-711",
+      "production_lines": "594-594",
+      "enclosing_symbol": "function _checkDepositMode",
+      "diff_preview": "- if(userMode[user] == 0){ / - if (licensedAssets[tokenAddr].maxLendingAmountInRIM != 0) revert WrongRIMToken(); / - }else if(userMode[user] == 1){ / - if (tokenAddr != userRIMAssetsAddress[user]) revert WrongRIMToken(); / + LendingManagerRIMLib.checkDepositMode(licensedAssets, tokenAddr, userMode[user], userRIMAssetsAddress[user]);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_checkDepositMode"
+      ],
+      "reason": "改写了 _checkDepositMode 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-ca05841746",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "713-716",
+      "production_lines": "598-598",
+      "enclosing_symbol": "function assetsDeposit",
+      "diff_preview": "- } / - function assetsDeposit(address tokenAddr, uint amount, address user) public whenNotPaused nonReentrant { / + function assetsDeposit(address tokenAddr, uint amount, address user) external whenNotPaused nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "assetsDeposit"
+      ],
+      "reason": "改写了 assetsDeposit 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-6755243dcf",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "735-735",
+      "production_lines": "617-617",
+      "enclosing_symbol": "function withdrawDeposit",
+      "diff_preview": "- function withdrawDeposit(address tokenAddr, uint amount, address user) public whenNotPaused nonReentrant { / + function withdrawDeposit(address tokenAddr, uint amount, address user) external whenNotPaused nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "withdrawDeposit"
+      ],
+      "reason": "只把 withdrawDeposit 的可见性从 public 改为 external；表中没有这一类，拿不准按卡片规则填 yes"
+    },
+    {
+      "change_id": "CH-ff75b1c493",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "762-762",
+      "production_lines": "644-644",
+      "enclosing_symbol": "function lendAsset",
+      "diff_preview": "- function lendAsset(address tokenAddr, uint amount, address user) public whenNotPaused nonReentrant { / + function lendAsset(address tokenAddr, uint amount, address user) external whenNotPaused nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "lendAsset"
+      ],
+      "reason": "只把 lendAsset 的可见性从 public 改为 external；表中没有这一类，拿不准按卡片规则填 yes"
+    },
+    {
+      "change_id": "CH-22e4ec807e",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "788-788",
+      "production_lines": "670-670",
+      "enclosing_symbol": "function repayLoan",
+      "diff_preview": "- function repayLoan(address tokenAddr,uint amount, address user) public whenNotPaused nonReentrant { / + function repayLoan(address tokenAddr,uint amount, address user) external whenNotPaused nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "repayLoan"
+      ],
+      "reason": "只把 repayLoan 的可见性从 public 改为 external；表中没有这一类，拿不准按卡片规则填 yes"
+    },
+    {
+      "change_id": "CH-e45f4728c4",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "821-821",
+      "production_lines": "703-703",
+      "enclosing_symbol": "function executeFlashLoan",
+      "diff_preview": "- address user) public whenNotPaused nonReentrant { / + address user) external whenNotPaused nonReentrant {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "executeFlashLoan"
+      ],
+      "reason": "只把 executeFlashLoan 的可见性从 public 改为 external；表中没有这一类，拿不准按卡片规则填 yes"
+    },
+    {
+      "change_id": "CH-19ef5060ae",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "863-863",
+      "production_lines": "745-745",
+      "enclosing_symbol": "function _tokenLiquidate",
+      "diff_preview": "- licensedAsset storage depAsset = licensedAssets[depositToken]; / + LendingManagerTypes.LicensedAsset storage depAsset = licensedAssets[depositToken];",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只把结构体类型名改为移出后同字段的 LendingManagerTypes 类型"
+    },
+    {
+      "change_id": "CH-3b5af09b56",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "872-872",
+      "production_lines": "754-754",
+      "enclosing_symbol": "function _tokenLiquidate",
+      "diff_preview": "- require(liquidateAmountNormalize > 0,\"Lending Manager: Cant Pledge 0 amount\"); / + if (liquidateAmountNormalize == 0) revert ZeroAmount();",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "require(x > 0) 改写为 if (x == 0) revert 自定义错误，条件逻辑等价，只换了错误码形式"
+    },
+    {
+      "change_id": "CH-fb8171fc72",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "899-900",
+      "production_lines": "781-781",
+      "enclosing_symbol": "function _tokenLiquidate",
+      "diff_preview": "- require(licensedAssets[depositToken].maxLendingAmountInRIM == 0, / - \"Lending Manager: Liquidator mode does not permit this collateral\"); / + if (licensedAssets[depositToken].maxLendingAmountInRIM != 0) revert WrongRIMToken();",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "require(a == 0) 改写为 if (a != 0) revert 自定义错误，条件逻辑等价，只换了错误码形式"
+    },
+    {
+      "change_id": "CH-ee14f3d550",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "902-903",
+      "production_lines": "783-783",
+      "enclosing_symbol": "function _tokenLiquidate",
+      "diff_preview": "- require(depositToken == userRIMAssetsAddress[msg.sender], / - \"Lending Manager: Liquidator mode does not permit this collateral\"); / + if (depositToken != userRIMAssetsAddress[msg.sender]) revert WrongRIMToken();",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "require(a == b) 改写为 if (a != b) revert 自定义错误，条件逻辑等价，只换了错误码形式"
+    },
+    {
+      "change_id": "CH-50f7e7b08c",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "905-906",
+      "production_lines": "785-785",
+      "enclosing_symbol": "function _tokenLiquidate",
+      "diff_preview": "- require(licensedAssets[depositToken].lendingModeNum == liquidatorMode, / - \"Lending Manager: Liquidator mode does not permit this collateral\"); / + if (licensedAssets[depositToken].lendingModeNum != liquidatorMode) revert WrongHomogeneousMode();",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "require(a == b) 改写为 if (a != b) revert 自定义错误，条件逻辑等价，只换了错误码形式"
+    },
+    {
+      "change_id": "CH-8e5f9400e9",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "910-910",
+      "production_lines": "789-789",
+      "enclosing_symbol": "function _tokenLiquidate",
+      "diff_preview": "- require(VaultTokensAmount(depositToken) >= seizedCollateralNormalize, \"Lending Manager: Insufficient vault liquidity\"); / + if (VaultTokensAmount(depositToken) < seizedCollateralNormalize) revert VaultInsufficient();",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "require(a >= b) 改写为 if (a < b) revert 自定义错误，条件逻辑等价，只换了错误码形式"
+    },
+    {
+      "change_id": "CH-cef03bd93d",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "944-944",
+      "production_lines": "823-823",
+      "enclosing_symbol": "function tokenLiquidate",
+      "diff_preview": "- address depositToken) public whenNotPaused nonReentrant returns(uint usedAmount) { / + address depositToken) external whenNotPaused nonReentrant returns(uint usedAmount) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "tokenLiquidate"
+      ],
+      "reason": "只把 tokenLiquidate 的可见性从 public 改为 external；表中没有这一类，拿不准按卡片规则填 yes"
+    },
+    {
+      "change_id": "CH-21629fd658",
+      "report_id": "AR02",
+      "production_path": "contracts/lendingManager.sol",
+      "audited_lines": "951-951",
+      "production_lines": "830-830",
+      "enclosing_symbol": "function tokenLiquidateToDepositCoin",
+      "diff_preview": "- address depositToken) public whenNotPaused nonReentrant returns(uint usedAmount) { / + address depositToken) external whenNotPaused nonReentrant returns(uint usedAmount) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "tokenLiquidateToDepositCoin"
+      ],
+      "reason": "只把 tokenLiquidateToDepositCoin 的可见性从 public 改为 external；表中没有这一类，拿不准按卡片规则填 yes"
+    },
+    {
+      "change_id": "CH-b8c00d2a86",
+      "report_id": "AR03",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "12-12",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- import './libraries/SecondsOutside.sol';",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只增删 import 导入语句，调用处的变化另算"
+    },
+    {
+      "change_id": "CH-192894b8e3",
+      "report_id": "AR03",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "38-38",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "contract UniswapV3Pool",
+      "diff_preview": "- using SecondsOutside for mapping(int24 => uint256);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "SecondsOutside"
+      ],
+      "reason": "删除了 SecondsOutside 库的使用，秒数统计改存到 Tick.Info"
+    },
+    {
+      "change_id": "CH-acfef00ef9",
+      "report_id": "AR03",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "99-99",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "struct ProtocolFees",
+      "diff_preview": "- mapping(int24 => uint256) public override secondsOutside;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "secondsOutside"
+      ],
+      "reason": "删除了 secondsOutside 状态映射"
+    },
+    {
+      "change_id": "CH-172bb780b9",
+      "report_id": "AR03",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "143-143",
+      "production_lines": "141-144",
+      "enclosing_symbol": "function balance0",
+      "diff_preview": "- return IERC20Minimal(token0).balanceOf(address(this)); / + (bool success, bytes memory data) = / + token0.staticcall(abi.encodeWithSelector(IERC20Minimal.balanceOf.selector, address(this))); / + require(success && data.length >= 32); / + return abi.decode(data, (uint256));",
+      "semantic_change": "yes",
+      "identifiers": [
+        "balance0"
+      ],
+      "reason": "改写了 balance0 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-b940f7b92a",
+      "report_id": "AR03",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "148-148",
+      "production_lines": "151-154",
+      "enclosing_symbol": "function balance1",
+      "diff_preview": "- return IERC20Minimal(token1).balanceOf(address(this)); / + (bool success, bytes memory data) = / + token1.staticcall(abi.encodeWithSelector(IERC20Minimal.balanceOf.selector, address(this))); / + require(success && data.length >= 32); / + return abi.decode(data, (uint256));",
+      "semantic_change": "yes",
+      "identifiers": [
+        "balance1"
+      ],
+      "reason": "改写了 balance1 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-5c7acf8cc4",
+      "report_id": "AR03",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "152-152",
+      "production_lines": "158-168",
+      "enclosing_symbol": "function snapshotCumulativesInside",
+      "diff_preview": "- function secondsInside(int24 tickLower, int24 tickUpper) external view override noDelegateCall returns (uint32) { / + function snapshotCumulativesInside(int24 tickLower, int24 tickUpper) / + external / + view / + override",
+      "semantic_change": "yes",
+      "identifiers": [
+        "secondsInside",
+        "snapshotCumulativesInside"
+      ],
+      "reason": "改写了 secondsInside、snapshotCumulativesInside 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-1be34114eb",
+      "report_id": "AR03",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "154-155",
+      "production_lines": "171-232",
+      "enclosing_symbol": "function snapshotCumulativesInside",
+      "diff_preview": "- require(ticks[tickLower].liquidityGross > 0 && ticks[tickUpper].liquidityGross > 0, 'X'); / - return secondsOutside.secondsInside(tickLower, tickUpper, slot0.tick, tickSpacing, _blockTimestamp()); / + int56 tickCumulativeLower; / + int56 tickCumulativeUpper; / + uint160 secondsPerLiquidityOutsideLowerX128; / + uint160 secondsPerLiquidityOutsideUpperX128;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "snapshotCumulativesInside"
+      ],
+      "reason": "改写了 snapshotCumulativesInside 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-8fd40beba4",
+      "report_id": "AR03",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "164-164",
+      "production_lines": "241-241",
+      "enclosing_symbol": "function observe",
+      "diff_preview": "- returns (int56[] memory tickCumulatives, uint160[] memory liquidityCumulatives) / + returns (int56[] memory tickCumulatives, uint160[] memory secondsPerLiquidityCumulativeX128s)",
+      "semantic_change": "yes",
+      "identifiers": [
+        "observe"
+      ],
+      "reason": "改写了 observe 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-581c217c42",
+      "report_id": "AR03",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "318-318",
+      "production_lines": "395-404",
+      "enclosing_symbol": "function _updatePosition",
+      "diff_preview": "- uint32 blockTimestamp = _blockTimestamp(); / + uint32 time = _blockTimestamp(); / + (int56 tickCumulative, uint160 secondsPerLiquidityCumulativeX128) = / + observations.observeSingle( / + time,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_updatePosition"
+      ],
+      "reason": "改写了 _updatePosition 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-7673896ddd",
+      "report_id": "AR03",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "412-414",
+      "enclosing_symbol": "function _updatePosition",
+      "diff_preview": "+ secondsPerLiquidityCumulativeX128, / + tickCumulative, / + time,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_updatePosition"
+      ],
+      "reason": "新增代码（_updatePosition），受审版本中没有"
+    },
+    {
+      "change_id": "CH-d3d9a820c0",
+      "report_id": "AR03",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "424-426",
+      "enclosing_symbol": "function _updatePosition",
+      "diff_preview": "+ secondsPerLiquidityCumulativeX128, / + tickCumulative, / + time,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_updatePosition"
+      ],
+      "reason": "新增代码（_updatePosition），受审版本中没有"
+    },
+    {
+      "change_id": "CH-1066f5b59c",
+      "report_id": "AR03",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "341-341",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function _updatePosition",
+      "diff_preview": "- secondsOutside.initialize(tickLower, tick, tickSpacing, blockTimestamp);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_updatePosition"
+      ],
+      "reason": "删除了受审版本中的代码（_updatePosition）"
+    },
+    {
+      "change_id": "CH-3995e8b4a4",
+      "report_id": "AR03",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "345-345",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function _updatePosition",
+      "diff_preview": "- secondsOutside.initialize(tickUpper, tick, tickSpacing, blockTimestamp);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_updatePosition"
+      ],
+      "reason": "删除了受审版本中的代码（_updatePosition）"
+    },
+    {
+      "change_id": "CH-754a23df21",
+      "report_id": "AR03",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "358-358",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function _updatePosition",
+      "diff_preview": "- secondsOutside.clear(tickLower, tickSpacing);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_updatePosition"
+      ],
+      "reason": "删除了受审版本中的代码（_updatePosition）"
+    },
+    {
+      "change_id": "CH-8e4be4cc04",
+      "report_id": "AR03",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "362-362",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function _updatePosition",
+      "diff_preview": "- secondsOutside.clear(tickUpper, tickSpacing);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_updatePosition"
+      ],
+      "reason": "删除了受审版本中的代码（_updatePosition）"
+    },
+    {
+      "change_id": "CH-bf1064dbc6",
+      "report_id": "AR03",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "553-557",
+      "enclosing_symbol": "struct SwapCache",
+      "diff_preview": "+ int56 tickCumulative; / + uint160 secondsPerLiquidityCumulativeX128; / + bool computedLatestObservation;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "tickCumulative",
+        "secondsPerLiquidityCumulativeX128",
+        "computedLatestObservation"
+      ],
+      "reason": "结构体 SwapCache 新增字段"
+    },
+    {
+      "change_id": "CH-b0978d76d5",
+      "report_id": "AR03",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "527-527",
+      "production_lines": "621-624",
+      "enclosing_symbol": "function swap",
+      "diff_preview": "- feeProtocol: zeroForOne ? (slot0Start.feeProtocol % 16) : (slot0Start.feeProtocol >> 4) / + feeProtocol: zeroForOne ? (slot0Start.feeProtocol % 16) : (slot0Start.feeProtocol >> 4), / + secondsPerLiquidityCumulativeX128: 0, / + tickCumulative: 0, / + computedLatestObservation: false",
+      "semantic_change": "yes",
+      "identifiers": [
+        "swap"
+      ],
+      "reason": "改写了 swap 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-0213d82c9f",
+      "report_id": "AR03",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "698-708",
+      "enclosing_symbol": "function swap",
+      "diff_preview": "+ if (!cache.computedLatestObservation) { / + (cache.tickCumulative, cache.secondsPerLiquidityCumulativeX128) = observations.observeSingle( / + cache.blockTimestamp, / + 0,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "swap"
+      ],
+      "reason": "新增代码（swap），受审版本中没有"
+    },
+    {
+      "change_id": "CH-35cafc7000",
+      "report_id": "AR03",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "603-603",
+      "production_lines": "713-716",
+      "enclosing_symbol": "function swap",
+      "diff_preview": "- (zeroForOne ? feeGrowthGlobal1X128 : state.feeGrowthGlobalX128) / + (zeroForOne ? feeGrowthGlobal1X128 : state.feeGrowthGlobalX128), / + cache.secondsPerLiquidityCumulativeX128, / + cache.tickCumulative, / + cache.blockTimestamp",
+      "semantic_change": "yes",
+      "identifiers": [
+        "swap"
+      ],
+      "reason": "改写了 swap 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-f16a5e7cbb",
+      "report_id": "AR03",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "609-609",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function swap",
+      "diff_preview": "- secondsOutside.cross(step.tickNext, tickSpacing, cache.blockTimestamp);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "swap"
+      ],
+      "reason": "删除了受审版本中的代码（swap）"
+    },
+    {
+      "change_id": "CH-09bafaf8a1",
+      "report_id": "AR03",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "622-622",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function swap",
+      "diff_preview": "- slot0.sqrtPriceX96 = state.sqrtPriceX96;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "swap"
+      ],
+      "reason": "删除了受审版本中的代码（swap）"
+    },
+    {
+      "change_id": "CH-4e7b8f6524",
+      "report_id": "AR03",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "626-627",
+      "production_lines": "734-735",
+      "enclosing_symbol": "function swap",
+      "diff_preview": "- slot0.tick = state.tick; / - (slot0.observationIndex, slot0.observationCardinality) = observations.write( / + (uint16 observationIndex, uint16 observationCardinality) = / + observations.write(",
+      "semantic_change": "yes",
+      "identifiers": [
+        "swap"
+      ],
+      "reason": "改写了 swap 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-96ad70c7f5",
+      "report_id": "AR03",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "743-751",
+      "enclosing_symbol": "function swap",
+      "diff_preview": "+ (slot0.sqrtPriceX96, slot0.tick, slot0.observationIndex, slot0.observationCardinality) = ( / + state.sqrtPriceX96, / + state.tick, / + observationIndex,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "swap"
+      ],
+      "reason": "新增代码（swap），受审版本中没有"
+    },
+    {
+      "change_id": "CH-73bc9dfb26",
+      "report_id": "AR03",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "669-669",
+      "production_lines": "786-786",
+      "enclosing_symbol": "function swap",
+      "diff_preview": "- emit Swap(msg.sender, recipient, amount0, amount1, state.sqrtPriceX96, state.tick); / + emit Swap(msg.sender, recipient, amount0, amount1, state.sqrtPriceX96, state.liquidity, state.tick);",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只给 Swap 事件增加 liquidity 字段"
+    },
+    {
+      "change_id": "CH-f9301aaaeb",
+      "report_id": "AR03",
+      "production_path": "contracts/interfaces/pool/IUniswapV3PoolDerivedState.sol",
+      "audited_lines": "16-16",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function secondsInside",
+      "diff_preview": "- function secondsInside(int24 tickLower, int24 tickUpper) external view returns (uint32);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "secondsInside"
+      ],
+      "reason": "删除了受审版本中的代码（secondsInside）"
+    },
+    {
+      "change_id": "CH-f87abea078",
+      "report_id": "AR03",
+      "production_path": "contracts/interfaces/pool/IUniswapV3PoolDerivedState.sol",
+      "audited_lines": "31-31",
+      "production_lines": "21-39",
+      "enclosing_symbol": "function observe",
+      "diff_preview": "- returns (int56[] memory tickCumulatives, uint160[] memory liquidityCumulatives); / + returns (int56[] memory tickCumulatives, uint160[] memory secondsPerLiquidityCumulativeX128s); / + function snapshotCumulativesInside(int24 tickLower, int24 tickUpper) / + external / + view",
+      "semantic_change": "yes",
+      "identifiers": [
+        "observe",
+        "snapshotCumulativesInside"
+      ],
+      "reason": "改写了 observe、snapshotCumulativesInside 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-46c3dc39a5",
+      "report_id": "AR03",
+      "production_path": "contracts/interfaces/pool/IUniswapV3PoolEvents.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "78-78",
+      "enclosing_symbol": "event Swap",
+      "diff_preview": "+ uint128 liquidity,",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只给 Swap 事件增加 liquidity 字段"
+    },
+    {
+      "change_id": "CH-3a05988ac1",
+      "report_id": "AR03",
+      "production_path": "contracts/interfaces/pool/IUniswapV3PoolState.sol",
+      "audited_lines": "66-66",
+      "production_lines": "71-75",
+      "enclosing_symbol": "function ticks",
+      "diff_preview": "- uint256 feeGrowthOutside1X128 / + uint256 feeGrowthOutside1X128, / + int56 tickCumulativeOutside, / + uint160 secondsPerLiquidityOutsideX128, / + uint32 secondsOutside,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "ticks"
+      ],
+      "reason": "改写了 ticks 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-670b67408d",
+      "report_id": "AR03",
+      "production_path": "contracts/interfaces/pool/IUniswapV3PoolState.sol",
+      "audited_lines": "77-77",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function secondsOutside",
+      "diff_preview": "- function secondsOutside(int24 wordPosition) external view returns (uint256);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "secondsOutside"
+      ],
+      "reason": "删除了受审版本中的代码（secondsOutside）"
+    },
+    {
+      "change_id": "CH-108d6c0dea",
+      "report_id": "AR03",
+      "production_path": "contracts/interfaces/pool/IUniswapV3PoolState.sol",
+      "audited_lines": "113-113",
+      "production_lines": "113-113",
+      "enclosing_symbol": "function observations",
+      "diff_preview": "- uint160 liquidityCumulative, / + uint160 secondsPerLiquidityCumulativeX128,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "observations"
+      ],
+      "reason": "改写了 observations 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-90b2848f87",
+      "report_id": "AR03",
+      "production_path": "contracts/libraries/FullMath.sol",
+      "audited_lines": "118-118",
+      "production_lines": "118-121",
+      "enclosing_symbol": "function mulDivRoundingUp",
+      "diff_preview": "- return mulDiv(a, b, denominator) + (mulmod(a, b, denominator) > 0 ? 1 : 0); / + result = mulDiv(a, b, denominator); / + if (mulmod(a, b, denominator) > 0) { / + require(result < type(uint256).max); / + result++;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "mulDivRoundingUp"
+      ],
+      "reason": "改写了 mulDivRoundingUp 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-4a5574c9bb",
+      "report_id": "AR03",
+      "production_path": "contracts/libraries/FullMath.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "124-124",
+      "enclosing_symbol": "function mulDivRoundingUp",
+      "diff_preview": "+ }",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只多出或少了闭合括号，是周围代码移动或改写导致，逻辑改动已在相邻改动中判断"
+    },
+    {
+      "change_id": "CH-bd7450ea86",
+      "report_id": "AR03",
+      "production_path": "contracts/libraries/Oracle.sol",
+      "audited_lines": "18-18",
+      "production_lines": "18-18",
+      "enclosing_symbol": "struct Observation",
+      "diff_preview": "- uint160 liquidityCumulative; / + uint160 secondsPerLiquidityCumulativeX128;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "secondsPerLiquidityCumulativeX128",
+        "liquidityCumulative"
+      ],
+      "reason": "结构体 Observation 的 liquidityCumulative 字段改为 secondsPerLiquidityCumulativeX128，含义和计算都变了"
+    },
+    {
+      "change_id": "CH-11f1ca7f3e",
+      "report_id": "AR03",
+      "production_path": "contracts/libraries/Oracle.sol",
+      "audited_lines": "41-41",
+      "production_lines": "41-42",
+      "enclosing_symbol": "function transform",
+      "diff_preview": "- liquidityCumulative: last.liquidityCumulative + uint160(liquidity) * delta, / + secondsPerLiquidityCumulativeX128: last.secondsPerLiquidityCumulativeX128 + / + ((uint160(delta) << 128) / (liquidity > 0 ? liquidity : 1)),",
+      "semantic_change": "yes",
+      "identifiers": [
+        "transform"
+      ],
+      "reason": "改写了 transform 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-95725621a9",
+      "report_id": "AR03",
+      "production_path": "contracts/libraries/Oracle.sol",
+      "audited_lines": "55-55",
+      "production_lines": "56-61",
+      "enclosing_symbol": "function initialize",
+      "diff_preview": "- self[0] = Observation({blockTimestamp: time, tickCumulative: 0, liquidityCumulative: 0, initialized: true}); / + self[0] = Observation({ / + blockTimestamp: time, / + tickCumulative: 0, / + secondsPerLiquidityCumulativeX128: 0,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "initialize"
+      ],
+      "reason": "改写了 initialize 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-3eeff60333",
+      "report_id": "AR03",
+      "production_path": "contracts/libraries/Oracle.sol",
+      "audited_lines": "246-246",
+      "production_lines": "253-253",
+      "enclosing_symbol": "function observeSingle",
+      "diff_preview": "- ) private view returns (int56 tickCumulative, uint160 liquidityCumulative) { / + ) internal view returns (int56 tickCumulative, uint160 secondsPerLiquidityCumulativeX128) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "observeSingle"
+      ],
+      "reason": "改写了 observeSingle 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-9d84bf9f37",
+      "report_id": "AR03",
+      "production_path": "contracts/libraries/Oracle.sol",
+      "audited_lines": "250-250",
+      "production_lines": "257-257",
+      "enclosing_symbol": "function observeSingle",
+      "diff_preview": "- return (last.tickCumulative, last.liquidityCumulative); / + return (last.tickCumulative, last.secondsPerLiquidityCumulativeX128);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "observeSingle"
+      ],
+      "reason": "改写了 observeSingle 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-98a3481416",
+      "report_id": "AR03",
+      "production_path": "contracts/libraries/Oracle.sol",
+      "audited_lines": "258-258",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function observeSingle",
+      "diff_preview": "- Oracle.Observation memory at;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "observeSingle"
+      ],
+      "reason": "删除了受审版本中的代码（observeSingle）"
+    },
+    {
+      "change_id": "CH-a90126d2d8",
+      "report_id": "AR03",
+      "production_path": "contracts/libraries/Oracle.sol",
+      "audited_lines": "261-261",
+      "production_lines": "267-267",
+      "enclosing_symbol": "function observeSingle",
+      "diff_preview": "- at = beforeOrAt; / + return (beforeOrAt.tickCumulative, beforeOrAt.secondsPerLiquidityCumulativeX128);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "observeSingle"
+      ],
+      "reason": "改写了 observeSingle 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-f4c23b0620",
+      "report_id": "AR03",
+      "production_path": "contracts/libraries/Oracle.sol",
+      "audited_lines": "264-264",
+      "production_lines": "270-270",
+      "enclosing_symbol": "function observeSingle",
+      "diff_preview": "- at = atOrAfter; / + return (atOrAfter.tickCumulative, atOrAfter.secondsPerLiquidityCumulativeX128);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "observeSingle"
+      ],
+      "reason": "改写了 observeSingle 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-3c93873f9d",
+      "report_id": "AR03",
+      "production_path": "contracts/libraries/Oracle.sol",
+      "audited_lines": "267-271",
+      "production_lines": "273-285",
+      "enclosing_symbol": "function observeSingle",
+      "diff_preview": "- uint32 delta = atOrAfter.blockTimestamp - beforeOrAt.blockTimestamp; / - int24 tickDerived = int24((atOrAfter.tickCumulative - beforeOrAt.tickCumulative) / delta); / - uint128 liquidityDerived = / - uint128((atOrAfter.liquidityCumulative - beforeOrAt.liquidityCumulative) / delta); / + uint32 observationTimeDelta = atOrAfter.blockTimestamp - beforeOrAt.blockTimestamp; / + uint32 targetDelta = target - beforeOrAt.blockTimestamp; / + return ( / + beforeOrAt.tickCumulative +",
+      "semantic_change": "yes",
+      "identifiers": [
+        "observeSingle"
+      ],
+      "reason": "改写了 observeSingle 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-a13104c1f3",
+      "report_id": "AR03",
+      "production_path": "contracts/libraries/Oracle.sol",
+      "audited_lines": "274-274",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function observeSingle",
+      "diff_preview": "- return (at.tickCumulative, at.liquidityCumulative);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "observeSingle"
+      ],
+      "reason": "删除了受审版本中的代码（observeSingle）"
+    },
+    {
+      "change_id": "CH-00d4c438e5",
+      "report_id": "AR03",
+      "production_path": "contracts/libraries/Oracle.sol",
+      "audited_lines": "295-295",
+      "production_lines": "308-308",
+      "enclosing_symbol": "function observe",
+      "diff_preview": "- ) internal view returns (int56[] memory tickCumulatives, uint160[] memory liquidityCumulatives) { / + ) internal view returns (int56[] memory tickCumulatives, uint160[] memory secondsPerLiquidityCumulativeX128s) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "observe"
+      ],
+      "reason": "改写了 observe 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-d4ffb28c7c",
+      "report_id": "AR03",
+      "production_path": "contracts/libraries/Oracle.sol",
+      "audited_lines": "299-299",
+      "production_lines": "312-312",
+      "enclosing_symbol": "function observe",
+      "diff_preview": "- liquidityCumulatives = new uint160[](secondsAgos.length); / + secondsPerLiquidityCumulativeX128s = new uint160[](secondsAgos.length);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "observe"
+      ],
+      "reason": "改写了 observe 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-37e2e9e98f",
+      "report_id": "AR03",
+      "production_path": "contracts/libraries/Oracle.sol",
+      "audited_lines": "301-301",
+      "production_lines": "314-314",
+      "enclosing_symbol": "function observe",
+      "diff_preview": "- (tickCumulatives[i], liquidityCumulatives[i]) = observeSingle( / + (tickCumulatives[i], secondsPerLiquidityCumulativeX128s[i]) = observeSingle(",
+      "semantic_change": "yes",
+      "identifiers": [
+        "observe"
+      ],
+      "reason": "改写了 observe 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-c1e4b2554b",
+      "report_id": "AR03",
+      "production_path": "contracts/libraries/SqrtPriceMath.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "164-164",
+      "enclosing_symbol": "function getAmount0Delta",
+      "diff_preview": "+ require(sqrtRatioAX96 > 0);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "getAmount0Delta"
+      ],
+      "reason": "新增代码（getAmount0Delta），受审版本中没有"
+    },
+    {
+      "change_id": "CH-fc5763e994",
+      "report_id": "AR03",
+      "production_path": "contracts/libraries/Tick.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "27-36",
+      "enclosing_symbol": "struct Info",
+      "diff_preview": "+ int56 tickCumulativeOutside; / + uint160 secondsPerLiquidityOutsideX128; / + uint32 secondsOutside; / + bool initialized;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "tickCumulativeOutside",
+        "secondsPerLiquidityOutsideX128",
+        "secondsOutside",
+        "initialized"
+      ],
+      "reason": "结构体 Tick.Info 新增 4 个字段"
+    },
+    {
+      "change_id": "CH-428a41ecd7",
+      "report_id": "AR03",
+      "production_path": "contracts/libraries/Tick.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "116-118",
+      "enclosing_symbol": "function update",
+      "diff_preview": "+ uint160 secondsPerLiquidityCumulativeX128, / + int56 tickCumulative, / + uint32 time,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "update"
+      ],
+      "reason": "新增代码（update），受审版本中没有"
+    },
+    {
+      "change_id": "CH-267615d9bc",
+      "report_id": "AR03",
+      "production_path": "contracts/libraries/Tick.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "136-138",
+      "enclosing_symbol": "function update",
+      "diff_preview": "+ info.secondsPerLiquidityOutsideX128 = secondsPerLiquidityCumulativeX128; / + info.tickCumulativeOutside = tickCumulative; / + info.secondsOutside = time;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "update"
+      ],
+      "reason": "新增代码（update），受审版本中没有"
+    },
+    {
+      "change_id": "CH-5b4a4c6a22",
+      "report_id": "AR03",
+      "production_path": "contracts/libraries/Tick.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "140-140",
+      "enclosing_symbol": "function update",
+      "diff_preview": "+ info.initialized = true;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "update"
+      ],
+      "reason": "新增代码（update），受审版本中没有"
+    },
+    {
+      "change_id": "CH-f85d107672",
+      "report_id": "AR03",
+      "production_path": "contracts/libraries/Tick.sol",
+      "audited_lines": "148-148",
+      "production_lines": "170-173",
+      "enclosing_symbol": "function cross",
+      "diff_preview": "- uint256 feeGrowthGlobal1X128 / + uint256 feeGrowthGlobal1X128, / + uint160 secondsPerLiquidityCumulativeX128, / + int56 tickCumulative, / + uint32 time",
+      "semantic_change": "yes",
+      "identifiers": [
+        "cross"
+      ],
+      "reason": "改写了 cross 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-0c354f23fc",
+      "report_id": "AR03",
+      "production_path": "contracts/libraries/Tick.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "178-180",
+      "enclosing_symbol": "function cross",
+      "diff_preview": "+ info.secondsPerLiquidityOutsideX128 = secondsPerLiquidityCumulativeX128 - info.secondsPerLiquidityOutsideX128; / + info.tickCumulativeOutside = tickCumulative - info.tickCumulativeOutside; / + info.secondsOutside = time - info.secondsOutside;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "cross"
+      ],
+      "reason": "新增代码（cross），受审版本中没有"
+    },
+    {
+      "change_id": "CH-77da809013",
+      "report_id": "AR03",
+      "production_path": "contracts/libraries/UnsafeMath.sol",
+      "audited_lines": "11-11",
+      "production_lines": "13-14",
+      "enclosing_symbol": "function divRoundingUp",
+      "diff_preview": "- z = (x / y) + (x % y > 0 ? 1 : 0); / + assembly { / + z := add(div(x, y), gt(mod(x, y), 0))",
+      "semantic_change": "yes",
+      "identifiers": [
+        "divRoundingUp"
+      ],
+      "reason": "改写了 divRoundingUp 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-c4fb528e5d",
+      "report_id": "AR03",
+      "production_path": "contracts/libraries/UnsafeMath.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "17-17",
+      "enclosing_symbol": "function divRoundingUp",
+      "diff_preview": "+ }",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只多出或少了闭合括号，是周围代码移动或改写导致，逻辑改动已在相邻改动中判断"
+    },
+    {
+      "change_id": "CH-e752a1d7f2",
+      "report_id": "AR04",
+      "production_path": "contracts/interfaces/pool/IUniswapV3PoolActions.sol",
+      "audited_lines": "60-60",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function burn",
+      "diff_preview": "- address recipient,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "burn"
+      ],
+      "reason": "删除了受审版本中的代码（burn）"
+    },
+    {
+      "change_id": "CH-f35994a3bf",
+      "report_id": "AR04",
+      "production_path": "contracts/interfaces/pool/IUniswapV3PoolDerivedState.sol",
+      "audited_lines": "16-16",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function secondsInside",
+      "diff_preview": "- function secondsInside(int24 tickLower, int24 tickUpper) external view returns (uint32);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "secondsInside"
+      ],
+      "reason": "删除了受审版本中的代码（secondsInside）"
+    },
+    {
+      "change_id": "CH-819276f1c2",
+      "report_id": "AR04",
+      "production_path": "contracts/interfaces/pool/IUniswapV3PoolDerivedState.sol",
+      "audited_lines": "31-31",
+      "production_lines": "21-39",
+      "enclosing_symbol": "function observe",
+      "diff_preview": "- returns (int56[] memory tickCumulatives, uint160[] memory liquidityCumulatives); / + returns (int56[] memory tickCumulatives, uint160[] memory secondsPerLiquidityCumulativeX128s); / + function snapshotCumulativesInside(int24 tickLower, int24 tickUpper) / + external / + view",
+      "semantic_change": "yes",
+      "identifiers": [
+        "observe",
+        "snapshotCumulativesInside"
+      ],
+      "reason": "改写了 observe、snapshotCumulativesInside 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-15094253b5",
+      "report_id": "AR04",
+      "production_path": "contracts/interfaces/pool/IUniswapV3PoolEvents.sol",
+      "audited_lines": "58-58",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "event Burn",
+      "diff_preview": "- address recipient,",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只删除 Burn 事件的 recipient 字段，burn 行为变化另见相邻改动"
+    },
+    {
+      "change_id": "CH-0d06104bab",
+      "report_id": "AR04",
+      "production_path": "contracts/interfaces/pool/IUniswapV3PoolEvents.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "78-78",
+      "enclosing_symbol": "event Swap",
+      "diff_preview": "+ uint128 liquidity,",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只给 Swap 事件增加 liquidity 字段"
+    },
+    {
+      "change_id": "CH-dedc2f2d1f",
+      "report_id": "AR04",
+      "production_path": "contracts/interfaces/pool/IUniswapV3PoolState.sol",
+      "audited_lines": "66-66",
+      "production_lines": "71-75",
+      "enclosing_symbol": "function ticks",
+      "diff_preview": "- uint256 feeGrowthOutside1X128 / + uint256 feeGrowthOutside1X128, / + int56 tickCumulativeOutside, / + uint160 secondsPerLiquidityOutsideX128, / + uint32 secondsOutside,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "ticks"
+      ],
+      "reason": "改写了 ticks 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-a1e218383b",
+      "report_id": "AR04",
+      "production_path": "contracts/interfaces/pool/IUniswapV3PoolState.sol",
+      "audited_lines": "77-77",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function secondsOutside",
+      "diff_preview": "- function secondsOutside(int24 wordPosition) external view returns (uint256);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "secondsOutside"
+      ],
+      "reason": "删除了受审版本中的代码（secondsOutside）"
+    },
+    {
+      "change_id": "CH-8075d152ad",
+      "report_id": "AR04",
+      "production_path": "contracts/interfaces/pool/IUniswapV3PoolState.sol",
+      "audited_lines": "93-94",
+      "production_lines": "95-96",
+      "enclosing_symbol": "function positions",
+      "diff_preview": "- uint128 feesOwed0, / - uint128 feesOwed1 / + uint128 tokensOwed0, / + uint128 tokensOwed1",
+      "semantic_change": "yes",
+      "identifiers": [
+        "positions"
+      ],
+      "reason": "改写了 positions 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-3e1728beb9",
+      "report_id": "AR04",
+      "production_path": "contracts/interfaces/pool/IUniswapV3PoolState.sol",
+      "audited_lines": "113-113",
+      "production_lines": "113-113",
+      "enclosing_symbol": "function observations",
+      "diff_preview": "- uint160 liquidityCumulative, / + uint160 secondsPerLiquidityCumulativeX128,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "observations"
+      ],
+      "reason": "改写了 observations 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-7919a2b02d",
+      "report_id": "AR04",
+      "production_path": "contracts/libraries/FullMath.sol",
+      "audited_lines": "118-118",
+      "production_lines": "118-121",
+      "enclosing_symbol": "function mulDivRoundingUp",
+      "diff_preview": "- return mulDiv(a, b, denominator) + (mulmod(a, b, denominator) > 0 ? 1 : 0); / + result = mulDiv(a, b, denominator); / + if (mulmod(a, b, denominator) > 0) { / + require(result < type(uint256).max); / + result++;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "mulDivRoundingUp"
+      ],
+      "reason": "改写了 mulDivRoundingUp 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-5a265f0ae9",
+      "report_id": "AR04",
+      "production_path": "contracts/libraries/FullMath.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "124-124",
+      "enclosing_symbol": "function mulDivRoundingUp",
+      "diff_preview": "+ }",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只多出或少了闭合括号，是周围代码移动或改写导致，逻辑改动已在相邻改动中判断"
+    },
+    {
+      "change_id": "CH-95986d02a8",
+      "report_id": "AR04",
+      "production_path": "contracts/libraries/Oracle.sol",
+      "audited_lines": "18-18",
+      "production_lines": "18-18",
+      "enclosing_symbol": "struct Observation",
+      "diff_preview": "- uint160 liquidityCumulative; / + uint160 secondsPerLiquidityCumulativeX128;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "secondsPerLiquidityCumulativeX128",
+        "liquidityCumulative"
+      ],
+      "reason": "结构体 Observation 的 liquidityCumulative 字段改为 secondsPerLiquidityCumulativeX128，含义和计算都变了"
+    },
+    {
+      "change_id": "CH-dc1a62463c",
+      "report_id": "AR04",
+      "production_path": "contracts/libraries/Oracle.sol",
+      "audited_lines": "41-41",
+      "production_lines": "41-42",
+      "enclosing_symbol": "function transform",
+      "diff_preview": "- liquidityCumulative: last.liquidityCumulative + uint160(liquidity) * delta, / + secondsPerLiquidityCumulativeX128: last.secondsPerLiquidityCumulativeX128 + / + ((uint160(delta) << 128) / (liquidity > 0 ? liquidity : 1)),",
+      "semantic_change": "yes",
+      "identifiers": [
+        "transform"
+      ],
+      "reason": "改写了 transform 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-bb1ef1c3d7",
+      "report_id": "AR04",
+      "production_path": "contracts/libraries/Oracle.sol",
+      "audited_lines": "55-55",
+      "production_lines": "56-61",
+      "enclosing_symbol": "function initialize",
+      "diff_preview": "- self[0] = Observation({blockTimestamp: time, tickCumulative: 0, liquidityCumulative: 0, initialized: true}); / + self[0] = Observation({ / + blockTimestamp: time, / + tickCumulative: 0, / + secondsPerLiquidityCumulativeX128: 0,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "initialize"
+      ],
+      "reason": "改写了 initialize 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-4780d668c8",
+      "report_id": "AR04",
+      "production_path": "contracts/libraries/Oracle.sol",
+      "audited_lines": "246-246",
+      "production_lines": "253-253",
+      "enclosing_symbol": "function observeSingle",
+      "diff_preview": "- ) private view returns (int56 tickCumulative, uint160 liquidityCumulative) { / + ) internal view returns (int56 tickCumulative, uint160 secondsPerLiquidityCumulativeX128) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "observeSingle"
+      ],
+      "reason": "改写了 observeSingle 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-2530ae7172",
+      "report_id": "AR04",
+      "production_path": "contracts/libraries/Oracle.sol",
+      "audited_lines": "250-250",
+      "production_lines": "257-257",
+      "enclosing_symbol": "function observeSingle",
+      "diff_preview": "- return (last.tickCumulative, last.liquidityCumulative); / + return (last.tickCumulative, last.secondsPerLiquidityCumulativeX128);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "observeSingle"
+      ],
+      "reason": "改写了 observeSingle 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-5e456d0fae",
+      "report_id": "AR04",
+      "production_path": "contracts/libraries/Oracle.sol",
+      "audited_lines": "258-258",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function observeSingle",
+      "diff_preview": "- Oracle.Observation memory at;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "observeSingle"
+      ],
+      "reason": "删除了受审版本中的代码（observeSingle）"
+    },
+    {
+      "change_id": "CH-e29638a736",
+      "report_id": "AR04",
+      "production_path": "contracts/libraries/Oracle.sol",
+      "audited_lines": "261-261",
+      "production_lines": "267-267",
+      "enclosing_symbol": "function observeSingle",
+      "diff_preview": "- at = beforeOrAt; / + return (beforeOrAt.tickCumulative, beforeOrAt.secondsPerLiquidityCumulativeX128);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "observeSingle"
+      ],
+      "reason": "改写了 observeSingle 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-0a126238f3",
+      "report_id": "AR04",
+      "production_path": "contracts/libraries/Oracle.sol",
+      "audited_lines": "264-264",
+      "production_lines": "270-270",
+      "enclosing_symbol": "function observeSingle",
+      "diff_preview": "- at = atOrAfter; / + return (atOrAfter.tickCumulative, atOrAfter.secondsPerLiquidityCumulativeX128);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "observeSingle"
+      ],
+      "reason": "改写了 observeSingle 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-aae123a0d0",
+      "report_id": "AR04",
+      "production_path": "contracts/libraries/Oracle.sol",
+      "audited_lines": "267-271",
+      "production_lines": "273-285",
+      "enclosing_symbol": "function observeSingle",
+      "diff_preview": "- uint32 delta = atOrAfter.blockTimestamp - beforeOrAt.blockTimestamp; / - int24 tickDerived = int24((atOrAfter.tickCumulative - beforeOrAt.tickCumulative) / delta); / - uint128 liquidityDerived = / - uint128((atOrAfter.liquidityCumulative - beforeOrAt.liquidityCumulative) / delta); / + uint32 observationTimeDelta = atOrAfter.blockTimestamp - beforeOrAt.blockTimestamp; / + uint32 targetDelta = target - beforeOrAt.blockTimestamp; / + return ( / + beforeOrAt.tickCumulative +",
+      "semantic_change": "yes",
+      "identifiers": [
+        "observeSingle"
+      ],
+      "reason": "改写了 observeSingle 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-ab3ce53430",
+      "report_id": "AR04",
+      "production_path": "contracts/libraries/Oracle.sol",
+      "audited_lines": "274-274",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function observeSingle",
+      "diff_preview": "- return (at.tickCumulative, at.liquidityCumulative);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "observeSingle"
+      ],
+      "reason": "删除了受审版本中的代码（observeSingle）"
+    },
+    {
+      "change_id": "CH-8128a28094",
+      "report_id": "AR04",
+      "production_path": "contracts/libraries/Oracle.sol",
+      "audited_lines": "295-295",
+      "production_lines": "308-308",
+      "enclosing_symbol": "function observe",
+      "diff_preview": "- ) internal view returns (int56[] memory tickCumulatives, uint160[] memory liquidityCumulatives) { / + ) internal view returns (int56[] memory tickCumulatives, uint160[] memory secondsPerLiquidityCumulativeX128s) {",
+      "semantic_change": "yes",
+      "identifiers": [
+        "observe"
+      ],
+      "reason": "改写了 observe 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-73815e11c1",
+      "report_id": "AR04",
+      "production_path": "contracts/libraries/Oracle.sol",
+      "audited_lines": "299-299",
+      "production_lines": "312-312",
+      "enclosing_symbol": "function observe",
+      "diff_preview": "- liquidityCumulatives = new uint160[](secondsAgos.length); / + secondsPerLiquidityCumulativeX128s = new uint160[](secondsAgos.length);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "observe"
+      ],
+      "reason": "改写了 observe 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-b5f9ea1447",
+      "report_id": "AR04",
+      "production_path": "contracts/libraries/Oracle.sol",
+      "audited_lines": "301-301",
+      "production_lines": "314-314",
+      "enclosing_symbol": "function observe",
+      "diff_preview": "- (tickCumulatives[i], liquidityCumulatives[i]) = observeSingle( / + (tickCumulatives[i], secondsPerLiquidityCumulativeX128s[i]) = observeSingle(",
+      "semantic_change": "yes",
+      "identifiers": [
+        "observe"
+      ],
+      "reason": "改写了 observe 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-1fa94ead2d",
+      "report_id": "AR04",
+      "production_path": "contracts/libraries/Position.sol",
+      "audited_lines": "20-21",
+      "production_lines": "20-21",
+      "enclosing_symbol": "struct Info",
+      "diff_preview": "- uint128 feesOwed0; / - uint128 feesOwed1; / + uint128 tokensOwed0; / + uint128 tokensOwed1;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "tokensOwed0",
+        "tokensOwed1",
+        "feesOwed0",
+        "feesOwed1"
+      ],
+      "reason": "结构体 Position.Info 字段 feesOwed0/1 改为 tokensOwed0/1，burn 后本金也计入该字段"
+    },
+    {
+      "change_id": "CH-d84b3e130c",
+      "report_id": "AR04",
+      "production_path": "contracts/libraries/Position.sol",
+      "audited_lines": "61-61",
+      "production_lines": "61-61",
+      "enclosing_symbol": "function update",
+      "diff_preview": "- uint128 feesOwed0 = / + uint128 tokensOwed0 =",
+      "semantic_change": "yes",
+      "identifiers": [
+        "update"
+      ],
+      "reason": "改写了 update 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-b3cfc22def",
+      "report_id": "AR04",
+      "production_path": "contracts/libraries/Position.sol",
+      "audited_lines": "69-69",
+      "production_lines": "69-69",
+      "enclosing_symbol": "function update",
+      "diff_preview": "- uint128 feesOwed1 = / + uint128 tokensOwed1 =",
+      "semantic_change": "yes",
+      "identifiers": [
+        "update"
+      ],
+      "reason": "改写了 update 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-567700c216",
+      "report_id": "AR04",
+      "production_path": "contracts/libraries/Position.sol",
+      "audited_lines": "82-91",
+      "production_lines": "82-85",
+      "enclosing_symbol": "function update",
+      "diff_preview": "- if (feesOwed0 > 0 || feesOwed1 > 0) { / - self.feesOwed0 += feesOwed0; / - self.feesOwed1 += feesOwed1; / - } / + if (tokensOwed0 > 0 || tokensOwed1 > 0) { / + self.tokensOwed0 += tokensOwed0; / + self.tokensOwed1 += tokensOwed1;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "update"
+      ],
+      "reason": "改写了 update 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-5ba2e73519",
+      "report_id": "AR04",
+      "production_path": "contracts/libraries/SqrtPriceMath.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "164-164",
+      "enclosing_symbol": "function getAmount0Delta",
+      "diff_preview": "+ require(sqrtRatioAX96 > 0);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "getAmount0Delta"
+      ],
+      "reason": "新增代码（getAmount0Delta），受审版本中没有"
+    },
+    {
+      "change_id": "CH-393669a977",
+      "report_id": "AR04",
+      "production_path": "contracts/libraries/Tick.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "27-36",
+      "enclosing_symbol": "struct Info",
+      "diff_preview": "+ int56 tickCumulativeOutside; / + uint160 secondsPerLiquidityOutsideX128; / + uint32 secondsOutside; / + bool initialized;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "tickCumulativeOutside",
+        "secondsPerLiquidityOutsideX128",
+        "secondsOutside",
+        "initialized"
+      ],
+      "reason": "结构体 Tick.Info 新增 4 个字段"
+    },
+    {
+      "change_id": "CH-c21ff31f3d",
+      "report_id": "AR04",
+      "production_path": "contracts/libraries/Tick.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "116-118",
+      "enclosing_symbol": "function update",
+      "diff_preview": "+ uint160 secondsPerLiquidityCumulativeX128, / + int56 tickCumulative, / + uint32 time,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "update"
+      ],
+      "reason": "新增代码（update），受审版本中没有"
+    },
+    {
+      "change_id": "CH-170c3478c0",
+      "report_id": "AR04",
+      "production_path": "contracts/libraries/Tick.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "136-138",
+      "enclosing_symbol": "function update",
+      "diff_preview": "+ info.secondsPerLiquidityOutsideX128 = secondsPerLiquidityCumulativeX128; / + info.tickCumulativeOutside = tickCumulative; / + info.secondsOutside = time;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "update"
+      ],
+      "reason": "新增代码（update），受审版本中没有"
+    },
+    {
+      "change_id": "CH-973be179db",
+      "report_id": "AR04",
+      "production_path": "contracts/libraries/Tick.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "140-140",
+      "enclosing_symbol": "function update",
+      "diff_preview": "+ info.initialized = true;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "update"
+      ],
+      "reason": "新增代码（update），受审版本中没有"
+    },
+    {
+      "change_id": "CH-40aba17fd9",
+      "report_id": "AR04",
+      "production_path": "contracts/libraries/Tick.sol",
+      "audited_lines": "148-148",
+      "production_lines": "170-173",
+      "enclosing_symbol": "function cross",
+      "diff_preview": "- uint256 feeGrowthGlobal1X128 / + uint256 feeGrowthGlobal1X128, / + uint160 secondsPerLiquidityCumulativeX128, / + int56 tickCumulative, / + uint32 time",
+      "semantic_change": "yes",
+      "identifiers": [
+        "cross"
+      ],
+      "reason": "改写了 cross 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-62c27aae7b",
+      "report_id": "AR04",
+      "production_path": "contracts/libraries/Tick.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "178-180",
+      "enclosing_symbol": "function cross",
+      "diff_preview": "+ info.secondsPerLiquidityOutsideX128 = secondsPerLiquidityCumulativeX128 - info.secondsPerLiquidityOutsideX128; / + info.tickCumulativeOutside = tickCumulative - info.tickCumulativeOutside; / + info.secondsOutside = time - info.secondsOutside;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "cross"
+      ],
+      "reason": "新增代码（cross），受审版本中没有"
+    },
+    {
+      "change_id": "CH-df5eaf8d93",
+      "report_id": "AR04",
+      "production_path": "contracts/libraries/UnsafeMath.sol",
+      "audited_lines": "11-11",
+      "production_lines": "13-14",
+      "enclosing_symbol": "function divRoundingUp",
+      "diff_preview": "- z = (x / y) + (x % y > 0 ? 1 : 0); / + assembly { / + z := add(div(x, y), gt(mod(x, y), 0))",
+      "semantic_change": "yes",
+      "identifiers": [
+        "divRoundingUp"
+      ],
+      "reason": "改写了 divRoundingUp 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-333651187d",
+      "report_id": "AR04",
+      "production_path": "contracts/libraries/UnsafeMath.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "17-17",
+      "enclosing_symbol": "function divRoundingUp",
+      "diff_preview": "+ }",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只多出或少了闭合括号，是周围代码移动或改写导致，逻辑改动已在相邻改动中判断"
+    },
+    {
+      "change_id": "CH-a945ec4a34",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "12-12",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "未知",
+      "diff_preview": "- import './libraries/SecondsOutside.sol';",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只增删 import 导入语句，调用处的变化另算"
+    },
+    {
+      "change_id": "CH-8424e11d99",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "38-38",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "contract UniswapV3Pool",
+      "diff_preview": "- using SecondsOutside for mapping(int24 => uint256);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "SecondsOutside"
+      ],
+      "reason": "删除了 SecondsOutside 库的使用，秒数统计改存到 Tick.Info"
+    },
+    {
+      "change_id": "CH-82c96000c9",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "99-99",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "struct ProtocolFees",
+      "diff_preview": "- mapping(int24 => uint256) public override secondsOutside;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "secondsOutside"
+      ],
+      "reason": "删除了 secondsOutside 状态映射"
+    },
+    {
+      "change_id": "CH-76d248481c",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "143-143",
+      "production_lines": "141-144",
+      "enclosing_symbol": "function balance0",
+      "diff_preview": "- return IERC20Minimal(token0).balanceOf(address(this)); / + (bool success, bytes memory data) = / + token0.staticcall(abi.encodeWithSelector(IERC20Minimal.balanceOf.selector, address(this))); / + require(success && data.length >= 32); / + return abi.decode(data, (uint256));",
+      "semantic_change": "yes",
+      "identifiers": [
+        "balance0"
+      ],
+      "reason": "改写了 balance0 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-433ee405c6",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "148-148",
+      "production_lines": "151-154",
+      "enclosing_symbol": "function balance1",
+      "diff_preview": "- return IERC20Minimal(token1).balanceOf(address(this)); / + (bool success, bytes memory data) = / + token1.staticcall(abi.encodeWithSelector(IERC20Minimal.balanceOf.selector, address(this))); / + require(success && data.length >= 32); / + return abi.decode(data, (uint256));",
+      "semantic_change": "yes",
+      "identifiers": [
+        "balance1"
+      ],
+      "reason": "改写了 balance1 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-16020ca652",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "152-152",
+      "production_lines": "158-168",
+      "enclosing_symbol": "function snapshotCumulativesInside",
+      "diff_preview": "- function secondsInside(int24 tickLower, int24 tickUpper) external view override noDelegateCall returns (uint32) { / + function snapshotCumulativesInside(int24 tickLower, int24 tickUpper) / + external / + view / + override",
+      "semantic_change": "yes",
+      "identifiers": [
+        "secondsInside",
+        "snapshotCumulativesInside"
+      ],
+      "reason": "改写了 secondsInside、snapshotCumulativesInside 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-4efd8d61c5",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "154-155",
+      "production_lines": "171-232",
+      "enclosing_symbol": "function snapshotCumulativesInside",
+      "diff_preview": "- require(ticks[tickLower].liquidityGross > 0 && ticks[tickUpper].liquidityGross > 0, 'X'); / - return secondsOutside.secondsInside(tickLower, tickUpper, slot0.tick, tickSpacing, _blockTimestamp()); / + int56 tickCumulativeLower; / + int56 tickCumulativeUpper; / + uint160 secondsPerLiquidityOutsideLowerX128; / + uint160 secondsPerLiquidityOutsideUpperX128;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "snapshotCumulativesInside"
+      ],
+      "reason": "改写了 snapshotCumulativesInside 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-ce1bfadda3",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "164-164",
+      "production_lines": "241-241",
+      "enclosing_symbol": "function observe",
+      "diff_preview": "- returns (int56[] memory tickCumulatives, uint160[] memory liquidityCumulatives) / + returns (int56[] memory tickCumulatives, uint160[] memory secondsPerLiquidityCumulativeX128s)",
+      "semantic_change": "yes",
+      "identifiers": [
+        "observe"
+      ],
+      "reason": "改写了 observe 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-43a96cb630",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "231-231",
+      "production_lines": "309-313",
+      "enclosing_symbol": "function _modifyPosition",
+      "diff_preview": "- returns (int256 amount0, int256 amount1) / + returns ( / + Position.Info storage position, / + int256 amount0, / + int256 amount1",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_modifyPosition"
+      ],
+      "reason": "改写了 _modifyPosition 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-45933dfa70",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "237-237",
+      "production_lines": "319-325",
+      "enclosing_symbol": "function _modifyPosition",
+      "diff_preview": "- _updatePosition(params.owner, params.tickLower, params.tickUpper, params.liquidityDelta, _slot0.tick); / + position = _updatePosition( / + params.owner, / + params.tickLower, / + params.tickUpper,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_modifyPosition"
+      ],
+      "reason": "改写了 _modifyPosition 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-84fb4ba9a5",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "297-298",
+      "production_lines": "385-386",
+      "enclosing_symbol": "function _updatePosition",
+      "diff_preview": "- ) private { / - Position.Info storage position = positions.get(owner, tickLower, tickUpper); / + ) private returns (Position.Info storage position) { / + position = positions.get(owner, tickLower, tickUpper);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_updatePosition"
+      ],
+      "reason": "改写了 _updatePosition 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-2390c50cb4",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "307-307",
+      "production_lines": "395-404",
+      "enclosing_symbol": "function _updatePosition",
+      "diff_preview": "- uint32 blockTimestamp = _blockTimestamp(); / + uint32 time = _blockTimestamp(); / + (int56 tickCumulative, uint160 secondsPerLiquidityCumulativeX128) = / + observations.observeSingle( / + time,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_updatePosition"
+      ],
+      "reason": "改写了 _updatePosition 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-19363b36c4",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "412-414",
+      "enclosing_symbol": "function _updatePosition",
+      "diff_preview": "+ secondsPerLiquidityCumulativeX128, / + tickCumulative, / + time,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_updatePosition"
+      ],
+      "reason": "新增代码（_updatePosition），受审版本中没有"
+    },
+    {
+      "change_id": "CH-944b056c11",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "424-426",
+      "enclosing_symbol": "function _updatePosition",
+      "diff_preview": "+ secondsPerLiquidityCumulativeX128, / + tickCumulative, / + time,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_updatePosition"
+      ],
+      "reason": "新增代码（_updatePosition），受审版本中没有"
+    },
+    {
+      "change_id": "CH-0cc1d18f84",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "330-330",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function _updatePosition",
+      "diff_preview": "- secondsOutside.initialize(tickLower, tick, tickSpacing, blockTimestamp);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_updatePosition"
+      ],
+      "reason": "删除了受审版本中的代码（_updatePosition）"
+    },
+    {
+      "change_id": "CH-fc575716af",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "334-334",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function _updatePosition",
+      "diff_preview": "- secondsOutside.initialize(tickUpper, tick, tickSpacing, blockTimestamp);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_updatePosition"
+      ],
+      "reason": "删除了受审版本中的代码（_updatePosition）"
+    },
+    {
+      "change_id": "CH-afcccf7b48",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "347-347",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function _updatePosition",
+      "diff_preview": "- secondsOutside.clear(tickLower, tickSpacing);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_updatePosition"
+      ],
+      "reason": "删除了受审版本中的代码（_updatePosition）"
+    },
+    {
+      "change_id": "CH-fa50af3a11",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "351-351",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function _updatePosition",
+      "diff_preview": "- secondsOutside.clear(tickUpper, tickSpacing);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "_updatePosition"
+      ],
+      "reason": "删除了受审版本中的代码（_updatePosition）"
+    },
+    {
+      "change_id": "CH-674dad0e9e",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "366-366",
+      "production_lines": "465-465",
+      "enclosing_symbol": "function mint",
+      "diff_preview": "- (int256 amount0Int, int256 amount1Int) = / + (, int256 amount0Int, int256 amount1Int) =",
+      "semantic_change": "yes",
+      "identifiers": [
+        "mint"
+      ],
+      "reason": "改写了 mint 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-e07ad6695b",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "401-402",
+      "production_lines": "500-501",
+      "enclosing_symbol": "function collect",
+      "diff_preview": "- amount0 = amount0Requested > position.feesOwed0 ? position.feesOwed0 : amount0Requested; / - amount1 = amount1Requested > position.feesOwed1 ? position.feesOwed1 : amount1Requested; / + amount0 = amount0Requested > position.tokensOwed0 ? position.tokensOwed0 : amount0Requested; / + amount1 = amount1Requested > position.tokensOwed1 ? position.tokensOwed1 : amount1Requested;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "collect"
+      ],
+      "reason": "改写了 collect 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-a6d4736c7a",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "405-405",
+      "production_lines": "504-504",
+      "enclosing_symbol": "function collect",
+      "diff_preview": "- position.feesOwed0 -= amount0; / + position.tokensOwed0 -= amount0;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "collect"
+      ],
+      "reason": "改写了 collect 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-5c9a270361",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "409-409",
+      "production_lines": "508-508",
+      "enclosing_symbol": "function collect",
+      "diff_preview": "- position.feesOwed1 -= amount1; / + position.tokensOwed1 -= amount1;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "collect"
+      ],
+      "reason": "改写了 collect 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-93c16bc1d9",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "419-419",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function burn",
+      "diff_preview": "- address recipient,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "burn"
+      ],
+      "reason": "删除了受审版本中的代码（burn）"
+    },
+    {
+      "change_id": "CH-ab31924ba2",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "424-424",
+      "production_lines": "522-522",
+      "enclosing_symbol": "function burn",
+      "diff_preview": "- (int256 amount0Int, int256 amount1Int) = / + (Position.Info storage position, int256 amount0Int, int256 amount1Int) =",
+      "semantic_change": "yes",
+      "identifiers": [
+        "burn"
+      ],
+      "reason": "改写了 burn 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-8fb2b5f828",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "437-440",
+      "production_lines": "535-542",
+      "enclosing_symbol": "function burn",
+      "diff_preview": "- if (amount0 > 0) TransferHelper.safeTransfer(token0, recipient, amount0); / - if (amount1 > 0) TransferHelper.safeTransfer(token1, recipient, amount1); / - emit Burn(msg.sender, recipient, tickLower, tickUpper, amount, amount0, amount1); / + if (amount0 > 0 || amount1 > 0) { / + (position.tokensOwed0, position.tokensOwed1) = ( / + position.tokensOwed0 + uint128(amount0), / + position.tokensOwed1 + uint128(amount1)",
+      "semantic_change": "yes",
+      "identifiers": [
+        "burn"
+      ],
+      "reason": "改写了 burn 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-5b17834b13",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "553-557",
+      "enclosing_symbol": "struct SwapCache",
+      "diff_preview": "+ int56 tickCumulative; / + uint160 secondsPerLiquidityCumulativeX128; / + bool computedLatestObservation;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "tickCumulative",
+        "secondsPerLiquidityCumulativeX128",
+        "computedLatestObservation"
+      ],
+      "reason": "结构体 SwapCache 新增字段"
+    },
+    {
+      "change_id": "CH-a054ea5ce1",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "513-513",
+      "production_lines": "621-624",
+      "enclosing_symbol": "function swap",
+      "diff_preview": "- feeProtocol: zeroForOne ? (slot0Start.feeProtocol % 16) : (slot0Start.feeProtocol >> 4) / + feeProtocol: zeroForOne ? (slot0Start.feeProtocol % 16) : (slot0Start.feeProtocol >> 4), / + secondsPerLiquidityCumulativeX128: 0, / + tickCumulative: 0, / + computedLatestObservation: false",
+      "semantic_change": "yes",
+      "identifiers": [
+        "swap"
+      ],
+      "reason": "改写了 swap 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-c728c5445c",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "698-708",
+      "enclosing_symbol": "function swap",
+      "diff_preview": "+ if (!cache.computedLatestObservation) { / + (cache.tickCumulative, cache.secondsPerLiquidityCumulativeX128) = observations.observeSingle( / + cache.blockTimestamp, / + 0,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "swap"
+      ],
+      "reason": "新增代码（swap），受审版本中没有"
+    },
+    {
+      "change_id": "CH-9b712eab7e",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "589-589",
+      "production_lines": "713-716",
+      "enclosing_symbol": "function swap",
+      "diff_preview": "- (zeroForOne ? feeGrowthGlobal1X128 : state.feeGrowthGlobalX128) / + (zeroForOne ? feeGrowthGlobal1X128 : state.feeGrowthGlobalX128), / + cache.secondsPerLiquidityCumulativeX128, / + cache.tickCumulative, / + cache.blockTimestamp",
+      "semantic_change": "yes",
+      "identifiers": [
+        "swap"
+      ],
+      "reason": "改写了 swap 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-a4f02612e4",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "595-595",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function swap",
+      "diff_preview": "- secondsOutside.cross(step.tickNext, tickSpacing, cache.blockTimestamp);",
+      "semantic_change": "yes",
+      "identifiers": [
+        "swap"
+      ],
+      "reason": "删除了受审版本中的代码（swap）"
+    },
+    {
+      "change_id": "CH-78acf7d777",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "608-608",
+      "production_lines": "无（删除）",
+      "enclosing_symbol": "function swap",
+      "diff_preview": "- slot0.sqrtPriceX96 = state.sqrtPriceX96;",
+      "semantic_change": "yes",
+      "identifiers": [
+        "swap"
+      ],
+      "reason": "删除了受审版本中的代码（swap）"
+    },
+    {
+      "change_id": "CH-b2da7946ef",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "612-613",
+      "production_lines": "734-735",
+      "enclosing_symbol": "function swap",
+      "diff_preview": "- slot0.tick = state.tick; / - (slot0.observationIndex, slot0.observationCardinality) = observations.write( / + (uint16 observationIndex, uint16 observationCardinality) = / + observations.write(",
+      "semantic_change": "yes",
+      "identifiers": [
+        "swap"
+      ],
+      "reason": "改写了 swap 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-ee60c737c5",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "无（新增）",
+      "production_lines": "743-751",
+      "enclosing_symbol": "function swap",
+      "diff_preview": "+ (slot0.sqrtPriceX96, slot0.tick, slot0.observationIndex, slot0.observationCardinality) = ( / + state.sqrtPriceX96, / + state.tick, / + observationIndex,",
+      "semantic_change": "yes",
+      "identifiers": [
+        "swap"
+      ],
+      "reason": "新增代码（swap），受审版本中没有"
+    },
+    {
+      "change_id": "CH-e547c4744a",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "646-646",
+      "production_lines": "777-777",
+      "enclosing_symbol": "function swap",
+      "diff_preview": "- require(balance0Before.add(uint256(amount0)) >= balance0(), 'IIA'); / + require(balance0Before.add(uint256(amount0)) <= balance0(), 'IIA');",
+      "semantic_change": "yes",
+      "identifiers": [
+        "swap"
+      ],
+      "reason": "改写了 swap 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-e39b6ebf0f",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "652-652",
+      "production_lines": "783-783",
+      "enclosing_symbol": "function swap",
+      "diff_preview": "- require(balance1Before.add(uint256(amount1)) >= balance1(), 'IIA'); / + require(balance1Before.add(uint256(amount1)) <= balance1(), 'IIA');",
+      "semantic_change": "yes",
+      "identifiers": [
+        "swap"
+      ],
+      "reason": "改写了 swap 中的计算、检查或调用"
+    },
+    {
+      "change_id": "CH-de6ab8246b",
+      "report_id": "AR04",
+      "production_path": "contracts/UniswapV3Pool.sol",
+      "audited_lines": "655-655",
+      "production_lines": "786-786",
+      "enclosing_symbol": "function swap",
+      "diff_preview": "- emit Swap(msg.sender, recipient, amount0, amount1, state.sqrtPriceX96, state.tick); / + emit Swap(msg.sender, recipient, amount0, amount1, state.sqrtPriceX96, state.liquidity, state.tick);",
+      "semantic_change": "no",
+      "identifiers": [],
+      "reason": "只给 Swap 事件增加 liquidity 字段"
+    }
+  ]
+}

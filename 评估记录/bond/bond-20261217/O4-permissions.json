@@ -1,0 +1,675 @@
+{
+  "principals": [
+    {
+      "id": "PR01",
+      "chain_id": "evm:16661",
+      "address": "0x6e8367114af04c6615e13142248c2cd3e26bfc6e",
+      "kind": "eoa",
+      "threshold": 0,
+      "members": [],
+      "delay_seconds": 0,
+      "reading_ids": [
+        "RD09",
+        "RD02"
+      ]
+    },
+    {
+      "id": "PR02",
+      "chain_id": "evm:16661",
+      "address": "0x76cb4faf35708debadcb8eacffc4c050bf2c281e",
+      "kind": "eoa",
+      "threshold": 0,
+      "members": [],
+      "delay_seconds": 0,
+      "reading_ids": [
+        "RD10"
+      ]
+    },
+    {
+      "id": "PR03",
+      "chain_id": "evm:16661",
+      "address": "0xcbb3f4f47d3530318a09e86b80e032d865ece82c",
+      "kind": "eoa",
+      "threshold": 0,
+      "members": [],
+      "delay_seconds": 0,
+      "reading_ids": [
+        "RD13"
+      ]
+    },
+    {
+      "id": "PR04",
+      "chain_id": "evm:16661",
+      "address": "0x005d73b1b62775ce76e86d00162f29ce8145a53d",
+      "kind": "timelock",
+      "threshold": 1,
+      "members": [
+        {
+          "principal_id": "PR02",
+          "weight": 1
+        }
+      ],
+      "delay_seconds": 14400,
+      "reading_ids": [
+        "RD01",
+        "RD04",
+        "RD05",
+        "RD06",
+        "RD07"
+      ]
+    },
+    {
+      "id": "PR05",
+      "chain_id": "evm:16661",
+      "address": "0xc7a0b95ea4b7db08a6ab7566d2e32d32655e0bb8",
+      "kind": "other",
+      "threshold": 0,
+      "members": [],
+      "delay_seconds": 0,
+      "reading_ids": [
+        "RD45"
+      ]
+    },
+    {
+      "id": "PR06",
+      "chain_id": "evm:16661",
+      "address": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+      "kind": "other",
+      "threshold": 0,
+      "members": [],
+      "delay_seconds": 0,
+      "reading_ids": [
+        "RD117"
+      ]
+    }
+  ],
+  "role_holders": [
+    {
+      "role_id": "R01",
+      "chain_id": "evm:16661",
+      "credential": "0xbddb3acf0a90029a1e7ebc3f82c7d9391c429a75#owner",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR03"
+      ],
+      "reading_ids": [
+        "RD14"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xbddb3acf0a90029a1e7ebc3f82c7d9391c429a75 'owner()(address)' "
+      ]
+    },
+    {
+      "role_id": "R02",
+      "chain_id": "evm:16661",
+      "credential": "0x9579cd27c44e87924735e8345c6c091a72d0b21e#setter",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR04"
+      ],
+      "reading_ids": [
+        "RD34"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'setter()(address)' "
+      ]
+    },
+    {
+      "role_id": "R03",
+      "chain_id": "evm:16661",
+      "credential": "0x9579cd27c44e87924735e8345c6c091a72d0b21e#guardian",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR01"
+      ],
+      "reading_ids": [
+        "RD35"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'guardian()(address)' "
+      ]
+    },
+    {
+      "role_id": "R04",
+      "chain_id": "evm:16661",
+      "credential": "0x9579cd27c44e87924735e8345c6c091a72d0b21e#xInterface",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR05"
+      ],
+      "reading_ids": [
+        "RD45"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'xInterface(address)(bool)' 0xc7a0b95ea4b7db08a6ab7566d2e32d32655e0bb8"
+      ]
+    },
+    {
+      "role_id": "R05",
+      "chain_id": "evm:16661",
+      "credential": "0x4e98435a8aaf5208985a2cf996271ba08c58f24e#setter",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR04"
+      ],
+      "reading_ids": [
+        "RD114"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4e98435a8aaf5208985a2cf996271ba08c58f24e 'setter()(address)' "
+      ]
+    },
+    {
+      "role_id": "R06",
+      "chain_id": "evm:16661",
+      "credential": "0x4e98435a8aaf5208985a2cf996271ba08c58f24e#guardian",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR01"
+      ],
+      "reading_ids": [
+        "RD115"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4e98435a8aaf5208985a2cf996271ba08c58f24e 'guardian()(address)' "
+      ]
+    },
+    {
+      "role_id": "R07",
+      "chain_id": "evm:16661",
+      "credential": "0x4e98435a8aaf5208985a2cf996271ba08c58f24e#lendingManager",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR06"
+      ],
+      "reading_ids": [
+        "RD117"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4e98435a8aaf5208985a2cf996271ba08c58f24e 'lendingManager()(address)' "
+      ]
+    },
+    {
+      "role_id": "R08",
+      "chain_id": "evm:16661",
+      "credential": "0x4e98435a8aaf5208985a2cf996271ba08c58f24e#rebalancer",
+      "holder_status": "unassigned",
+      "holder_principal_ids": [],
+      "reading_ids": [
+        "RD118"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4e98435a8aaf5208985a2cf996271ba08c58f24e 'rebalancer()(address)' "
+      ]
+    },
+    {
+      "role_id": "R09",
+      "chain_id": "evm:16661",
+      "credential": "0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb#setter",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR04"
+      ],
+      "reading_ids": [
+        "RD120"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'setter()(address)' "
+      ]
+    },
+    {
+      "role_id": "R10",
+      "chain_id": "evm:16661",
+      "credential": "0x8b7939ba488ff916257404461cf5be535100f262#setPermissionAddress",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR04"
+      ],
+      "reading_ids": [
+        "RD137"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x8b7939ba488ff916257404461cf5be535100f262 'setPermissionAddress()(address)' "
+      ]
+    },
+    {
+      "role_id": "R11",
+      "chain_id": "evm:16661",
+      "credential": "0x8b7939ba488ff916257404461cf5be535100f262#lendingManager",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR06"
+      ],
+      "reading_ids": [
+        "RD139"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x8b7939ba488ff916257404461cf5be535100f262 'lendingManager()(address)' "
+      ]
+    },
+    {
+      "role_id": "R12",
+      "chain_id": "evm:16661",
+      "credential": "0x0fe34f42911026a27646f5b52d7f95b3fb14334f#manager",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR06"
+      ],
+      "reading_ids": [
+        "RD167"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x0fe34f42911026a27646f5b52d7f95b3fb14334f 'manager()(address)' "
+      ]
+    },
+    {
+      "role_id": "R13",
+      "chain_id": "evm:16661",
+      "credential": "0x0fe34f42911026a27646f5b52d7f95b3fb14334f#setter",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR06"
+      ],
+      "reading_ids": [
+        "RD166"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x0fe34f42911026a27646f5b52d7f95b3fb14334f 'setter()(address)' "
+      ]
+    },
+    {
+      "role_id": "R14",
+      "chain_id": "evm:16661",
+      "credential": "0xc7a0b95ea4b7db08a6ab7566d2e32d32655e0bb8#admin",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR04"
+      ],
+      "reading_ids": [
+        "RD141",
+        "RD142"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xc7a0b95ea4b7db08a6ab7566d2e32d32655e0bb8 'admin()(address)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xc7a0b95ea4b7db08a6ab7566d2e32d32655e0bb8 'pendingAdmin()(address)' "
+      ]
+    },
+    {
+      "role_id": "R15",
+      "chain_id": "evm:16661",
+      "credential": "0x8c4cd3ea063e3755470ae9fd12d25f17e3dd16cb#owner",
+      "holder_status": "held",
+      "holder_principal_ids": [
+        "PR04"
+      ],
+      "reading_ids": [
+        "RD144"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x8c4cd3ea063e3755470ae9fd12d25f17e3dd16cb 'owner()(address)' "
+      ]
+    },
+    {
+      "role_id": "R16",
+      "chain_id": "evm:16661",
+      "credential": "0x973ea4496ea7c127d2bbf0f378ca12510d3056f4#setPermissionAddress",
+      "holder_status": "unassigned",
+      "holder_principal_ids": [],
+      "reading_ids": [
+        "RD164"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x973ea4496ea7c127d2bbf0f378ca12510d3056f4 'setPermissionAddress()(address)' "
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "id": "PA01",
+      "business_ids": [
+        "BZ01"
+      ],
+      "consequence": "H2",
+      "control_ids": [
+        "K01",
+        "K03"
+      ],
+      "description": "Factory owner（EOA 0xcbb3…）直接调用池子 setFeeProtocol 开启或调整协议费分成，作用于已有 LP 头寸之后的手续费；也可 setOwner 一步转移，无时间锁",
+      "approver_ids": [
+        "PR03"
+      ],
+      "initiator_ids": [],
+      "delay_seconds": 0,
+      "delay_public": "na",
+      "delay_bypass": "na",
+      "exit_closable_in_delay": "na",
+      "h1_rate_limited": "na",
+      "h1_covers_all_assets": "na",
+      "h3_auto_expire": "na",
+      "reading_ids": [
+        "RD14",
+        "RD13"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xbddb3acf0a90029a1e7ebc3f82c7d9391c429a75 'owner()(address)' ",
+        "cmd:cast code --rpc-url https://evmrpc.0g.ai --block 53349702 0xcbb3f4f47d3530318a09e86b80e032d865ece82c",
+        "contracts/UniswapV3Pool.sol:837-845",
+        "contracts/UniswapV3Factory.sol:54-58"
+      ]
+    },
+    {
+      "id": "PA02",
+      "business_ids": [
+        "BZ02"
+      ],
+      "consequence": "H1",
+      "control_ids": [
+        "K05",
+        "K06",
+        "K07",
+        "K17",
+        "K18",
+        "K19",
+        "K23",
+        "K27",
+        "K30",
+        "K34",
+        "K35"
+      ],
+      "description": "时间锁（唯一已知提议者兼执行者为 EOA 0x76cb…，最短等待 14400 秒）作为 lendingManager／lendingVaults／预言机的 setter、lendingInterface 的 admin、凭证 beacon 的 owner，可排期后升级合约（UUPS／beacon）、替换组件地址或金库 manager，处分全部借贷资产",
+      "approver_ids": [
+        "PR04"
+      ],
+      "initiator_ids": [],
+      "delay_seconds": 14400,
+      "delay_public": "yes",
+      "delay_bypass": "no",
+      "exit_closable_in_delay": "no",
+      "h1_rate_limited": "no",
+      "h1_covers_all_assets": "yes",
+      "h3_auto_expire": "na",
+      "reading_ids": [
+        "RD01",
+        "RD04",
+        "RD05",
+        "RD34",
+        "RD114",
+        "RD120",
+        "RD141",
+        "RD144",
+        "RD47",
+        "RD119",
+        "RD124",
+        "RD143"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'getMinDelay()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1 0x76cb4faf35708debadcb8eacffc4c050bf2c281e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63 0x76cb4faf35708debadcb8eacffc4c050bf2c281e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'setter()(address)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4e98435a8aaf5208985a2cf996271ba08c58f24e 'setter()(address)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'setter()(address)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xc7a0b95ea4b7db08a6ab7566d2e32d32655e0bb8 'admin()(address)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x8c4cd3ea063e3755470ae9fd12d25f17e3dd16cb 'owner()(address)' ",
+        "cmd:cast storage --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+        "cmd:cast storage --rpc-url https://evmrpc.0g.ai --block 53349702 0x4e98435a8aaf5208985a2cf996271ba08c58f24e 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+        "cmd:cast storage --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+        "cmd:cast storage --rpc-url https://evmrpc.0g.ai --block 53349702 0xc7a0b95ea4b7db08a6ab7566d2e32d32655e0bb8 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+        "contracts/lendingVaults.sol:41-43",
+        "contracts/lendingManager.sol:178-180"
+      ]
+    },
+    {
+      "id": "PA03",
+      "business_ids": [
+        "BZ02"
+      ],
+      "consequence": "H1",
+      "control_ids": [
+        "K05",
+        "K06",
+        "K07",
+        "K17",
+        "K18",
+        "K19",
+        "K23",
+        "K27",
+        "K30",
+        "K34",
+        "K35"
+      ],
+      "description": "间接路径：部署者 EOA 0x6e83… 持有时间锁 TIMELOCK_ADMIN_ROLE，可直接 grantRole 给自己 PROPOSER／EXECUTOR，再经 14400 秒排期执行同样的升级；它同时是 lendingManager 和金库的 guardian，可在等待期内立即暂停，关掉用户的提款与还款",
+      "approver_ids": [
+        "PR01"
+      ],
+      "initiator_ids": [],
+      "delay_seconds": 14400,
+      "delay_public": "yes",
+      "delay_bypass": "no",
+      "exit_closable_in_delay": "yes",
+      "h1_rate_limited": "no",
+      "h1_covers_all_assets": "yes",
+      "h3_auto_expire": "na",
+      "reading_ids": [
+        "RD01",
+        "RD04",
+        "RD05",
+        "RD02",
+        "RD08",
+        "RD09",
+        "RD35",
+        "RD115"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'getMinDelay()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1 0x76cb4faf35708debadcb8eacffc4c050bf2c281e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63 0x76cb4faf35708debadcb8eacffc4c050bf2c281e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0x5f58e3a2316349923ce3780f8d587db2d72378aed66a8261c916544fa6846ca5 0x6e8367114af04c6615e13142248c2cd3e26bfc6e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1 0x6e8367114af04c6615e13142248c2cd3e26bfc6e",
+        "cmd:cast code --rpc-url https://evmrpc.0g.ai --block 53349702 0x6e8367114af04c6615e13142248c2cd3e26bfc6e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'guardian()(address)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4e98435a8aaf5208985a2cf996271ba08c58f24e 'guardian()(address)' ",
+        "contracts/lendingManager.sol:183-186",
+        "contracts/lendingVaults.sol:46-49"
+      ]
+    },
+    {
+      "id": "PA04",
+      "business_ids": [
+        "BZ02"
+      ],
+      "consequence": "H2",
+      "control_ids": [
+        "K11",
+        "K12",
+        "K24",
+        "K25",
+        "K26"
+      ],
+      "description": "时间锁排期后调整健康因子下限、已登记资产的 LTV／清算罚金／利率参数、价格源绑定、最大价格年龄、st0G 换算来源，作用于已有仓位",
+      "approver_ids": [
+        "PR04"
+      ],
+      "initiator_ids": [],
+      "delay_seconds": 14400,
+      "delay_public": "yes",
+      "delay_bypass": "no",
+      "exit_closable_in_delay": "no",
+      "h1_rate_limited": "na",
+      "h1_covers_all_assets": "na",
+      "h3_auto_expire": "na",
+      "reading_ids": [
+        "RD01",
+        "RD04",
+        "RD05",
+        "RD34",
+        "RD120"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'getMinDelay()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1 0x76cb4faf35708debadcb8eacffc4c050bf2c281e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63 0x76cb4faf35708debadcb8eacffc4c050bf2c281e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'setter()(address)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'setter()(address)' ",
+        "contracts/lendingManager.sol:319-335",
+        "contracts/zerrowOracleRedstone.sol:70-73"
+      ]
+    },
+    {
+      "id": "PA05",
+      "business_ids": [
+        "BZ02"
+      ],
+      "consequence": "H2",
+      "control_ids": [
+        "K11",
+        "K12",
+        "K24",
+        "K25",
+        "K26"
+      ],
+      "description": "间接路径：部署者 EOA 持有 TIMELOCK_ADMIN_ROLE，可给自己授予提议／执行角色后排期同样的参数调整；它同时是 guardian，可在等待期内暂停退出",
+      "approver_ids": [
+        "PR01"
+      ],
+      "initiator_ids": [],
+      "delay_seconds": 14400,
+      "delay_public": "yes",
+      "delay_bypass": "no",
+      "exit_closable_in_delay": "yes",
+      "h1_rate_limited": "na",
+      "h1_covers_all_assets": "na",
+      "h3_auto_expire": "na",
+      "reading_ids": [
+        "RD01",
+        "RD04",
+        "RD05",
+        "RD02",
+        "RD08",
+        "RD09",
+        "RD35",
+        "RD115"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'getMinDelay()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1 0x76cb4faf35708debadcb8eacffc4c050bf2c281e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63 0x76cb4faf35708debadcb8eacffc4c050bf2c281e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0x5f58e3a2316349923ce3780f8d587db2d72378aed66a8261c916544fa6846ca5 0x6e8367114af04c6615e13142248c2cd3e26bfc6e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1 0x6e8367114af04c6615e13142248c2cd3e26bfc6e",
+        "cmd:cast code --rpc-url https://evmrpc.0g.ai --block 53349702 0x6e8367114af04c6615e13142248c2cd3e26bfc6e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'guardian()(address)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4e98435a8aaf5208985a2cf996271ba08c58f24e 'guardian()(address)' ",
+        "contracts/lendingManager.sol:183-186"
+      ]
+    },
+    {
+      "id": "PA06",
+      "business_ids": [
+        "BZ02"
+      ],
+      "consequence": "H3",
+      "control_ids": [
+        "K08",
+        "K09",
+        "K20"
+      ],
+      "description": "guardian（部署者 EOA）或 setter 可暂停 lendingManager（还款、提款、清算均 whenNotPaused）与金库（vaultsERC20Approve 失败，提款与清算转出失败）；只有 setter（时间锁）能解除暂停并更换 guardian，阻断能否持续取决于时间锁",
+      "approver_ids": [
+        "PR04"
+      ],
+      "initiator_ids": [
+        "PR01",
+        "PR04"
+      ],
+      "delay_seconds": 14400,
+      "delay_public": "yes",
+      "delay_bypass": "no",
+      "exit_closable_in_delay": "no",
+      "h1_rate_limited": "na",
+      "h1_covers_all_assets": "na",
+      "h3_auto_expire": "no",
+      "reading_ids": [
+        "RD01",
+        "RD04",
+        "RD05",
+        "RD35",
+        "RD115",
+        "RD36",
+        "RD116"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'getMinDelay()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1 0x76cb4faf35708debadcb8eacffc4c050bf2c281e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63 0x76cb4faf35708debadcb8eacffc4c050bf2c281e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'guardian()(address)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4e98435a8aaf5208985a2cf996271ba08c58f24e 'guardian()(address)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'paused()(bool)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4e98435a8aaf5208985a2cf996271ba08c58f24e 'paused()(bool)' ",
+        "contracts/lendingManager.sol:183-192",
+        "contracts/lendingVaults.sol:46-54"
+      ]
+    },
+    {
+      "id": "PA07",
+      "business_ids": [
+        "BZ02"
+      ],
+      "consequence": "H3",
+      "control_ids": [
+        "K08",
+        "K09",
+        "K20"
+      ],
+      "description": "间接路径：部署者 EOA 是 guardian，可立即暂停；它又持有 TIMELOCK_ADMIN_ROLE，可撤销提议者 0x76cb… 的角色、使时间锁无法排期解除暂停，阻断由这一把密钥维持",
+      "approver_ids": [
+        "PR01"
+      ],
+      "initiator_ids": [],
+      "delay_seconds": 0,
+      "delay_public": "na",
+      "delay_bypass": "na",
+      "exit_closable_in_delay": "na",
+      "h1_rate_limited": "na",
+      "h1_covers_all_assets": "na",
+      "h3_auto_expire": "no",
+      "reading_ids": [
+        "RD02",
+        "RD08",
+        "RD09",
+        "RD35",
+        "RD115"
+      ],
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0x5f58e3a2316349923ce3780f8d587db2d72378aed66a8261c916544fa6846ca5 0x6e8367114af04c6615e13142248c2cd3e26bfc6e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1 0x6e8367114af04c6615e13142248c2cd3e26bfc6e",
+        "cmd:cast code --rpc-url https://evmrpc.0g.ai --block 53349702 0x6e8367114af04c6615e13142248c2cd3e26bfc6e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'guardian()(address)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4e98435a8aaf5208985a2cf996271ba08c58f24e 'guardian()(address)' ",
+        "contracts/lendingManager.sol:183-192"
+      ]
+    }
+  ],
+  "absent": [
+    {
+      "business_id": "BZ01",
+      "consequence": "H1",
+      "verified": "yes",
+      "reason": "UniswapV3Factory、UniswapV3Pool、NonfungiblePositionManager、SwapRouter02 均不是代理（EIP-1967 实现／admin／beacon 槽为 0），没有升级入口；池子没有管理员转出 LP 资产的入口，Factory owner 只能 collectProtocol 领取协议费（不属于 LP，P5 K04 后果为 none）；NPM 没有特权角色，头寸归属只能由 NFT 持有人改变",
+      "evidence": [
+        "file:证据/raw/proxy-slots.json",
+        "file:证据/raw/baseline-onchain.json",
+        "contracts/UniswapV3Pool.sol:848-868"
+      ]
+    },
+    {
+      "business_id": "BZ01",
+      "consequence": "H3",
+      "verified": "yes",
+      "reason": "V3 池子和 NPM 代码中没有暂停开关；撤资（decreaseLiquidity→burn）、领费（collect）只受池子重入锁约束，管理员无法关闭",
+      "evidence": [
+        "file:证据/raw/baseline-onchain.json",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x592ca1bff009e6c350a2e05cd55f219f808b8551 'slot0()(uint160,int24,uint16,uint16,uint16,uint8,bool)' "
+      ]
+    }
+  ]
+}

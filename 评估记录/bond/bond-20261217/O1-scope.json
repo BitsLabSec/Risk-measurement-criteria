@@ -1,0 +1,326 @@
+{
+  "snapshots": [
+    {
+      "chain_id": "evm:16661",
+      "block_or_checkpoint": "53349702",
+      "block_hash_or_digest": "0xce660321006ccd940ec82530f605a00a0276eaedbdf2eb5307b763409f0dc657",
+      "time_utc": "2026-12-18T06:51:43Z",
+      "evidence": "file:证据/raw/snapshot-onchain.json"
+    }
+  ],
+  "baseline_check": [
+    {
+      "deployment_id": "I01",
+      "unchanged": "yes",
+      "evidence": "file:证据/raw/baseline-onchain.json"
+    },
+    {
+      "deployment_id": "I02",
+      "unchanged": "yes",
+      "evidence": "file:证据/raw/baseline-onchain.json"
+    },
+    {
+      "deployment_id": "I03",
+      "unchanged": "yes",
+      "evidence": "file:证据/raw/baseline-onchain.json"
+    },
+    {
+      "deployment_id": "I04",
+      "unchanged": "yes",
+      "evidence": "file:证据/raw/baseline-onchain.json"
+    },
+    {
+      "deployment_id": "I05",
+      "unchanged": "yes",
+      "evidence": "file:证据/raw/baseline-onchain.json"
+    },
+    {
+      "deployment_id": "I06",
+      "unchanged": "yes",
+      "evidence": "file:证据/raw/baseline-onchain.json"
+    },
+    {
+      "deployment_id": "I07",
+      "unchanged": "yes",
+      "evidence": "file:证据/raw/baseline-onchain.json"
+    },
+    {
+      "deployment_id": "I08",
+      "unchanged": "yes",
+      "evidence": "file:证据/raw/baseline-onchain.json"
+    },
+    {
+      "deployment_id": "I09",
+      "unchanged": "yes",
+      "evidence": "file:证据/raw/baseline-onchain.json"
+    },
+    {
+      "deployment_id": "I10",
+      "unchanged": "yes",
+      "evidence": "file:证据/raw/baseline-onchain.json"
+    },
+    {
+      "deployment_id": "I11",
+      "unchanged": "yes",
+      "evidence": "file:证据/raw/baseline-onchain.json"
+    },
+    {
+      "deployment_id": "I12",
+      "unchanged": "yes",
+      "evidence": "file:证据/raw/baseline-onchain.json"
+    },
+    {
+      "deployment_id": "I13",
+      "unchanged": "yes",
+      "evidence": "file:证据/raw/baseline-onchain.json"
+    },
+    {
+      "deployment_id": "I14",
+      "unchanged": "yes",
+      "evidence": "file:证据/raw/baseline-onchain.json"
+    }
+  ],
+  "businesses": [
+    {
+      "business_id": "BZ01",
+      "necessary_ops": [
+        {
+          "op": "撤资",
+          "entry": "NonfungiblePositionManager::decreaseLiquidity"
+        },
+        {
+          "op": "领取已产生的手续费",
+          "entry": "NonfungiblePositionManager::collect"
+        },
+        {
+          "op": "交易",
+          "entry": "SwapRouter02::exactInputSingle"
+        }
+      ],
+      "markets": [
+        {
+          "id": "MK01",
+          "name": "a0G/W0G 0.3% 池",
+          "object": "0x592ca1bff009e6c350a2e05cd55f219f808b8551",
+          "key": "无",
+          "discovered_by": "official_list",
+          "discovery_evidence": "file:证据/raw/pools-getpool.json"
+        }
+      ]
+    },
+    {
+      "business_id": "BZ02",
+      "necessary_ops": [
+        {
+          "op": "还款",
+          "entry": "lendingInterface::repayLoan"
+        },
+        {
+          "op": "提款",
+          "entry": "lendingInterface::withdrawDeposit"
+        },
+        {
+          "op": "清算",
+          "entry": "lendingManager::tokenLiquidate"
+        }
+      ],
+      "markets": [
+        {
+          "id": "MK02",
+          "name": "USDC.e 储备",
+          "object": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+          "key": "0x1f3aa82227281ca364bfb3d253b0f1af1da6473e",
+          "discovered_by": "onchain_registry",
+          "discovery_evidence": "file:证据/raw/onchain-reads.json"
+        },
+        {
+          "id": "MK03",
+          "name": "WETH 储备",
+          "object": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+          "key": "0x564770837ef8bbf077cfe54e5f6106538c815b22",
+          "discovered_by": "onchain_registry",
+          "discovery_evidence": "file:证据/raw/onchain-reads.json"
+        },
+        {
+          "id": "MK04",
+          "name": "cbBTC 储备",
+          "object": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+          "key": "0xa5613ac7f1e83a68719b1398c8f6aaa25581db82",
+          "discovered_by": "onchain_registry",
+          "discovery_evidence": "file:证据/raw/onchain-reads.json"
+        },
+        {
+          "id": "MK05",
+          "name": "WBTC 储备",
+          "object": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+          "key": "0x0555e30da8f98308edb960aa94c0db47230d2b9c",
+          "discovered_by": "onchain_registry",
+          "discovery_evidence": "file:证据/raw/onchain-reads.json"
+        },
+        {
+          "id": "MK06",
+          "name": "W0G 储备",
+          "object": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+          "key": "0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c",
+          "discovered_by": "onchain_registry",
+          "discovery_evidence": "file:证据/raw/onchain-reads.json"
+        },
+        {
+          "id": "MK07",
+          "name": "a0G 储备",
+          "object": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+          "key": "0x4b3c2f55fa67679b382c979a082df1b32079b4cb",
+          "discovered_by": "onchain_registry",
+          "discovery_evidence": "file:证据/raw/onchain-reads.json"
+        }
+      ]
+    }
+  ],
+  "module_objects": [
+    {
+      "module_id": "M003",
+      "chain_id": "evm:16661",
+      "object": "0xbddb3acf0a90029a1e7ebc3f82c7d9391c429a75",
+      "object_kind": "contract",
+      "evidence": "file:证据/raw/onchain-reads.json"
+    },
+    {
+      "module_id": "M004",
+      "chain_id": "evm:16661",
+      "object": "0x592ca1bff009e6c350a2e05cd55f219f808b8551",
+      "object_kind": "contract",
+      "evidence": "file:证据/raw/onchain-reads.json"
+    },
+    {
+      "module_id": "M034",
+      "chain_id": "evm:16661",
+      "object": "0xca8dec339bd9fef9b3707f559b741a0a542a1d71",
+      "object_kind": "contract",
+      "evidence": "file:证据/raw/onchain-reads.json"
+    },
+    {
+      "module_id": "M044",
+      "chain_id": "evm:16661",
+      "object": "0x5eebf0959012274da149adc64cf37a43f264c330",
+      "object_kind": "contract",
+      "evidence": "file:证据/raw/baseline-onchain.json"
+    },
+    {
+      "module_id": "M066",
+      "chain_id": "evm:16661",
+      "object": "0xb8d13405f16e76638404c1d758a090271a88e4e2",
+      "object_kind": "contract",
+      "evidence": "file:证据/raw/onchain-reads.json"
+    },
+    {
+      "module_id": "M092",
+      "chain_id": "evm:16661",
+      "object": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+      "object_kind": "global_config",
+      "evidence": "file:证据/raw/onchain-reads.json"
+    },
+    {
+      "module_id": "M101",
+      "chain_id": "evm:16661",
+      "object": "0xc7a0b95ea4b7db08a6ab7566d2e32d32655e0bb8",
+      "object_kind": "contract",
+      "evidence": "file:证据/raw/onchain-reads.json"
+    },
+    {
+      "module_id": "M089",
+      "chain_id": "evm:16661",
+      "object": "0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+      "object_kind": "treasury",
+      "evidence": "file:证据/raw/onchain-reads.json"
+    },
+    {
+      "module_id": "M094",
+      "chain_id": "evm:16661",
+      "object": "0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb",
+      "object_kind": "contract",
+      "evidence": "file:证据/raw/onchain-reads.json"
+    },
+    {
+      "module_id": "M088",
+      "chain_id": "evm:16661",
+      "object": "0x8b7939ba488ff916257404461cf5be535100f262",
+      "object_kind": "contract",
+      "evidence": "file:证据/raw/onchain-reads.json"
+    },
+    {
+      "module_id": "M097",
+      "chain_id": "evm:16661",
+      "object": "0x48588b412add3e04bff7fba3be82f673a9d85b8f",
+      "object_kind": "contract",
+      "evidence": "file:证据/raw/onchain-reads.json"
+    },
+    {
+      "module_id": "M103",
+      "chain_id": "evm:16661",
+      "object": "0x8c4cd3ea063e3755470ae9fd12d25f17e3dd16cb",
+      "object_kind": "other",
+      "evidence": "file:证据/raw/onchain-reads.json"
+    },
+    {
+      "module_id": "M087",
+      "chain_id": "evm:16661",
+      "object": "0x973ea4496ea7c127d2bbf0f378ca12510d3056f4",
+      "object_kind": "contract",
+      "evidence": "file:证据/raw/onchain-reads.json"
+    },
+    {
+      "module_id": "M905",
+      "chain_id": "evm:16661",
+      "object": "0x005d73b1b62775ce76e86d00162f29ce8145a53d",
+      "object_kind": "other",
+      "evidence": "file:证据/raw/onchain-reads.json"
+    },
+    {
+      "module_id": "M905",
+      "chain_id": "evm:16661",
+      "object": "0xe184dc36015eabe09ac741779829dd71200be260",
+      "object_kind": "other",
+      "evidence": "file:证据/raw/onchain-reads.json"
+    },
+    {
+      "module_id": "M901",
+      "chain_id": "evm:16661",
+      "object": "0x6f57ff507735bcd3d86af83af77abd10395b2904",
+      "object_kind": "other",
+      "evidence": "file:证据/raw/onchain-reads.json"
+    },
+    {
+      "module_id": "M901",
+      "chain_id": "evm:16661",
+      "object": "0xec7c6adcc867e1c22713d14797339750e36538e4",
+      "object_kind": "other",
+      "evidence": "file:证据/raw/onchain-reads.json"
+    },
+    {
+      "module_id": "M901",
+      "chain_id": "evm:16661",
+      "object": "0x98dc6e90d4c2f212ed9d124ad2afba4833268633",
+      "object_kind": "other",
+      "evidence": "file:证据/raw/onchain-reads.json"
+    },
+    {
+      "module_id": "M901",
+      "chain_id": "evm:16661",
+      "object": "0xefe76d1c11f267d8735d240f53317f238d8c77c9",
+      "object_kind": "other",
+      "evidence": "file:证据/raw/onchain-reads.json"
+    },
+    {
+      "module_id": "M901",
+      "chain_id": "evm:16661",
+      "object": "0xb2a6d9a5a88118b608aebb78dccbb914acd3a9a0",
+      "object_kind": "other",
+      "evidence": "file:证据/raw/onchain-reads.json"
+    }
+  ],
+  "out_of_scope": [
+    "BZ01 其余 18 个池（a0G/iAI 3000、a0G/W0G 100、cbBTC/USDC.e 500、cbBTC/USDC.e 3000、cbBTC/W0G 3000、cbBTC/WBTC 100、cbBTC/WBTC 500、iAI/W0G 100、iAI/W0G 500、iAI/W0G 3000、iAI/W0G 10000、st0G/W0G 100、USDC.e/W0G 3000、USDC.e/W0G 10000、USDC.e/WBTC 500、USDC.e/WETH 500、W0G/WBTC 3000、W0G/WETH 3000）：按 DEX 专项第 0 节只选定 TVL 最大的 a0G/W0G 0.3% 池；其余池子余额均为零头（见 file:证据/raw/pools-getpool.json），未纳入，池级结论不推广",
+    "BZ02 闪电贷：不是必要操作；flashLoanFeesAddress 为 0，只披露",
+    "BZ02 lstInterface：未部署（P1），不在范围"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "gaps": [
+    {
+      "id": "G02",
+      "step": "C2",
+      "object_ids": [
+        "AR05"
+      ],
+      "missing": "ABDK《Uniswap V3 Peripheral Part 1》报告写「tag v1.0.0-beta.3」且链接指向 uniswap-v3-core 仓库，没有给出 v3-periphery 的受审 commit 或文件哈希；按卡片规则无法确定受审版本，AR05 按 unavailable 登记，NonfungiblePositionManager.sol 不计覆盖（no-diff）。报告各 Listing 的行号（NPM 第 140、234、297、343、393、400 行，SwapRouter 第 79、136、145、210 行）与 v3-periphery tag v1.0.0-beta.18（8ad273f2…）逐行一致，需人工确认是否可按该版本登记",
+      "searched": "报告 PDF 正文与内嵌链接（github.com/Uniswap/uniswap-v3-core/tree/v1.0.0-beta.3；修复提交 uniswap-v3-periphery/commit/2353765…、987842…）；v3-periphery 仓库 tag v1.0.0-beta.3（6d8cef7，2021-03-04）与 v1.0.0-beta.18（8ad273f，2021-04-12）的 NonfungiblePositionManager.sol、SwapRouter.sol 对照",
+      "blocks_denominator": false
+    },
+    {
+      "id": "G05",
+      "step": "O4",
+      "object_ids": [
+        "PR05",
+        "PR06",
+        "R04",
+        "R07",
+        "R08",
+        "R11",
+        "R12",
+        "R13",
+        "R16"
+      ],
+      "missing": "角色 R04（lendingManager.xInterface 白名单）由 lendingInterface 合约持有，R07／R11／R12／R13 由 lendingManager 合约持有，这两个合约按 O4 卡只能登记为 other；它们是协议自己的代码，控制权已经通过 R14／R02（时间锁）的升级路径计入，且这些角色关联的控制在 P5 的后果都是 none，不在任何 H1–H3 路径上。R08（金库 rebalancer）和 R16（rewardRecordMock 权限地址）当前为 0 地址，登记为 unassigned；能重新授予它们的 setter 已在路径中。卡片要求 other 和 unassigned 登记缺口，这里按不阻断登记，请人工确认",
+      "searched": "快照读数：lendingManager.xInterface(lendingInterface)=true、lendingVaults.lendingManager、凭证代币 manager()／setter()、lendingVaults.rebalancer()=0、rewardRecordMock.setPermissionAddress()=0",
+      "blocks_denominator": false
+    }
+  ]
+}

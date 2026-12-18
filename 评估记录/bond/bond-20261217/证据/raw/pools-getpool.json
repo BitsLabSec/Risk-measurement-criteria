@@ -1,0 +1,177 @@
+{
+ "block": 53337994,
+ "method": "UniswapV3Factory.getPool(tokenA,tokenB,fee) \u904d\u5386\u5b98\u65b9 8 \u4e2a\u8d44\u4ea7 \u00d7 4 \u6863\u8d39\u7387\uff1b\u4f59\u989d\u4e3a balanceOf(pool)",
+ "pools": [
+  {
+   "pool": "0x234499edc813f9ddf35f71a32f614a710bef15fb",
+   "pair": "a0G/iAI",
+   "fee": 3000,
+   "bal": [
+    4.8e-17,
+    6.8e-17
+   ]
+  },
+  {
+   "pool": "0x60726ebc3c7df01adc13d04309a49ae3a3d0d61b",
+   "pair": "a0G/W0G",
+   "fee": 100,
+   "bal": [
+    5.676606780469738,
+    6.549301238610055
+   ]
+  },
+  {
+   "pool": "0x592ca1bff009e6c350a2e05cd55f219f808b8551",
+   "pair": "a0G/W0G",
+   "fee": 3000,
+   "bal": [
+    785789.5697150157,
+    1497433.8618080688
+   ]
+  },
+  {
+   "pool": "0xdf9f43816204267f794e6811ba75a4a66fe5d606",
+   "pair": "cbBTC/USDC.e",
+   "fee": 500,
+   "bal": [
+    5.123e-05,
+    0.629901
+   ]
+  },
+  {
+   "pool": "0xbb4abe2de72b1f3be3ca9cb022fcb0608e0cf2bd",
+   "pair": "cbBTC/USDC.e",
+   "fee": 3000,
+   "bal": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "pool": "0x3a3f5955c3becbfb9515e8d7af4dacc65dd99327",
+   "pair": "cbBTC/W0G",
+   "fee": 3000,
+   "bal": [
+    1.1e-07,
+    0.26871971053668053
+   ]
+  },
+  {
+   "pool": "0x97029791f430f4ff2b1e8e31d7c8bdc444574a97",
+   "pair": "cbBTC/WBTC",
+   "fee": 100,
+   "bal": [
+    5.52e-06,
+    5.52e-06
+   ]
+  },
+  {
+   "pool": "0x55c3e79de99dcc2e003a610d9cad919518f6a92d",
+   "pair": "cbBTC/WBTC",
+   "fee": 500,
+   "bal": [
+    5.52e-06,
+    5.52e-06
+   ]
+  },
+  {
+   "pool": "0xe5ae7fcf503ebd53fdc99f48cc38347200743b4c",
+   "pair": "iAI/W0G",
+   "fee": 100,
+   "bal": [
+    1.91e-16,
+    4.91e-16
+   ]
+  },
+  {
+   "pool": "0xaea2b838d052e73805bed701233d5ea11091bcb5",
+   "pair": "iAI/W0G",
+   "fee": 500,
+   "bal": [
+    3e-18,
+    0.0
+   ]
+  },
+  {
+   "pool": "0xc8b60877f0d7ef4907c0c1a1d807c56d997324f2",
+   "pair": "iAI/W0G",
+   "fee": 3000,
+   "bal": [
+    1e-17,
+    2.56e-16
+   ]
+  },
+  {
+   "pool": "0x4849c64ce1ee92c77705331226f63ac845d2aae6",
+   "pair": "iAI/W0G",
+   "fee": 10000,
+   "bal": [
+    0.005393918573974055,
+    1303.7002952893113
+   ]
+  },
+  {
+   "pool": "0xf67b5ff58bfe4932136b0d55997e49beb26bbdca",
+   "pair": "st0G/W0G",
+   "fee": 100,
+   "bal": [
+    2.186355085717554,
+    55.52121458246772
+   ]
+  },
+  {
+   "pool": "0x860f2c39751e61dd62ca7220776e399734d1a19d",
+   "pair": "USDC.e/W0G",
+   "fee": 3000,
+   "bal": [
+    0.001994,
+    0.8471126967497565
+   ]
+  },
+  {
+   "pool": "0x1b9e724a9b3c0f9ff1366705a8bb86e56d192fd7",
+   "pair": "USDC.e/W0G",
+   "fee": 10000,
+   "bal": [
+    0.029147,
+    5.98497982912583
+   ]
+  },
+  {
+   "pool": "0x860d6df8026b907b6f9ae47365bdd9333dec5c9a",
+   "pair": "USDC.e/WBTC",
+   "fee": 500,
+   "bal": [
+    0.352828,
+    0.00013281
+   ]
+  },
+  {
+   "pool": "0x7b7aeeffeef01066c41c558f3fcbf6d69078cca2",
+   "pair": "USDC.e/WETH",
+   "fee": 500,
+   "bal": [
+    0.53799,
+    0.000368193583788048
+   ]
+  },
+  {
+   "pool": "0xb1c7bf3a34729f571423365807503f21a8acfdf2",
+   "pair": "W0G/WBTC",
+   "fee": 3000,
+   "bal": [
+    555.5972455513848,
+    0.00014283
+   ]
+  },
+  {
+   "pool": "0xd8e047903009f1c46bc6ad556b637583927a2baa",
+   "pair": "W0G/WETH",
+   "fee": 3000,
+   "bal": [
+    26.0889554285501,
+    0.00018814385164777
+   ]
+  }
+ ]
+}

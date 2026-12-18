@@ -1,0 +1,3783 @@
+{
+ "responsibilities": [
+  {
+   "id": "D01",
+   "result": "池子兑换：按价格区间逐步撮合，更新价格、tick、流动性与手续费增长，向接收方转出代币并在回调后核对付款",
+   "business_ids": [
+    "BZ01"
+   ],
+   "module_ids": [
+    "M004"
+   ],
+   "ranges": [
+    {
+     "source_id": "S01",
+     "file": "contracts/UniswapV3Pool.sol",
+     "start": 596,
+     "end": 788
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/UniswapV3Pool.sol",
+     "start": 140,
+     "end": 145
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/UniswapV3Pool.sol",
+     "start": 150,
+     "end": 155
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "swap 中 TransferHelper.safeTransfer 转出代币，回调后用 balance0/balance1 核对付款，更新 slot0 价格与 feeGrowthGlobal",
+   "q1_locations": [
+    "contracts/UniswapV3Pool.sol:596-788"
+   ],
+   "q2_preconditions_or_availability": "yes",
+   "q2_evidence": "sqrtPriceLimitX96、amountSpecified 非零与池子未锁定检查",
+   "q2_locations": [
+    "contracts/UniswapV3Pool.sol:596-788"
+   ],
+   "impact_object": "池内两种代币余额、价格与手续费增长",
+   "failure_consequence": "兑换价格或数量错误，池内资金被多转或少收"
+  },
+  {
+   "id": "D02",
+   "result": "池子添加/移除流动性与头寸记账：更新 tick 与头寸流动性、计算应付代币，核对付款或记入可领取数量",
+   "business_ids": [
+    "BZ01"
+   ],
+   "module_ids": [
+    "M004",
+    "M005",
+    "M007",
+    "M008"
+   ],
+   "ranges": [
+    {
+     "source_id": "S01",
+     "file": "contracts/UniswapV3Pool.sol",
+     "start": 126,
+     "end": 130
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/UniswapV3Pool.sol",
+     "start": 306,
+     "end": 372
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/UniswapV3Pool.sol",
+     "start": 379,
+     "end": 453
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/UniswapV3Pool.sol",
+     "start": 457,
+     "end": 487
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/UniswapV3Pool.sol",
+     "start": 517,
+     "end": 543
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/Position.sol",
+     "start": 1,
+     "end": 88
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/Tick.sol",
+     "start": 1,
+     "end": 183
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/TickBitmap.sol",
+     "start": 1,
+     "end": 78
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "mint 回调后核对 balance0/balance1 增加，burn 把应得代币记入 tokensOwed；Position.update 记应计手续费；Tick.update/cross 记手续费增长",
+   "q1_locations": [
+    "contracts/UniswapV3Pool.sol:457-487",
+    "contracts/UniswapV3Pool.sol:517-543",
+    "contracts/UniswapV3Pool.sol:306-372",
+    "contracts/libraries/Position.sol:44-87"
+   ],
+   "q2_preconditions_or_availability": "yes",
+   "q2_evidence": "checkTicks 校验 tick 区间；Tick.update 检查每个 tick 的最大流动性",
+   "q2_locations": [
+    "contracts/UniswapV3Pool.sol:126-130",
+    "contracts/libraries/Tick.sol:109-149"
+   ],
+   "impact_object": "LP 头寸流动性、tokensOwed、池内余额",
+   "failure_consequence": "流动性记账错误，LP 多领或少领资金"
+  },
+  {
+   "id": "D03",
+   "result": "池子领取：把头寸已记入的 tokensOwed 转给接收方",
+   "business_ids": [
+    "BZ01"
+   ],
+   "module_ids": [
+    "M004"
+   ],
+   "ranges": [
+    {
+     "source_id": "S01",
+     "file": "contracts/UniswapV3Pool.sol",
+     "start": 490,
+     "end": 513
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "collect 扣减 tokensOwed 并 safeTransfer 转出",
+   "q1_locations": [
+    "contracts/UniswapV3Pool.sol:490-513"
+   ],
+   "q2_preconditions_or_availability": "no",
+   "q2_evidence": "无",
+   "q2_locations": [],
+   "impact_object": "头寸 tokensOwed 与池内余额",
+   "failure_consequence": "LP 超额或重复领取"
+  },
+  {
+   "id": "D04",
+   "result": "闪电贷：借出代币，回调后按手续费核对归还并累计手续费增长",
+   "business_ids": [
+    "BZ01"
+   ],
+   "module_ids": [
+    "M004"
+   ],
+   "ranges": [
+    {
+     "source_id": "S01",
+     "file": "contracts/UniswapV3Pool.sol",
+     "start": 791,
+     "end": 834
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "flash 转出代币、回调后核对余额增加不少于手续费，更新 feeGrowthGlobal 与 protocolFees",
+   "q1_locations": [
+    "contracts/UniswapV3Pool.sol:791-834"
+   ],
+   "q2_preconditions_or_availability": "no",
+   "q2_evidence": "无",
+   "q2_locations": [],
+   "impact_object": "池内余额与手续费",
+   "failure_consequence": "闪电贷未足额归还导致池子亏损"
+  },
+  {
+   "id": "D05",
+   "result": "池子协议费：Factory owner 设置协议费比例并提取累计协议费",
+   "business_ids": [
+    "BZ01"
+   ],
+   "module_ids": [
+    "M004"
+   ],
+   "ranges": [
+    {
+     "source_id": "S01",
+     "file": "contracts/UniswapV3Pool.sol",
+     "start": 112,
+     "end": 115
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/UniswapV3Pool.sol",
+     "start": 837,
+     "end": 845
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/UniswapV3Pool.sol",
+     "start": 848,
+     "end": 868
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "onlyFactoryOwner 检查调用者是 Factory owner；collectProtocol 转出 protocolFees",
+   "q1_locations": [
+    "contracts/UniswapV3Pool.sol:112-115",
+    "contracts/UniswapV3Pool.sol:848-868"
+   ],
+   "q2_preconditions_or_availability": "yes",
+   "q2_evidence": "setFeeProtocol 限定比例 0 或 4~10",
+   "q2_locations": [
+    "contracts/UniswapV3Pool.sol:837-845"
+   ],
+   "impact_object": "池子协议费与 LP 手续费分配",
+   "failure_consequence": "非 owner 提走协议费，或协议费比例越界侵占 LP 手续费"
+  },
+  {
+   "id": "D06",
+   "result": "池子初始化与价格观测：设置初始价格，写入和查询价格累积观测（TWAP），供路由滑点检查读取",
+   "business_ids": [
+    "BZ01"
+   ],
+   "module_ids": [
+    "M004",
+    "M011"
+   ],
+   "ranges": [
+    {
+     "source_id": "S01",
+     "file": "contracts/UniswapV3Pool.sol",
+     "start": 271,
+     "end": 289
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/UniswapV3Pool.sol",
+     "start": 236,
+     "end": 252
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/UniswapV3Pool.sol",
+     "start": 255,
+     "end": 267
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/UniswapV3Pool.sol",
+     "start": 158,
+     "end": 233
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/UniswapV3Pool.sol",
+     "start": 133,
+     "end": 135
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/Oracle.sol",
+     "start": 1,
+     "end": 325
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "no",
+   "q1_evidence": "无",
+   "q1_locations": [],
+   "q2_preconditions_or_availability": "yes",
+   "q2_evidence": "initialize 只能调用一次且设定起始价格；observe 结果被 SwapRouter02 的 OracleSlippage 用于滑点检查",
+   "q2_locations": [
+    "contracts/UniswapV3Pool.sol:271-289",
+    "contracts/libraries/Oracle.sol:300-324"
+   ],
+   "impact_object": "池子初始价格、观测数组",
+   "failure_consequence": "初始价格或观测错误，导致按 TWAP 的滑点检查失效"
+  },
+  {
+   "id": "D07",
+   "result": "池子重入锁与禁止 delegatecall",
+   "business_ids": [
+    "BZ01"
+   ],
+   "module_ids": [
+    "M002",
+    "M004"
+   ],
+   "ranges": [
+    {
+     "source_id": "S01",
+     "file": "contracts/UniswapV3Pool.sol",
+     "start": 104,
+     "end": 109
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/NoDelegateCall.sol",
+     "start": 1,
+     "end": 27
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "no",
+   "q1_evidence": "无",
+   "q1_locations": [],
+   "q2_preconditions_or_availability": "yes",
+   "q2_evidence": "lock 修饰器防止重入并在未初始化时阻止调用；noDelegateCall 禁止经 delegatecall 调用池子",
+   "q2_locations": [
+    "contracts/UniswapV3Pool.sol:104-109",
+    "contracts/NoDelegateCall.sol:23-26"
+   ],
+   "impact_object": "池子全部入口",
+   "failure_consequence": "重入导致记账错乱"
+  },
+  {
+   "id": "D08",
+   "result": "Factory：创建池子、部署池合约、登记费率档、转移 owner",
+   "business_ids": [
+    "BZ01"
+   ],
+   "module_ids": [
+    "M001",
+    "M003",
+    "M004"
+   ],
+   "ranges": [
+    {
+     "source_id": "S01",
+     "file": "contracts/UniswapV3Factory.sol",
+     "start": 1,
+     "end": 73
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/UniswapV3PoolDeployer.sol",
+     "start": 1,
+     "end": 38
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/UniswapV3Pool.sol",
+     "start": 117,
+     "end": 123
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "setOwner 修改 Factory owner（池子协议费权限来源）；createPool 经 PoolDeployer.deploy 决定池子代码",
+   "q1_locations": [
+    "contracts/UniswapV3Factory.sol:54-58",
+    "contracts/UniswapV3Factory.sol:35-51",
+    "contracts/UniswapV3PoolDeployer.sol:27-37"
+   ],
+   "q2_preconditions_or_availability": "yes",
+   "q2_evidence": "enableFeeAmount 只允许 owner、限定 fee 与 tickSpacing；createPool 检查代币不同、费率档已登记、池子不存在",
+   "q2_locations": [
+    "contracts/UniswapV3Factory.sol:61-72",
+    "contracts/UniswapV3Factory.sol:35-51"
+   ],
+   "impact_object": "Factory owner、费率档、池子集合",
+   "failure_consequence": "owner 权限被转错或池子以错误参数部署"
+  },
+  {
+   "id": "D09",
+   "result": "核心数学库：价格、tick、流动性与代币数量换算，单步兑换计算",
+   "business_ids": [
+    "BZ01"
+   ],
+   "module_ids": [
+    "M006",
+    "M009",
+    "M010",
+    "M012",
+    "M013",
+    "M014",
+    "M016",
+    "M017",
+    "M018",
+    "M019",
+    "M020"
+   ],
+   "ranges": [
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/FullMath.sol",
+     "start": 1,
+     "end": 124
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/SqrtPriceMath.sol",
+     "start": 1,
+     "end": 227
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/SwapMath.sol",
+     "start": 1,
+     "end": 98
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/TickMath.sol",
+     "start": 1,
+     "end": 205
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/LiquidityMath.sol",
+     "start": 1,
+     "end": 17
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/BitMath.sol",
+     "start": 1,
+     "end": 94
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/UnsafeMath.sol",
+     "start": 1,
+     "end": 17
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/LowGasSafeMath.sol",
+     "start": 1,
+     "end": 46
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/SafeCast.sol",
+     "start": 1,
+     "end": 28
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/FixedPoint128.sol",
+     "start": 1,
+     "end": 8
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/FixedPoint96.sol",
+     "start": 1,
+     "end": 10
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "SwapMath.computeSwapStep、SqrtPriceMath.getAmount0Delta/getAmount1Delta 计算兑换和流动性对应的代币数量，结果直接决定转账金额",
+   "q1_locations": [
+    "contracts/libraries/SwapMath.sol:21-97",
+    "contracts/libraries/SqrtPriceMath.sol:153-173",
+    "contracts/libraries/SqrtPriceMath.sol:201-210",
+    "contracts/libraries/SqrtPriceMath.sol:182-194",
+    "contracts/libraries/SqrtPriceMath.sol:217-226"
+   ],
+   "q2_preconditions_or_availability": "no",
+   "q2_evidence": "无",
+   "q2_locations": [],
+   "impact_object": "兑换与流动性的代币数量",
+   "failure_consequence": "计算误差导致池子资金被套利或用户少收"
+  },
+  {
+   "id": "D10",
+   "result": "池子代币转账辅助",
+   "business_ids": [
+    "BZ01"
+   ],
+   "module_ids": [
+    "M015"
+   ],
+   "ranges": [
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/TransferHelper.sol",
+     "start": 1,
+     "end": 23
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "safeTransfer 低级调用代币 transfer 并检查返回",
+   "q1_locations": [
+    "contracts/libraries/TransferHelper.sol:14-22"
+   ],
+   "q2_preconditions_or_availability": "no",
+   "q2_evidence": "无",
+   "q2_locations": [],
+   "impact_object": "池子转出的代币",
+   "failure_consequence": "转账失败被忽略，记账与余额不一致"
+  },
+  {
+   "id": "D11",
+   "result": "NPM 头寸管理：铸造头寸 NFT、增减流动性、领取手续费、销毁；记录每个 NFT 的流动性和应计手续费",
+   "business_ids": [
+    "BZ01"
+   ],
+   "module_ids": [
+    "M034",
+    "M035",
+    "M037",
+    "M046"
+   ],
+   "ranges": [
+    {
+     "source_id": "S02",
+     "file": "contracts/NonfungiblePositionManager.sol",
+     "start": 119,
+     "end": 125
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/NonfungiblePositionManager.sol",
+     "start": 128,
+     "end": 182
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/NonfungiblePositionManager.sol",
+     "start": 184,
+     "end": 187
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/NonfungiblePositionManager.sol",
+     "start": 198,
+     "end": 254
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/NonfungiblePositionManager.sol",
+     "start": 257,
+     "end": 306
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/NonfungiblePositionManager.sol",
+     "start": 309,
+     "end": 374
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/NonfungiblePositionManager.sol",
+     "start": 377,
+     "end": 382
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/NonfungiblePositionManager.sol",
+     "start": 71,
+     "end": 77
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/base/LiquidityManagement.sol",
+     "start": 1,
+     "end": 90
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/libraries/LiquidityAmounts.sol",
+     "start": 1,
+     "end": 137
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/libraries/PositionKey.sol",
+     "start": 1,
+     "end": 13
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "mint/increaseLiquidity 经 addLiquidity 调用 pool.mint 并在回调中 pay；decreaseLiquidity 调 pool.burn 记入 tokensOwed；collect 调 pool.collect 转给接收人；isAuthorizedForToken 检查 NFT 授权",
+   "q1_locations": [
+    "contracts/NonfungiblePositionManager.sol:128-182",
+    "contracts/NonfungiblePositionManager.sol:257-306",
+    "contracts/NonfungiblePositionManager.sol:309-374",
+    "contracts/NonfungiblePositionManager.sol:184-187",
+    "contracts/base/LiquidityManagement.sol:25-35"
+   ],
+   "q2_preconditions_or_availability": "yes",
+   "q2_evidence": "amount0Min/amount1Min 滑点检查；burn 要求流动性和应计为零",
+   "q2_locations": [
+    "contracts/base/LiquidityManagement.sol:51-89",
+    "contracts/NonfungiblePositionManager.sol:377-382"
+   ],
+   "impact_object": "NPM 持有的池子头寸与用户 NFT 记账",
+   "failure_consequence": "用户头寸被他人操作或领取，或记账错误"
+  },
+  {
+   "id": "D12",
+   "result": "NPM 头寸 NFT 的授权与 permit",
+   "business_ids": [
+    "BZ01"
+   ],
+   "module_ids": [
+    "M034",
+    "M050"
+   ],
+   "ranges": [
+    {
+     "source_id": "S02",
+     "file": "contracts/NonfungiblePositionManager.sol",
+     "start": 384,
+     "end": 386
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/NonfungiblePositionManager.sol",
+     "start": 389,
+     "end": 393
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/NonfungiblePositionManager.sol",
+     "start": 396,
+     "end": 399
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/base/ERC721Permit.sol",
+     "start": 1,
+     "end": 86
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "permit 校验签名后授予 NFT 操作权；_approve 记录授权",
+   "q1_locations": [
+    "contracts/base/ERC721Permit.sol:55-85",
+    "contracts/NonfungiblePositionManager.sol:396-399"
+   ],
+   "q2_preconditions_or_availability": "no",
+   "q2_evidence": "无",
+   "q2_locations": [],
+   "impact_object": "LP 头寸 NFT 的操作权",
+   "failure_consequence": "签名校验错误导致头寸被他人操作"
+  },
+  {
+   "id": "D13",
+   "result": "周边付款：回调中付款、包装/解包原生币、扫出与退回余额",
+   "business_ids": [
+    "BZ01"
+   ],
+   "module_ids": [
+    "M042",
+    "M049"
+   ],
+   "ranges": [
+    {
+     "source_id": "S02",
+     "file": "contracts/base/PeripheryPayments.sol",
+     "start": 1,
+     "end": 70
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/libraries/TransferHelper.sol",
+     "start": 1,
+     "end": 60
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "pay 用 WETH9 存款或 transferFrom 付款；unwrapWETH9/sweepToken/refundETH 转出合约余额",
+   "q1_locations": [
+    "contracts/base/PeripheryPayments.sol:52-69",
+    "contracts/base/PeripheryPayments.sol:19-27",
+    "contracts/base/PeripheryPayments.sol:30-41",
+    "contracts/base/PeripheryPayments.sol:44-46"
+   ],
+   "q2_preconditions_or_availability": "yes",
+   "q2_evidence": "unwrapWETH9/sweepToken 检查最小数量；receive 只接受 WETH9",
+   "q2_locations": [
+    "contracts/base/PeripheryPayments.sol:14-16",
+    "contracts/base/PeripheryPayments.sol:19-27"
+   ],
+   "impact_object": "用户付款与合约内暂存余额",
+   "failure_consequence": "付款金额错误或暂存余额被他人扫走"
+  },
+  {
+   "id": "D14",
+   "result": "回调校验与池地址推算",
+   "business_ids": [
+    "BZ01"
+   ],
+   "module_ids": [
+    "M038",
+    "M041",
+    "M048"
+   ],
+   "ranges": [
+    {
+     "source_id": "S02",
+     "file": "contracts/libraries/CallbackValidation.sol",
+     "start": 1,
+     "end": 36
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/libraries/PoolAddress.sol",
+     "start": 1,
+     "end": 48
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/base/PeripheryImmutableState.sol",
+     "start": 1,
+     "end": 18
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "CallbackValidation.verifyCallback 要求回调调用者是由 Factory 推算出的池地址，是付款回调的权限检查",
+   "q1_locations": [
+    "contracts/libraries/CallbackValidation.sol:15-22",
+    "contracts/libraries/CallbackValidation.sol:28-35",
+    "contracts/libraries/PoolAddress.sol:33-47"
+   ],
+   "q2_preconditions_or_availability": "no",
+   "q2_evidence": "无",
+   "q2_locations": [],
+   "impact_object": "回调付款权限",
+   "failure_consequence": "伪造池子回调骗取用户授权的代币"
+  },
+  {
+   "id": "D15",
+   "result": "创建并初始化池子（NPM 入口）",
+   "business_ids": [
+    "BZ01"
+   ],
+   "module_ids": [
+    "M047"
+   ],
+   "ranges": [
+    {
+     "source_id": "S02",
+     "file": "contracts/base/PoolInitializer.sol",
+     "start": 1,
+     "end": 32
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "no",
+   "q1_evidence": "无",
+   "q1_locations": [],
+   "q2_preconditions_or_availability": "yes",
+   "q2_evidence": "池子不存在时创建并按给定价格初始化，未初始化时初始化",
+   "q2_locations": [
+    "contracts/base/PoolInitializer.sol:13-31"
+   ],
+   "impact_object": "池子创建与初始价格",
+   "failure_consequence": "池子无法创建或以错误价格初始化"
+  },
+  {
+   "id": "D16",
+   "result": "周边 permit 与批量调用、deadline 检查",
+   "business_ids": [
+    "BZ01"
+   ],
+   "module_ids": [
+    "M039",
+    "M045",
+    "M051",
+    "M052",
+    "M053"
+   ],
+   "ranges": [
+    {
+     "source_id": "S02",
+     "file": "contracts/base/SelfPermit.sol",
+     "start": 1,
+     "end": 63
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/base/Multicall.sol",
+     "start": 1,
+     "end": 28
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/base/PeripheryValidation.sol",
+     "start": 1,
+     "end": 11
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/base/BlockTimestamp.sol",
+     "start": 1,
+     "end": 12
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/libraries/ChainId.sol",
+     "start": 1,
+     "end": 13
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "selfPermit 系列调用代币 permit，给本合约授予用户代币额度",
+   "q1_locations": [
+    "contracts/base/SelfPermit.sol:16-25",
+    "contracts/base/SelfPermit.sol:40-49"
+   ],
+   "q2_preconditions_or_availability": "yes",
+   "q2_evidence": "checkDeadline 过期即回滚；multicall 批量执行并冒泡错误",
+   "q2_locations": [
+    "contracts/base/PeripheryValidation.sol:7-10",
+    "contracts/base/Multicall.sol:11-27"
+   ],
+   "impact_object": "用户代币授权、交易有效期",
+   "failure_consequence": "授权被滥用或过期交易被执行"
+  },
+  {
+   "id": "D17",
+   "result": "QuoterV2 只读报价：模拟兑换后回滚，返回报价、价格与跨越 tick 数",
+   "business_ids": [
+    "BZ01"
+   ],
+   "module_ids": [
+    "M040",
+    "M044"
+   ],
+   "ranges": [
+    {
+     "source_id": "S02",
+     "file": "contracts/lens/QuoterV2.sol",
+     "start": 1,
+     "end": 273
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/libraries/PoolTicksCounter.sol",
+     "start": 1,
+     "end": 96
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "no",
+   "q1_evidence": "无（仅被生产前端经 eth_call 调用，执行结果不上链，按前期准备规则归辅助档；QuoterV2 调用 pool.swap 模拟后回滚）",
+   "q1_locations": [],
+   "q2_preconditions_or_availability": "no",
+   "q2_evidence": "无（同上）",
+   "q2_locations": [],
+   "impact_object": "前端报价显示",
+   "failure_consequence": "报价不准时，前端据此算出的最少收到不合理，削弱用户兑换的滑点保护（链上合约不使用该结果）"
+  },
+  {
+   "id": "D18",
+   "result": "V3 路由兑换：精确输入/精确输出（单池与多跳），在回调中向池子付款",
+   "business_ids": [
+    "BZ01"
+   ],
+   "module_ids": [
+    "M036",
+    "M043",
+    "M068"
+   ],
+   "ranges": [
+    {
+     "source_id": "S03",
+     "file": "contracts/V3SwapRouter.sol",
+     "start": 1,
+     "end": 238
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/libraries/Path.sol",
+     "start": 1,
+     "end": 69
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/libraries/BytesLib.sol",
+     "start": 1,
+     "end": 101
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "uniswapV3SwapCallback 校验回调后 pay 付款；exactInput/exactOutput 决定兑换路径与金额",
+   "q1_locations": [
+    "contracts/V3SwapRouter.sol:46-74",
+    "contracts/V3SwapRouter.sol:77-103",
+    "contracts/V3SwapRouter.sol:171-203"
+   ],
+   "q2_preconditions_or_availability": "yes",
+   "q2_evidence": "amountOutMinimum/amountInMaximum 滑点检查",
+   "q2_locations": [
+    "contracts/V3SwapRouter.sol:106-129",
+    "contracts/V3SwapRouter.sol:206-223"
+   ],
+   "impact_object": "用户兑换的输入输出代币",
+   "failure_consequence": "用户多付、少收，或回调付款被滥用"
+  },
+  {
+   "id": "D19",
+   "result": "V2 路由兑换（factoryV2 在 0G 部署中为零地址，路径不可用）",
+   "business_ids": [
+    "BZ01"
+   ],
+   "module_ids": [
+    "M067",
+    "M069"
+   ],
+   "ranges": [
+    {
+     "source_id": "S03",
+     "file": "contracts/V2SwapRouter.sol",
+     "start": 1,
+     "end": 94
+    },
+    {
+     "source_id": "S03",
+     "file": "contracts/libraries/UniswapV2Library.sol",
+     "start": 1,
+     "end": 90
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "swapExactTokensForTokens 用 pay 把代币转到 V2 池并调用 swap",
+   "q1_locations": [
+    "contracts/V2SwapRouter.sol:44-74",
+    "contracts/V2SwapRouter.sol:21-41"
+   ],
+   "q2_preconditions_or_availability": "yes",
+   "q2_evidence": "amountOutMin/amountInMax 滑点检查",
+   "q2_locations": [
+    "contracts/V2SwapRouter.sol:44-74",
+    "contracts/V2SwapRouter.sol:77-93"
+   ],
+   "impact_object": "用户兑换代币",
+   "failure_consequence": "若可用，路径错误导致资金损失（当前 factoryV2 为零地址）"
+  },
+  {
+   "id": "D20",
+   "result": "路由付款扩展：拉取、包装、解包、扫出，可带手续费",
+   "business_ids": [
+    "BZ01"
+   ],
+   "module_ids": [
+    "M074",
+    "M076"
+   ],
+   "ranges": [
+    {
+     "source_id": "S03",
+     "file": "contracts/base/PeripheryPaymentsExtended.sol",
+     "start": 1,
+     "end": 29
+    },
+    {
+     "source_id": "S03",
+     "file": "contracts/base/PeripheryPaymentsWithFeeExtended.sol",
+     "start": 1,
+     "end": 32
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "pull 从用户转入；unwrapWETH9/sweepToken 及 WithFee 版本转出余额并按比例付手续费",
+   "q1_locations": [
+    "contracts/base/PeripheryPaymentsExtended.sol:26-28",
+    "contracts/base/PeripheryPaymentsWithFeeExtended.sol:24-31"
+   ],
+   "q2_preconditions_or_availability": "yes",
+   "q2_evidence": "最小数量与手续费上限检查",
+   "q2_locations": [
+    "contracts/base/PeripheryPaymentsWithFeeExtended.sol:15-21"
+   ],
+   "impact_object": "路由暂存余额",
+   "failure_consequence": "暂存余额被扫走或手续费错误"
+  },
+  {
+   "id": "D21",
+   "result": "授权 NPM 并代用户添加流动性",
+   "business_ids": [
+    "BZ01"
+   ],
+   "module_ids": [
+    "M071"
+   ],
+   "ranges": [
+    {
+     "source_id": "S03",
+     "file": "contracts/base/ApproveAndCall.sol",
+     "start": 1,
+     "end": 126
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "approveMax 等给 NPM 授权路由持有的代币；mint/increaseLiquidity 代调 NPM",
+   "q1_locations": [
+    "contracts/base/ApproveAndCall.sol:15-19",
+    "contracts/base/ApproveAndCall.sol:82-102",
+    "contracts/base/ApproveAndCall.sol:63-75"
+   ],
+   "q2_preconditions_or_availability": "no",
+   "q2_evidence": "无",
+   "q2_locations": [],
+   "impact_object": "路由持有代币的授权",
+   "failure_consequence": "授权错误导致代币被转走"
+  },
+  {
+   "id": "D22",
+   "result": "TWAP 滑点检查",
+   "business_ids": [
+    "BZ01"
+   ],
+   "module_ids": [
+    "M075"
+   ],
+   "ranges": [
+    {
+     "source_id": "S03",
+     "file": "contracts/base/OracleSlippage.sol",
+     "start": 1,
+     "end": 171
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "no",
+   "q1_evidence": "无",
+   "q1_locations": [],
+   "q2_preconditions_or_availability": "yes",
+   "q2_evidence": "checkOracleSlippage 用池子观测计算合成 tick，偏离超过上限则回滚",
+   "q2_locations": [
+    "contracts/base/OracleSlippage.sol:151-158",
+    "contracts/base/OracleSlippage.sol:161-170"
+   ],
+   "impact_object": "兑换的价格保护",
+   "failure_consequence": "滑点保护失效"
+  },
+  {
+   "id": "D23",
+   "result": "带有效期的批量调用与路由不可变地址",
+   "business_ids": [
+    "BZ01"
+   ],
+   "module_ids": [
+    "M066",
+    "M070",
+    "M072",
+    "M073",
+    "M077"
+   ],
+   "ranges": [
+    {
+     "source_id": "S03",
+     "file": "contracts/base/MulticallExtended.sol",
+     "start": 1,
+     "end": 34
+    },
+    {
+     "source_id": "S03",
+     "file": "contracts/base/PeripheryValidationExtended.sol",
+     "start": 1,
+     "end": 11
+    },
+    {
+     "source_id": "S03",
+     "file": "contracts/SwapRouter02.sol",
+     "start": 1,
+     "end": 22
+    },
+    {
+     "source_id": "S03",
+     "file": "contracts/base/ImmutableState.sol",
+     "start": 1,
+     "end": 18
+    },
+    {
+     "source_id": "S03",
+     "file": "contracts/libraries/Constants.sol",
+     "start": 1,
+     "end": 15
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "no",
+   "q1_evidence": "无",
+   "q1_locations": [],
+   "q2_preconditions_or_availability": "yes",
+   "q2_evidence": "multicall(deadline/previousBlockhash) 过期或区块哈希不符即回滚",
+   "q2_locations": [
+    "contracts/base/MulticallExtended.sol:14-22",
+    "contracts/base/MulticallExtended.sol:25-33",
+    "contracts/base/PeripheryValidationExtended.sol:7-10"
+   ],
+   "impact_object": "路由交易有效期",
+   "failure_consequence": "过期交易被执行"
+  },
+  {
+   "id": "D24",
+   "result": "存款：用户经 lendingInterface 存入资产，lendingManager 更新利息、铸造存款凭证，资产转入金库",
+   "business_ids": [
+    "BZ02"
+   ],
+   "module_ids": [
+    "M092",
+    "M093",
+    "M101"
+   ],
+   "ranges": [
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 487,
+     "end": 497
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 532,
+     "end": 558
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 598,
+     "end": 614
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 593,
+     "end": 595
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerRIMLib.sol",
+     "start": 96,
+     "end": 109
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "assetsDeposit 把代币从用户转入 lendingVaults 并调用 mintCoin 铸造存款凭证",
+   "q1_locations": [
+    "contracts/lendingManager.sol:598-614",
+    "contracts/lendingInterface.sol:532-558"
+   ],
+   "q2_preconditions_or_availability": "yes",
+   "q2_evidence": "whenNotPaused、资产已登记、金额非零、供应上限与用户模式检查",
+   "q2_locations": [
+    "contracts/lendingManager.sol:598-614",
+    "contracts/lendingManager.sol:593-595"
+   ],
+   "impact_object": "金库资产余额、存款凭证",
+   "failure_consequence": "存款未记账或凭证超发"
+  },
+  {
+   "id": "D25",
+   "result": "取款：销毁存款凭证，检查健康因子，从金库转出资产",
+   "business_ids": [
+    "BZ02"
+   ],
+   "module_ids": [
+    "M092",
+    "M101"
+   ],
+   "ranges": [
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 499,
+     "end": 507
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 560,
+     "end": 579
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 580,
+     "end": 604
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 617,
+     "end": 641
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 548,
+     "end": 556
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "withdrawDeposit 调用 burnCoin 并从 lendingVaults transferFrom 给用户",
+   "q1_locations": [
+    "contracts/lendingManager.sol:617-641"
+   ],
+   "q2_preconditions_or_availability": "yes",
+   "q2_evidence": "取款后健康因子不得低于下限；whenNotPaused",
+   "q2_locations": [
+    "contracts/lendingManager.sol:548-556"
+   ],
+   "impact_object": "金库资产、存款凭证",
+   "failure_consequence": "超额取款或抵押不足仍能取款"
+  },
+  {
+   "id": "D26",
+   "result": "借款：铸造借款凭证，检查健康因子与借款上限，从金库转出资产",
+   "business_ids": [
+    "BZ02"
+   ],
+   "module_ids": [
+    "M092",
+    "M093",
+    "M101"
+   ],
+   "ranges": [
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 509,
+     "end": 517
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 606,
+     "end": 625
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 644,
+     "end": 667
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 562,
+     "end": 591
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerRIMLib.sol",
+     "start": 40,
+     "end": 67
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "lendAsset 调用 mintCoin 铸造借款凭证并从金库转出资产",
+   "q1_locations": [
+    "contracts/lendingManager.sol:644-667"
+   ],
+   "q2_preconditions_or_availability": "yes",
+   "q2_evidence": "借款上限、风险隔离额度、健康因子检查",
+   "q2_locations": [
+    "contracts/LendingManagerRIMLib.sol:40-67",
+    "contracts/lendingManager.sol:644-667"
+   ],
+   "impact_object": "金库资产、借款凭证（债务）",
+   "failure_consequence": "超额借款或债务未记账"
+  },
+  {
+   "id": "D27",
+   "result": "还款：资产转回金库，销毁借款凭证，更新风险隔离债务",
+   "business_ids": [
+    "BZ02"
+   ],
+   "module_ids": [
+    "M092",
+    "M093",
+    "M101"
+   ],
+   "ranges": [
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 519,
+     "end": 529
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 627,
+     "end": 652
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 653,
+     "end": 693
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 670,
+     "end": 696
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 498,
+     "end": 509
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerRIMLib.sol",
+     "start": 69,
+     "end": 94
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerRIMLib.sol",
+     "start": 12,
+     "end": 38
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "repayLoan 把代币转入金库并调用 burnCoin 销毁借款凭证",
+   "q1_locations": [
+    "contracts/lendingManager.sol:670-696"
+   ],
+   "q2_preconditions_or_availability": "no",
+   "q2_evidence": "无",
+   "q2_locations": [],
+   "impact_object": "金库资产、借款凭证",
+   "failure_consequence": "债务未减少或多减"
+  },
+  {
+   "id": "D28",
+   "result": "lendingInterface 原生币兼容与退款：包装/解包 W0G、退回多余",
+   "business_ids": [
+    "BZ02"
+   ],
+   "module_ids": [
+    "M101"
+   ],
+   "ranges": [
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 428,
+     "end": 433
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 435,
+     "end": 459
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 469,
+     "end": 474
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 101,
+     "end": 105
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 695,
+     "end": 695
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 696,
+     "end": 696
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "_pullUnwrapAndSendNative 拉取 W0G 解包后发原生币；_refundNativeCompatible 退回差额",
+   "q1_locations": [
+    "contracts/lendingInterface.sol:469-474",
+    "contracts/lendingInterface.sol:435-459"
+   ],
+   "q2_preconditions_or_availability": "no",
+   "q2_evidence": "无",
+   "q2_locations": [],
+   "impact_object": "用户原生币与 W0G",
+   "failure_consequence": "原生币多付未退或被截留"
+  },
+  {
+   "id": "D29",
+   "result": "清算：按健康因子清算，转移凭证与资产，坏账社会化",
+   "business_ids": [
+    "BZ02"
+   ],
+   "module_ids": [
+    "M092",
+    "M095"
+   ],
+   "ranges": [
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 733,
+     "end": 818
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 820,
+     "end": 825
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 827,
+     "end": 832
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 511,
+     "end": 546
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerLib.sol",
+     "start": 178,
+     "end": 210
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerLib.sol",
+     "start": 273,
+     "end": 305
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "_tokenLiquidate 销毁被清算人凭证、向清算人转资产或存款凭证；_socializeBadDebt 调整凭证价值",
+   "q1_locations": [
+    "contracts/lendingManager.sol:733-818",
+    "contracts/lendingManager.sol:511-546"
+   ],
+   "q2_preconditions_or_availability": "yes",
+   "q2_evidence": "只有健康因子低于下限才能清算",
+   "q2_locations": [
+    "contracts/LendingManagerLib.sol:178-210"
+   ],
+   "impact_object": "借款人抵押、清算人收益、全体存款人凭证价值",
+   "failure_consequence": "错误清算健康账户或坏账分摊错误"
+  },
+  {
+   "id": "D30",
+   "result": "闪电贷：从金库借出资产，回调后核对归还和手续费",
+   "business_ids": [
+    "BZ02"
+   ],
+   "module_ids": [
+    "M092",
+    "M095"
+   ],
+   "ranges": [
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 699,
+     "end": 730
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerLib.sol",
+     "start": 259,
+     "end": 271
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "executeFlashLoan 从金库转出、回调后核对余额并收取手续费",
+   "q1_locations": [
+    "contracts/lendingManager.sol:699-730"
+   ],
+   "q2_preconditions_or_availability": "no",
+   "q2_evidence": "无",
+   "q2_locations": [],
+   "impact_object": "金库资产",
+   "failure_consequence": "闪电贷未归还导致金库亏损"
+  },
+  {
+   "id": "D31",
+   "result": "估值与健康因子：读价格、计算用户存借价值、健康因子、凭证价值和金库可用余额",
+   "business_ids": [
+    "BZ02"
+   ],
+   "module_ids": [
+    "M092",
+    "M095",
+    "M099"
+   ],
+   "ranges": [
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerLib.sol",
+     "start": 25,
+     "end": 35
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerLib.sol",
+     "start": 37,
+     "end": 47
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerLib.sol",
+     "start": 49,
+     "end": 72
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerLib.sol",
+     "start": 74,
+     "end": 106
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerLib.sol",
+     "start": 108,
+     "end": 125
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerLib.sol",
+     "start": 127,
+     "end": 153
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerLib.sol",
+     "start": 155,
+     "end": 164
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerLib.sol",
+     "start": 212,
+     "end": 223
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerLib.sol",
+     "start": 225,
+     "end": 227
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerLib.sol",
+     "start": 229,
+     "end": 231
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 353,
+     "end": 355
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 397,
+     "end": 399
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 401,
+     "end": 403
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 405,
+     "end": 407
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 409,
+     "end": 412
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 414,
+     "end": 417
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 419,
+     "end": 425
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerSnapshotLib.sol",
+     "start": 1,
+     "end": 28
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "healthFactor、depositAndLendingValue 用预言机价格计算价值，结果决定能否借款、取款、清算",
+   "q1_locations": [
+    "contracts/LendingManagerLib.sol:74-106",
+    "contracts/LendingManagerLib.sol:49-72"
+   ],
+   "q2_preconditions_or_availability": "no",
+   "q2_evidence": "无",
+   "q2_locations": [],
+   "impact_object": "用户借款能力、清算资格",
+   "failure_consequence": "健康因子算错导致超额借款或错误清算"
+  },
+  {
+   "id": "D32",
+   "result": "利息累积：按利用率计算存借利率，更新存款与借款凭证价值",
+   "business_ids": [
+    "BZ02"
+   ],
+   "module_ids": [
+    "M092",
+    "M097"
+   ],
+   "ranges": [
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 433,
+     "end": 444
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 446,
+     "end": 489
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingCoreAlgorithm.sol",
+     "start": 1,
+     "end": 81
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "assetsValueUpdate 计算新的凭证价值（利息），改变全体用户存借余额",
+   "q1_locations": [
+    "contracts/lendingCoreAlgorithm.sol:20-40",
+    "contracts/lendingManager.sol:446-489"
+   ],
+   "q2_preconditions_or_availability": "no",
+   "q2_evidence": "无",
+   "q2_locations": [],
+   "impact_object": "存借凭证价值",
+   "failure_consequence": "利息算错导致存款人或借款人损失"
+  },
+  {
+   "id": "D33",
+   "result": "存借凭证代币铸造与销毁、余额按凭证价值换算",
+   "business_ids": [
+    "BZ02"
+   ],
+   "module_ids": [
+    "M102",
+    "M103"
+   ],
+   "ranges": [
+    {
+     "source_id": "S04",
+     "file": "contracts/template/depositOrLoanCoin.sol",
+     "start": 42,
+     "end": 45
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/template/depositOrLoanCoin.sol",
+     "start": 50,
+     "end": 53
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/template/depositOrLoanCoin.sol",
+     "start": 112,
+     "end": 133
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/template/depositOrLoanCoin.sol",
+     "start": 137,
+     "end": 168
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/template/depositOrLoanCoin.sol",
+     "start": 174,
+     "end": 178
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/template/depositOrLoanCoin.sol",
+     "start": 182,
+     "end": 186
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/template/ERC20NoTransferUpgradeable.sol",
+     "start": 1,
+     "end": 197
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "mintCoin/burnCoin 只允许 manager，改变 userOQCAmount；balanceOf 按 getCoinValues 换算",
+   "q1_locations": [
+    "contracts/template/depositOrLoanCoin.sol:42-45",
+    "contracts/template/depositOrLoanCoin.sol:112-133",
+    "contracts/template/depositOrLoanCoin.sol:137-168",
+    "contracts/template/depositOrLoanCoin.sol:174-178"
+   ],
+   "q2_preconditions_or_availability": "yes",
+   "q2_evidence": "mintLocker 可锁定铸造",
+   "q2_locations": [
+    "contracts/template/depositOrLoanCoin.sol:50-53"
+   ],
+   "impact_object": "用户存借份额",
+   "failure_consequence": "凭证被他人铸造或销毁，存借记录错乱"
+  },
+  {
+   "id": "D34",
+   "result": "凭证代币管理：初始化、setter 转移、奖励合约与铸造锁设置",
+   "business_ids": [
+    "BZ02"
+   ],
+   "module_ids": [
+    "M103"
+   ],
+   "ranges": [
+    {
+     "source_id": "S04",
+     "file": "contracts/template/depositOrLoanCoin.sol",
+     "start": 46,
+     "end": 49
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/template/depositOrLoanCoin.sol",
+     "start": 64,
+     "end": 81
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/template/depositOrLoanCoin.sol",
+     "start": 85,
+     "end": 87
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/template/depositOrLoanCoin.sol",
+     "start": 88,
+     "end": 90
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/template/depositOrLoanCoin.sol",
+     "start": 91,
+     "end": 95
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/template/depositOrLoanCoin.sol",
+     "start": 96,
+     "end": 102
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/template/depositOrLoanCoin.sol",
+     "start": 104,
+     "end": 106
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/template/depositOrLoanCoin.sol",
+     "start": 61,
+     "end": 61
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "onlySetter 检查；transferSetter/acceptSetter 转移凭证管理权",
+   "q1_locations": [
+    "contracts/template/depositOrLoanCoin.sol:46-49",
+    "contracts/template/depositOrLoanCoin.sol:91-95",
+    "contracts/template/depositOrLoanCoin.sol:96-102"
+   ],
+   "q2_preconditions_or_availability": "no",
+   "q2_evidence": "无",
+   "q2_locations": [],
+   "impact_object": "凭证代币 setter 权限",
+   "failure_consequence": "凭证管理权被转错"
+  },
+  {
+   "id": "D35",
+   "result": "金库：托管全部资产，向 manager 授权转出；rebalancer 处理超额资产；setter 转出原生币",
+   "business_ids": [
+    "BZ02"
+   ],
+   "module_ids": [
+    "M089"
+   ],
+   "ranges": [
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingVaults.sol",
+     "start": 66,
+     "end": 69
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingVaults.sol",
+     "start": 70,
+     "end": 73
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingVaults.sol",
+     "start": 62,
+     "end": 65
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingVaults.sol",
+     "start": 143,
+     "end": 146
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingVaults.sol",
+     "start": 109,
+     "end": 132
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingVaults.sol",
+     "start": 148,
+     "end": 154
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingVaults.sol",
+     "start": 92,
+     "end": 95
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingVaults.sol",
+     "start": 96,
+     "end": 99
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingVaults.sol",
+     "start": 157,
+     "end": 157
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingVaults.sol",
+     "start": 158,
+     "end": 158
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "vaultsERC20Approve 授权 manager 转出；excessDisposal、transferNativeToken 转出资产；setManager/setRebalancer 改变谁能动金库",
+   "q1_locations": [
+    "contracts/lendingVaults.sol:143-146",
+    "contracts/lendingVaults.sol:109-132",
+    "contracts/lendingVaults.sol:148-154",
+    "contracts/lendingVaults.sol:92-95"
+   ],
+   "q2_preconditions_or_availability": "no",
+   "q2_evidence": "无",
+   "q2_locations": [],
+   "impact_object": "金库全部资产",
+   "failure_consequence": "金库资产被未授权转出"
+  },
+  {
+   "id": "D36",
+   "result": "金库管理：初始化、暂停、guardian、setter 转移、升级授权",
+   "business_ids": [
+    "BZ02"
+   ],
+   "module_ids": [
+    "M089"
+   ],
+   "ranges": [
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingVaults.sol",
+     "start": 30,
+     "end": 30
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingVaults.sol",
+     "start": 33,
+     "end": 38
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingVaults.sol",
+     "start": 41,
+     "end": 43
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingVaults.sol",
+     "start": 46,
+     "end": 49
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingVaults.sol",
+     "start": 52,
+     "end": 54
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingVaults.sol",
+     "start": 56,
+     "end": 58
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingVaults.sol",
+     "start": 76,
+     "end": 80
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingVaults.sol",
+     "start": 81,
+     "end": 87
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingVaults.sol",
+     "start": 89,
+     "end": 91
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "_authorizeUpgrade 只允许 setter（UUPS 升级）；transferSetter/acceptSetter 转移管理权",
+   "q1_locations": [
+    "contracts/lendingVaults.sol:41-43",
+    "contracts/lendingVaults.sol:76-80",
+    "contracts/lendingVaults.sol:81-87"
+   ],
+   "q2_preconditions_or_availability": "yes",
+   "q2_evidence": "pause/unpause 停用金库转出",
+   "q2_locations": [
+    "contracts/lendingVaults.sol:46-49",
+    "contracts/lendingVaults.sol:52-54"
+   ],
+   "impact_object": "金库实现与管理权",
+   "failure_consequence": "金库被升级为恶意实现"
+  },
+  {
+   "id": "D37",
+   "result": "lendingManager 管理与升级：初始化、setter 转移、guardian、组件地址设置、UUPS 升级授权",
+   "business_ids": [
+    "BZ02"
+   ],
+   "module_ids": [
+    "M092",
+    "M096"
+   ],
+   "ranges": [
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 152,
+     "end": 154
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 165,
+     "end": 165
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 168,
+     "end": 175
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 178,
+     "end": 180
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 199,
+     "end": 202
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 204,
+     "end": 206
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 207,
+     "end": 209
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 211,
+     "end": 214
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 216,
+     "end": 239
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 194,
+     "end": 197
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerAdminLib.sol",
+     "start": 23,
+     "end": 27
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerAdminLib.sol",
+     "start": 29,
+     "end": 38
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerAdminLib.sol",
+     "start": 40,
+     "end": 43
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerAdminLib.sol",
+     "start": 45,
+     "end": 71
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerAdminLib.sol",
+     "start": 153,
+     "end": 155
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "_authorizeUpgrade 要求 setter；setup 设置 oracle、金库、算法、工厂地址；transferSetter 转移管理权",
+   "q1_locations": [
+    "contracts/lendingManager.sol:178-180",
+    "contracts/lendingManager.sol:216-239",
+    "contracts/lendingManager.sol:204-206"
+   ],
+   "q2_preconditions_or_availability": "no",
+   "q2_evidence": "无",
+   "q2_locations": [],
+   "impact_object": "lendingManager 实现与组件地址",
+   "failure_consequence": "被升级或换成恶意组件，资金被挪用"
+  },
+  {
+   "id": "D38",
+   "result": "接口白名单与用户对接口的授权",
+   "business_ids": [
+    "BZ02"
+   ],
+   "module_ids": [
+    "M092",
+    "M096"
+   ],
+   "ranges": [
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 156,
+     "end": 162
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 241,
+     "end": 251
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 253,
+     "end": 262
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerAdminLib.sol",
+     "start": 73,
+     "end": 99
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerAdminLib.sol",
+     "start": 101,
+     "end": 116
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "_requireInterface 要求调用方是白名单接口且用户已授权；xInterfacesetting 增删可代用户操作的接口",
+   "q1_locations": [
+    "contracts/lendingManager.sol:156-162",
+    "contracts/lendingManager.sol:241-251"
+   ],
+   "q2_preconditions_or_availability": "no",
+   "q2_evidence": "无",
+   "q2_locations": [],
+   "impact_object": "代用户存取借还的权限",
+   "failure_consequence": "恶意接口代用户操作"
+  },
+  {
+   "id": "D39",
+   "result": "暂停与恢复借贷",
+   "business_ids": [
+    "BZ02"
+   ],
+   "module_ids": [
+    "M092"
+   ],
+   "ranges": [
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 183,
+     "end": 186
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 189,
+     "end": 192
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "no",
+   "q1_evidence": "无",
+   "q1_locations": [],
+   "q2_preconditions_or_availability": "yes",
+   "q2_evidence": "pause（guardian 或 setter）/unpause（setter）停用存取借还与清算",
+   "q2_locations": [
+    "contracts/lendingManager.sol:183-186",
+    "contracts/lendingManager.sol:189-192"
+   ],
+   "impact_object": "借贷全部入口",
+   "failure_consequence": "无法在异常时暂停或被恶意暂停"
+  },
+  {
+   "id": "D40",
+   "result": "资产登记与风险参数：登记/重置/注销资产，设置 LTV、清算线、上限、健康因子下限",
+   "business_ids": [
+    "BZ02"
+   ],
+   "module_ids": [
+    "M092",
+    "M095",
+    "M096",
+    "M100"
+   ],
+   "ranges": [
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 299,
+     "end": 317
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 319,
+     "end": 335
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 294,
+     "end": 297
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 264,
+     "end": 268
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 357,
+     "end": 359
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 361,
+     "end": 363
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerAssetLib.sol",
+     "start": 1,
+     "end": 170
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerLib.sol",
+     "start": 233,
+     "end": 254
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerAdminLib.sol",
+     "start": 118,
+     "end": 131
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "no",
+   "q1_evidence": "无",
+   "q1_locations": [],
+   "q2_preconditions_or_availability": "yes",
+   "q2_evidence": "资产参数决定借款上限和清算条件；validateAssetParams、validateFloorOfHealthFactor 校验参数范围",
+   "q2_locations": [
+    "contracts/LendingManagerLib.sol:233-254",
+    "contracts/LendingManagerAssetLib.sol:142-169"
+   ],
+   "impact_object": "资产风险参数",
+   "failure_consequence": "参数设错导致超额借款或无法借款"
+  },
+  {
+   "id": "D41",
+   "result": "凭证管理代理：经 manager 设置凭证铸造锁、奖励合约、setter",
+   "business_ids": [
+    "BZ02"
+   ],
+   "module_ids": [
+    "M092",
+    "M096"
+   ],
+   "ranges": [
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 270,
+     "end": 272
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 280,
+     "end": 282
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 290,
+     "end": 292
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerAdminLib.sol",
+     "start": 133,
+     "end": 136
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerAdminLib.sol",
+     "start": 138,
+     "end": 146
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerAdminLib.sol",
+     "start": 148,
+     "end": 151
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "coinTransferSetter 转移凭证代币的 setter 权限",
+   "q1_locations": [
+    "contracts/LendingManagerAdminLib.sol:148-151"
+   ],
+   "q2_preconditions_or_availability": "no",
+   "q2_evidence": "无",
+   "q2_locations": [],
+   "impact_object": "凭证代币管理权",
+   "failure_consequence": "凭证管理权被转走"
+  },
+  {
+   "id": "D42",
+   "result": "用户模式设置：普通、同类、风险隔离",
+   "business_ids": [
+    "BZ02"
+   ],
+   "module_ids": [
+    "M090",
+    "M092",
+    "M101"
+   ],
+   "ranges": [
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 476,
+     "end": 485
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 337,
+     "end": 350
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerModeLib.sol",
+     "start": 1,
+     "end": 47
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "no",
+   "q1_evidence": "无",
+   "q1_locations": [],
+   "q2_preconditions_or_availability": "yes",
+   "q2_evidence": "模式决定可抵押资产和健康因子下限；切换时检查无借款等条件",
+   "q2_locations": [
+    "contracts/LendingManagerModeLib.sol:17-46"
+   ],
+   "impact_object": "用户模式",
+   "failure_consequence": "模式切换绕过风险限制"
+  },
+  {
+   "id": "D43",
+   "result": "预言机读价：读 RedStone 喂价并检查陈旧，st0G 按兑换率换算",
+   "business_ids": [
+    "BZ02"
+   ],
+   "module_ids": [
+    "M094"
+   ],
+   "ranges": [
+    {
+     "source_id": "S04",
+     "file": "contracts/zerrowOracleRedstone.sol",
+     "start": 107,
+     "end": 128
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/zerrowOracleRedstone.sol",
+     "start": 130,
+     "end": 139
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/zerrowOracleRedstone.sol",
+     "start": 143,
+     "end": 158
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/zerrowOracleRedstone.sol",
+     "start": 160,
+     "end": 167
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "getPrice 返回的价格被健康因子和清算计算使用",
+   "q1_locations": [
+    "contracts/zerrowOracleRedstone.sol:130-139",
+    "contracts/zerrowOracleRedstone.sol:107-128"
+   ],
+   "q2_preconditions_or_availability": "yes",
+   "q2_evidence": "超过 maxStaleness 或价格非正即回滚",
+   "q2_locations": [
+    "contracts/zerrowOracleRedstone.sol:107-128"
+   ],
+   "impact_object": "借贷估值价格",
+   "failure_consequence": "价格错误导致超额借款或错误清算"
+  },
+  {
+   "id": "D44",
+   "result": "预言机管理：设置喂价、最大陈旧时间、st0G 地址与兑换率来源、setter 转移、升级授权、转出原生币",
+   "business_ids": [
+    "BZ02"
+   ],
+   "module_ids": [
+    "M094"
+   ],
+   "ranges": [
+    {
+     "source_id": "S04",
+     "file": "contracts/zerrowOracleRedstone.sol",
+     "start": 29,
+     "end": 32
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/zerrowOracleRedstone.sol",
+     "start": 35,
+     "end": 35
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/zerrowOracleRedstone.sol",
+     "start": 38,
+     "end": 43
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/zerrowOracleRedstone.sol",
+     "start": 46,
+     "end": 48
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/zerrowOracleRedstone.sol",
+     "start": 52,
+     "end": 54
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/zerrowOracleRedstone.sol",
+     "start": 56,
+     "end": 62
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/zerrowOracleRedstone.sol",
+     "start": 64,
+     "end": 68
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/zerrowOracleRedstone.sol",
+     "start": 70,
+     "end": 73
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/zerrowOracleRedstone.sol",
+     "start": 75,
+     "end": 84
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/zerrowOracleRedstone.sol",
+     "start": 86,
+     "end": 90
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/zerrowOracleRedstone.sol",
+     "start": 92,
+     "end": 98
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/zerrowOracleRedstone.sol",
+     "start": 100,
+     "end": 103
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/zerrowOracleRedstone.sol",
+     "start": 171,
+     "end": 176
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/zerrowOracleRedstone.sol",
+     "start": 178,
+     "end": 178
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/zerrowOracleRedstone.sol",
+     "start": 179,
+     "end": 179
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "setTokenFeed 更换喂价（价格写入权）；_authorizeUpgrade 要求 setter",
+   "q1_locations": [
+    "contracts/zerrowOracleRedstone.sol:70-73",
+    "contracts/zerrowOracleRedstone.sol:46-48"
+   ],
+   "q2_preconditions_or_availability": "yes",
+   "q2_evidence": "setMaxStaleness 设置陈旧上限",
+   "q2_locations": [
+    "contracts/zerrowOracleRedstone.sol:86-90"
+   ],
+   "impact_object": "喂价配置、预言机实现",
+   "failure_consequence": "喂价被换成可操纵来源"
+  },
+  {
+   "id": "D45",
+   "result": "凭证工厂：为资产创建存借凭证 BeaconProxy，设置 beacon、manager、奖励合约，升级授权",
+   "business_ids": [
+    "BZ02"
+   ],
+   "module_ids": [
+    "M088"
+   ],
+   "ranges": [
+    {
+     "source_id": "S04",
+     "file": "contracts/coinFactory.sol",
+     "start": 1,
+     "end": 150
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "setBeacon 决定凭证实现；createDeAndLoCoin 部署凭证；_authorizeUpgrade 与 setPA 权限",
+   "q1_locations": [
+    "contracts/coinFactory.sol:48-52",
+    "contracts/coinFactory.sol:55-101",
+    "contracts/coinFactory.sol:43-45"
+   ],
+   "q2_preconditions_or_availability": "no",
+   "q2_evidence": "无",
+   "q2_locations": [],
+   "impact_object": "凭证代币实现与创建",
+   "failure_consequence": "凭证被指向恶意实现"
+  },
+  {
+   "id": "D46",
+   "result": "lendingInterface 管理与升级授权",
+   "business_ids": [
+    "BZ02"
+   ],
+   "module_ids": [
+    "M101"
+   ],
+   "ranges": [
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 41,
+     "end": 41
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 44,
+     "end": 57
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 60,
+     "end": 62
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 64,
+     "end": 69
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 71,
+     "end": 77
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 79,
+     "end": 84
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "_authorizeUpgrade 要求 admin；transferAdmin/acceptAdmin 转移升级权",
+   "q1_locations": [
+    "contracts/lendingInterface.sol:60-62",
+    "contracts/lendingInterface.sol:64-69"
+   ],
+   "q2_preconditions_or_availability": "no",
+   "q2_evidence": "无",
+   "q2_locations": [],
+   "impact_object": "lendingInterface 实现",
+   "failure_consequence": "入口被升级为恶意实现，用户授权被滥用"
+  },
+  {
+   "id": "D47",
+   "result": "奖励记账（mock）权限管理",
+   "business_ids": [
+    "BZ02"
+   ],
+   "module_ids": [
+    "M087"
+   ],
+   "ranges": [
+    {
+     "source_id": "S04",
+     "file": "contracts/rewardRecordMock.sol",
+     "start": 26,
+     "end": 29
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/rewardRecordMock.sol",
+     "start": 30,
+     "end": 33
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/rewardRecordMock.sol",
+     "start": 41,
+     "end": 44
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/rewardRecordMock.sol",
+     "start": 45,
+     "end": 52
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/rewardRecordMock.sol",
+     "start": 53,
+     "end": 56
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "yes",
+   "q1_evidence": "setPA/acceptPA 修改 mock 的权限地址（不控制资金）",
+   "q1_locations": [
+    "contracts/rewardRecordMock.sol:41-44",
+    "contracts/rewardRecordMock.sol:45-52"
+   ],
+   "q2_preconditions_or_availability": "no",
+   "q2_evidence": "无",
+   "q2_locations": [],
+   "impact_object": "rewardRecordMock 权限地址",
+   "failure_consequence": "仅影响奖励记录数据"
+  },
+  {
+   "id": "D48",
+   "result": "奖励记账（mock）：凭证铸造/销毁时记录用户余额与时间、登记凭证类型",
+   "business_ids": [
+    "BZ02"
+   ],
+   "module_ids": [
+    "M087"
+   ],
+   "ranges": [
+    {
+     "source_id": "S04",
+     "file": "contracts/rewardRecordMock.sol",
+     "start": 60,
+     "end": 70
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/rewardRecordMock.sol",
+     "start": 71,
+     "end": 75
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "no",
+   "q1_evidence": "无",
+   "q1_locations": [],
+   "q2_preconditions_or_availability": "no",
+   "q2_evidence": "无",
+   "q2_locations": [],
+   "impact_object": "奖励记录数据（无资金，凭证以 try/catch 调用，失败不阻断）",
+   "failure_consequence": "奖励记录错误，不影响资金"
+  },
+  {
+   "id": "D49",
+   "result": "借贷只读查询：lendingInterface 与库中的展示计算",
+   "business_ids": [
+    "BZ02"
+   ],
+   "module_ids": [
+    "M091",
+    "M092",
+    "M101"
+   ],
+   "ranges": [
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 89,
+     "end": 93
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 95,
+     "end": 99
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 106,
+     "end": 113
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 114,
+     "end": 127
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 129,
+     "end": 131
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 133,
+     "end": 149
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 151,
+     "end": 165
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 167,
+     "end": 173
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 175,
+     "end": 187
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 189,
+     "end": 221
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 222,
+     "end": 226
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 227,
+     "end": 239
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 240,
+     "end": 284
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 286,
+     "end": 303
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 306,
+     "end": 341
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 343,
+     "end": 345
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 346,
+     "end": 353
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 354,
+     "end": 356
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 357,
+     "end": 359
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 360,
+     "end": 362
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 363,
+     "end": 365
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 369,
+     "end": 377
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 381,
+     "end": 389
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 391,
+     "end": 403
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 405,
+     "end": 409
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 411,
+     "end": 425
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingInterfaceLib.sol",
+     "start": 1,
+     "end": 362
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 366,
+     "end": 376
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 377,
+     "end": 379
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 381,
+     "end": 387
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 389,
+     "end": 391
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 393,
+     "end": 395
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 427,
+     "end": 430
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "no",
+   "q1_evidence": "无",
+   "q1_locations": [],
+   "q2_preconditions_or_availability": "no",
+   "q2_evidence": "无",
+   "q2_locations": [],
+   "impact_object": "前端展示",
+   "failure_consequence": "展示数据错误"
+  },
+  {
+   "id": "D50",
+   "result": "其余代码：接口、事件、类型定义、import、状态变量声明等",
+   "business_ids": [
+    "BZ01",
+    "BZ02"
+   ],
+   "module_ids": [
+    "M001",
+    "M002",
+    "M003",
+    "M004",
+    "M005",
+    "M006",
+    "M007",
+    "M008",
+    "M009",
+    "M010",
+    "M011",
+    "M012",
+    "M013",
+    "M014",
+    "M015",
+    "M016",
+    "M017",
+    "M018",
+    "M019",
+    "M020",
+    "M021",
+    "M022",
+    "M023",
+    "M024",
+    "M025",
+    "M026",
+    "M027",
+    "M028",
+    "M029",
+    "M030",
+    "M031",
+    "M032",
+    "M033",
+    "M034",
+    "M035",
+    "M036",
+    "M037",
+    "M038",
+    "M039",
+    "M040",
+    "M041",
+    "M042",
+    "M043",
+    "M044",
+    "M045",
+    "M046",
+    "M047",
+    "M048",
+    "M049",
+    "M050",
+    "M051",
+    "M052",
+    "M053",
+    "M054",
+    "M055",
+    "M056",
+    "M057",
+    "M058",
+    "M059",
+    "M060",
+    "M061",
+    "M062",
+    "M063",
+    "M064",
+    "M065",
+    "M066",
+    "M067",
+    "M068",
+    "M069",
+    "M070",
+    "M071",
+    "M072",
+    "M073",
+    "M074",
+    "M075",
+    "M076",
+    "M077",
+    "M078",
+    "M079",
+    "M080",
+    "M081",
+    "M082",
+    "M083",
+    "M084",
+    "M085",
+    "M086",
+    "M087",
+    "M088",
+    "M089",
+    "M090",
+    "M091",
+    "M092",
+    "M093",
+    "M094",
+    "M095",
+    "M096",
+    "M097",
+    "M098",
+    "M099",
+    "M100",
+    "M101",
+    "M102",
+    "M103",
+    "M104",
+    "M105",
+    "M106",
+    "M107",
+    "M108",
+    "M109",
+    "M110",
+    "M111",
+    "M112",
+    "M113",
+    "M114",
+    "M115"
+   ],
+   "ranges": [
+    {
+     "source_id": "S01",
+     "file": "contracts/NoDelegateCall.sol",
+     "start": 1,
+     "end": 27
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/UniswapV3Factory.sol",
+     "start": 1,
+     "end": 73
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/UniswapV3Pool.sol",
+     "start": 1,
+     "end": 869
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/UniswapV3PoolDeployer.sol",
+     "start": 1,
+     "end": 38
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/interfaces/IERC20Minimal.sol",
+     "start": 1,
+     "end": 52
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/interfaces/IUniswapV3Factory.sol",
+     "start": 1,
+     "end": 78
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/interfaces/IUniswapV3Pool.sol",
+     "start": 1,
+     "end": 24
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/interfaces/IUniswapV3PoolDeployer.sol",
+     "start": 1,
+     "end": 26
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/interfaces/callback/IUniswapV3FlashCallback.sol",
+     "start": 1,
+     "end": 18
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/interfaces/callback/IUniswapV3MintCallback.sol",
+     "start": 1,
+     "end": 18
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/interfaces/callback/IUniswapV3SwapCallback.sol",
+     "start": 1,
+     "end": 21
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/interfaces/pool/IUniswapV3PoolActions.sol",
+     "start": 1,
+     "end": 103
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/interfaces/pool/IUniswapV3PoolDerivedState.sol",
+     "start": 1,
+     "end": 40
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/interfaces/pool/IUniswapV3PoolEvents.sol",
+     "start": 1,
+     "end": 121
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/interfaces/pool/IUniswapV3PoolImmutables.sol",
+     "start": 1,
+     "end": 35
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/interfaces/pool/IUniswapV3PoolOwnerActions.sol",
+     "start": 1,
+     "end": 23
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/interfaces/pool/IUniswapV3PoolState.sol",
+     "start": 1,
+     "end": 116
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/BitMath.sol",
+     "start": 1,
+     "end": 94
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/FixedPoint128.sol",
+     "start": 1,
+     "end": 8
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/FixedPoint96.sol",
+     "start": 1,
+     "end": 10
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/FullMath.sol",
+     "start": 1,
+     "end": 124
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/LiquidityMath.sol",
+     "start": 1,
+     "end": 17
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/LowGasSafeMath.sol",
+     "start": 1,
+     "end": 46
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/Oracle.sol",
+     "start": 1,
+     "end": 325
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/Position.sol",
+     "start": 1,
+     "end": 88
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/SafeCast.sol",
+     "start": 1,
+     "end": 28
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/SqrtPriceMath.sol",
+     "start": 1,
+     "end": 227
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/SwapMath.sol",
+     "start": 1,
+     "end": 98
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/Tick.sol",
+     "start": 1,
+     "end": 183
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/TickBitmap.sol",
+     "start": 1,
+     "end": 78
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/TickMath.sol",
+     "start": 1,
+     "end": 205
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/TransferHelper.sol",
+     "start": 1,
+     "end": 23
+    },
+    {
+     "source_id": "S01",
+     "file": "contracts/libraries/UnsafeMath.sol",
+     "start": 1,
+     "end": 17
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/NonfungiblePositionManager.sol",
+     "start": 1,
+     "end": 400
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/base/BlockTimestamp.sol",
+     "start": 1,
+     "end": 12
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/base/ERC721Permit.sol",
+     "start": 1,
+     "end": 86
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/base/LiquidityManagement.sol",
+     "start": 1,
+     "end": 90
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/base/Multicall.sol",
+     "start": 1,
+     "end": 28
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/base/PeripheryImmutableState.sol",
+     "start": 1,
+     "end": 18
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/base/PeripheryPayments.sol",
+     "start": 1,
+     "end": 70
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/base/PeripheryValidation.sol",
+     "start": 1,
+     "end": 11
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/base/PoolInitializer.sol",
+     "start": 1,
+     "end": 32
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/base/SelfPermit.sol",
+     "start": 1,
+     "end": 63
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/interfaces/IERC721Permit.sol",
+     "start": 1,
+     "end": 32
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/interfaces/IMulticall.sol",
+     "start": 1,
+     "end": 13
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/interfaces/INonfungiblePositionManager.sol",
+     "start": 1,
+     "end": 179
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/interfaces/INonfungibleTokenPositionDescriptor.sol",
+     "start": 1,
+     "end": 17
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/interfaces/IPeripheryImmutableState.sol",
+     "start": 1,
+     "end": 12
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/interfaces/IPeripheryPayments.sol",
+     "start": 1,
+     "end": 28
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/interfaces/IPoolInitializer.sol",
+     "start": 1,
+     "end": 22
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/interfaces/IQuoterV2.sol",
+     "start": 1,
+     "end": 98
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/interfaces/ISelfPermit.sol",
+     "start": 1,
+     "end": 76
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/interfaces/external/IERC1271.sol",
+     "start": 1,
+     "end": 16
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/interfaces/external/IERC20PermitAllowed.sol",
+     "start": 1,
+     "end": 27
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/interfaces/external/IWETH9.sol",
+     "start": 1,
+     "end": 13
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/lens/QuoterV2.sol",
+     "start": 1,
+     "end": 273
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/libraries/BytesLib.sol",
+     "start": 1,
+     "end": 101
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/libraries/CallbackValidation.sol",
+     "start": 1,
+     "end": 36
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/libraries/ChainId.sol",
+     "start": 1,
+     "end": 13
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/libraries/LiquidityAmounts.sol",
+     "start": 1,
+     "end": 137
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/libraries/Path.sol",
+     "start": 1,
+     "end": 69
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/libraries/PoolAddress.sol",
+     "start": 1,
+     "end": 48
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/libraries/PoolTicksCounter.sol",
+     "start": 1,
+     "end": 96
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/libraries/PositionKey.sol",
+     "start": 1,
+     "end": 13
+    },
+    {
+     "source_id": "S02",
+     "file": "contracts/libraries/TransferHelper.sol",
+     "start": 1,
+     "end": 60
+    },
+    {
+     "source_id": "S03",
+     "file": "contracts/SwapRouter02.sol",
+     "start": 1,
+     "end": 22
+    },
+    {
+     "source_id": "S03",
+     "file": "contracts/V2SwapRouter.sol",
+     "start": 1,
+     "end": 94
+    },
+    {
+     "source_id": "S03",
+     "file": "contracts/V3SwapRouter.sol",
+     "start": 1,
+     "end": 238
+    },
+    {
+     "source_id": "S03",
+     "file": "contracts/base/ApproveAndCall.sol",
+     "start": 1,
+     "end": 126
+    },
+    {
+     "source_id": "S03",
+     "file": "contracts/base/ImmutableState.sol",
+     "start": 1,
+     "end": 18
+    },
+    {
+     "source_id": "S03",
+     "file": "contracts/base/MulticallExtended.sol",
+     "start": 1,
+     "end": 34
+    },
+    {
+     "source_id": "S03",
+     "file": "contracts/base/OracleSlippage.sol",
+     "start": 1,
+     "end": 171
+    },
+    {
+     "source_id": "S03",
+     "file": "contracts/base/PeripheryPaymentsExtended.sol",
+     "start": 1,
+     "end": 29
+    },
+    {
+     "source_id": "S03",
+     "file": "contracts/base/PeripheryPaymentsWithFeeExtended.sol",
+     "start": 1,
+     "end": 32
+    },
+    {
+     "source_id": "S03",
+     "file": "contracts/base/PeripheryValidationExtended.sol",
+     "start": 1,
+     "end": 11
+    },
+    {
+     "source_id": "S03",
+     "file": "contracts/interfaces/IApproveAndCall.sol",
+     "start": 1,
+     "end": 63
+    },
+    {
+     "source_id": "S03",
+     "file": "contracts/interfaces/IImmutableState.sol",
+     "start": 1,
+     "end": 12
+    },
+    {
+     "source_id": "S03",
+     "file": "contracts/interfaces/IMulticallExtended.sol",
+     "start": 1,
+     "end": 26
+    },
+    {
+     "source_id": "S03",
+     "file": "contracts/interfaces/IOracleSlippage.sol",
+     "start": 1,
+     "end": 31
+    },
+    {
+     "source_id": "S03",
+     "file": "contracts/interfaces/IPeripheryPaymentsExtended.sol",
+     "start": 1,
+     "end": 29
+    },
+    {
+     "source_id": "S03",
+     "file": "contracts/interfaces/IPeripheryPaymentsWithFeeExtended.sol",
+     "start": 1,
+     "end": 29
+    },
+    {
+     "source_id": "S03",
+     "file": "contracts/interfaces/ISwapRouter02.sol",
+     "start": 1,
+     "end": 15
+    },
+    {
+     "source_id": "S03",
+     "file": "contracts/interfaces/IV2SwapRouter.sol",
+     "start": 1,
+     "end": 35
+    },
+    {
+     "source_id": "S03",
+     "file": "contracts/interfaces/IV3SwapRouter.sol",
+     "start": 1,
+     "end": 69
+    },
+    {
+     "source_id": "S03",
+     "file": "contracts/libraries/Constants.sol",
+     "start": 1,
+     "end": 15
+    },
+    {
+     "source_id": "S03",
+     "file": "contracts/libraries/UniswapV2Library.sol",
+     "start": 1,
+     "end": 90
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingInterfaceLib.sol",
+     "start": 1,
+     "end": 362
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerAdminLib.sol",
+     "start": 1,
+     "end": 156
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerAssetLib.sol",
+     "start": 1,
+     "end": 170
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerLib.sol",
+     "start": 1,
+     "end": 306
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerModeLib.sol",
+     "start": 1,
+     "end": 47
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerRIMLib.sol",
+     "start": 1,
+     "end": 110
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerSnapshotLib.sol",
+     "start": 1,
+     "end": 28
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/LendingManagerTypes.sol",
+     "start": 1,
+     "end": 24
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/coinFactory.sol",
+     "start": 1,
+     "end": 150
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/interfaces/iAggregatorV3.sol",
+     "start": 1,
+     "end": 30
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/interfaces/iCoinFactory.sol",
+     "start": 1,
+     "end": 8
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/interfaces/iDecimals.sol",
+     "start": 1,
+     "end": 7
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/interfaces/iDepositOrLoanCoin.sol",
+     "start": 1,
+     "end": 16
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/interfaces/iLendingCoreAlgorithm.sol",
+     "start": 1,
+     "end": 13
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/interfaces/iLendingManager.sol",
+     "start": 1,
+     "end": 127
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/interfaces/iLendingVaults.sol",
+     "start": 1,
+     "end": 10
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/interfaces/iLstGimo.sol",
+     "start": 1,
+     "end": 10
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/interfaces/iRewardMini.sol",
+     "start": 1,
+     "end": 8
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/interfaces/iUserFlashLoan.sol",
+     "start": 1,
+     "end": 15
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/interfaces/islcoracle.sol",
+     "start": 1,
+     "end": 8
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/interfaces/iw0G.sol",
+     "start": 1,
+     "end": 88
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingCoreAlgorithm.sol",
+     "start": 1,
+     "end": 81
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingInterface.sol",
+     "start": 1,
+     "end": 697
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingManager.sol",
+     "start": 1,
+     "end": 834
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/lendingVaults.sol",
+     "start": 1,
+     "end": 160
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/rewardRecordMock.sol",
+     "start": 1,
+     "end": 76
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/template/ERC20NoTransferUpgradeable.sol",
+     "start": 1,
+     "end": 197
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/template/depositOrLoanCoin.sol",
+     "start": 1,
+     "end": 188
+    },
+    {
+     "source_id": "S04",
+     "file": "contracts/zerrowOracleRedstone.sol",
+     "start": 1,
+     "end": 180
+    }
+   ],
+   "invariants": [],
+   "q1_assets_or_authority": "no",
+   "q1_evidence": "无",
+   "q1_locations": [],
+   "q2_preconditions_or_availability": "no",
+   "q2_evidence": "无",
+   "q2_locations": [],
+   "impact_object": "无",
+   "failure_consequence": "无"
+  }
+ ]
+}

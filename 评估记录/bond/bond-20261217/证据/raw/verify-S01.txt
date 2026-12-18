@@ -1,0 +1,38 @@
+S01 核验：链上已验证源码（chainscan getsourcecode，解出到 证据/src/<合约>/）与 https://github.com/Uniswap/v3-core@e3589b192d0be27e100cd0daaf6c97204fdb1899 逐文件 sha256 比对
+范围：verified 源码中落在 in_scope_globs 且不在 excluded_globs 的文件
+
+uniswapv3factory/lib/v3-core/contracts/UniswapV3PoolDeployer.sol -> contracts/UniswapV3PoolDeployer.sol: 一致 1e27540bc60c4dccff5add8a04da61b7b30ee0c6b1fd25ff6806fec855db6cd1
+uniswapv3factory/lib/v3-core/contracts/NoDelegateCall.sol -> contracts/NoDelegateCall.sol: 一致 c2b03bbf6ae73415e9f60fb2bcdad1ee9dbb3ab1f27f9b12384c44d11a5624e0
+uniswapv3factory/lib/v3-core/contracts/UniswapV3Factory.sol -> contracts/UniswapV3Factory.sol: 一致 a9b78256f8a0ea95d464c96995015103e9681d0e1a144ab4e947d3de8715a38e
+uniswapv3factory/lib/v3-core/contracts/UniswapV3Pool.sol -> contracts/UniswapV3Pool.sol: 一致 d515775b7f3ffe921dd70aca86b8bad16280fa4c122425d82b4dbea4dc564a7a
+uniswapv3factory/lib/v3-core/contracts/libraries/Position.sol -> contracts/libraries/Position.sol: 一致 a9130c72e3adb7d3fa10ee5050fc9375d6119a8250125fe7daacec94450be21d
+uniswapv3factory/lib/v3-core/contracts/libraries/LiquidityMath.sol -> contracts/libraries/LiquidityMath.sol: 一致 84d20a16d5346f6ec4c12dff4df23dda5d46e52d33f18aaaaac2e9e36ce4a072
+uniswapv3factory/lib/v3-core/contracts/libraries/TickBitmap.sol -> contracts/libraries/TickBitmap.sol: 一致 bd7a17c5134f0718eb7d856ddfc58d8347d32a8f661bed53aa3ad17c9aea09ba
+uniswapv3factory/lib/v3-core/contracts/libraries/Tick.sol -> contracts/libraries/Tick.sol: 一致 749121625ab364e653971fae786a9c8e0859c8327e746d9edd999ae9d16f3d71
+uniswapv3factory/lib/v3-core/contracts/libraries/BitMath.sol -> contracts/libraries/BitMath.sol: 一致 32f71ea9156f55572a72efb0b2a913df88de66ff33d042043fb3e51a6050a557
+uniswapv3factory/lib/v3-core/contracts/libraries/LowGasSafeMath.sol -> contracts/libraries/LowGasSafeMath.sol: 一致 394107ff2dbbaded5612452af5e77b4af9d0871b096c1514b0ea659b862fc46f
+uniswapv3factory/lib/v3-core/contracts/libraries/Oracle.sol -> contracts/libraries/Oracle.sol: 一致 eea86662877614f800344bbe432098f9edf55735f5d1c9474ebd64b55097771b
+uniswapv3factory/lib/v3-core/contracts/libraries/TickMath.sol -> contracts/libraries/TickMath.sol: 一致 83cf64b2ca84001effd16e007b49bac5359143b6c3132bfe42907b2426a0c5f5
+uniswapv3factory/lib/v3-core/contracts/libraries/FixedPoint128.sol -> contracts/libraries/FixedPoint128.sol: 一致 cfc3aef8851f183492547dccc168bf72398fba2aad4c4d9d4784f542a8ccda34
+uniswapv3factory/lib/v3-core/contracts/libraries/SqrtPriceMath.sol -> contracts/libraries/SqrtPriceMath.sol: 一致 ddd62e3a94346248677f30f1ab009ef015e71e4b8696dcca890eeabc9dc6c149
+uniswapv3factory/lib/v3-core/contracts/libraries/TransferHelper.sol -> contracts/libraries/TransferHelper.sol: 一致 f15b94bc000ee68e434c3ff4c28696c3f5bc23222bd6249744a7228b063e267b
+uniswapv3factory/lib/v3-core/contracts/libraries/FullMath.sol -> contracts/libraries/FullMath.sol: 一致 54087aee268a6938a85a408d7b14481b5c2c956c21508d5583f1bf48ec6d69ba
+uniswapv3factory/lib/v3-core/contracts/libraries/SafeCast.sol -> contracts/libraries/SafeCast.sol: 一致 9aed494b56d3dd16b7d6535583ded2cdfb03dc80aaa919347b13d35fd597e8bf
+uniswapv3factory/lib/v3-core/contracts/libraries/FixedPoint96.sol -> contracts/libraries/FixedPoint96.sol: 一致 219deb88ffbcdefa482be35051db586378e8523062bee592dd2c5fa7fb47ebd6
+uniswapv3factory/lib/v3-core/contracts/libraries/UnsafeMath.sol -> contracts/libraries/UnsafeMath.sol: 一致 4d02353eb503e3111e25bd50104ac9b279f99e88d848e455262a3fbeb55c50e7
+uniswapv3factory/lib/v3-core/contracts/libraries/SwapMath.sol -> contracts/libraries/SwapMath.sol: 一致 d6cb9a153be4ea9fb2377ef88641ef7979b5cee6933162f1b732d0289e26e1b6
+uniswapv3factory/lib/v3-core/contracts/interfaces/IUniswapV3Factory.sol -> contracts/interfaces/IUniswapV3Factory.sol: 一致 17c72e89a7d0eecca7929ca08d97f46e80930ef7024e4ccbc7b294c588477107
+uniswapv3factory/lib/v3-core/contracts/interfaces/IUniswapV3Pool.sol -> contracts/interfaces/IUniswapV3Pool.sol: 一致 b0f97121de74f3c916503f6ec37fa1ba196affd1cc02157e47ab00125dde91fe
+uniswapv3factory/lib/v3-core/contracts/interfaces/IUniswapV3PoolDeployer.sol -> contracts/interfaces/IUniswapV3PoolDeployer.sol: 一致 48908460f444abc497b261e38a38540effecbf5c99d17e60d849f1d0acfb1fe6
+uniswapv3factory/lib/v3-core/contracts/interfaces/IERC20Minimal.sol -> contracts/interfaces/IERC20Minimal.sol: 一致 bb0bf574bdfd637eb7d3c0869e8170314d5aac37df8e86cd3ca808f828c7c22a
+uniswapv3factory/lib/v3-core/contracts/interfaces/callback/IUniswapV3SwapCallback.sol -> contracts/interfaces/callback/IUniswapV3SwapCallback.sol: 一致 171a9a692e71b6d532df655695b0b672bd8ea5dcca3b3363131700b45b0171c6
+uniswapv3factory/lib/v3-core/contracts/interfaces/callback/IUniswapV3MintCallback.sol -> contracts/interfaces/callback/IUniswapV3MintCallback.sol: 一致 4dbecbcec83e4f5609d72309f40be3eac554f8517ed46e6345bd35069c9bbc23
+uniswapv3factory/lib/v3-core/contracts/interfaces/callback/IUniswapV3FlashCallback.sol -> contracts/interfaces/callback/IUniswapV3FlashCallback.sol: 一致 612135b515e651db56cd80191cd56c0b982eaae954c5b1c4d1dc111f8968d5b8
+uniswapv3factory/lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolActions.sol -> contracts/interfaces/pool/IUniswapV3PoolActions.sol: 一致 7fc763acbf5e7044d88cae4a6ed7b1c99b5268d647ae794ba5ee1085060e6a2c
+uniswapv3factory/lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolEvents.sol -> contracts/interfaces/pool/IUniswapV3PoolEvents.sol: 一致 2c2b798ca4288dfdf746bca8516b4e725b79ca6636af3d38a5a64801e50020a7
+uniswapv3factory/lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolState.sol -> contracts/interfaces/pool/IUniswapV3PoolState.sol: 一致 d8d3937703d08d95f7f867a0f49c2aa73c3f3ef5508a54d431e829295f5175ea
+uniswapv3factory/lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolOwnerActions.sol -> contracts/interfaces/pool/IUniswapV3PoolOwnerActions.sol: 一致 5f4cd982d6abe55237bc770da3b667f96edf048c230cfe3d7f6309c92cc0e205
+uniswapv3factory/lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolDerivedState.sol -> contracts/interfaces/pool/IUniswapV3PoolDerivedState.sol: 一致 9f670bdfed3a283e0557b208a5d4bc561afd2df771d67c4368dddaae2dc1b6e3
+uniswapv3factory/lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolImmutables.sol -> contracts/interfaces/pool/IUniswapV3PoolImmutables.sol: 一致 ac6332f7e174db7fa3852a6c5ae3da3bd013e72c2ff8fa1cf2ec37f6916e2951
+
+比对 33 个文件，不一致或缺失 0 个

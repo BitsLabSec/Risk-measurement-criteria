@@ -1,0 +1,60 @@
+{
+  "reports": [
+    {
+      "id": "__填写__: 报告 ID，格式 PT01",
+      "title": "__填写__: 报告标题",
+      "firm": "__填写__: 出具方",
+      "date": "__填写__: 终审日期 YYYY-MM-DD",
+      "url": "__填写__: 报告链接；不公开写 无",
+      "environment": "__填写__: 测试环境和版本，例如 生产 cetus.zone 2026-11-23；镜像环境写明差异",
+      "report_kind": "internal_pentest"
+    }
+  ],
+  "bounties": [],
+  "attestations": [],
+  "assets": [
+    {
+      "asset_id": "__填写__: api | sdk | app | plugin | frontend | hardware | backend | ops",
+      "weight": "__填写__: 5 | 3 | 1",
+      "weight_basis": "__填写__: 权重依据；用默认权重写 默认",
+      "scope": "__填写__: 这个项目里这类资产具体是什么（域名、仓库、服务名）；没有写 无",
+      "cells": [
+        {
+          "service": "__填写__: auth | signing | transaction | business | privileged | resilience",
+          "status": "__填写__: covered | partial | uncovered | unknown | na",
+          "sub_covered": "__填写__: 整数",
+          "sub_total": "__填写__: 整数",
+          "reason": "__填写__: 依据：报告、赏金范围或合规鉴证怎么写的，为什么落在这个状态",
+          "report_ids": [],
+          "bounty_ids": [],
+          "attestation_ids": [],
+          "evidence": []
+        }
+      ]
+    }
+  ],
+  "critical_checks": [
+    {
+      "id": "__填写__: 短 ID，小写字母和连字符，例如 wallet-submit",
+      "label": "__填写__: 关键验证项名称",
+      "applicable": "__填写__: true | false",
+      "status": "__填写__: covered | partial | uncovered | unknown | na",
+      "reason": "__填写__: 依据",
+      "report_ids": [],
+      "bounty_ids": [],
+      "attestation_ids": [],
+      "evidence": []
+    }
+  ],
+  "findings": [
+    {
+      "report_id": "__填写__: 报告 ID",
+      "finding_id": "__填写__: 报告里的编号",
+      "title": "__填写__: 标题",
+      "severity": "__填写__: critical | high | medium | low | informational",
+      "retained": "__填写__: true | false",
+      "centralization_only": "__填写__: true | false",
+      "evidence": []
+    }
+  ]
+}

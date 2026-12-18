@@ -1,0 +1,7 @@
+{
+ "request": "https://chainscan.0g.ai/open/api?module=logs&action=getLogs&address=0xbddb3acf0a90029a1e7ebc3f82c7d9391c429a75&fromBlock=32688363&toBlock=53337994&topic0=0x783cca1c0412dd0d695e784568c96da2e9c22ff989357a2e8b1d9b2b4e6b7118&page=1&offset=1000",
+ "response": {
+  "status": "0",
+  "message": "Error: processing response error (body=\"{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"id\\\":737,\\\"error\\\":{\\\"code\\\":-32602,\\\"message\\\":\\\"query exceeds max block range 100000\\\"}}\", error={\"code\":-32602}, requestBody=\"{\\\"method\\\":\\\"eth_getLogs\\\",\\\"params\\\":[{\\\"fromBlock\\\":\\\"0x1f2c8eb\\\",\\\"toBlock\\\":\\\"0x32ddf8a\\\",\\\"address\\\":\\\"0xbddb3acf0a90029a1e7ebc3f82c7d9391c429a75\\\",\\\"topics\\\":[\\\"0x783cca1c0412dd0d695e784568c96da2e9c22ff989357a2e8b1d9b2b4e6b7118\\\",null,null,null]}],\\\"id\\\":737,\\\"jsonrpc\\\":\\\"2.0\\\"}\", requestMethod=\"POST\", url=\"http://34.58.152.235:3545\", code=SERVER_ERROR, version=web/5.7.1)"
+ }
+}

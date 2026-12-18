@@ -1,0 +1,10 @@
+{
+ "request": "https://chainscan.0g.ai/open/api?module=account&action=txlistinternal&address=0x5eebf0959012274da149adc64cf37a43f264c330&startblock=0&endblock=53349702&page=1&offset=100&sort=desc",
+ "fetched_utc": "2026-12-18",
+ "response": {
+  "status": "1",
+  "message": "OK",
+  "result": []
+ },
+ "note": "对照：同一接口查 SwapRouter02 只返回带原生币金额的内部转账，零金额合约间调用是否被索引无法确认"
+}

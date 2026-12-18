@@ -1,0 +1,54 @@
+{
+  "fatal": [
+    {
+      "id": "XF01",
+      "kind": "X1",
+      "business_ids": [
+        "BZ02"
+      ],
+      "path_id": "PA02",
+      "fact": "借贷业务的全部升级与资金权限（lendingManager／lendingVaults／预言机 setter、lendingInterface admin、凭证 beacon owner）都由同一个 OZ TimelockController 持有；时间锁最短等待 14400 秒（4 小时），快照时已知的提议者兼执行者是单个 EOA 0x76cb4faf…。一把密钥在 4 小时后即可升级金库并转走全部借贷资产。注：AccessControl 角色不可枚举，只核对了已知地址",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'getMinDelay()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1 0x76cb4faf35708debadcb8eacffc4c050bf2c281e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63 0x76cb4faf35708debadcb8eacffc4c050bf2c281e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'setter()(address)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4e98435a8aaf5208985a2cf996271ba08c58f24e 'setter()(address)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'setter()(address)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xc7a0b95ea4b7db08a6ab7566d2e32d32655e0bb8 'admin()(address)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x8c4cd3ea063e3755470ae9fd12d25f17e3dd16cb 'owner()(address)' ",
+        "cmd:cast storage --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+        "cmd:cast storage --rpc-url https://evmrpc.0g.ai --block 53349702 0x4e98435a8aaf5208985a2cf996271ba08c58f24e 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+        "cmd:cast storage --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+        "cmd:cast storage --rpc-url https://evmrpc.0g.ai --block 53349702 0xc7a0b95ea4b7db08a6ab7566d2e32d32655e0bb8 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+        "contracts/lendingVaults.sol:41-43",
+        "contracts/lendingManager.sol:178-180"
+      ],
+      "human_decision": "confirmed",
+      "human_reviewer": "s3cunDa"
+    },
+    {
+      "id": "XF02",
+      "kind": "X1",
+      "business_ids": [
+        "BZ02"
+      ],
+      "path_id": "PA03",
+      "fact": "部署者 EOA 0x6e8367…持有时间锁 TIMELOCK_ADMIN_ROLE，可直接给自己授予提议／执行角色，再经 4 小时排期升级借贷合约；它同时是 lendingManager 与金库的 guardian，可在等待期内立即暂停、关掉用户退出。与 XF01 是两把不同的密钥、各自独立成立：同样一把密钥、不足 24 小时、覆盖全部借贷资产；作为管理员它还能即时撤销其他提议者的角色",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'getMinDelay()(uint256)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1 0x76cb4faf35708debadcb8eacffc4c050bf2c281e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63 0x76cb4faf35708debadcb8eacffc4c050bf2c281e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0x5f58e3a2316349923ce3780f8d587db2d72378aed66a8261c916544fa6846ca5 0x6e8367114af04c6615e13142248c2cd3e26bfc6e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1 0x6e8367114af04c6615e13142248c2cd3e26bfc6e",
+        "cmd:cast code --rpc-url https://evmrpc.0g.ai --block 53349702 0x6e8367114af04c6615e13142248c2cd3e26bfc6e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'guardian()(address)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4e98435a8aaf5208985a2cf996271ba08c58f24e 'guardian()(address)' ",
+        "contracts/lendingManager.sol:183-186",
+        "contracts/lendingVaults.sol:46-49"
+      ],
+      "human_decision": "confirmed",
+      "human_reviewer": "s3cunDa"
+    }
+  ]
+}

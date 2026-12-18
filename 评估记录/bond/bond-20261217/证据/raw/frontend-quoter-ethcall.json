@@ -1,0 +1,35 @@
+{
+ "page": "https://beta.bond.xyz/swap",
+ "captured_utc": "2026-12-18T07:43:28Z",
+ "method": "未登录状态下在 beta.bond.xyz/swap 输入卖出数量（0G→USDC.e）触发报价；在页面里钩住 window.fetch，记录前端发往 RPC 的 JSON-RPC 请求体。只报价，没有签名或发交易",
+ "rpc_host": "stylish-restless-fog.0g-mainnet.quiknode.pro（前端打包内置的 0G 主网 RPC）",
+ "selectors": {
+  "0xc6a5026a": "QuoterV2.quoteExactInputSingle",
+  "0xcdca1753": "QuoterV2.quoteExactInput",
+  "0x1698ee82": "UniswapV3Factory.getPool"
+ },
+ "counts_at_capture": {
+  "eth_call→QuoterV2 0x5eebf095… quoteExactInputSingle": 8,
+  "eth_call→QuoterV2 0x5eebf095… quoteExactInput": 21,
+  "eth_call→Factory 0xbddb3acf… getPool": 58
+ },
+ "call_block": "0x32e170c（53352204，晚于链上快照 53349702，属前端实时报价）",
+ "example_request": {
+  "id": 137,
+  "method": "eth_call",
+  "to": "0x5EeBF0959012274dA149AdC64Cf37a43f264c330",
+  "data": "0xc6a5026a0000000000000000000000001cd0690ff9a693f5ef2dd976660a8dafc81a109c0000000000000000000000001f3aa82227281ca364bfb3d253b0f1af1da6473e00000000000000000000000000000000000000000000000029a2241af62c000000000000000000000000000000000000000000000000000000000000000001f40000000000000000000000000000000000000000000000000000000000000000",
+  "block": "0x32e170c"
+ },
+ "bundle_config": {
+  "chunks": [
+   "_next/static/immutable/chunks/06euef3ltcwso.js",
+   "_next/static/immutable/chunks/0_0qn5_fl4kif.js"
+  ],
+  "snippet": "swapRouter:\"0xB8d13405F16E76638404c1d758A090271A88e4e2\",quoter:\"0x5EeBF0959012274dA149AdC64Cf37a43f264c330\"",
+  "env_mapping": "[\"QuoterV2\",\"NEXT_PUBLIC_QUOTER_V2_MAINNET\"]（2yvctyevs601x.js）",
+  "ui_chunk": "1ycsa7d5fopyw.js",
+  "ui_snippet": "routingSource:ry??\"On-chain QuoterV2\"；minReceived 由报价结果按滑点算出（页面显示 0.075533 报价、0.5% 滑点、最少收到 0.075155）"
+ },
+ "not_a_transaction": "这些都是 eth_call，不上链，链上浏览器不会有记录"
+}

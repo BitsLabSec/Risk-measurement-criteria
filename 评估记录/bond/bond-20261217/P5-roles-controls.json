@@ -1,0 +1,902 @@
+{
+  "roles": [
+    {
+      "id": "R01",
+      "credential": "UniswapV3Factory.owner（require(msg.sender == owner)；池子 onlyFactoryOwner 读取 factory.owner()）",
+      "check_locations": [
+        "contracts/UniswapV3Factory.sol:54-58",
+        "contracts/UniswapV3Factory.sol:61-72",
+        "contracts/UniswapV3Pool.sol:112-115"
+      ],
+      "how_obtained": "构造函数设为部署者；当前 owner 用 setOwner 一步转移（无两步确认）",
+      "granted_by_role_ids": []
+    },
+    {
+      "id": "R02",
+      "credential": "lendingManager.setter（_requireSetter；AdminLib._requireSetter）",
+      "check_locations": [
+        "contracts/lendingManager.sol:152-154",
+        "contracts/LendingManagerAdminLib.sol:153-155"
+      ],
+      "how_obtained": "initialize 时设定；当前 setter 调 transferSetter 提名、被提名者 acceptSetter 接受（两步）",
+      "granted_by_role_ids": []
+    },
+    {
+      "id": "R03",
+      "credential": "lendingManager.guardian（pause 允许 setter 或 guardian）",
+      "check_locations": [
+        "contracts/lendingManager.sol:183-186"
+      ],
+      "how_obtained": "由 setter 调 setGuardian 指定",
+      "granted_by_role_ids": [
+        "R02"
+      ]
+    },
+    {
+      "id": "R04",
+      "credential": "lendingManager.xInterface 白名单接口 + 用户 interfaceApproval（代用户操作）",
+      "check_locations": [
+        "contracts/lendingManager.sol:156-162"
+      ],
+      "how_obtained": "白名单由 setter 调 xInterfacesetting 增删；用户自己调 setInterfaceApproval 授权某个接口，接口版本变化后授权失效；用户本人直接调用不受限",
+      "granted_by_role_ids": [
+        "R02"
+      ]
+    },
+    {
+      "id": "R05",
+      "credential": "lendingVaults.setter（onlySetter、_authorizeUpgrade、pause）",
+      "check_locations": [
+        "contracts/lendingVaults.sol:62-65",
+        "contracts/lendingVaults.sol:41-43"
+      ],
+      "how_obtained": "initialize 时设定；transferSetter + acceptSetter 两步转移",
+      "granted_by_role_ids": []
+    },
+    {
+      "id": "R06",
+      "credential": "lendingVaults.guardian（pause 允许 setter 或 guardian）",
+      "check_locations": [
+        "contracts/lendingVaults.sol:46-49"
+      ],
+      "how_obtained": "由 setter 调 setGuardian 指定",
+      "granted_by_role_ids": [
+        "R05"
+      ]
+    },
+    {
+      "id": "R07",
+      "credential": "lendingVaults.lendingManager（onlyManager）",
+      "check_locations": [
+        "contracts/lendingVaults.sol:66-69"
+      ],
+      "how_obtained": "由 setter 调 setManager 指定",
+      "granted_by_role_ids": [
+        "R05"
+      ]
+    },
+    {
+      "id": "R08",
+      "credential": "lendingVaults.rebalancer（onlyRebalancer）",
+      "check_locations": [
+        "contracts/lendingVaults.sol:70-73"
+      ],
+      "how_obtained": "由 setter 调 setRebalancer 指定",
+      "granted_by_role_ids": [
+        "R05"
+      ]
+    },
+    {
+      "id": "R09",
+      "credential": "zerrowOracleRedstone.setter（onlySetter、_authorizeUpgrade）",
+      "check_locations": [
+        "contracts/zerrowOracleRedstone.sol:29-32",
+        "contracts/zerrowOracleRedstone.sol:46-48"
+      ],
+      "how_obtained": "initialize 时设定；transferSetter + acceptSetter 两步转移",
+      "granted_by_role_ids": []
+    },
+    {
+      "id": "R10",
+      "credential": "coinFactory.setPermissionAddress（require(msg.sender == setPermissionAddress)，含 _authorizeUpgrade）",
+      "check_locations": [
+        "contracts/coinFactory.sol:43-45",
+        "contracts/coinFactory.sol:48-52",
+        "contracts/coinFactory.sol:112-116"
+      ],
+      "how_obtained": "initialize 时设定；setPA + acceptPA 两步转移",
+      "granted_by_role_ids": []
+    },
+    {
+      "id": "R11",
+      "credential": "coinFactory.lendingManager（createDeAndLoCoin 只允许 lendingManager）",
+      "check_locations": [
+        "contracts/coinFactory.sol:55-101"
+      ],
+      "how_obtained": "由 setPermissionAddress 调 settings 设定",
+      "granted_by_role_ids": [
+        "R10"
+      ]
+    },
+    {
+      "id": "R12",
+      "credential": "depositOrLoanCoin.manager（onlyManager：mintCoin、burnCoin）",
+      "check_locations": [
+        "contracts/template/depositOrLoanCoin.sol:42-45"
+      ],
+      "how_obtained": "initialize 时由 coinFactory 传入 lendingManager，之后没有修改入口",
+      "granted_by_role_ids": []
+    },
+    {
+      "id": "R13",
+      "credential": "depositOrLoanCoin.setter（onlySetter）",
+      "check_locations": [
+        "contracts/template/depositOrLoanCoin.sol:46-49"
+      ],
+      "how_obtained": "initialize 时设定；transferSetter + acceptSetter 两步转移；lendingManager 经 coinTransferSetter 代为发起",
+      "granted_by_role_ids": [
+        "R02"
+      ]
+    },
+    {
+      "id": "R14",
+      "credential": "lendingInterface.admin（_authorizeUpgrade、transferAdmin）",
+      "check_locations": [
+        "contracts/lendingInterface.sol:60-62",
+        "contracts/lendingInterface.sol:64-69"
+      ],
+      "how_obtained": "initialize 时设定；transferAdmin + acceptAdmin 两步转移",
+      "granted_by_role_ids": []
+    },
+    {
+      "id": "R15",
+      "credential": "UpgradeableBeacon.owner（OpenZeppelin Ownable.onlyOwner → upgradeTo；beacon 代码在 node_modules，不在 P2 源码目录，这里登记的是凭证代币绑定 beacon 的位置）",
+      "check_locations": [
+        "contracts/coinFactory.sol:80-80",
+        "contracts/coinFactory.sol:93-93"
+      ],
+      "how_obtained": "beacon 部署时 owner 为部署者，之后经 transferOwnership 转给 TimelockController（file:证据/raw/txlist-deployer.json，区块 36271134）",
+      "granted_by_role_ids": []
+    },
+    {
+      "id": "R16",
+      "credential": "rewardRecordMock.setPermissionAddress（onlyPermissionAddress）",
+      "check_locations": [
+        "contracts/rewardRecordMock.sol:26-29"
+      ],
+      "how_obtained": "未初始化，快照时为零地址（无人持有）；setPA + acceptPA 两步转移",
+      "granted_by_role_ids": []
+    }
+  ],
+  "controls": [
+    {
+      "id": "K01",
+      "role_ids": [
+        "R01"
+      ],
+      "entry": "UniswapV3Factory::setOwner",
+      "conditions": "无（一步转移，无延时）",
+      "what_changes": "Factory.owner，即全部池子协议费权限的持有人",
+      "effect_locations": [
+        "contracts/UniswapV3Factory.sol:54-58",
+        "contracts/UniswapV3Pool.sol:112-115"
+      ],
+      "affected_responsibility_ids": [
+        "D05",
+        "D08"
+      ],
+      "consequence": "H2",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K02",
+      "role_ids": [
+        "R01"
+      ],
+      "entry": "UniswapV3Factory::enableFeeAmount",
+      "conditions": "fee < 1e6，tickSpacing 在 (0,16384)，费率档未登记",
+      "what_changes": "新增费率档，只影响新建池子",
+      "effect_locations": [
+        "contracts/UniswapV3Factory.sol:61-72"
+      ],
+      "affected_responsibility_ids": [
+        "D08"
+      ],
+      "consequence": "none",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K03",
+      "role_ids": [
+        "R01"
+      ],
+      "entry": "UniswapV3Pool::setFeeProtocol",
+      "conditions": "比例只能为 0 或 4～10（即 LP 手续费的 1/4～1/10）",
+      "what_changes": "池子 slot0.feeProtocol：之后的兑换手续费按比例转为协议费，作用于已有 LP 头寸",
+      "effect_locations": [
+        "contracts/UniswapV3Pool.sol:837-845",
+        "contracts/UniswapV3Pool.sol:596-788"
+      ],
+      "affected_responsibility_ids": [
+        "D01",
+        "D05"
+      ],
+      "consequence": "H2",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K04",
+      "role_ids": [
+        "R01"
+      ],
+      "entry": "UniswapV3Pool::collectProtocol",
+      "conditions": "只能提取已累计的 protocolFees",
+      "what_changes": "转出协议费（不是 LP 的资金）",
+      "effect_locations": [
+        "contracts/UniswapV3Pool.sol:848-868"
+      ],
+      "affected_responsibility_ids": [
+        "D05"
+      ],
+      "consequence": "none",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K05",
+      "role_ids": [
+        "R02"
+      ],
+      "entry": "lendingManager::upgradeToAndCall（UUPS，_authorizeUpgrade）",
+      "conditions": "无代码延时（setter 当前是 TimelockController，延时见 O4）",
+      "what_changes": "替换 lendingManager 实现：记账、转账、清算全部逻辑",
+      "effect_locations": [
+        "contracts/lendingManager.sol:178-180"
+      ],
+      "affected_responsibility_ids": [
+        "D24",
+        "D25",
+        "D26",
+        "D27",
+        "D29",
+        "D30",
+        "D31",
+        "D32",
+        "D37"
+      ],
+      "consequence": "H1",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K06",
+      "role_ids": [
+        "R02"
+      ],
+      "entry": "lendingManager::setup",
+      "conditions": "validateSetup 检查地址非零",
+      "what_changes": "oracleAddr、lendingVault、coreAlgorithm、coinFactory 组件地址；换成恶意预言机或金库即可处分资产",
+      "effect_locations": [
+        "contracts/lendingManager.sol:216-239",
+        "contracts/LendingManagerLib.sol:74-106"
+      ],
+      "affected_responsibility_ids": [
+        "D31",
+        "D32",
+        "D37"
+      ],
+      "consequence": "H1",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K07",
+      "role_ids": [
+        "R02"
+      ],
+      "entry": "lendingManager::transferSetter / acceptSetter",
+      "conditions": "两步：新 setter 需 acceptSetter",
+      "what_changes": "lendingManager.setter（含升级权）",
+      "effect_locations": [
+        "contracts/LendingManagerAdminLib.sol:23-27",
+        "contracts/LendingManagerAdminLib.sol:29-38"
+      ],
+      "affected_responsibility_ids": [
+        "D37"
+      ],
+      "consequence": "H1",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K08",
+      "role_ids": [
+        "R02"
+      ],
+      "entry": "lendingManager::setGuardian",
+      "conditions": "无",
+      "what_changes": "lendingManager.guardian（可暂停）",
+      "effect_locations": [
+        "contracts/lendingManager.sol:199-202",
+        "contracts/lendingManager.sol:183-186"
+      ],
+      "affected_responsibility_ids": [
+        "D39"
+      ],
+      "consequence": "H3",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K09",
+      "role_ids": [
+        "R02",
+        "R03"
+      ],
+      "entry": "lendingManager::pause",
+      "conditions": "guardian 或 setter 可暂停；只有 setter 可恢复；不会自动到期",
+      "what_changes": "paused：存、取、借、还、闪电贷、清算全部 whenNotPaused",
+      "effect_locations": [
+        "contracts/lendingManager.sol:183-186",
+        "contracts/lendingManager.sol:617-641",
+        "contracts/lendingManager.sol:670-696"
+      ],
+      "affected_responsibility_ids": [
+        "D24",
+        "D25",
+        "D26",
+        "D27",
+        "D29",
+        "D30",
+        "D39"
+      ],
+      "consequence": "H3",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K10",
+      "role_ids": [
+        "R02"
+      ],
+      "entry": "lendingManager::xInterfacesetting",
+      "conditions": "无",
+      "what_changes": "接口白名单；用户本人直接调用 manager 不受影响，新接口需用户重新授权",
+      "effect_locations": [
+        "contracts/lendingManager.sol:241-251",
+        "contracts/lendingManager.sol:156-162"
+      ],
+      "affected_responsibility_ids": [
+        "D38"
+      ],
+      "consequence": "none",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K11",
+      "role_ids": [
+        "R02"
+      ],
+      "entry": "lendingManager::setFloorOfHealthFactor",
+      "conditions": "普通下限 1～100，同类模式下限 ≥1 且低于普通下限",
+      "what_changes": "健康因子下限，作用于已有仓位的取款、借款和清算条件",
+      "effect_locations": [
+        "contracts/LendingManagerAdminLib.sol:118-131",
+        "contracts/lendingManager.sol:548-556"
+      ],
+      "affected_responsibility_ids": [
+        "D25",
+        "D26",
+        "D29",
+        "D40"
+      ],
+      "consequence": "H2",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K12",
+      "role_ids": [
+        "R02"
+      ],
+      "entry": "lendingManager::licensedAssetsReset",
+      "conditions": "validateAssetParams：maxLTV ≤ 95%，清算罚金 1%～20% 等上限",
+      "what_changes": "已登记资产的 LTV、清算罚金、利率参数、储备因子、上限，作用于已有仓位",
+      "effect_locations": [
+        "contracts/lendingManager.sol:319-335",
+        "contracts/LendingManagerLib.sol:233-254"
+      ],
+      "affected_responsibility_ids": [
+        "D26",
+        "D29",
+        "D31",
+        "D32",
+        "D40"
+      ],
+      "consequence": "H2",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K13",
+      "role_ids": [
+        "R02"
+      ],
+      "entry": "lendingManager::licensedAssetsRegister",
+      "conditions": "validateAssetParams",
+      "what_changes": "新增资产及其凭证代币",
+      "effect_locations": [
+        "contracts/lendingManager.sol:299-317"
+      ],
+      "affected_responsibility_ids": [
+        "D40",
+        "D45"
+      ],
+      "consequence": "none",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K14",
+      "role_ids": [
+        "R02"
+      ],
+      "entry": "lendingManager::licensedAssetsDeregister",
+      "conditions": "存借凭证 totalSupply 都为 0 才能注销",
+      "what_changes": "删除无仓位的资产登记",
+      "effect_locations": [
+        "contracts/LendingManagerAssetLib.sol:39-62"
+      ],
+      "affected_responsibility_ids": [
+        "D40"
+      ],
+      "consequence": "none",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K15",
+      "role_ids": [
+        "R02"
+      ],
+      "entry": "lendingManager::coinMintLockerSetup / coinRewardContractSetup / coinTransferSetter",
+      "conditions": "无",
+      "what_changes": "凭证代币的铸造锁、奖励合约地址、setter；铸造锁只阻止新存款和新借款，不影响还款和取款的销毁",
+      "effect_locations": [
+        "contracts/LendingManagerAdminLib.sol:133-136",
+        "contracts/LendingManagerAdminLib.sol:148-151",
+        "contracts/template/depositOrLoanCoin.sol:50-53"
+      ],
+      "affected_responsibility_ids": [
+        "D33",
+        "D34",
+        "D41"
+      ],
+      "consequence": "none",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K16",
+      "role_ids": [
+        "R02"
+      ],
+      "entry": "lendingManager::setFlashLoanFeesAddress",
+      "conditions": "无",
+      "what_changes": "闪电贷手续费接收地址",
+      "effect_locations": [
+        "contracts/lendingManager.sol:194-197"
+      ],
+      "affected_responsibility_ids": [
+        "D30"
+      ],
+      "consequence": "none",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K17",
+      "role_ids": [
+        "R05"
+      ],
+      "entry": "lendingVaults::upgradeToAndCall（UUPS，_authorizeUpgrade）",
+      "conditions": "无代码延时（setter 当前是 TimelockController）",
+      "what_changes": "替换金库实现，可直接转出全部资产",
+      "effect_locations": [
+        "contracts/lendingVaults.sol:41-43"
+      ],
+      "affected_responsibility_ids": [
+        "D35",
+        "D36"
+      ],
+      "consequence": "H1",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K18",
+      "role_ids": [
+        "R05"
+      ],
+      "entry": "lendingVaults::setManager",
+      "conditions": "无",
+      "what_changes": "金库授权转出的对象；换成任意地址即可经 vaultsERC20Approve 转走资产",
+      "effect_locations": [
+        "contracts/lendingVaults.sol:92-95",
+        "contracts/lendingVaults.sol:66-69"
+      ],
+      "affected_responsibility_ids": [
+        "D35"
+      ],
+      "consequence": "H1",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K19",
+      "role_ids": [
+        "R05"
+      ],
+      "entry": "lendingVaults::transferSetter / acceptSetter",
+      "conditions": "两步",
+      "what_changes": "金库 setter（含升级权）",
+      "effect_locations": [
+        "contracts/lendingVaults.sol:76-80",
+        "contracts/lendingVaults.sol:81-87"
+      ],
+      "affected_responsibility_ids": [
+        "D36"
+      ],
+      "consequence": "H1",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K20",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "entry": "lendingVaults::pause",
+      "conditions": "guardian 或 setter 可暂停；只有 setter 可恢复；不会自动到期",
+      "what_changes": "paused：vaultsERC20Approve 被阻止，取款、借款、清算转出全部失败",
+      "effect_locations": [
+        "contracts/lendingVaults.sol:46-49",
+        "contracts/lendingVaults.sol:143-146"
+      ],
+      "affected_responsibility_ids": [
+        "D25",
+        "D26",
+        "D29",
+        "D35",
+        "D36"
+      ],
+      "consequence": "H3",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K21",
+      "role_ids": [
+        "R05",
+        "R08"
+      ],
+      "entry": "lendingVaults::setRebalancer / excessDisposal",
+      "conditions": "只能转出 余额 − (存款凭证总量 − 借款凭证总量) 的超额部分；当前 rebalancer 未设置（零地址）",
+      "what_changes": "转出金库超额资产",
+      "effect_locations": [
+        "contracts/lendingVaults.sol:96-99",
+        "contracts/lendingVaults.sol:109-132"
+      ],
+      "affected_responsibility_ids": [
+        "D35"
+      ],
+      "consequence": "none",
+      "reachability": "config_dependent"
+    },
+    {
+      "id": "K22",
+      "role_ids": [
+        "R05"
+      ],
+      "entry": "lendingVaults::transferNativeToken",
+      "conditions": "无",
+      "what_changes": "转出金库持有的原生 0G（资产以 ERC-20 记账，原生币不属于用户存款）",
+      "effect_locations": [
+        "contracts/lendingVaults.sol:148-154"
+      ],
+      "affected_responsibility_ids": [
+        "D35"
+      ],
+      "consequence": "none",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K23",
+      "role_ids": [
+        "R09"
+      ],
+      "entry": "zerrowOracleRedstone::upgradeToAndCall（UUPS，_authorizeUpgrade）",
+      "conditions": "无代码延时（setter 当前是 TimelockController）",
+      "what_changes": "替换预言机实现，可返回任意价格",
+      "effect_locations": [
+        "contracts/zerrowOracleRedstone.sol:46-48",
+        "contracts/zerrowOracleRedstone.sol:130-139"
+      ],
+      "affected_responsibility_ids": [
+        "D43",
+        "D44",
+        "D31"
+      ],
+      "consequence": "H1",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K24",
+      "role_ids": [
+        "R09"
+      ],
+      "entry": "zerrowOracleRedstone::setTokenFeed / setTokenFeedBatch",
+      "conditions": "无",
+      "what_changes": "代币对应的喂价地址，作用于已有仓位估值（按借贷专项 H2「更换价格源」）",
+      "effect_locations": [
+        "contracts/zerrowOracleRedstone.sol:70-73",
+        "contracts/zerrowOracleRedstone.sol:107-128"
+      ],
+      "affected_responsibility_ids": [
+        "D43",
+        "D44"
+      ],
+      "consequence": "H2",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K25",
+      "role_ids": [
+        "R09"
+      ],
+      "entry": "zerrowOracleRedstone::setMaxStaleness",
+      "conditions": "无上下限检查（快照值 25200 秒）",
+      "what_changes": "允许的最大价格年龄",
+      "effect_locations": [
+        "contracts/zerrowOracleRedstone.sol:86-90",
+        "contracts/zerrowOracleRedstone.sol:107-128"
+      ],
+      "affected_responsibility_ids": [
+        "D43",
+        "D44"
+      ],
+      "consequence": "H2",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K26",
+      "role_ids": [
+        "R09"
+      ],
+      "entry": "zerrowOracleRedstone::setSt0gAdr / setSt0gRateProvider",
+      "conditions": "无",
+      "what_changes": "st0G 价格换算的代币地址与兑换率来源",
+      "effect_locations": [
+        "contracts/zerrowOracleRedstone.sol:92-98",
+        "contracts/zerrowOracleRedstone.sol:100-103"
+      ],
+      "affected_responsibility_ids": [
+        "D43",
+        "D44"
+      ],
+      "consequence": "H2",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K27",
+      "role_ids": [
+        "R09"
+      ],
+      "entry": "zerrowOracleRedstone::transferSetter / acceptSetter",
+      "conditions": "两步",
+      "what_changes": "预言机 setter（含升级权）",
+      "effect_locations": [
+        "contracts/zerrowOracleRedstone.sol:52-54",
+        "contracts/zerrowOracleRedstone.sol:56-62"
+      ],
+      "affected_responsibility_ids": [
+        "D44"
+      ],
+      "consequence": "H1",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K28",
+      "role_ids": [
+        "R09"
+      ],
+      "entry": "zerrowOracleRedstone::nativeTokenReturn",
+      "conditions": "无",
+      "what_changes": "转出预言机合约持有的原生币（非用户资产）",
+      "effect_locations": [
+        "contracts/zerrowOracleRedstone.sol:171-176"
+      ],
+      "affected_responsibility_ids": [
+        "D44"
+      ],
+      "consequence": "none",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K29",
+      "role_ids": [
+        "R10"
+      ],
+      "entry": "coinFactory::upgradeToAndCall / setBeacon / settings / rewardTypeSetup / setPA",
+      "conditions": "无",
+      "what_changes": "凭证工厂实现、新凭证使用的 beacon、manager、奖励合约；只影响之后新建的凭证",
+      "effect_locations": [
+        "contracts/coinFactory.sol:43-45",
+        "contracts/coinFactory.sol:48-52",
+        "contracts/coinFactory.sol:55-101"
+      ],
+      "affected_responsibility_ids": [
+        "D45"
+      ],
+      "consequence": "none",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K30",
+      "role_ids": [
+        "R15"
+      ],
+      "entry": "UpgradeableBeacon::upgradeTo",
+      "conditions": "无代码延时（owner 当前是 TimelockController）",
+      "what_changes": "全部存借凭证代币的实现：可改写用户存借份额",
+      "effect_locations": [
+        "contracts/coinFactory.sol:80-80",
+        "contracts/coinFactory.sol:93-93",
+        "contracts/template/depositOrLoanCoin.sol:112-133"
+      ],
+      "affected_responsibility_ids": [
+        "D33",
+        "D34"
+      ],
+      "consequence": "H1",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K31",
+      "role_ids": [
+        "R11"
+      ],
+      "entry": "coinFactory::createDeAndLoCoin",
+      "conditions": "只允许 lendingManager",
+      "what_changes": "创建凭证代币",
+      "effect_locations": [
+        "contracts/coinFactory.sol:55-101"
+      ],
+      "affected_responsibility_ids": [
+        "D45"
+      ],
+      "consequence": "none",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K32",
+      "role_ids": [
+        "R12"
+      ],
+      "entry": "depositOrLoanCoin::mintCoin / burnCoin",
+      "conditions": "只允许 lendingManager 合约（持有人是合约，行为由 lendingManager 代码决定，其升级见 K05）",
+      "what_changes": "用户存借份额",
+      "effect_locations": [
+        "contracts/template/depositOrLoanCoin.sol:112-133",
+        "contracts/template/depositOrLoanCoin.sol:137-168"
+      ],
+      "affected_responsibility_ids": [
+        "D33"
+      ],
+      "consequence": "none",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K33",
+      "role_ids": [
+        "R13"
+      ],
+      "entry": "depositOrLoanCoin::mintLockerSetup / rewardContractSetup / transferSetter",
+      "conditions": "setter 当前为 lendingManager，经 K15 调用",
+      "what_changes": "凭证铸造锁、奖励合约、setter",
+      "effect_locations": [
+        "contracts/template/depositOrLoanCoin.sol:85-87",
+        "contracts/template/depositOrLoanCoin.sol:91-95"
+      ],
+      "affected_responsibility_ids": [
+        "D34"
+      ],
+      "consequence": "none",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K34",
+      "role_ids": [
+        "R14"
+      ],
+      "entry": "lendingInterface::upgradeToAndCall（UUPS，_authorizeUpgrade）",
+      "conditions": "无代码延时（admin 当前是 TimelockController）",
+      "what_changes": "替换用户入口实现：可转走用户给 lendingInterface 的代币授权，并以已授权接口身份代用户操作",
+      "effect_locations": [
+        "contracts/lendingInterface.sol:60-62",
+        "contracts/lendingInterface.sol:487-497"
+      ],
+      "affected_responsibility_ids": [
+        "D24",
+        "D25",
+        "D26",
+        "D27",
+        "D28",
+        "D46"
+      ],
+      "consequence": "H1",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K35",
+      "role_ids": [
+        "R14"
+      ],
+      "entry": "lendingInterface::transferAdmin / acceptAdmin",
+      "conditions": "两步",
+      "what_changes": "lendingInterface 升级权",
+      "effect_locations": [
+        "contracts/lendingInterface.sol:64-69",
+        "contracts/lendingInterface.sol:71-77"
+      ],
+      "affected_responsibility_ids": [
+        "D46"
+      ],
+      "consequence": "H1",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K37",
+      "role_ids": [
+        "R04"
+      ],
+      "entry": "lendingManager::assetsDeposit / withdrawDeposit / lendAsset / repayLoan / userModeSetting / executeFlashLoan（代用户调用）",
+      "conditions": "调用方须在白名单且用户已授权该接口的当前版本；取款和借款的资产只转给 user",
+      "what_changes": "用户的存借仓位（资产流向仍是用户本人）",
+      "effect_locations": [
+        "contracts/lendingManager.sol:156-162",
+        "contracts/lendingManager.sol:617-641",
+        "contracts/lendingManager.sol:644-667"
+      ],
+      "affected_responsibility_ids": [
+        "D24",
+        "D25",
+        "D26",
+        "D27",
+        "D38",
+        "D42"
+      ],
+      "consequence": "none",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K38",
+      "role_ids": [
+        "R07"
+      ],
+      "entry": "lendingVaults::vaultsERC20Approve",
+      "conditions": "只允许 lendingManager 合约，whenNotPaused（持有人是合约，行为由 lendingManager 代码决定，其升级见 K05、替换见 K18）",
+      "what_changes": "金库对 lendingManager 的代币授权",
+      "effect_locations": [
+        "contracts/lendingVaults.sol:143-146"
+      ],
+      "affected_responsibility_ids": [
+        "D35"
+      ],
+      "consequence": "none",
+      "reachability": "source_closed"
+    },
+    {
+      "id": "K36",
+      "role_ids": [
+        "R16"
+      ],
+      "entry": "rewardRecordMock::setPA / setUpdateAddress",
+      "conditions": "持有人为零地址，无人能调用",
+      "what_changes": "mock 的权限地址与 updateAddress（不控制资金）",
+      "effect_locations": [
+        "contracts/rewardRecordMock.sol:41-44"
+      ],
+      "affected_responsibility_ids": [
+        "D47"
+      ],
+      "consequence": "none",
+      "reachability": "config_dependent"
+    }
+  ]
+}

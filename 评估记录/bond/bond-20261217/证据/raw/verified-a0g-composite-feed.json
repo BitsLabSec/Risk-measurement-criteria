@@ -1,0 +1,27 @@
+{
+ "request": "https://chainscan.0g.ai/open/api?module=contract&action=getsourcecode&address=0xB2a6d9a5A88118B608aEbb78DccBB914aCd3a9a0",
+ "response": {
+  "status": "1",
+  "message": "OK",
+  "result": [
+   {
+    "SourceCode": "",
+    "ABI": "Contract source code not verified",
+    "ContractName": "",
+    "CompilerVersion": "",
+    "CompilerType": "",
+    "OptimizationUsed": "",
+    "Runs": "",
+    "ConstructorArguments": "",
+    "EVMVersion": "Default",
+    "Library": "",
+    "ContractFileName": "",
+    "LicenseType": "Unknown",
+    "Proxy": "0",
+    "Implementation": "",
+    "SwarmSource": "",
+    "SimilarMatch": ""
+   }
+  ]
+ }
+}

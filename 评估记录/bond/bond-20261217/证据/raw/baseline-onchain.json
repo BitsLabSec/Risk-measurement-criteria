@@ -1,0 +1,168 @@
+{
+ "block": 53349702,
+ "rpc": "https://evmrpc.0g.ai",
+ "method": "eth_getStorageAt EIP-1967 implementation/beacon slots, beacon implementation() call, eth_getCode sha256, all at block 53349702",
+ "entries": [
+  {
+   "id": "I01",
+   "entry": "0xbddb3acf0a90029a1e7ebc3f82c7d9391c429a75",
+   "proxy_kind": "none",
+   "actual_code": "0xbddb3acf0a90029a1e7ebc3f82c7d9391c429a75",
+   "code_sha256": "765542f003ed474813ecc55a312d297d56a0efc07f6729c4c2f72b93bbbc88fd",
+   "code_len": 24535,
+   "p1_actual_code": "0xbddb3acf0a90029a1e7ebc3f82c7d9391c429a75",
+   "p1_code_sha256": "765542f003ed474813ecc55a312d297d56a0efc07f6729c4c2f72b93bbbc88fd",
+   "unchanged": true
+  },
+  {
+   "id": "I02",
+   "entry": "0xca8dec339bd9fef9b3707f559b741a0a542a1d71",
+   "proxy_kind": "none",
+   "actual_code": "0xca8dec339bd9fef9b3707f559b741a0a542a1d71",
+   "code_sha256": "1bd44dbc0de506217575569984119666ac54e5593f39657295699cd66d3d67a8",
+   "code_len": 24384,
+   "p1_actual_code": "0xca8dec339bd9fef9b3707f559b741a0a542a1d71",
+   "p1_code_sha256": "1bd44dbc0de506217575569984119666ac54e5593f39657295699cd66d3d67a8",
+   "unchanged": true
+  },
+  {
+   "id": "I03",
+   "entry": "0xb8d13405f16e76638404c1d758a090271a88e4e2",
+   "proxy_kind": "none",
+   "actual_code": "0xb8d13405f16e76638404c1d758a090271a88e4e2",
+   "code_sha256": "a126fbef46eb1c1041df2a7aed98100d326fda394ed1f07d37ae4d8e4b6393b1",
+   "code_len": 24497,
+   "p1_actual_code": "0xb8d13405f16e76638404c1d758a090271a88e4e2",
+   "p1_code_sha256": "a126fbef46eb1c1041df2a7aed98100d326fda394ed1f07d37ae4d8e4b6393b1",
+   "unchanged": true
+  },
+  {
+   "id": "I04",
+   "entry": "0x5eebf0959012274da149adc64cf37a43f264c330",
+   "proxy_kind": "none",
+   "actual_code": "0x5eebf0959012274da149adc64cf37a43f264c330",
+   "code_sha256": "50365e62fa304aff568a9f6840712caea4c913329a78ae607ab9de3ccd256ea2",
+   "code_len": 8273,
+   "p1_actual_code": "0x5eebf0959012274da149adc64cf37a43f264c330",
+   "p1_code_sha256": "50365e62fa304aff568a9f6840712caea4c913329a78ae607ab9de3ccd256ea2",
+   "unchanged": true
+  },
+  {
+   "id": "I05",
+   "entry": "0x592ca1bff009e6c350a2e05cd55f219f808b8551",
+   "proxy_kind": "none",
+   "actual_code": "0x592ca1bff009e6c350a2e05cd55f219f808b8551",
+   "code_sha256": "eeb2254ba2020ea0f5e2bf23e1407892b82e635eb9d49d45684126429408ad7e",
+   "code_len": 22142,
+   "p1_actual_code": "0x592ca1bff009e6c350a2e05cd55f219f808b8551",
+   "p1_code_sha256": null,
+   "unchanged": true
+  },
+  {
+   "id": "I06",
+   "entry": "0xc7a0b95ea4b7db08a6ab7566d2e32d32655e0bb8",
+   "proxy_kind": "eip1967_proxy",
+   "impl_slot": "0x000000000000000000000000b678fee6ebb79f862ddb0e648249a2b1d23a146f",
+   "actual_code": "0xb678fee6ebb79f862ddb0e648249a2b1d23a146f",
+   "code_sha256": "b8d440b37f3bf0c36bd382ab78b7c10c65a9aff6bd9f48f012d0291fcd856627",
+   "code_len": 24215,
+   "p1_actual_code": "0xb678fee6ebb79f862ddb0e648249a2b1d23a146f",
+   "p1_code_sha256": "b8d440b37f3bf0c36bd382ab78b7c10c65a9aff6bd9f48f012d0291fcd856627",
+   "unchanged": true
+  },
+  {
+   "id": "I07",
+   "entry": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "proxy_kind": "eip1967_proxy",
+   "impl_slot": "0x000000000000000000000000565d26092f94340c8d502dd3b8bbad47bfd0035c",
+   "actual_code": "0x565d26092f94340c8d502dd3b8bbad47bfd0035c",
+   "code_sha256": "6fcd6b2acba389ffbfc9881975144916b0dd42136ec8db402d86985cd31215dd",
+   "code_len": 24277,
+   "p1_actual_code": "0x565d26092f94340c8d502dd3b8bbad47bfd0035c",
+   "p1_code_sha256": "6fcd6b2acba389ffbfc9881975144916b0dd42136ec8db402d86985cd31215dd",
+   "unchanged": true
+  },
+  {
+   "id": "I08",
+   "entry": "0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+   "proxy_kind": "eip1967_proxy",
+   "impl_slot": "0x0000000000000000000000002080e2ea3843d28b6ef66e813aa0e58ef4663507",
+   "actual_code": "0x2080e2ea3843d28b6ef66e813aa0e58ef4663507",
+   "code_sha256": "4a01e867b2ad84dc1458530b689619eb1cb40e4d18002028bbd015f9ca46083a",
+   "code_len": 8101,
+   "p1_actual_code": "0x2080e2ea3843d28b6ef66e813aa0e58ef4663507",
+   "p1_code_sha256": "4a01e867b2ad84dc1458530b689619eb1cb40e4d18002028bbd015f9ca46083a",
+   "unchanged": true
+  },
+  {
+   "id": "I09",
+   "entry": "0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb",
+   "proxy_kind": "eip1967_proxy",
+   "impl_slot": "0x00000000000000000000000069ae971825f4aa8575b649368dede881088df5a2",
+   "actual_code": "0x69ae971825f4aa8575b649368dede881088df5a2",
+   "code_sha256": "ca37858894410d6de75e67bd89433407d21b2da753b79d7fd12f2d4557d08294",
+   "code_len": 7216,
+   "p1_actual_code": "0x69ae971825f4aa8575b649368dede881088df5a2",
+   "p1_code_sha256": "ca37858894410d6de75e67bd89433407d21b2da753b79d7fd12f2d4557d08294",
+   "unchanged": true
+  },
+  {
+   "id": "I10",
+   "entry": "0x8b7939ba488ff916257404461cf5be535100f262",
+   "proxy_kind": "eip1967_proxy",
+   "impl_slot": "0x0000000000000000000000006a2274884c6a6432714baf93acdf06ccc644db94",
+   "actual_code": "0x6a2274884c6a6432714baf93acdf06ccc644db94",
+   "code_sha256": "1d3070d6d50ce97ccae1d99ac5739bd05c43a9defc277b2796ab2cd28dce3910",
+   "code_len": 10126,
+   "p1_actual_code": "0x6a2274884c6a6432714baf93acdf06ccc644db94",
+   "p1_code_sha256": "1d3070d6d50ce97ccae1d99ac5739bd05c43a9defc277b2796ab2cd28dce3910",
+   "unchanged": true
+  },
+  {
+   "id": "I11",
+   "entry": "0x48588b412add3e04bff7fba3be82f673a9d85b8f",
+   "proxy_kind": "none",
+   "actual_code": "0x48588b412add3e04bff7fba3be82f673a9d85b8f",
+   "code_sha256": "c2efd81ce98da5189981d5d48c05a079649887a9c4341f4724a2c3f78c80b54b",
+   "code_len": 2550,
+   "p1_actual_code": "0x48588b412add3e04bff7fba3be82f673a9d85b8f",
+   "p1_code_sha256": "c2efd81ce98da5189981d5d48c05a079649887a9c4341f4724a2c3f78c80b54b",
+   "unchanged": true
+  },
+  {
+   "id": "I12",
+   "entry": "0x0fe34f42911026a27646f5b52d7f95b3fb14334f",
+   "proxy_kind": "beacon_proxy",
+   "beacon_slot": "0x0000000000000000000000008c4cd3ea063e3755470ae9fd12d25f17e3dd16cb",
+   "beacon_implementation": "0x00000000000000000000000081149c511f260ae9bc8ea3ffb8bea2e3deee500a",
+   "actual_code": "0x81149c511f260ae9bc8ea3ffb8bea2e3deee500a",
+   "code_sha256": "d9bd18cf2c33746968cc6d922420fd046757880c4dd6f60e33b537703a9394ea",
+   "code_len": 8062,
+   "p1_actual_code": "0x81149c511f260ae9bc8ea3ffb8bea2e3deee500a",
+   "p1_code_sha256": "d9bd18cf2c33746968cc6d922420fd046757880c4dd6f60e33b537703a9394ea",
+   "unchanged": true
+  },
+  {
+   "id": "I13",
+   "entry": "0x8c4cd3ea063e3755470ae9fd12d25f17e3dd16cb",
+   "proxy_kind": "none",
+   "actual_code": "0x8c4cd3ea063e3755470ae9fd12d25f17e3dd16cb",
+   "code_sha256": "1f6b154b61507d30dbed3997c96f72affc36a00501ac9ade850087a99297e907",
+   "code_len": 903,
+   "p1_actual_code": "0x8c4cd3ea063e3755470ae9fd12d25f17e3dd16cb",
+   "p1_code_sha256": "1f6b154b61507d30dbed3997c96f72affc36a00501ac9ade850087a99297e907",
+   "unchanged": true
+  },
+  {
+   "id": "I14",
+   "entry": "0x973ea4496ea7c127d2bbf0f378ca12510d3056f4",
+   "proxy_kind": "none",
+   "actual_code": "0x973ea4496ea7c127d2bbf0f378ca12510d3056f4",
+   "code_sha256": "22a57ccf298d2e5bf8dd5ccb0cf9c953ff6ba51f69258cd0c08269701e0b1596",
+   "code_len": 1582,
+   "p1_actual_code": "0x973ea4496ea7c127d2bbf0f378ca12510d3056f4",
+   "p1_code_sha256": "22a57ccf298d2e5bf8dd5ccb0cf9c953ff6ba51f69258cd0c08269701e0b1596",
+   "unchanged": true
+  }
+ ]
+}

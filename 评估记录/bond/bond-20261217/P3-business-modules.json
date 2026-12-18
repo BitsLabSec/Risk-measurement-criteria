@@ -1,0 +1,1805 @@
+{
+  "businesses": [
+    {
+      "id": "BZ01",
+      "name": "现货兑换与做市（Uniswap V3 分叉：SwapRouter02、NonfungiblePositionManager、池子）",
+      "specialty": "dex_amm",
+      "user_entries": [
+        "SwapRouter02::exactInputSingle",
+        "SwapRouter02::exactInput",
+        "SwapRouter02::exactOutputSingle",
+        "SwapRouter02::exactOutput",
+        "SwapRouter02::swapExactTokensForTokens",
+        "SwapRouter02::swapTokensForExactTokens",
+        "SwapRouter02::multicall",
+        "NonfungiblePositionManager::mint",
+        "NonfungiblePositionManager::increaseLiquidity",
+        "NonfungiblePositionManager::decreaseLiquidity",
+        "NonfungiblePositionManager::collect",
+        "NonfungiblePositionManager::burn",
+        "NonfungiblePositionManager::createAndInitializePoolIfNecessary",
+        "UniswapV3Pool::swap",
+        "UniswapV3Pool::mint",
+        "UniswapV3Pool::burn",
+        "UniswapV3Pool::collect",
+        "UniswapV3Pool::flash",
+        "UniswapV3Factory::createPool"
+      ],
+      "assets_or_state": [
+        "各 UniswapV3Pool 托管的两种代币余额（快照时 19 个池）",
+        "池内流动性、tick、头寸与应计手续费记录",
+        "NPM 持有的 LP 头寸 NFT 与其记账",
+        "Factory owner 可开启的协议费与已累计协议费"
+      ]
+    },
+    {
+      "id": "BZ02",
+      "name": "借贷（Zerrow 分叉：lendingInterface、lendingManager、lendingVaults、凭证代币、预言机）",
+      "specialty": "lending",
+      "user_entries": [
+        "lendingInterface::assetsDeposit",
+        "lendingInterface::withdrawDeposit",
+        "lendingInterface::lendAsset",
+        "lendingInterface::repayLoan",
+        "lendingInterface::assetsDeposit2",
+        "lendingInterface::withdrawDeposit2",
+        "lendingInterface::withdrawDepositMax2",
+        "lendingInterface::lendAsset2",
+        "lendingInterface::repayLoan2",
+        "lendingInterface::repayLoanMax2",
+        "lendingInterface::userModeSetting",
+        "lendingManager::tokenLiquidate",
+        "lendingManager::tokenLiquidateToDepositCoin",
+        "lendingManager::executeFlashLoan",
+        "lendingManager::setInterfaceApproval"
+      ],
+      "assets_or_state": [
+        "lendingVaults 托管的 6 种资产（USDC.e、WETH、cbBTC、WBTC、W0G、a0G）",
+        "存款凭证与借款凭证代币（每资产各 1 个 BeaconProxy）记录的用户存借份额",
+        "资产参数（LTV、清算线、储备因子、供应/借款上限）与凭证价值（利息累积）",
+        "预言机喂价配置与最大陈旧时间",
+        "用户模式（普通/同类/风险隔离）"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "M001",
+      "name": "UniswapV3PoolDeployer",
+      "source_id": "S01",
+      "file": "contracts/UniswapV3PoolDeployer.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "用临时参数 CREATE2 部署池子",
+      "calls_module_ids": [
+        "M004",
+        "M023"
+      ]
+    },
+    {
+      "id": "M002",
+      "name": "NoDelegateCall",
+      "source_id": "S01",
+      "file": "contracts/NoDelegateCall.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "禁止通过 delegatecall 调用池子",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M003",
+      "name": "UniswapV3Factory",
+      "source_id": "S01",
+      "file": "contracts/UniswapV3Factory.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "创建池子（createPool）、登记费率档、设置 owner；owner 可开启池子协议费",
+      "calls_module_ids": [
+        "M001",
+        "M002",
+        "M004",
+        "M021"
+      ]
+    },
+    {
+      "id": "M004",
+      "name": "UniswapV3Pool",
+      "source_id": "S01",
+      "file": "contracts/UniswapV3Pool.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "集中流动性池：兑换、添加/移除流动性、领取手续费、闪电贷、价格预言观测、owner 设置与提取协议费；托管池内两种代币",
+      "calls_module_ids": [
+        "M002",
+        "M005",
+        "M006",
+        "M007",
+        "M008",
+        "M010",
+        "M011",
+        "M012",
+        "M013",
+        "M014",
+        "M015",
+        "M016",
+        "M017",
+        "M020",
+        "M021",
+        "M022",
+        "M023",
+        "M024",
+        "M025",
+        "M026",
+        "M027",
+        "M906"
+      ]
+    },
+    {
+      "id": "M005",
+      "name": "Position",
+      "source_id": "S01",
+      "file": "contracts/libraries/Position.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "头寸流动性与应计手续费记账",
+      "calls_module_ids": [
+        "M006",
+        "M013",
+        "M016"
+      ]
+    },
+    {
+      "id": "M006",
+      "name": "LiquidityMath",
+      "source_id": "S01",
+      "file": "contracts/libraries/LiquidityMath.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "流动性加减（带溢出检查）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M007",
+      "name": "TickBitmap",
+      "source_id": "S01",
+      "file": "contracts/libraries/TickBitmap.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "已初始化 tick 的位图查找",
+      "calls_module_ids": [
+        "M009"
+      ]
+    },
+    {
+      "id": "M008",
+      "name": "Tick",
+      "source_id": "S01",
+      "file": "contracts/libraries/Tick.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "tick 状态与跨 tick 手续费增长记账",
+      "calls_module_ids": [
+        "M006",
+        "M010",
+        "M012",
+        "M017"
+      ]
+    },
+    {
+      "id": "M009",
+      "name": "BitMath",
+      "source_id": "S01",
+      "file": "contracts/libraries/BitMath.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "最高/最低有效位",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M010",
+      "name": "LowGasSafeMath",
+      "source_id": "S01",
+      "file": "contracts/libraries/LowGasSafeMath.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "带溢出检查的加减乘",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M011",
+      "name": "Oracle",
+      "source_id": "S01",
+      "file": "contracts/libraries/Oracle.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "池内价格累积观测（TWAP）的写入与查询",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M012",
+      "name": "TickMath",
+      "source_id": "S01",
+      "file": "contracts/libraries/TickMath.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "tick 与 sqrtPrice 的换算",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M013",
+      "name": "FixedPoint128",
+      "source_id": "S01",
+      "file": "contracts/libraries/FixedPoint128.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "Q128 定点常量",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M014",
+      "name": "SqrtPriceMath",
+      "source_id": "S01",
+      "file": "contracts/libraries/SqrtPriceMath.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "按价格变化计算代币数量",
+      "calls_module_ids": [
+        "M010",
+        "M016",
+        "M017",
+        "M018",
+        "M019"
+      ]
+    },
+    {
+      "id": "M015",
+      "name": "TransferHelper",
+      "source_id": "S01",
+      "file": "contracts/libraries/TransferHelper.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "安全转账（兼容不返回 bool 的代币）",
+      "calls_module_ids": [
+        "M024"
+      ]
+    },
+    {
+      "id": "M016",
+      "name": "FullMath",
+      "source_id": "S01",
+      "file": "contracts/libraries/FullMath.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "512 位乘除，防溢出",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M017",
+      "name": "SafeCast",
+      "source_id": "S01",
+      "file": "contracts/libraries/SafeCast.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "整数安全类型转换",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M018",
+      "name": "FixedPoint96",
+      "source_id": "S01",
+      "file": "contracts/libraries/FixedPoint96.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "Q96 定点常量",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M019",
+      "name": "UnsafeMath",
+      "source_id": "S01",
+      "file": "contracts/libraries/UnsafeMath.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "不检查的除法取整",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M020",
+      "name": "SwapMath",
+      "source_id": "S01",
+      "file": "contracts/libraries/SwapMath.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "单步兑换的输入、输出与手续费计算",
+      "calls_module_ids": [
+        "M014",
+        "M016"
+      ]
+    },
+    {
+      "id": "M021",
+      "name": "IUniswapV3Factory",
+      "source_id": "S01",
+      "file": "contracts/interfaces/IUniswapV3Factory.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IUniswapV3Factory）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M022",
+      "name": "IUniswapV3Pool",
+      "source_id": "S01",
+      "file": "contracts/interfaces/IUniswapV3Pool.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IUniswapV3Pool）",
+      "calls_module_ids": [
+        "M028",
+        "M029",
+        "M030",
+        "M031",
+        "M032",
+        "M033"
+      ]
+    },
+    {
+      "id": "M023",
+      "name": "IUniswapV3PoolDeployer",
+      "source_id": "S01",
+      "file": "contracts/interfaces/IUniswapV3PoolDeployer.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IUniswapV3PoolDeployer）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M024",
+      "name": "IERC20Minimal",
+      "source_id": "S01",
+      "file": "contracts/interfaces/IERC20Minimal.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IERC20Minimal）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M025",
+      "name": "IUniswapV3SwapCallback",
+      "source_id": "S01",
+      "file": "contracts/interfaces/callback/IUniswapV3SwapCallback.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IUniswapV3SwapCallback）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M026",
+      "name": "IUniswapV3MintCallback",
+      "source_id": "S01",
+      "file": "contracts/interfaces/callback/IUniswapV3MintCallback.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IUniswapV3MintCallback）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M027",
+      "name": "IUniswapV3FlashCallback",
+      "source_id": "S01",
+      "file": "contracts/interfaces/callback/IUniswapV3FlashCallback.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IUniswapV3FlashCallback）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M028",
+      "name": "IUniswapV3PoolActions",
+      "source_id": "S01",
+      "file": "contracts/interfaces/pool/IUniswapV3PoolActions.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IUniswapV3PoolActions）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M029",
+      "name": "IUniswapV3PoolEvents",
+      "source_id": "S01",
+      "file": "contracts/interfaces/pool/IUniswapV3PoolEvents.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IUniswapV3PoolEvents）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M030",
+      "name": "IUniswapV3PoolState",
+      "source_id": "S01",
+      "file": "contracts/interfaces/pool/IUniswapV3PoolState.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IUniswapV3PoolState）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M031",
+      "name": "IUniswapV3PoolOwnerActions",
+      "source_id": "S01",
+      "file": "contracts/interfaces/pool/IUniswapV3PoolOwnerActions.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IUniswapV3PoolOwnerActions）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M032",
+      "name": "IUniswapV3PoolDerivedState",
+      "source_id": "S01",
+      "file": "contracts/interfaces/pool/IUniswapV3PoolDerivedState.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IUniswapV3PoolDerivedState）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M033",
+      "name": "IUniswapV3PoolImmutables",
+      "source_id": "S01",
+      "file": "contracts/interfaces/pool/IUniswapV3PoolImmutables.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IUniswapV3PoolImmutables）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M034",
+      "name": "NonfungiblePositionManager",
+      "source_id": "S02",
+      "file": "contracts/NonfungiblePositionManager.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "以 NFT 形式管理用户 LP 头寸：铸造、增减流动性、领取手续费、销毁",
+      "calls_module_ids": [
+        "M037",
+        "M038",
+        "M045",
+        "M046",
+        "M047",
+        "M048",
+        "M050",
+        "M051",
+        "M053",
+        "M058",
+        "M060",
+        "M904",
+        "M906"
+      ]
+    },
+    {
+      "id": "M035",
+      "name": "LiquidityAmounts",
+      "source_id": "S02",
+      "file": "contracts/libraries/LiquidityAmounts.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "按价格区间计算流动性与代币数量",
+      "calls_module_ids": [
+        "M904"
+      ]
+    },
+    {
+      "id": "M036",
+      "name": "Path",
+      "source_id": "S02",
+      "file": "contracts/libraries/Path.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "多跳路径编码解析",
+      "calls_module_ids": [
+        "M043"
+      ]
+    },
+    {
+      "id": "M037",
+      "name": "PositionKey",
+      "source_id": "S02",
+      "file": "contracts/libraries/PositionKey.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "头寸键计算",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M038",
+      "name": "PoolAddress",
+      "source_id": "S02",
+      "file": "contracts/libraries/PoolAddress.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "按 CREATE2 推算池地址",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M039",
+      "name": "ChainId",
+      "source_id": "S02",
+      "file": "contracts/libraries/ChainId.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "读取链 ID",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M040",
+      "name": "PoolTicksCounter",
+      "source_id": "S02",
+      "file": "contracts/libraries/PoolTicksCounter.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "统计兑换跨越的已初始化 tick 数（报价用）",
+      "calls_module_ids": [
+        "M904"
+      ]
+    },
+    {
+      "id": "M041",
+      "name": "CallbackValidation",
+      "source_id": "S02",
+      "file": "contracts/libraries/CallbackValidation.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "校验回调来自合法池子",
+      "calls_module_ids": [
+        "M038",
+        "M904"
+      ]
+    },
+    {
+      "id": "M042",
+      "name": "TransferHelper",
+      "source_id": "S02",
+      "file": "contracts/libraries/TransferHelper.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "安全转账（兼容不返回 bool 的代币）",
+      "calls_module_ids": [
+        "M903"
+      ]
+    },
+    {
+      "id": "M043",
+      "name": "BytesLib",
+      "source_id": "S02",
+      "file": "contracts/libraries/BytesLib.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "字节切片工具",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M044",
+      "name": "QuoterV2",
+      "source_id": "S02",
+      "file": "contracts/lens/QuoterV2.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "只读报价：模拟兑换后回滚，返回输出、价格与跨越 tick 数",
+      "calls_module_ids": [
+        "M036",
+        "M038",
+        "M040",
+        "M041",
+        "M048",
+        "M057",
+        "M904"
+      ]
+    },
+    {
+      "id": "M045",
+      "name": "SelfPermit",
+      "source_id": "S02",
+      "file": "contracts/base/SelfPermit.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "调用 permit 给本合约授权",
+      "calls_module_ids": [
+        "M062",
+        "M064",
+        "M903"
+      ]
+    },
+    {
+      "id": "M046",
+      "name": "LiquidityManagement",
+      "source_id": "S02",
+      "file": "contracts/base/LiquidityManagement.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "添加流动性并在回调中付款",
+      "calls_module_ids": [
+        "M035",
+        "M038",
+        "M041",
+        "M048",
+        "M049",
+        "M904"
+      ]
+    },
+    {
+      "id": "M047",
+      "name": "PoolInitializer",
+      "source_id": "S02",
+      "file": "contracts/base/PoolInitializer.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "创建并初始化池子",
+      "calls_module_ids": [
+        "M048",
+        "M055",
+        "M904"
+      ]
+    },
+    {
+      "id": "M048",
+      "name": "PeripheryImmutableState",
+      "source_id": "S02",
+      "file": "contracts/base/PeripheryImmutableState.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "保存 factory 与 WETH9 地址",
+      "calls_module_ids": [
+        "M056"
+      ]
+    },
+    {
+      "id": "M049",
+      "name": "PeripheryPayments",
+      "source_id": "S02",
+      "file": "contracts/base/PeripheryPayments.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "在回调中付款、包装/解包原生币、退回余额",
+      "calls_module_ids": [
+        "M042",
+        "M048",
+        "M061",
+        "M063",
+        "M903",
+        "M906"
+      ]
+    },
+    {
+      "id": "M050",
+      "name": "ERC721Permit",
+      "source_id": "S02",
+      "file": "contracts/base/ERC721Permit.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "NFT 的 permit 授权",
+      "calls_module_ids": [
+        "M039",
+        "M052",
+        "M059",
+        "M065",
+        "M903"
+      ]
+    },
+    {
+      "id": "M051",
+      "name": "Multicall",
+      "source_id": "S02",
+      "file": "contracts/base/Multicall.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "批量调用",
+      "calls_module_ids": [
+        "M054"
+      ]
+    },
+    {
+      "id": "M052",
+      "name": "BlockTimestamp",
+      "source_id": "S02",
+      "file": "contracts/base/BlockTimestamp.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "读取区块时间",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M053",
+      "name": "PeripheryValidation",
+      "source_id": "S02",
+      "file": "contracts/base/PeripheryValidation.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "deadline 检查",
+      "calls_module_ids": [
+        "M052"
+      ]
+    },
+    {
+      "id": "M054",
+      "name": "IMulticall",
+      "source_id": "S02",
+      "file": "contracts/interfaces/IMulticall.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IMulticall）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M055",
+      "name": "IPoolInitializer",
+      "source_id": "S02",
+      "file": "contracts/interfaces/IPoolInitializer.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IPoolInitializer）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M056",
+      "name": "IPeripheryImmutableState",
+      "source_id": "S02",
+      "file": "contracts/interfaces/IPeripheryImmutableState.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IPeripheryImmutableState）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M057",
+      "name": "IQuoterV2",
+      "source_id": "S02",
+      "file": "contracts/interfaces/IQuoterV2.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IQuoterV2）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M058",
+      "name": "INonfungibleTokenPositionDescriptor",
+      "source_id": "S02",
+      "file": "contracts/interfaces/INonfungibleTokenPositionDescriptor.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（INonfungibleTokenPositionDescriptor）",
+      "calls_module_ids": [
+        "M060"
+      ]
+    },
+    {
+      "id": "M059",
+      "name": "IERC721Permit",
+      "source_id": "S02",
+      "file": "contracts/interfaces/IERC721Permit.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IERC721Permit）",
+      "calls_module_ids": [
+        "M903"
+      ]
+    },
+    {
+      "id": "M060",
+      "name": "INonfungiblePositionManager",
+      "source_id": "S02",
+      "file": "contracts/interfaces/INonfungiblePositionManager.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（INonfungiblePositionManager）",
+      "calls_module_ids": [
+        "M055",
+        "M056",
+        "M059",
+        "M061",
+        "M903"
+      ]
+    },
+    {
+      "id": "M061",
+      "name": "IPeripheryPayments",
+      "source_id": "S02",
+      "file": "contracts/interfaces/IPeripheryPayments.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IPeripheryPayments）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M062",
+      "name": "ISelfPermit",
+      "source_id": "S02",
+      "file": "contracts/interfaces/ISelfPermit.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（ISelfPermit）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M063",
+      "name": "IWETH9",
+      "source_id": "S02",
+      "file": "contracts/interfaces/external/IWETH9.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IWETH9）",
+      "calls_module_ids": [
+        "M903"
+      ]
+    },
+    {
+      "id": "M064",
+      "name": "IERC20PermitAllowed",
+      "source_id": "S02",
+      "file": "contracts/interfaces/external/IERC20PermitAllowed.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IERC20PermitAllowed）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M065",
+      "name": "IERC1271",
+      "source_id": "S02",
+      "file": "contracts/interfaces/external/IERC1271.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IERC1271）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M066",
+      "name": "SwapRouter02",
+      "source_id": "S03",
+      "file": "contracts/SwapRouter02.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "兑换路由主合约：组合 V2/V3 兑换、批量调用、付款与授权",
+      "calls_module_ids": [
+        "M067",
+        "M068",
+        "M071",
+        "M077",
+        "M080",
+        "M904"
+      ]
+    },
+    {
+      "id": "M067",
+      "name": "V2SwapRouter",
+      "source_id": "S03",
+      "file": "contracts/V2SwapRouter.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "按 V2 恒定乘积路径兑换（需要 factoryV2）",
+      "calls_module_ids": [
+        "M069",
+        "M070",
+        "M073",
+        "M074",
+        "M083",
+        "M903",
+        "M904"
+      ]
+    },
+    {
+      "id": "M068",
+      "name": "V3SwapRouter",
+      "source_id": "S03",
+      "file": "contracts/V3SwapRouter.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "按 V3 池路径兑换（精确输入/精确输出）及回调付款",
+      "calls_module_ids": [
+        "M070",
+        "M074",
+        "M075",
+        "M084",
+        "M903",
+        "M904",
+        "M906"
+      ]
+    },
+    {
+      "id": "M069",
+      "name": "UniswapV2Library",
+      "source_id": "S03",
+      "file": "contracts/libraries/UniswapV2Library.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "V2 池地址与数量计算",
+      "calls_module_ids": [
+        "M904"
+      ]
+    },
+    {
+      "id": "M070",
+      "name": "Constants",
+      "source_id": "S03",
+      "file": "contracts/libraries/Constants.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "路由常量（MSG_SENDER、ADDRESS_THIS 等）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M071",
+      "name": "ApproveAndCall",
+      "source_id": "S03",
+      "file": "contracts/base/ApproveAndCall.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "授权 NPM 并代用户调用（mint/increaseLiquidity）",
+      "calls_module_ids": [
+        "M073",
+        "M081",
+        "M903",
+        "M904"
+      ]
+    },
+    {
+      "id": "M072",
+      "name": "PeripheryValidationExtended",
+      "source_id": "S03",
+      "file": "contracts/base/PeripheryValidationExtended.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "带 previousBlockhash 的有效期检查",
+      "calls_module_ids": [
+        "M904"
+      ]
+    },
+    {
+      "id": "M073",
+      "name": "ImmutableState",
+      "source_id": "S03",
+      "file": "contracts/base/ImmutableState.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "保存 factoryV2 与 positionManager 地址",
+      "calls_module_ids": [
+        "M078"
+      ]
+    },
+    {
+      "id": "M074",
+      "name": "PeripheryPaymentsWithFeeExtended",
+      "source_id": "S03",
+      "file": "contracts/base/PeripheryPaymentsWithFeeExtended.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "付款时可扣取手续费",
+      "calls_module_ids": [
+        "M076",
+        "M079",
+        "M904"
+      ]
+    },
+    {
+      "id": "M075",
+      "name": "OracleSlippage",
+      "source_id": "S03",
+      "file": "contracts/base/OracleSlippage.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "用池子 TWAP 检查滑点",
+      "calls_module_ids": [
+        "M086",
+        "M904"
+      ]
+    },
+    {
+      "id": "M076",
+      "name": "PeripheryPaymentsExtended",
+      "source_id": "S03",
+      "file": "contracts/base/PeripheryPaymentsExtended.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "扩展的付款、拉取与包装函数",
+      "calls_module_ids": [
+        "M085",
+        "M904"
+      ]
+    },
+    {
+      "id": "M077",
+      "name": "MulticallExtended",
+      "source_id": "S03",
+      "file": "contracts/base/MulticallExtended.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "带 deadline/previousBlockhash 的批量调用",
+      "calls_module_ids": [
+        "M072",
+        "M082",
+        "M904"
+      ]
+    },
+    {
+      "id": "M078",
+      "name": "IImmutableState",
+      "source_id": "S03",
+      "file": "contracts/interfaces/IImmutableState.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IImmutableState）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M079",
+      "name": "IPeripheryPaymentsWithFeeExtended",
+      "source_id": "S03",
+      "file": "contracts/interfaces/IPeripheryPaymentsWithFeeExtended.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IPeripheryPaymentsWithFeeExtended）",
+      "calls_module_ids": [
+        "M085",
+        "M904"
+      ]
+    },
+    {
+      "id": "M080",
+      "name": "ISwapRouter02",
+      "source_id": "S03",
+      "file": "contracts/interfaces/ISwapRouter02.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（ISwapRouter02）",
+      "calls_module_ids": [
+        "M081",
+        "M082",
+        "M083",
+        "M084",
+        "M904"
+      ]
+    },
+    {
+      "id": "M081",
+      "name": "IApproveAndCall",
+      "source_id": "S03",
+      "file": "contracts/interfaces/IApproveAndCall.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IApproveAndCall）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M082",
+      "name": "IMulticallExtended",
+      "source_id": "S03",
+      "file": "contracts/interfaces/IMulticallExtended.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IMulticallExtended）",
+      "calls_module_ids": [
+        "M904"
+      ]
+    },
+    {
+      "id": "M083",
+      "name": "IV2SwapRouter",
+      "source_id": "S03",
+      "file": "contracts/interfaces/IV2SwapRouter.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IV2SwapRouter）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M084",
+      "name": "IV3SwapRouter",
+      "source_id": "S03",
+      "file": "contracts/interfaces/IV3SwapRouter.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IV3SwapRouter）",
+      "calls_module_ids": [
+        "M904"
+      ]
+    },
+    {
+      "id": "M085",
+      "name": "IPeripheryPaymentsExtended",
+      "source_id": "S03",
+      "file": "contracts/interfaces/IPeripheryPaymentsExtended.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IPeripheryPaymentsExtended）",
+      "calls_module_ids": [
+        "M904"
+      ]
+    },
+    {
+      "id": "M086",
+      "name": "IOracleSlippage",
+      "source_id": "S03",
+      "file": "contracts/interfaces/IOracleSlippage.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "接口定义（IOracleSlippage）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M087",
+      "name": "rewardRecordMock",
+      "source_id": "S04",
+      "file": "contracts/rewardRecordMock.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "奖励记账（mock）：凭证代币铸造/销毁时记录用户余额与时间；无资金",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M088",
+      "name": "coinFactory",
+      "source_id": "S04",
+      "file": "contracts/coinFactory.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "为每个资产用 BeaconProxy 创建存款凭证和借款凭证代币，登记奖励类型",
+      "calls_module_ids": [
+        "M103",
+        "M105",
+        "M903"
+      ]
+    },
+    {
+      "id": "M089",
+      "name": "lendingVaults",
+      "source_id": "S04",
+      "file": "contracts/lendingVaults.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "托管全部借贷资产；授权 lendingManager 转出；rebalancer 处理超额资产；setter 可转出原生币",
+      "calls_module_ids": [
+        "M104",
+        "M107",
+        "M109",
+        "M903",
+        "M906"
+      ]
+    },
+    {
+      "id": "M090",
+      "name": "LendingManagerModeLib",
+      "source_id": "S04",
+      "file": "contracts/LendingManagerModeLib.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "用户模式（普通/同类/风险隔离）检查与切换",
+      "calls_module_ids": [
+        "M095",
+        "M098",
+        "M099"
+      ]
+    },
+    {
+      "id": "M091",
+      "name": "LendingInterfaceLib",
+      "source_id": "S04",
+      "file": "contracts/LendingInterfaceLib.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "lendingInterface 的查询与原生币兼容辅助逻辑",
+      "calls_module_ids": [
+        "M104",
+        "M107",
+        "M109",
+        "M113",
+        "M114",
+        "M903"
+      ]
+    },
+    {
+      "id": "M092",
+      "name": "lendingManager",
+      "source_id": "S04",
+      "file": "contracts/lendingManager.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "借贷核心：存取借还、清算、闪电贷、资产登记与参数、暂停、升级授权；按利率更新凭证价值",
+      "calls_module_ids": [
+        "M090",
+        "M093",
+        "M095",
+        "M096",
+        "M098",
+        "M099",
+        "M100",
+        "M108",
+        "M109",
+        "M111",
+        "M113",
+        "M114",
+        "M903",
+        "M906"
+      ]
+    },
+    {
+      "id": "M093",
+      "name": "LendingManagerRIMLib",
+      "source_id": "S04",
+      "file": "contracts/LendingManagerRIMLib.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "风险隔离模式借款额度记账",
+      "calls_module_ids": [
+        "M098",
+        "M109"
+      ]
+    },
+    {
+      "id": "M094",
+      "name": "zerrowOracleRedstone",
+      "source_id": "S04",
+      "file": "contracts/zerrowOracleRedstone.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "预言机：按代币读 RedStone（AggregatorV3）喂价，检查最大陈旧时间，st0G 按兑换率换算",
+      "calls_module_ids": [
+        "M110",
+        "M112",
+        "M901",
+        "M902",
+        "M903"
+      ]
+    },
+    {
+      "id": "M095",
+      "name": "LendingManagerLib",
+      "source_id": "S04",
+      "file": "contracts/LendingManagerLib.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "借贷估值库：存借价值、健康因子、坏账计算、资产快照",
+      "calls_module_ids": [
+        "M107",
+        "M109",
+        "M114",
+        "M903"
+      ]
+    },
+    {
+      "id": "M096",
+      "name": "LendingManagerAdminLib",
+      "source_id": "S04",
+      "file": "contracts/LendingManagerAdminLib.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "借贷管理库：资产登记/重置/注销、凭证设置、参数校验",
+      "calls_module_ids": [
+        "M098",
+        "M109"
+      ]
+    },
+    {
+      "id": "M097",
+      "name": "lendingCoreAlgorithm",
+      "source_id": "S04",
+      "file": "contracts/lendingCoreAlgorithm.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "利率模型：按利用率计算存借利率并更新凭证价值",
+      "calls_module_ids": [
+        "M104",
+        "M109"
+      ]
+    },
+    {
+      "id": "M098",
+      "name": "LendingManagerTypes",
+      "source_id": "S04",
+      "file": "contracts/LendingManagerTypes.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "借贷数据结构定义",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M099",
+      "name": "LendingManagerSnapshotLib",
+      "source_id": "S04",
+      "file": "contracts/LendingManagerSnapshotLib.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "资产参数快照读取",
+      "calls_module_ids": [
+        "M095",
+        "M098"
+      ]
+    },
+    {
+      "id": "M100",
+      "name": "LendingManagerAssetLib",
+      "source_id": "S04",
+      "file": "contracts/LendingManagerAssetLib.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "资产数量归一化、可用余额等资产辅助计算",
+      "calls_module_ids": [
+        "M095",
+        "M098",
+        "M106",
+        "M903"
+      ]
+    },
+    {
+      "id": "M101",
+      "name": "lendingInterface",
+      "source_id": "S04",
+      "file": "contracts/lendingInterface.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "用户入口：存款、取款、借款、还款（含原生币版本）、模式设置，转调 lendingManager",
+      "calls_module_ids": [
+        "M091",
+        "M104",
+        "M107",
+        "M109",
+        "M113",
+        "M114",
+        "M115",
+        "M903",
+        "M906"
+      ]
+    },
+    {
+      "id": "M102",
+      "name": "ERC20NoTransferUpgradeable",
+      "source_id": "S04",
+      "file": "contracts/template/ERC20NoTransferUpgradeable.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "不可转账的 ERC-20 基础实现（凭证代币用）",
+      "calls_module_ids": [
+        "M903"
+      ]
+    },
+    {
+      "id": "M103",
+      "name": "depositOrLoanCoin",
+      "source_id": "S04",
+      "file": "contracts/template/depositOrLoanCoin.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "存款/借款凭证代币：manager 铸造销毁，记录用户份额并通知奖励合约",
+      "calls_module_ids": [
+        "M102",
+        "M104",
+        "M105",
+        "M903",
+        "M906"
+      ]
+    },
+    {
+      "id": "M104",
+      "name": "iLendingManager",
+      "source_id": "S04",
+      "file": "contracts/interfaces/iLendingManager.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "接口定义（iLendingManager）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M105",
+      "name": "iRewardMini",
+      "source_id": "S04",
+      "file": "contracts/interfaces/iRewardMini.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "接口定义（iRewardMini）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M106",
+      "name": "iCoinFactory",
+      "source_id": "S04",
+      "file": "contracts/interfaces/iCoinFactory.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "接口定义（iCoinFactory）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M107",
+      "name": "iDecimals",
+      "source_id": "S04",
+      "file": "contracts/interfaces/iDecimals.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "接口定义（iDecimals）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M108",
+      "name": "iLendingVaults",
+      "source_id": "S04",
+      "file": "contracts/interfaces/iLendingVaults.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "接口定义（iLendingVaults）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M109",
+      "name": "iDepositOrLoanCoin",
+      "source_id": "S04",
+      "file": "contracts/interfaces/iDepositOrLoanCoin.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "接口定义（iDepositOrLoanCoin）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M110",
+      "name": "AggregatorV3Interface",
+      "source_id": "S04",
+      "file": "contracts/interfaces/iAggregatorV3.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "接口定义（AggregatorV3Interface）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M111",
+      "name": "iUserFlashLoan",
+      "source_id": "S04",
+      "file": "contracts/interfaces/iUserFlashLoan.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "接口定义（iUserFlashLoan）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M112",
+      "name": "iLstGimo",
+      "source_id": "S04",
+      "file": "contracts/interfaces/iLstGimo.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "接口定义（iLstGimo）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M113",
+      "name": "iLendingCoreAlgorithm",
+      "source_id": "S04",
+      "file": "contracts/interfaces/iLendingCoreAlgorithm.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "接口定义（iLendingCoreAlgorithm）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M114",
+      "name": "iSlcOracle",
+      "source_id": "S04",
+      "file": "contracts/interfaces/islcoracle.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "接口定义（iSlcOracle）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M115",
+      "name": "iw0G",
+      "source_id": "S04",
+      "file": "contracts/interfaces/iw0G.sol",
+      "is_external": false,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "接口定义（iw0G）",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M901",
+      "name": "RedStone 价格源（AggregatorV3 接口喂价合约）",
+      "source_id": "外部",
+      "file": "外部",
+      "is_external": true,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "预言机读取的外部喂价",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M902",
+      "name": "st0G 兑换率提供方",
+      "source_id": "外部",
+      "file": "外部",
+      "is_external": true,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "预言机换算 st0G 价格时读取的兑换率来源",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M903",
+      "name": "OpenZeppelin 合约库（Upgradeable、ERC1967/UUPS、BeaconProxy/UpgradeableBeacon、ReentrancyGuard、Pausable、ERC721 等）",
+      "source_id": "外部",
+      "file": "外部",
+      "is_external": true,
+      "business_ids": [
+        "BZ01",
+        "BZ02"
+      ],
+      "purpose": "第三方基础库，不计入行数",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M904",
+      "name": "Uniswap npm 依赖（@uniswap/v3-core、v3-periphery、v2-core，经 node_modules 引入 NPM 与路由）",
+      "source_id": "外部",
+      "file": "外部",
+      "is_external": true,
+      "business_ids": [
+        "BZ01"
+      ],
+      "purpose": "NPM 与 SwapRouter02 引用的上游库，不计入行数",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M905",
+      "name": "TimelockController（OpenZeppelin）与 TimelockCancelGuardian",
+      "source_id": "外部",
+      "file": "外部",
+      "is_external": true,
+      "business_ids": [
+        "BZ02"
+      ],
+      "purpose": "借贷合约 setter、beacon owner 所在的时间锁及其取消守护",
+      "calls_module_ids": []
+    },
+    {
+      "id": "M906",
+      "name": "资产 ERC-20 代币（W0G、USDC.e、WETH、cbBTC、WBTC、a0G、st0G、iAI）",
+      "source_id": "外部",
+      "file": "外部",
+      "is_external": true,
+      "business_ids": [
+        "BZ01",
+        "BZ02"
+      ],
+      "purpose": "池子与借贷金库托管的资产",
+      "calls_module_ids": []
+    }
+  ]
+}

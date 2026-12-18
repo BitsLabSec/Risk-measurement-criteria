@@ -1,0 +1,1510 @@
+{
+  "targets": [
+    {
+      "id": "OT01",
+      "chain_id": "evm:16661",
+      "address": "0x005d73b1b62775ce76e86d00162f29ce8145a53d",
+      "kind": "timelock",
+      "fields": [
+        {
+          "name": "getMinDelay()",
+          "meaning": "最短等待时间，秒"
+        },
+        {
+          "name": "hasRole(TIMELOCK_ADMIN_ROLE, deployer 0x6e83…)",
+          "meaning": "部署者 EOA 是否持有时间锁管理员角色（可直接授予提议/执行角色）"
+        },
+        {
+          "name": "hasRole(TIMELOCK_ADMIN_ROLE, timelock)",
+          "meaning": "时间锁自身是否持有管理员角色"
+        },
+        {
+          "name": "hasRole(PROPOSER_ROLE, 0x76cb…)",
+          "meaning": "EOA 0x76cb 是否为提议者"
+        },
+        {
+          "name": "hasRole(EXECUTOR_ROLE, 0x76cb…)",
+          "meaning": "EOA 0x76cb 是否为执行者"
+        },
+        {
+          "name": "hasRole(PROPOSER_ROLE, TimelockCancelGuardian)",
+          "meaning": "取消守护合约是否持有提议者角色（OZ 4.2 取消需要此角色）"
+        },
+        {
+          "name": "hasRole(EXECUTOR_ROLE, address(0))",
+          "meaning": "执行是否对任何人开放"
+        },
+        {
+          "name": "hasRole(PROPOSER_ROLE, deployer 0x6e83…)",
+          "meaning": "部署者 EOA 当前是否为提议者"
+        }
+      ],
+      "serves": [
+        "H1@BZ02",
+        "H2@BZ02",
+        "H3@BZ02"
+      ],
+      "priority": "required",
+      "reason": "P5 角色 R02/R05/R09/R10/R14/R15 的持有人（setter/admin/owner 均为此时间锁）"
+    },
+    {
+      "id": "OT02",
+      "chain_id": "evm:16661",
+      "address": "0x6e8367114af04c6615e13142248c2cd3e26bfc6e",
+      "kind": "eoa",
+      "fields": [
+        {
+          "name": "code",
+          "meaning": "地址上的合约代码"
+        }
+      ],
+      "serves": [
+        "H1@BZ02",
+        "H3@BZ02"
+      ],
+      "priority": "required",
+      "reason": "时间锁管理员、借贷与金库的 guardian、取消守护合约的 guardian"
+    },
+    {
+      "id": "OT03",
+      "chain_id": "evm:16661",
+      "address": "0x76cb4faf35708debadcb8eacffc4c050bf2c281e",
+      "kind": "eoa",
+      "fields": [
+        {
+          "name": "code",
+          "meaning": "地址上的合约代码"
+        }
+      ],
+      "serves": [
+        "H1@BZ02",
+        "H2@BZ02",
+        "H3@BZ02"
+      ],
+      "priority": "required",
+      "reason": "时间锁唯一已知的提议者和执行者"
+    },
+    {
+      "id": "OT04",
+      "chain_id": "evm:16661",
+      "address": "0xe184dc36015eabe09ac741779829dd71200be260",
+      "kind": "contract",
+      "fields": [
+        {
+          "name": "guardian()",
+          "meaning": "守护人地址"
+        },
+        {
+          "name": "timelock()",
+          "meaning": "绑定的时间锁"
+        }
+      ],
+      "serves": [
+        "H1@BZ02"
+      ],
+      "priority": "required",
+      "reason": "TimelockCancelGuardian：持有提议者角色但只暴露 cancel"
+    },
+    {
+      "id": "OT05",
+      "chain_id": "evm:16661",
+      "address": "0xcbb3f4f47d3530318a09e86b80e032d865ece82c",
+      "kind": "eoa",
+      "fields": [
+        {
+          "name": "code",
+          "meaning": "地址上的合约代码"
+        }
+      ],
+      "serves": [
+        "H2@BZ01"
+      ],
+      "priority": "required",
+      "reason": "Factory owner（P5 角色 R01）"
+    },
+    {
+      "id": "OT06",
+      "chain_id": "evm:16661",
+      "address": "0xbddb3acf0a90029a1e7ebc3f82c7d9391c429a75",
+      "kind": "contract",
+      "fields": [
+        {
+          "name": "owner()",
+          "meaning": "Factory owner，可设置各池协议费分成"
+        },
+        {
+          "name": "feeAmountTickSpacing(3000)",
+          "meaning": "3000 费率档对应的 tick 间距"
+        },
+        {
+          "name": "getPool(W0G,a0G,3000)",
+          "meaning": "工厂登记的该交易对 0.3% 池地址"
+        }
+      ],
+      "serves": [
+        "H2@BZ01",
+        "DX-C1.1@MK01",
+        "DX-C2.1@MK01"
+      ],
+      "priority": "required",
+      "reason": "Factory：owner（R01）与费率档"
+    },
+    {
+      "id": "OT07",
+      "chain_id": "evm:16661",
+      "address": "0x592ca1bff009e6c350a2e05cd55f219f808b8551",
+      "kind": "market_or_pool",
+      "fields": [
+        {
+          "name": "token0()",
+          "meaning": "池子币种 0"
+        },
+        {
+          "name": "token1()",
+          "meaning": "池子币种 1"
+        },
+        {
+          "name": "fee()",
+          "meaning": "费率档，单位 1e-6"
+        },
+        {
+          "name": "factory()",
+          "meaning": "池子所属工厂"
+        },
+        {
+          "name": "slot0.feeProtocol",
+          "meaning": "协议费分成设置（低 4 位 token0、高 4 位 token1，值 n 表示 1/n，0 为关闭）"
+        },
+        {
+          "name": "slot0.unlocked",
+          "meaning": "池子重入锁状态（true 为未锁定，可正常调用）"
+        },
+        {
+          "name": "slot0.sqrtPriceX96",
+          "meaning": "当前价格平方根，Q64.96"
+        },
+        {
+          "name": "slot0.tick",
+          "meaning": "当前 tick"
+        },
+        {
+          "name": "liquidity()",
+          "meaning": "当前价格处的活跃流动性"
+        },
+        {
+          "name": "protocolFees.token0",
+          "meaning": "已累计未领取的 token0 协议费（不属于 LP）"
+        },
+        {
+          "name": "protocolFees.token1",
+          "meaning": "已累计未领取的 token1 协议费（不属于 LP）"
+        },
+        {
+          "name": "due_token0",
+          "meaning": "全部头寸的 token0 本金应得（需从 tick 表重建）"
+        },
+        {
+          "name": "due_token1",
+          "meaning": "全部头寸的 token1 本金应得（需从 tick 表重建）"
+        }
+      ],
+      "serves": [
+        "DX-C1.1@MK01",
+        "DX-C2.1@MK01",
+        "DX-C3.1@MK01",
+        "DX-F1.1@MK01"
+      ],
+      "priority": "required",
+      "reason": "O1 选定的池 MK01"
+    },
+    {
+      "id": "OT08",
+      "chain_id": "evm:16661",
+      "address": "0xca8dec339bd9fef9b3707f559b741a0a542a1d71",
+      "kind": "contract",
+      "fields": [
+        {
+          "name": "factory()",
+          "meaning": "NPM 绑定的工厂"
+        }
+      ],
+      "serves": [
+        "DX-C1.1@MK01",
+        "H1@BZ01"
+      ],
+      "priority": "required",
+      "reason": "头寸管理器版本与绑定工厂"
+    },
+    {
+      "id": "OT09",
+      "chain_id": "evm:16661",
+      "address": "0xb8d13405f16e76638404c1d758a090271a88e4e2",
+      "kind": "contract",
+      "fields": [
+        {
+          "name": "factory()",
+          "meaning": "V3 工厂"
+        },
+        {
+          "name": "factoryV2()",
+          "meaning": "V2 工厂（为 0 表示 V2 路径不可用）"
+        },
+        {
+          "name": "positionManager()",
+          "meaning": "绑定的 NPM"
+        }
+      ],
+      "serves": [
+        "DX-C1.1@MK01"
+      ],
+      "priority": "optional",
+      "reason": "交易入口绑定"
+    },
+    {
+      "id": "OT10",
+      "chain_id": "evm:16661",
+      "address": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+      "kind": "config",
+      "fields": [
+        {
+          "name": "setter()",
+          "meaning": "借贷管理员（含升级权）"
+        },
+        {
+          "name": "guardian()",
+          "meaning": "可暂停的守护人"
+        },
+        {
+          "name": "paused()",
+          "meaning": "全局暂停"
+        },
+        {
+          "name": "oracleAddr()",
+          "meaning": "绑定的预言机"
+        },
+        {
+          "name": "lendingVault()",
+          "meaning": "绑定的金库"
+        },
+        {
+          "name": "coreAlgorithm()",
+          "meaning": "绑定的利率模型合约"
+        },
+        {
+          "name": "coinFactory()",
+          "meaning": "绑定的凭证工厂"
+        },
+        {
+          "name": "flashLoanFeesAddress()",
+          "meaning": "闪电贷手续费接收地址"
+        },
+        {
+          "name": "normalFloorOfHealthFactor()",
+          "meaning": "普通模式下借款/提款后要求的最低健康因子"
+        },
+        {
+          "name": "homogeneousFloorOfHealthFactor()",
+          "meaning": "同质模式下借款/提款后要求的最低健康因子"
+        },
+        {
+          "name": "riskIsolationModeAcceptAssets()",
+          "meaning": "风险隔离模式可借资产"
+        },
+        {
+          "name": "xInterface(lendingInterface)",
+          "meaning": "用户入口是否在白名单"
+        },
+        {
+          "name": "licensedAssetAmount()",
+          "meaning": "已登记资产数"
+        },
+        {
+          "name": "implementation slot",
+          "meaning": "EIP-1967 实现槽"
+        },
+        {
+          "name": "assetsSerialNumber[0]",
+          "meaning": "第 0 个登记资产（USDC.e）"
+        },
+        {
+          "name": "licensedAssets[USDC.e].maximumLTV",
+          "meaning": "普通模式抵押折算率，即清算线（健康因子 = Σ抵押×价格×LTV ÷ Σ债务×价格，<1 可清算）"
+        },
+        {
+          "name": "licensedAssets[USDC.e].liquidationPenalty",
+          "meaning": "清算罚金（扣押抵押 = 偿还额 × (1+罚金)）"
+        },
+        {
+          "name": "licensedAssets[USDC.e].bestLendingRatio",
+          "meaning": "利率模型的最优借贷比"
+        },
+        {
+          "name": "licensedAssets[USDC.e].bestDepositInterestRate",
+          "meaning": "利率模型的最优存款利率"
+        },
+        {
+          "name": "licensedAssets[USDC.e].maxLendingAmountInRIM",
+          "meaning": "风险隔离模式借款上限"
+        },
+        {
+          "name": "licensedAssets[USDC.e].reserveFactor",
+          "meaning": "储备因子"
+        },
+        {
+          "name": "licensedAssets[USDC.e].lendingModeNum",
+          "meaning": "所属同质模式编号"
+        },
+        {
+          "name": "licensedAssets[USDC.e].homogeneousModeLTV",
+          "meaning": "同质模式抵押折算率（清算线）"
+        },
+        {
+          "name": "assetsDepositAndLendAddrs[USDC.e]",
+          "meaning": "存款凭证与借款凭证地址"
+        },
+        {
+          "name": "VaultTokensAmount[USDC.e]",
+          "meaning": "金库中该资产余额（归一到 18 位）"
+        },
+        {
+          "name": "assetsSerialNumber[1]",
+          "meaning": "第 1 个登记资产（WETH）"
+        },
+        {
+          "name": "licensedAssets[WETH].maximumLTV",
+          "meaning": "普通模式抵押折算率，即清算线（健康因子 = Σ抵押×价格×LTV ÷ Σ债务×价格，<1 可清算）"
+        },
+        {
+          "name": "licensedAssets[WETH].liquidationPenalty",
+          "meaning": "清算罚金（扣押抵押 = 偿还额 × (1+罚金)）"
+        },
+        {
+          "name": "licensedAssets[WETH].bestLendingRatio",
+          "meaning": "利率模型的最优借贷比"
+        },
+        {
+          "name": "licensedAssets[WETH].bestDepositInterestRate",
+          "meaning": "利率模型的最优存款利率"
+        },
+        {
+          "name": "licensedAssets[WETH].maxLendingAmountInRIM",
+          "meaning": "风险隔离模式借款上限"
+        },
+        {
+          "name": "licensedAssets[WETH].reserveFactor",
+          "meaning": "储备因子"
+        },
+        {
+          "name": "licensedAssets[WETH].lendingModeNum",
+          "meaning": "所属同质模式编号"
+        },
+        {
+          "name": "licensedAssets[WETH].homogeneousModeLTV",
+          "meaning": "同质模式抵押折算率（清算线）"
+        },
+        {
+          "name": "assetsDepositAndLendAddrs[WETH]",
+          "meaning": "存款凭证与借款凭证地址"
+        },
+        {
+          "name": "VaultTokensAmount[WETH]",
+          "meaning": "金库中该资产余额（归一到 18 位）"
+        },
+        {
+          "name": "assetsSerialNumber[2]",
+          "meaning": "第 2 个登记资产（cbBTC）"
+        },
+        {
+          "name": "licensedAssets[cbBTC].maximumLTV",
+          "meaning": "普通模式抵押折算率，即清算线（健康因子 = Σ抵押×价格×LTV ÷ Σ债务×价格，<1 可清算）"
+        },
+        {
+          "name": "licensedAssets[cbBTC].liquidationPenalty",
+          "meaning": "清算罚金（扣押抵押 = 偿还额 × (1+罚金)）"
+        },
+        {
+          "name": "licensedAssets[cbBTC].bestLendingRatio",
+          "meaning": "利率模型的最优借贷比"
+        },
+        {
+          "name": "licensedAssets[cbBTC].bestDepositInterestRate",
+          "meaning": "利率模型的最优存款利率"
+        },
+        {
+          "name": "licensedAssets[cbBTC].maxLendingAmountInRIM",
+          "meaning": "风险隔离模式借款上限"
+        },
+        {
+          "name": "licensedAssets[cbBTC].reserveFactor",
+          "meaning": "储备因子"
+        },
+        {
+          "name": "licensedAssets[cbBTC].lendingModeNum",
+          "meaning": "所属同质模式编号"
+        },
+        {
+          "name": "licensedAssets[cbBTC].homogeneousModeLTV",
+          "meaning": "同质模式抵押折算率（清算线）"
+        },
+        {
+          "name": "assetsDepositAndLendAddrs[cbBTC]",
+          "meaning": "存款凭证与借款凭证地址"
+        },
+        {
+          "name": "VaultTokensAmount[cbBTC]",
+          "meaning": "金库中该资产余额（归一到 18 位）"
+        },
+        {
+          "name": "assetsSerialNumber[3]",
+          "meaning": "第 3 个登记资产（WBTC）"
+        },
+        {
+          "name": "licensedAssets[WBTC].maximumLTV",
+          "meaning": "普通模式抵押折算率，即清算线（健康因子 = Σ抵押×价格×LTV ÷ Σ债务×价格，<1 可清算）"
+        },
+        {
+          "name": "licensedAssets[WBTC].liquidationPenalty",
+          "meaning": "清算罚金（扣押抵押 = 偿还额 × (1+罚金)）"
+        },
+        {
+          "name": "licensedAssets[WBTC].bestLendingRatio",
+          "meaning": "利率模型的最优借贷比"
+        },
+        {
+          "name": "licensedAssets[WBTC].bestDepositInterestRate",
+          "meaning": "利率模型的最优存款利率"
+        },
+        {
+          "name": "licensedAssets[WBTC].maxLendingAmountInRIM",
+          "meaning": "风险隔离模式借款上限"
+        },
+        {
+          "name": "licensedAssets[WBTC].reserveFactor",
+          "meaning": "储备因子"
+        },
+        {
+          "name": "licensedAssets[WBTC].lendingModeNum",
+          "meaning": "所属同质模式编号"
+        },
+        {
+          "name": "licensedAssets[WBTC].homogeneousModeLTV",
+          "meaning": "同质模式抵押折算率（清算线）"
+        },
+        {
+          "name": "assetsDepositAndLendAddrs[WBTC]",
+          "meaning": "存款凭证与借款凭证地址"
+        },
+        {
+          "name": "VaultTokensAmount[WBTC]",
+          "meaning": "金库中该资产余额（归一到 18 位）"
+        },
+        {
+          "name": "assetsSerialNumber[4]",
+          "meaning": "第 4 个登记资产（W0G）"
+        },
+        {
+          "name": "licensedAssets[W0G].maximumLTV",
+          "meaning": "普通模式抵押折算率，即清算线（健康因子 = Σ抵押×价格×LTV ÷ Σ债务×价格，<1 可清算）"
+        },
+        {
+          "name": "licensedAssets[W0G].liquidationPenalty",
+          "meaning": "清算罚金（扣押抵押 = 偿还额 × (1+罚金)）"
+        },
+        {
+          "name": "licensedAssets[W0G].bestLendingRatio",
+          "meaning": "利率模型的最优借贷比"
+        },
+        {
+          "name": "licensedAssets[W0G].bestDepositInterestRate",
+          "meaning": "利率模型的最优存款利率"
+        },
+        {
+          "name": "licensedAssets[W0G].maxLendingAmountInRIM",
+          "meaning": "风险隔离模式借款上限"
+        },
+        {
+          "name": "licensedAssets[W0G].reserveFactor",
+          "meaning": "储备因子"
+        },
+        {
+          "name": "licensedAssets[W0G].lendingModeNum",
+          "meaning": "所属同质模式编号"
+        },
+        {
+          "name": "licensedAssets[W0G].homogeneousModeLTV",
+          "meaning": "同质模式抵押折算率（清算线）"
+        },
+        {
+          "name": "assetsDepositAndLendAddrs[W0G]",
+          "meaning": "存款凭证与借款凭证地址"
+        },
+        {
+          "name": "VaultTokensAmount[W0G]",
+          "meaning": "金库中该资产余额（归一到 18 位）"
+        },
+        {
+          "name": "assetsSerialNumber[5]",
+          "meaning": "第 5 个登记资产（a0G）"
+        },
+        {
+          "name": "licensedAssets[a0G].maximumLTV",
+          "meaning": "普通模式抵押折算率，即清算线（健康因子 = Σ抵押×价格×LTV ÷ Σ债务×价格，<1 可清算）"
+        },
+        {
+          "name": "licensedAssets[a0G].liquidationPenalty",
+          "meaning": "清算罚金（扣押抵押 = 偿还额 × (1+罚金)）"
+        },
+        {
+          "name": "licensedAssets[a0G].bestLendingRatio",
+          "meaning": "利率模型的最优借贷比"
+        },
+        {
+          "name": "licensedAssets[a0G].bestDepositInterestRate",
+          "meaning": "利率模型的最优存款利率"
+        },
+        {
+          "name": "licensedAssets[a0G].maxLendingAmountInRIM",
+          "meaning": "风险隔离模式借款上限"
+        },
+        {
+          "name": "licensedAssets[a0G].reserveFactor",
+          "meaning": "储备因子"
+        },
+        {
+          "name": "licensedAssets[a0G].lendingModeNum",
+          "meaning": "所属同质模式编号"
+        },
+        {
+          "name": "licensedAssets[a0G].homogeneousModeLTV",
+          "meaning": "同质模式抵押折算率（清算线）"
+        },
+        {
+          "name": "assetsDepositAndLendAddrs[a0G]",
+          "meaning": "存款凭证与借款凭证地址"
+        },
+        {
+          "name": "VaultTokensAmount[a0G]",
+          "meaning": "金库中该资产余额（归一到 18 位）"
+        }
+      ],
+      "serves": [
+        "H1@BZ02",
+        "H2@BZ02",
+        "H3@BZ02",
+        "L-C1.1",
+        "L-C2.1",
+        "L-C2.3",
+        "L-C2.4",
+        "L-C3.1",
+        "L-F1.1"
+      ],
+      "priority": "required",
+      "reason": "借贷核心：权限、组件绑定、全部资产的参数表（一次读整张表算 1 个目标）"
+    },
+    {
+      "id": "OT11",
+      "chain_id": "evm:16661",
+      "address": "0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+      "kind": "vault_or_reserve",
+      "fields": [
+        {
+          "name": "setter()",
+          "meaning": "金库管理员（含升级权）"
+        },
+        {
+          "name": "guardian()",
+          "meaning": "可暂停的守护人"
+        },
+        {
+          "name": "paused()",
+          "meaning": "金库暂停"
+        },
+        {
+          "name": "lendingManager()",
+          "meaning": "被授权转出的管理合约"
+        },
+        {
+          "name": "rebalancer()",
+          "meaning": "可转出超额资产的地址"
+        },
+        {
+          "name": "implementation slot",
+          "meaning": "EIP-1967 实现槽"
+        }
+      ],
+      "serves": [
+        "H1@BZ02",
+        "H3@BZ02",
+        "L-C3.1",
+        "L-F1.1",
+        "L-F2.1"
+      ],
+      "priority": "required",
+      "reason": "金库：权限与暂停"
+    },
+    {
+      "id": "OT12",
+      "chain_id": "evm:16661",
+      "address": "0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb",
+      "kind": "oracle_feed",
+      "fields": [
+        {
+          "name": "setter()",
+          "meaning": "预言机管理员（含升级权）"
+        },
+        {
+          "name": "maxStaleness()",
+          "meaning": "允许的最大价格年龄"
+        },
+        {
+          "name": "st0gAdr()",
+          "meaning": "st0G 地址"
+        },
+        {
+          "name": "st0gRateProvider()",
+          "meaning": "st0G 兑换率来源"
+        },
+        {
+          "name": "implementation slot",
+          "meaning": "EIP-1967 实现槽"
+        },
+        {
+          "name": "tokenToFeed[USDC.e]",
+          "meaning": "USDC.e 绑定的价格源"
+        },
+        {
+          "name": "getPrice[USDC.e]",
+          "meaning": "USDC.e 当前估值价格（1e18 = 1 美元）"
+        },
+        {
+          "name": "tokenToFeed[WETH]",
+          "meaning": "WETH 绑定的价格源"
+        },
+        {
+          "name": "getPrice[WETH]",
+          "meaning": "WETH 当前估值价格（1e18 = 1 美元）"
+        },
+        {
+          "name": "tokenToFeed[cbBTC]",
+          "meaning": "cbBTC 绑定的价格源"
+        },
+        {
+          "name": "getPrice[cbBTC]",
+          "meaning": "cbBTC 当前估值价格（1e18 = 1 美元）"
+        },
+        {
+          "name": "tokenToFeed[WBTC]",
+          "meaning": "WBTC 绑定的价格源"
+        },
+        {
+          "name": "getPrice[WBTC]",
+          "meaning": "WBTC 当前估值价格（1e18 = 1 美元）"
+        },
+        {
+          "name": "tokenToFeed[W0G]",
+          "meaning": "W0G 绑定的价格源"
+        },
+        {
+          "name": "getPrice[W0G]",
+          "meaning": "W0G 当前估值价格（1e18 = 1 美元）"
+        },
+        {
+          "name": "tokenToFeed[a0G]",
+          "meaning": "a0G 绑定的价格源"
+        },
+        {
+          "name": "getPrice[a0G]",
+          "meaning": "a0G 当前估值价格（1e18 = 1 美元）"
+        }
+      ],
+      "serves": [
+        "H1@BZ02",
+        "H2@BZ02",
+        "L-C1.1",
+        "L-D1.1",
+        "OR-1",
+        "OR-2"
+      ],
+      "priority": "required",
+      "reason": "借贷预言机：价格源绑定与最大价格年龄"
+    },
+    {
+      "id": "OT13",
+      "chain_id": "evm:16661",
+      "address": "0x8b7939ba488ff916257404461cf5be535100f262",
+      "kind": "contract",
+      "fields": [
+        {
+          "name": "setPermissionAddress()",
+          "meaning": "工厂管理员（含升级权）"
+        },
+        {
+          "name": "beacon()",
+          "meaning": "凭证代币 beacon"
+        },
+        {
+          "name": "lendingManager()",
+          "meaning": "可调用 createDeAndLoCoin 的管理合约（R11）"
+        },
+        {
+          "name": "implementation slot",
+          "meaning": "EIP-1967 实现槽"
+        }
+      ],
+      "serves": [
+        "H1@BZ02"
+      ],
+      "priority": "required",
+      "reason": "凭证工厂权限（R10）"
+    },
+    {
+      "id": "OT14",
+      "chain_id": "evm:16661",
+      "address": "0xc7a0b95ea4b7db08a6ab7566d2e32d32655e0bb8",
+      "kind": "contract",
+      "fields": [
+        {
+          "name": "admin()",
+          "meaning": "入口管理员（含升级权）"
+        },
+        {
+          "name": "pendingAdmin()",
+          "meaning": "待接受的管理员"
+        },
+        {
+          "name": "implementation slot",
+          "meaning": "EIP-1967 实现槽"
+        }
+      ],
+      "serves": [
+        "H1@BZ02"
+      ],
+      "priority": "required",
+      "reason": "用户入口升级权（R14）"
+    },
+    {
+      "id": "OT15",
+      "chain_id": "evm:16661",
+      "address": "0x8c4cd3ea063e3755470ae9fd12d25f17e3dd16cb",
+      "kind": "contract",
+      "fields": [
+        {
+          "name": "owner()",
+          "meaning": "beacon owner"
+        },
+        {
+          "name": "implementation()",
+          "meaning": "当前凭证代币实现"
+        }
+      ],
+      "serves": [
+        "H1@BZ02"
+      ],
+      "priority": "required",
+      "reason": "凭证代币 beacon 升级权（R15）"
+    },
+    {
+      "id": "OT16",
+      "chain_id": "evm:16661",
+      "address": "0x48588b412add3e04bff7fba3be82f673a9d85b8f",
+      "kind": "config",
+      "fields": [
+        {
+          "name": "lendingInterestRate[USDC.e](u=0)",
+          "meaning": "USDC.e 在借贷比 0 bps 时的借款年利率（代码 lendingCoreAlgorithm.lendingInterestRate，储备因子 1000）"
+        },
+        {
+          "name": "lendingInterestRate[USDC.e](u=8000)",
+          "meaning": "USDC.e 在借贷比 8000 bps 时的借款年利率（代码 lendingCoreAlgorithm.lendingInterestRate，储备因子 1000）"
+        },
+        {
+          "name": "lendingInterestRate[USDC.e](u=10000)",
+          "meaning": "USDC.e 在借贷比 10000 bps 时的借款年利率（代码 lendingCoreAlgorithm.lendingInterestRate，储备因子 1000）"
+        },
+        {
+          "name": "lendingInterestRate[WETH](u=0)",
+          "meaning": "WETH 在借贷比 0 bps 时的借款年利率（代码 lendingCoreAlgorithm.lendingInterestRate，储备因子 1200）"
+        },
+        {
+          "name": "lendingInterestRate[WETH](u=8000)",
+          "meaning": "WETH 在借贷比 8000 bps 时的借款年利率（代码 lendingCoreAlgorithm.lendingInterestRate，储备因子 1200）"
+        },
+        {
+          "name": "lendingInterestRate[WETH](u=10000)",
+          "meaning": "WETH 在借贷比 10000 bps 时的借款年利率（代码 lendingCoreAlgorithm.lendingInterestRate，储备因子 1200）"
+        },
+        {
+          "name": "lendingInterestRate[cbBTC](u=0)",
+          "meaning": "cbBTC 在借贷比 0 bps 时的借款年利率（代码 lendingCoreAlgorithm.lendingInterestRate，储备因子 1100）"
+        },
+        {
+          "name": "lendingInterestRate[cbBTC](u=8000)",
+          "meaning": "cbBTC 在借贷比 8000 bps 时的借款年利率（代码 lendingCoreAlgorithm.lendingInterestRate，储备因子 1100）"
+        },
+        {
+          "name": "lendingInterestRate[cbBTC](u=10000)",
+          "meaning": "cbBTC 在借贷比 10000 bps 时的借款年利率（代码 lendingCoreAlgorithm.lendingInterestRate，储备因子 1100）"
+        },
+        {
+          "name": "lendingInterestRate[WBTC](u=0)",
+          "meaning": "WBTC 在借贷比 0 bps 时的借款年利率（代码 lendingCoreAlgorithm.lendingInterestRate，储备因子 1100）"
+        },
+        {
+          "name": "lendingInterestRate[WBTC](u=8000)",
+          "meaning": "WBTC 在借贷比 8000 bps 时的借款年利率（代码 lendingCoreAlgorithm.lendingInterestRate，储备因子 1100）"
+        },
+        {
+          "name": "lendingInterestRate[WBTC](u=10000)",
+          "meaning": "WBTC 在借贷比 10000 bps 时的借款年利率（代码 lendingCoreAlgorithm.lendingInterestRate，储备因子 1100）"
+        },
+        {
+          "name": "lendingInterestRate[W0G](u=0)",
+          "meaning": "W0G 在借贷比 0 bps 时的借款年利率（代码 lendingCoreAlgorithm.lendingInterestRate，储备因子 1200）"
+        },
+        {
+          "name": "lendingInterestRate[W0G](u=8000)",
+          "meaning": "W0G 在借贷比 8000 bps 时的借款年利率（代码 lendingCoreAlgorithm.lendingInterestRate，储备因子 1200）"
+        },
+        {
+          "name": "lendingInterestRate[W0G](u=10000)",
+          "meaning": "W0G 在借贷比 10000 bps 时的借款年利率（代码 lendingCoreAlgorithm.lendingInterestRate，储备因子 1200）"
+        },
+        {
+          "name": "lendingInterestRate[a0G](u=0)",
+          "meaning": "a0G 在借贷比 0 bps 时的借款年利率（代码 lendingCoreAlgorithm.lendingInterestRate，储备因子 1000）"
+        },
+        {
+          "name": "lendingInterestRate[a0G](u=8000)",
+          "meaning": "a0G 在借贷比 8000 bps 时的借款年利率（代码 lendingCoreAlgorithm.lendingInterestRate，储备因子 1000）"
+        },
+        {
+          "name": "lendingInterestRate[a0G](u=10000)",
+          "meaning": "a0G 在借贷比 10000 bps 时的借款年利率（代码 lendingCoreAlgorithm.lendingInterestRate，储备因子 1000）"
+        }
+      ],
+      "serves": [
+        "L-C2.2"
+      ],
+      "priority": "required",
+      "reason": "利率模型：按部署代码在 0、80%、100% 借贷比算出的借款利率"
+    },
+    {
+      "id": "OT17",
+      "chain_id": "evm:16661",
+      "address": "0x973ea4496ea7c127d2bbf0f378ca12510d3056f4",
+      "kind": "contract",
+      "fields": [
+        {
+          "name": "setPermissionAddress()",
+          "meaning": "mock 权限地址"
+        }
+      ],
+      "serves": [
+        "H1@BZ02"
+      ],
+      "priority": "disclosure",
+      "reason": "rewardRecordMock 权限地址（P5 K36，不控制资金）"
+    },
+    {
+      "id": "OT18",
+      "chain_id": "evm:16661",
+      "address": "0x0fe34f42911026a27646f5b52d7f95b3fb14334f",
+      "kind": "vault_or_reserve",
+      "fields": [
+        {
+          "name": "totalSupply()",
+          "meaning": "USDC.e 计息后存款总额 S（归一到 18 位）"
+        },
+        {
+          "name": "setter()",
+          "meaning": "凭证代币 setter（R13）"
+        },
+        {
+          "name": "manager()",
+          "meaning": "凭证代币 manager（R12，可铸造销毁）"
+        }
+      ],
+      "serves": [
+        "L-F1.1@MK02"
+      ],
+      "priority": "required",
+      "reason": "USDC.e 存款凭证：计息后存款总额 S"
+    },
+    {
+      "id": "OT19",
+      "chain_id": "evm:16661",
+      "address": "0x84438c6267c2c142813c7d715c6a38fe8d455c6f",
+      "kind": "vault_or_reserve",
+      "fields": [
+        {
+          "name": "totalSupply()",
+          "meaning": "USDC.e 计息后借款总额 B（归一到 18 位）"
+        },
+        {
+          "name": "setter()",
+          "meaning": "凭证代币 setter（R13）"
+        },
+        {
+          "name": "manager()",
+          "meaning": "凭证代币 manager（R12，可铸造销毁）"
+        }
+      ],
+      "serves": [
+        "L-F1.1@MK02"
+      ],
+      "priority": "required",
+      "reason": "USDC.e 借款凭证：计息后借款总额 B"
+    },
+    {
+      "id": "OT20",
+      "chain_id": "evm:16661",
+      "address": "0x694a37fa5c094c9fe0ce41d9ae38837d7ea0dcbb",
+      "kind": "vault_or_reserve",
+      "fields": [
+        {
+          "name": "totalSupply()",
+          "meaning": "WETH 计息后存款总额 S（归一到 18 位）"
+        },
+        {
+          "name": "setter()",
+          "meaning": "凭证代币 setter（R13）"
+        },
+        {
+          "name": "manager()",
+          "meaning": "凭证代币 manager（R12，可铸造销毁）"
+        }
+      ],
+      "serves": [
+        "L-F1.1@MK03"
+      ],
+      "priority": "required",
+      "reason": "WETH 存款凭证：计息后存款总额 S"
+    },
+    {
+      "id": "OT21",
+      "chain_id": "evm:16661",
+      "address": "0xcb971cfc161728ce10741d9aa22cab8f95dc76d0",
+      "kind": "vault_or_reserve",
+      "fields": [
+        {
+          "name": "totalSupply()",
+          "meaning": "WETH 计息后借款总额 B（归一到 18 位）"
+        },
+        {
+          "name": "setter()",
+          "meaning": "凭证代币 setter（R13）"
+        },
+        {
+          "name": "manager()",
+          "meaning": "凭证代币 manager（R12，可铸造销毁）"
+        }
+      ],
+      "serves": [
+        "L-F1.1@MK03"
+      ],
+      "priority": "required",
+      "reason": "WETH 借款凭证：计息后借款总额 B"
+    },
+    {
+      "id": "OT22",
+      "chain_id": "evm:16661",
+      "address": "0x54b3969b8ad67517082ebdcabedc64afdde92077",
+      "kind": "vault_or_reserve",
+      "fields": [
+        {
+          "name": "totalSupply()",
+          "meaning": "cbBTC 计息后存款总额 S（归一到 18 位）"
+        },
+        {
+          "name": "setter()",
+          "meaning": "凭证代币 setter（R13）"
+        },
+        {
+          "name": "manager()",
+          "meaning": "凭证代币 manager（R12，可铸造销毁）"
+        }
+      ],
+      "serves": [
+        "L-F1.1@MK04"
+      ],
+      "priority": "required",
+      "reason": "cbBTC 存款凭证：计息后存款总额 S"
+    },
+    {
+      "id": "OT23",
+      "chain_id": "evm:16661",
+      "address": "0xbd5d6e53457c7dfc7926edf0ffa1d65477dce3b3",
+      "kind": "vault_or_reserve",
+      "fields": [
+        {
+          "name": "totalSupply()",
+          "meaning": "cbBTC 计息后借款总额 B（归一到 18 位）"
+        },
+        {
+          "name": "setter()",
+          "meaning": "凭证代币 setter（R13）"
+        },
+        {
+          "name": "manager()",
+          "meaning": "凭证代币 manager（R12，可铸造销毁）"
+        }
+      ],
+      "serves": [
+        "L-F1.1@MK04"
+      ],
+      "priority": "required",
+      "reason": "cbBTC 借款凭证：计息后借款总额 B"
+    },
+    {
+      "id": "OT24",
+      "chain_id": "evm:16661",
+      "address": "0x2b2c5648c6a1ae166353f5e264ff6e6168aa170a",
+      "kind": "vault_or_reserve",
+      "fields": [
+        {
+          "name": "totalSupply()",
+          "meaning": "WBTC 计息后存款总额 S（归一到 18 位）"
+        },
+        {
+          "name": "setter()",
+          "meaning": "凭证代币 setter（R13）"
+        },
+        {
+          "name": "manager()",
+          "meaning": "凭证代币 manager（R12，可铸造销毁）"
+        }
+      ],
+      "serves": [
+        "L-F1.1@MK05"
+      ],
+      "priority": "required",
+      "reason": "WBTC 存款凭证：计息后存款总额 S"
+    },
+    {
+      "id": "OT25",
+      "chain_id": "evm:16661",
+      "address": "0x23e04e9ccedc4116fa9b0018f08ef23e0509cb48",
+      "kind": "vault_or_reserve",
+      "fields": [
+        {
+          "name": "totalSupply()",
+          "meaning": "WBTC 计息后借款总额 B（归一到 18 位）"
+        },
+        {
+          "name": "setter()",
+          "meaning": "凭证代币 setter（R13）"
+        },
+        {
+          "name": "manager()",
+          "meaning": "凭证代币 manager（R12，可铸造销毁）"
+        }
+      ],
+      "serves": [
+        "L-F1.1@MK05"
+      ],
+      "priority": "required",
+      "reason": "WBTC 借款凭证：计息后借款总额 B"
+    },
+    {
+      "id": "OT26",
+      "chain_id": "evm:16661",
+      "address": "0x4705d29ca9b21db7fd52871358b2d430472626d3",
+      "kind": "vault_or_reserve",
+      "fields": [
+        {
+          "name": "totalSupply()",
+          "meaning": "W0G 计息后存款总额 S（归一到 18 位）"
+        },
+        {
+          "name": "setter()",
+          "meaning": "凭证代币 setter（R13）"
+        },
+        {
+          "name": "manager()",
+          "meaning": "凭证代币 manager（R12，可铸造销毁）"
+        }
+      ],
+      "serves": [
+        "L-F1.1@MK06"
+      ],
+      "priority": "required",
+      "reason": "W0G 存款凭证：计息后存款总额 S"
+    },
+    {
+      "id": "OT27",
+      "chain_id": "evm:16661",
+      "address": "0x47404549af748c9ccb2f232fe6ace0a3a9727bf6",
+      "kind": "vault_or_reserve",
+      "fields": [
+        {
+          "name": "totalSupply()",
+          "meaning": "W0G 计息后借款总额 B（归一到 18 位）"
+        },
+        {
+          "name": "setter()",
+          "meaning": "凭证代币 setter（R13）"
+        },
+        {
+          "name": "manager()",
+          "meaning": "凭证代币 manager（R12，可铸造销毁）"
+        }
+      ],
+      "serves": [
+        "L-F1.1@MK06"
+      ],
+      "priority": "required",
+      "reason": "W0G 借款凭证：计息后借款总额 B"
+    },
+    {
+      "id": "OT28",
+      "chain_id": "evm:16661",
+      "address": "0xe14ad319f0e9cdd8272f89571ddd59718d228f76",
+      "kind": "vault_or_reserve",
+      "fields": [
+        {
+          "name": "totalSupply()",
+          "meaning": "a0G 计息后存款总额 S（归一到 18 位）"
+        },
+        {
+          "name": "setter()",
+          "meaning": "凭证代币 setter（R13）"
+        },
+        {
+          "name": "manager()",
+          "meaning": "凭证代币 manager（R12，可铸造销毁）"
+        }
+      ],
+      "serves": [
+        "L-F1.1@MK07"
+      ],
+      "priority": "required",
+      "reason": "a0G 存款凭证：计息后存款总额 S"
+    },
+    {
+      "id": "OT29",
+      "chain_id": "evm:16661",
+      "address": "0xeb6f8f56596afecacab0eee95eecca97dcecefe7",
+      "kind": "vault_or_reserve",
+      "fields": [
+        {
+          "name": "totalSupply()",
+          "meaning": "a0G 计息后借款总额 B（归一到 18 位）"
+        },
+        {
+          "name": "setter()",
+          "meaning": "凭证代币 setter（R13）"
+        },
+        {
+          "name": "manager()",
+          "meaning": "凭证代币 manager（R12，可铸造销毁）"
+        }
+      ],
+      "serves": [
+        "L-F1.1@MK07"
+      ],
+      "priority": "required",
+      "reason": "a0G 借款凭证：计息后借款总额 B"
+    },
+    {
+      "id": "OT30",
+      "chain_id": "evm:16661",
+      "address": "0x1f3aa82227281ca364bfb3d253b0f1af1da6473e",
+      "kind": "other",
+      "fields": [
+        {
+          "name": "decimals()",
+          "meaning": "精度"
+        },
+        {
+          "name": "balanceOf(lendingVaults)",
+          "meaning": "金库持有的 USDC.e，即直接可用现金 C"
+        }
+      ],
+      "serves": [
+        "L-F1.1@MK02",
+        "L-C1.1@MK02"
+      ],
+      "priority": "required",
+      "reason": "USDC.e 代币：精度与余额"
+    },
+    {
+      "id": "OT31",
+      "chain_id": "evm:16661",
+      "address": "0x564770837ef8bbf077cfe54e5f6106538c815b22",
+      "kind": "other",
+      "fields": [
+        {
+          "name": "decimals()",
+          "meaning": "精度"
+        },
+        {
+          "name": "balanceOf(lendingVaults)",
+          "meaning": "金库持有的 WETH，即直接可用现金 C"
+        }
+      ],
+      "serves": [
+        "L-F1.1@MK03",
+        "L-C1.1@MK03"
+      ],
+      "priority": "required",
+      "reason": "WETH 代币：精度与余额"
+    },
+    {
+      "id": "OT32",
+      "chain_id": "evm:16661",
+      "address": "0xa5613ac7f1e83a68719b1398c8f6aaa25581db82",
+      "kind": "other",
+      "fields": [
+        {
+          "name": "decimals()",
+          "meaning": "精度"
+        },
+        {
+          "name": "balanceOf(lendingVaults)",
+          "meaning": "金库持有的 cbBTC，即直接可用现金 C"
+        }
+      ],
+      "serves": [
+        "L-F1.1@MK04",
+        "L-C1.1@MK04"
+      ],
+      "priority": "required",
+      "reason": "cbBTC 代币：精度与余额"
+    },
+    {
+      "id": "OT33",
+      "chain_id": "evm:16661",
+      "address": "0x0555e30da8f98308edb960aa94c0db47230d2b9c",
+      "kind": "other",
+      "fields": [
+        {
+          "name": "decimals()",
+          "meaning": "精度"
+        },
+        {
+          "name": "balanceOf(lendingVaults)",
+          "meaning": "金库持有的 WBTC，即直接可用现金 C"
+        }
+      ],
+      "serves": [
+        "L-F1.1@MK05",
+        "L-C1.1@MK05"
+      ],
+      "priority": "required",
+      "reason": "WBTC 代币：精度与余额"
+    },
+    {
+      "id": "OT34",
+      "chain_id": "evm:16661",
+      "address": "0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c",
+      "kind": "other",
+      "fields": [
+        {
+          "name": "decimals()",
+          "meaning": "精度"
+        },
+        {
+          "name": "balanceOf(lendingVaults)",
+          "meaning": "金库持有的 W0G，即直接可用现金 C"
+        },
+        {
+          "name": "balanceOf(pool MK01)",
+          "meaning": "池子 MK01 持有的 W0G 真实余额"
+        }
+      ],
+      "serves": [
+        "L-F1.1@MK06",
+        "L-C1.1@MK06",
+        "DX-F1.1@MK01"
+      ],
+      "priority": "required",
+      "reason": "W0G 代币：精度与余额"
+    },
+    {
+      "id": "OT35",
+      "chain_id": "evm:16661",
+      "address": "0x4b3c2f55fa67679b382c979a082df1b32079b4cb",
+      "kind": "other",
+      "fields": [
+        {
+          "name": "decimals()",
+          "meaning": "精度"
+        },
+        {
+          "name": "balanceOf(lendingVaults)",
+          "meaning": "金库持有的 a0G，即直接可用现金 C"
+        },
+        {
+          "name": "balanceOf(pool MK01)",
+          "meaning": "池子 MK01 持有的 a0G 真实余额"
+        }
+      ],
+      "serves": [
+        "L-F1.1@MK07",
+        "L-C1.1@MK07",
+        "DX-F1.1@MK01"
+      ],
+      "priority": "required",
+      "reason": "a0G 代币：精度与余额"
+    },
+    {
+      "id": "OT36",
+      "chain_id": "evm:16661",
+      "address": "0x6f57ff507735bcd3d86af83af77abd10395b2904",
+      "kind": "oracle_feed",
+      "fields": [
+        {
+          "name": "latestRoundData.answer",
+          "meaning": "价格（feed 精度）"
+        },
+        {
+          "name": "latestRoundData.updatedAt",
+          "meaning": "价格更新时间"
+        },
+        {
+          "name": "decimals()",
+          "meaning": "feed 精度"
+        },
+        {
+          "name": "description()",
+          "meaning": "feed 描述"
+        }
+      ],
+      "serves": [
+        "L-D1.1",
+        "OR-1",
+        "OR-2"
+      ],
+      "priority": "required",
+      "reason": "RedStone 推送价格源（USDC.e）"
+    },
+    {
+      "id": "OT37",
+      "chain_id": "evm:16661",
+      "address": "0xec7c6adcc867e1c22713d14797339750e36538e4",
+      "kind": "oracle_feed",
+      "fields": [
+        {
+          "name": "latestRoundData.answer",
+          "meaning": "价格（feed 精度）"
+        },
+        {
+          "name": "latestRoundData.updatedAt",
+          "meaning": "价格更新时间"
+        },
+        {
+          "name": "decimals()",
+          "meaning": "feed 精度"
+        },
+        {
+          "name": "description()",
+          "meaning": "feed 描述"
+        }
+      ],
+      "serves": [
+        "L-D1.1",
+        "OR-1",
+        "OR-2"
+      ],
+      "priority": "required",
+      "reason": "RedStone 推送价格源（WETH）"
+    },
+    {
+      "id": "OT38",
+      "chain_id": "evm:16661",
+      "address": "0x98dc6e90d4c2f212ed9d124ad2afba4833268633",
+      "kind": "oracle_feed",
+      "fields": [
+        {
+          "name": "latestRoundData.answer",
+          "meaning": "价格（feed 精度）"
+        },
+        {
+          "name": "latestRoundData.updatedAt",
+          "meaning": "价格更新时间"
+        },
+        {
+          "name": "decimals()",
+          "meaning": "feed 精度"
+        },
+        {
+          "name": "description()",
+          "meaning": "feed 描述"
+        }
+      ],
+      "serves": [
+        "L-D1.1",
+        "OR-1",
+        "OR-2"
+      ],
+      "priority": "required",
+      "reason": "RedStone 推送价格源（cbBTC）"
+    },
+    {
+      "id": "OT39",
+      "chain_id": "evm:16661",
+      "address": "0xefe76d1c11f267d8735d240f53317f238d8c77c9",
+      "kind": "oracle_feed",
+      "fields": [
+        {
+          "name": "latestRoundData.answer",
+          "meaning": "价格（feed 精度）"
+        },
+        {
+          "name": "latestRoundData.updatedAt",
+          "meaning": "价格更新时间"
+        },
+        {
+          "name": "decimals()",
+          "meaning": "feed 精度"
+        },
+        {
+          "name": "description()",
+          "meaning": "feed 描述"
+        }
+      ],
+      "serves": [
+        "L-D1.1",
+        "OR-1",
+        "OR-2"
+      ],
+      "priority": "required",
+      "reason": "RedStone 推送价格源（W0G）"
+    },
+    {
+      "id": "OT40",
+      "chain_id": "evm:16661",
+      "address": "0xb2a6d9a5a88118b608aebb78dccbb914acd3a9a0",
+      "kind": "oracle_feed",
+      "fields": [
+        {
+          "name": "latestRoundData.answer",
+          "meaning": "价格（feed 精度）"
+        },
+        {
+          "name": "latestRoundData.updatedAt",
+          "meaning": "价格更新时间"
+        },
+        {
+          "name": "decimals()",
+          "meaning": "feed 精度"
+        },
+        {
+          "name": "description()",
+          "meaning": "feed 描述"
+        },
+        {
+          "name": "heartbeat",
+          "meaning": "推送心跳（秒）"
+        }
+      ],
+      "serves": [
+        "L-D1.1",
+        "OR-1",
+        "OR-2"
+      ],
+      "priority": "required",
+      "reason": "RedStone 推送价格源（a0G）"
+    }
+  ]
+}

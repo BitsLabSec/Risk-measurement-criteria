@@ -1,0 +1,1465 @@
+{
+  "checks": [
+    {
+      "id": "CK01",
+      "business_id": "BZ01",
+      "market_id": "MK01",
+      "check_id": "DX-C1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD17",
+        "RD18",
+        "RD19",
+        "RD20",
+        "RD15",
+        "RD16",
+        "RD30",
+        "RD31",
+        "RD33"
+      ],
+      "reason": "池子 token0=W0G、token1=a0G（按地址排序正确），fee=3000、tickSpacing=60 与 Factory 的 3000 档一致，Factory.getPool(W0G,a0G,3000) 返回该池，池子、NPM、SwapRouter02 都绑定同一个 Factory；协议费接收方在 collectProtocol 时由 owner 指定，当前未开启协议费",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x592ca1bff009e6c350a2e05cd55f219f808b8551 'token0()(address)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x592ca1bff009e6c350a2e05cd55f219f808b8551 'token1()(address)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x592ca1bff009e6c350a2e05cd55f219f808b8551 'fee()(uint24)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x592ca1bff009e6c350a2e05cd55f219f808b8551 'factory()(address)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xbddb3acf0a90029a1e7ebc3f82c7d9391c429a75 'feeAmountTickSpacing(uint24)(int24)' 3000",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xbddb3acf0a90029a1e7ebc3f82c7d9391c429a75 'getPool(address,address,uint24)(address)' 0x1Cd0690fF9a693f5EF2dD976660a8dAFc81A109c 0x4B3c2f55fa67679b382c979A082Df1B32079B4cB 3000",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xca8dec339bd9fef9b3707f559b741a0a542a1d71 'factory()(address)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xb8d13405f16e76638404c1d758a090271a88e4e2 'factory()(address)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xb8d13405f16e76638404c1d758a090271a88e4e2 'positionManager()(address)' "
+      ]
+    },
+    {
+      "id": "CK02",
+      "business_id": "BZ01",
+      "market_id": "MK01",
+      "check_id": "DX-C2.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD19",
+        "RD21",
+        "RD15"
+      ],
+      "reason": "生效费率为 fee=3000（0.3%），是 Factory 已启用的固定费率档，代码中池子费率不可变；slot0.feeProtocol=0，协议分成关闭，未超出代码上限（协议分成只能取 0 或 4–10）",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x592ca1bff009e6c350a2e05cd55f219f808b8551 'fee()(uint24)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x592ca1bff009e6c350a2e05cd55f219f808b8551 'slot0()(uint160,int24,uint16,uint16,uint16,uint8,bool)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xbddb3acf0a90029a1e7ebc3f82c7d9391c429a75 'feeAmountTickSpacing(uint24)(int24)' 3000",
+        "contracts/UniswapV3Pool.sol:837-845"
+      ]
+    },
+    {
+      "id": "CK03",
+      "business_id": "BZ01",
+      "market_id": "MK01",
+      "check_id": "DX-C3.1",
+      "inputs": [],
+      "q_not_applicable": "yes",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD22"
+      ],
+      "reason": "Uniswap V3 池子、NPM 没有全局或池级暂停开关；撤资、领费、交易只受重入锁约束（slot0.unlocked=true）",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x592ca1bff009e6c350a2e05cd55f219f808b8551 'slot0()(uint160,int24,uint16,uint16,uint16,uint8,bool)' ",
+        "file:证据/raw/baseline-onchain.json"
+      ]
+    },
+    {
+      "id": "CK04",
+      "business_id": "BZ02",
+      "market_id": "MK02",
+      "check_id": "L-C1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD48",
+        "RD125",
+        "RD126",
+        "RD57"
+      ],
+      "reason": "USDC.e 已登记（licensedAssets.assetAddr 与资产地址一致），精度读数用于 _rawToNormalized，价格源绑定为 0x6f57Ff507735BcD3d86af83aF77ABD10395b2904",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsSerialNumber(uint256)(address)' 0",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'tokenToFeed(address)(address)' 0x1f3aa82227281ca364bfb3d253b0f1af1da6473e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x1f3aa82227281ca364bfb3d253b0f1af1da6473e",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsDepositAndLendAddrs(address)(address[2])' 0x1f3AA82227281cA364bFb3d253B0f1af1Da6473E",
+        "contracts/zerrowOracleRedstone.sol:107-139"
+      ]
+    },
+    {
+      "id": "CK05",
+      "business_id": "BZ02",
+      "market_id": "MK02",
+      "check_id": "L-C2.1",
+      "inputs": [
+        {
+          "name": "b",
+          "reading_id": "RD49",
+          "constant": "无",
+          "divide_by": 12000,
+          "note": "开仓上限：借款、提款后要求健康因子 ≥ normalFloorOfHealthFactor（读数 1200000000000000000 = 1.2e18），健康因子 = 抵押×LTV÷债务，所以 b = LTV ÷ 1.2；maximumLTV 单位 bps，故除以 10000×1.2 = 12000（LendingManagerLib.sol:74-106、210-221）",
+          "group": "无"
+        },
+        {
+          "name": "lambda",
+          "reading_id": "RD49",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "健康因子 < 1 即可清算（LendingManagerLib.sol:182），清算线 λ = maximumLTV，单位 bps",
+          "group": "无"
+        },
+        {
+          "name": "bonus",
+          "reading_id": "RD50",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "扣押抵押 = 偿还额 × (10000 + 抵押资产的 liquidationPenalty)／10000（LendingManagerLib.sol:206-209，罚金取抵押资产 depAsset，lendingManager.sol:765），单位 bps",
+          "group": "无"
+        },
+        {
+          "name": "same_underlying",
+          "reading_id": "无",
+          "constant": "no",
+          "divide_by": 1,
+          "note": "普通模式下该抵押可借任意已登记资产，按一般组合处理",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD49",
+        "RD50",
+        "RD42"
+      ],
+      "reason": "普通模式（模式 0／风险隔离模式 1 同样使用 maximumLTV 与 normalFloor）下以 USDC.e 作抵押的组合",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0x1f3AA82227281cA364bFb3d253B0f1af1Da6473E",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'normalFloorOfHealthFactor()(uint256)' ",
+        "contracts/lendingManager.sol:755-800"
+      ]
+    },
+    {
+      "id": "CK06",
+      "business_id": "BZ02",
+      "market_id": "MK02",
+      "check_id": "L-C2.3",
+      "inputs": [
+        {
+          "name": "b",
+          "reading_id": "RD56",
+          "constant": "无",
+          "divide_by": 10300,
+          "note": "同质模式（userMode>1）借款、提款后要求健康因子 ≥ homogeneousFloorOfHealthFactor（读数 1030000000000000000 = 1.03e18），b = homogeneousModeLTV ÷ 1.03；单位 bps，除以 10000×1.03 = 10300",
+          "group": "mode-2"
+        },
+        {
+          "name": "lambda",
+          "reading_id": "RD56",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "同质模式健康因子按 homogeneousModeLTV 折算，<1 可清算",
+          "group": "mode-2"
+        },
+        {
+          "name": "bonus",
+          "reading_id": "RD50",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "清算罚金不随模式变化，取抵押资产的 liquidationPenalty",
+          "group": "mode-2"
+        },
+        {
+          "name": "same_underlying",
+          "reading_id": "无",
+          "constant": "yes",
+          "divide_by": 1,
+          "note": "只有 USDC.e 一个资产属于同质模式 2：抵押与借款同为 USDC.e",
+          "group": "mode-2"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD56",
+        "RD50",
+        "RD43",
+        "RD55"
+      ],
+      "reason": "同质模式 2：用户只能存入和借出 lendingModeNum=2 的资产（lendingManager.sol:656、785）",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0x1f3AA82227281cA364bFb3d253B0f1af1Da6473E",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'homogeneousFloorOfHealthFactor()(uint256)' ",
+        "contracts/lendingManager.sol:650-660"
+      ]
+    },
+    {
+      "id": "CK07",
+      "business_id": "BZ02",
+      "market_id": "MK02",
+      "check_id": "L-C2.2",
+      "inputs": [
+        {
+          "name": "r0",
+          "reading_id": "RD146",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "lendingCoreAlgorithm.lendingInterestRate(资产, 0, 储备因子) 的链上返回，年利率 bps（计息：LendingManagerLib.sol:134 按 ONE_YEAR×10000 折算）",
+          "group": "无"
+        },
+        {
+          "name": "u_kink",
+          "reading_id": "无",
+          "constant": "0.8",
+          "divide_by": 1,
+          "note": "模型没有单一拐点参数：按 bestLendingRatio+500 和 9400 分三段多项式（lendingCoreAlgorithm.sol:64-82）；按公式表「没有拐点填 0.8」",
+          "group": "无"
+        },
+        {
+          "name": "r_kink",
+          "reading_id": "RD147",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "借贷比 8000 bps 时的链上返回值，即 r(0.8)",
+          "group": "无"
+        },
+        {
+          "name": "r1",
+          "reading_id": "RD148",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "借贷比 10000 bps 时的链上返回值",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD146",
+        "RD147",
+        "RD148",
+        "RD51",
+        "RD52",
+        "RD54"
+      ],
+      "reason": "USDC.e 的借款利率曲线，三个点都由部署的 lendingCoreAlgorithm 在快照上计算返回",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x1f3aa82227281ca364bfb3d253b0f1af1da6473e 0 1000",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x1f3aa82227281ca364bfb3d253b0f1af1da6473e 8000 1000",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x1f3aa82227281ca364bfb3d253b0f1af1da6473e 10000 1000",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0x1f3AA82227281cA364bFb3d253B0f1af1Da6473E",
+        "contracts/lendingCoreAlgorithm.sol:64-82"
+      ]
+    },
+    {
+      "id": "CK08",
+      "business_id": "BZ02",
+      "market_id": "MK02",
+      "check_id": "L-C2.4",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "yes",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD49"
+      ],
+      "reason": "USDC.e 不是主流资产：不是 0G 原生代币；0G 官方文档的代币地址页（docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/token-addresses，2026-12-15 更新，2026-12-18 查询）只列出 W0G 和 a0G，没有列出 USDC、WETH、WBTC、cbBTC 的规范桥接版本，链上版本也不是发行方原生发行。该资产 maximumLTV>0 可作抵押，而协议的资产参数（LicensedAsset）没有任何供应上限字段，存款不受上限约束 → 触发警戒",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0x1f3AA82227281cA364bFb3d253B0f1af1Da6473E",
+        "contracts/LendingManagerTypes.sol:5-15",
+        "https://docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/token-addresses"
+      ]
+    },
+    {
+      "id": "CK09",
+      "business_id": "BZ02",
+      "market_id": "MK03",
+      "check_id": "L-C1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD59",
+        "RD127",
+        "RD128",
+        "RD68"
+      ],
+      "reason": "WETH 已登记（licensedAssets.assetAddr 与资产地址一致），精度读数用于 _rawToNormalized，价格源绑定为 0xeC7C6AdcC867E1C22713D14797339750E36538E4",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsSerialNumber(uint256)(address)' 1",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'tokenToFeed(address)(address)' 0x564770837ef8bbf077cfe54e5f6106538c815b22",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x564770837ef8bbf077cfe54e5f6106538c815b22",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsDepositAndLendAddrs(address)(address[2])' 0x564770837Ef8bbF077cFe54E5f6106538c815B22",
+        "contracts/zerrowOracleRedstone.sol:107-139"
+      ]
+    },
+    {
+      "id": "CK10",
+      "business_id": "BZ02",
+      "market_id": "MK03",
+      "check_id": "L-C2.1",
+      "inputs": [
+        {
+          "name": "b",
+          "reading_id": "RD60",
+          "constant": "无",
+          "divide_by": 12000,
+          "note": "开仓上限：借款、提款后要求健康因子 ≥ normalFloorOfHealthFactor（读数 1200000000000000000 = 1.2e18），健康因子 = 抵押×LTV÷债务，所以 b = LTV ÷ 1.2；maximumLTV 单位 bps，故除以 10000×1.2 = 12000（LendingManagerLib.sol:74-106、210-221）",
+          "group": "无"
+        },
+        {
+          "name": "lambda",
+          "reading_id": "RD60",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "健康因子 < 1 即可清算（LendingManagerLib.sol:182），清算线 λ = maximumLTV，单位 bps",
+          "group": "无"
+        },
+        {
+          "name": "bonus",
+          "reading_id": "RD61",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "扣押抵押 = 偿还额 × (10000 + 抵押资产的 liquidationPenalty)／10000（LendingManagerLib.sol:206-209，罚金取抵押资产 depAsset，lendingManager.sol:765），单位 bps",
+          "group": "无"
+        },
+        {
+          "name": "same_underlying",
+          "reading_id": "无",
+          "constant": "no",
+          "divide_by": 1,
+          "note": "普通模式下该抵押可借任意已登记资产，按一般组合处理",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD60",
+        "RD61",
+        "RD42"
+      ],
+      "reason": "普通模式（模式 0／风险隔离模式 1 同样使用 maximumLTV 与 normalFloor）下以 WETH 作抵押的组合",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0x564770837Ef8bbF077cFe54E5f6106538c815B22",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'normalFloorOfHealthFactor()(uint256)' ",
+        "contracts/lendingManager.sol:755-800"
+      ]
+    },
+    {
+      "id": "CK11",
+      "business_id": "BZ02",
+      "market_id": "MK03",
+      "check_id": "L-C2.3",
+      "inputs": [
+        {
+          "name": "b",
+          "reading_id": "RD67",
+          "constant": "无",
+          "divide_by": 10300,
+          "note": "同质模式（userMode>1）借款、提款后要求健康因子 ≥ homogeneousFloorOfHealthFactor（读数 1030000000000000000 = 1.03e18），b = homogeneousModeLTV ÷ 1.03；单位 bps，除以 10000×1.03 = 10300",
+          "group": "mode-5"
+        },
+        {
+          "name": "lambda",
+          "reading_id": "RD67",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "同质模式健康因子按 homogeneousModeLTV 折算，<1 可清算",
+          "group": "mode-5"
+        },
+        {
+          "name": "bonus",
+          "reading_id": "RD61",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "清算罚金不随模式变化，取抵押资产的 liquidationPenalty",
+          "group": "mode-5"
+        },
+        {
+          "name": "same_underlying",
+          "reading_id": "无",
+          "constant": "yes",
+          "divide_by": 1,
+          "note": "只有 WETH 属于同质模式 5：抵押与借款同为 WETH",
+          "group": "mode-5"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD67",
+        "RD61",
+        "RD43",
+        "RD66"
+      ],
+      "reason": "同质模式 5：用户只能存入和借出 lendingModeNum=5 的资产（lendingManager.sol:656、785）",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0x564770837Ef8bbF077cFe54E5f6106538c815B22",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'homogeneousFloorOfHealthFactor()(uint256)' ",
+        "contracts/lendingManager.sol:650-660"
+      ]
+    },
+    {
+      "id": "CK12",
+      "business_id": "BZ02",
+      "market_id": "MK03",
+      "check_id": "L-C2.2",
+      "inputs": [
+        {
+          "name": "r0",
+          "reading_id": "RD149",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "lendingCoreAlgorithm.lendingInterestRate(资产, 0, 储备因子) 的链上返回，年利率 bps（计息：LendingManagerLib.sol:134 按 ONE_YEAR×10000 折算）",
+          "group": "无"
+        },
+        {
+          "name": "u_kink",
+          "reading_id": "无",
+          "constant": "0.8",
+          "divide_by": 1,
+          "note": "模型没有单一拐点参数：按 bestLendingRatio+500 和 9400 分三段多项式（lendingCoreAlgorithm.sol:64-82）；按公式表「没有拐点填 0.8」",
+          "group": "无"
+        },
+        {
+          "name": "r_kink",
+          "reading_id": "RD150",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "借贷比 8000 bps 时的链上返回值，即 r(0.8)",
+          "group": "无"
+        },
+        {
+          "name": "r1",
+          "reading_id": "RD151",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "借贷比 10000 bps 时的链上返回值",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD149",
+        "RD150",
+        "RD151",
+        "RD62",
+        "RD63",
+        "RD65"
+      ],
+      "reason": "WETH 的借款利率曲线，三个点都由部署的 lendingCoreAlgorithm 在快照上计算返回",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x564770837ef8bbf077cfe54e5f6106538c815b22 0 1200",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x564770837ef8bbf077cfe54e5f6106538c815b22 8000 1200",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x564770837ef8bbf077cfe54e5f6106538c815b22 10000 1200",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0x564770837Ef8bbF077cFe54E5f6106538c815B22",
+        "contracts/lendingCoreAlgorithm.sol:64-82"
+      ]
+    },
+    {
+      "id": "CK13",
+      "business_id": "BZ02",
+      "market_id": "MK03",
+      "check_id": "L-C2.4",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "yes",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD60"
+      ],
+      "reason": "WETH 不是主流资产：不是 0G 原生代币；0G 官方文档的代币地址页（docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/token-addresses，2026-12-15 更新，2026-12-18 查询）只列出 W0G 和 a0G，没有列出 USDC、WETH、WBTC、cbBTC 的规范桥接版本，链上版本也不是发行方原生发行。该资产 maximumLTV>0 可作抵押，而协议的资产参数（LicensedAsset）没有任何供应上限字段，存款不受上限约束 → 触发警戒",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0x564770837Ef8bbF077cFe54E5f6106538c815B22",
+        "contracts/LendingManagerTypes.sol:5-15",
+        "https://docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/token-addresses"
+      ]
+    },
+    {
+      "id": "CK14",
+      "business_id": "BZ02",
+      "market_id": "MK04",
+      "check_id": "L-C1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD70",
+        "RD129",
+        "RD130",
+        "RD79"
+      ],
+      "reason": "cbBTC 已登记（licensedAssets.assetAddr 与资产地址一致），精度读数用于 _rawToNormalized，价格源绑定为 0x98DC6E90D4c2f212ed9d124aD2aFBa4833268633；注意：cbBTC 绑定的是 RedStone「WBTC」价格源（与 WBTC 共用），不是 cbBTC 自己的价格源。专项只把「错配且影响估值」记为硬约束，cbBTC 与 WBTC 都是 1:1 BTC 包装，这里没有答 yes，交人工复核",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsSerialNumber(uint256)(address)' 2",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'tokenToFeed(address)(address)' 0xa5613ac7f1e83a68719b1398c8f6aaa25581db82",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0xa5613ac7f1e83a68719b1398c8f6aaa25581db82",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsDepositAndLendAddrs(address)(address[2])' 0xa5613ac7f1E83a68719b1398c8F6aAA25581db82",
+        "contracts/zerrowOracleRedstone.sol:107-139"
+      ]
+    },
+    {
+      "id": "CK15",
+      "business_id": "BZ02",
+      "market_id": "MK04",
+      "check_id": "L-C2.1",
+      "inputs": [
+        {
+          "name": "b",
+          "reading_id": "RD71",
+          "constant": "无",
+          "divide_by": 12000,
+          "note": "开仓上限：借款、提款后要求健康因子 ≥ normalFloorOfHealthFactor（读数 1200000000000000000 = 1.2e18），健康因子 = 抵押×LTV÷债务，所以 b = LTV ÷ 1.2；maximumLTV 单位 bps，故除以 10000×1.2 = 12000（LendingManagerLib.sol:74-106、210-221）",
+          "group": "无"
+        },
+        {
+          "name": "lambda",
+          "reading_id": "RD71",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "健康因子 < 1 即可清算（LendingManagerLib.sol:182），清算线 λ = maximumLTV，单位 bps",
+          "group": "无"
+        },
+        {
+          "name": "bonus",
+          "reading_id": "RD72",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "扣押抵押 = 偿还额 × (10000 + 抵押资产的 liquidationPenalty)／10000（LendingManagerLib.sol:206-209，罚金取抵押资产 depAsset，lendingManager.sol:765），单位 bps",
+          "group": "无"
+        },
+        {
+          "name": "same_underlying",
+          "reading_id": "无",
+          "constant": "no",
+          "divide_by": 1,
+          "note": "普通模式下该抵押可借任意已登记资产，按一般组合处理",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD71",
+        "RD72",
+        "RD42"
+      ],
+      "reason": "普通模式（模式 0／风险隔离模式 1 同样使用 maximumLTV 与 normalFloor）下以 cbBTC 作抵押的组合",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0xa5613ac7f1E83a68719b1398c8F6aAA25581db82",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'normalFloorOfHealthFactor()(uint256)' ",
+        "contracts/lendingManager.sol:755-800"
+      ]
+    },
+    {
+      "id": "CK16",
+      "business_id": "BZ02",
+      "market_id": "MK04",
+      "check_id": "L-C2.3",
+      "inputs": [
+        {
+          "name": "b",
+          "reading_id": "RD78",
+          "constant": "无",
+          "divide_by": 10300,
+          "note": "同质模式（userMode>1）借款、提款后要求健康因子 ≥ homogeneousFloorOfHealthFactor（读数 1030000000000000000 = 1.03e18），b = homogeneousModeLTV ÷ 1.03；单位 bps，除以 10000×1.03 = 10300",
+          "group": "mode-4"
+        },
+        {
+          "name": "lambda",
+          "reading_id": "RD78",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "同质模式健康因子按 homogeneousModeLTV 折算，<1 可清算",
+          "group": "mode-4"
+        },
+        {
+          "name": "bonus",
+          "reading_id": "RD72",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "清算罚金不随模式变化，取抵押资产的 liquidationPenalty",
+          "group": "mode-4"
+        },
+        {
+          "name": "same_underlying",
+          "reading_id": "无",
+          "constant": "yes",
+          "divide_by": 1,
+          "note": "同质模式 4 的成员是 cbBTC 与 WBTC：两者都是 1:1 BTC 包装资产，预言机对两者绑定同一个 RedStone WBTC/USD 价格源（tokenToFeed 读数相同），计价锚相同",
+          "group": "mode-4"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD78",
+        "RD72",
+        "RD43",
+        "RD77"
+      ],
+      "reason": "同质模式 4：用户只能存入和借出 lendingModeNum=4 的资产（lendingManager.sol:656、785）",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0xa5613ac7f1E83a68719b1398c8F6aAA25581db82",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'homogeneousFloorOfHealthFactor()(uint256)' ",
+        "contracts/lendingManager.sol:650-660"
+      ]
+    },
+    {
+      "id": "CK17",
+      "business_id": "BZ02",
+      "market_id": "MK04",
+      "check_id": "L-C2.2",
+      "inputs": [
+        {
+          "name": "r0",
+          "reading_id": "RD152",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "lendingCoreAlgorithm.lendingInterestRate(资产, 0, 储备因子) 的链上返回，年利率 bps（计息：LendingManagerLib.sol:134 按 ONE_YEAR×10000 折算）",
+          "group": "无"
+        },
+        {
+          "name": "u_kink",
+          "reading_id": "无",
+          "constant": "0.8",
+          "divide_by": 1,
+          "note": "模型没有单一拐点参数：按 bestLendingRatio+500 和 9400 分三段多项式（lendingCoreAlgorithm.sol:64-82）；按公式表「没有拐点填 0.8」",
+          "group": "无"
+        },
+        {
+          "name": "r_kink",
+          "reading_id": "RD153",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "借贷比 8000 bps 时的链上返回值，即 r(0.8)",
+          "group": "无"
+        },
+        {
+          "name": "r1",
+          "reading_id": "RD154",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "借贷比 10000 bps 时的链上返回值",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD152",
+        "RD153",
+        "RD154",
+        "RD73",
+        "RD74",
+        "RD76"
+      ],
+      "reason": "cbBTC 的借款利率曲线，三个点都由部署的 lendingCoreAlgorithm 在快照上计算返回",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0xa5613ac7f1e83a68719b1398c8f6aaa25581db82 0 1100",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0xa5613ac7f1e83a68719b1398c8f6aaa25581db82 8000 1100",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0xa5613ac7f1e83a68719b1398c8f6aaa25581db82 10000 1100",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0xa5613ac7f1E83a68719b1398c8F6aAA25581db82",
+        "contracts/lendingCoreAlgorithm.sol:64-82"
+      ]
+    },
+    {
+      "id": "CK18",
+      "business_id": "BZ02",
+      "market_id": "MK04",
+      "check_id": "L-C2.4",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "yes",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD71"
+      ],
+      "reason": "cbBTC 不是主流资产：不是 0G 原生代币；0G 官方文档的代币地址页（docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/token-addresses，2026-12-15 更新，2026-12-18 查询）只列出 W0G 和 a0G，没有列出 USDC、WETH、WBTC、cbBTC 的规范桥接版本，链上版本也不是发行方原生发行。该资产 maximumLTV>0 可作抵押，而协议的资产参数（LicensedAsset）没有任何供应上限字段，存款不受上限约束 → 触发警戒",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0xa5613ac7f1E83a68719b1398c8F6aAA25581db82",
+        "contracts/LendingManagerTypes.sol:5-15",
+        "https://docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/token-addresses"
+      ]
+    },
+    {
+      "id": "CK19",
+      "business_id": "BZ02",
+      "market_id": "MK05",
+      "check_id": "L-C1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD81",
+        "RD131",
+        "RD132",
+        "RD90"
+      ],
+      "reason": "WBTC 已登记（licensedAssets.assetAddr 与资产地址一致），精度读数用于 _rawToNormalized，价格源绑定为 0x98DC6E90D4c2f212ed9d124aD2aFBa4833268633",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsSerialNumber(uint256)(address)' 3",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'tokenToFeed(address)(address)' 0x0555e30da8f98308edb960aa94c0db47230d2b9c",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x0555e30da8f98308edb960aa94c0db47230d2b9c",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsDepositAndLendAddrs(address)(address[2])' 0x0555E30da8f98308EdB960aa94C0Db47230d2B9c",
+        "contracts/zerrowOracleRedstone.sol:107-139"
+      ]
+    },
+    {
+      "id": "CK20",
+      "business_id": "BZ02",
+      "market_id": "MK05",
+      "check_id": "L-C2.1",
+      "inputs": [
+        {
+          "name": "b",
+          "reading_id": "RD82",
+          "constant": "无",
+          "divide_by": 12000,
+          "note": "开仓上限：借款、提款后要求健康因子 ≥ normalFloorOfHealthFactor（读数 1200000000000000000 = 1.2e18），健康因子 = 抵押×LTV÷债务，所以 b = LTV ÷ 1.2；maximumLTV 单位 bps，故除以 10000×1.2 = 12000（LendingManagerLib.sol:74-106、210-221）",
+          "group": "无"
+        },
+        {
+          "name": "lambda",
+          "reading_id": "RD82",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "健康因子 < 1 即可清算（LendingManagerLib.sol:182），清算线 λ = maximumLTV，单位 bps",
+          "group": "无"
+        },
+        {
+          "name": "bonus",
+          "reading_id": "RD83",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "扣押抵押 = 偿还额 × (10000 + 抵押资产的 liquidationPenalty)／10000（LendingManagerLib.sol:206-209，罚金取抵押资产 depAsset，lendingManager.sol:765），单位 bps",
+          "group": "无"
+        },
+        {
+          "name": "same_underlying",
+          "reading_id": "无",
+          "constant": "no",
+          "divide_by": 1,
+          "note": "普通模式下该抵押可借任意已登记资产，按一般组合处理",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD82",
+        "RD83",
+        "RD42"
+      ],
+      "reason": "普通模式（模式 0／风险隔离模式 1 同样使用 maximumLTV 与 normalFloor）下以 WBTC 作抵押的组合",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0x0555E30da8f98308EdB960aa94C0Db47230d2B9c",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'normalFloorOfHealthFactor()(uint256)' ",
+        "contracts/lendingManager.sol:755-800"
+      ]
+    },
+    {
+      "id": "CK21",
+      "business_id": "BZ02",
+      "market_id": "MK05",
+      "check_id": "L-C2.3",
+      "inputs": [
+        {
+          "name": "b",
+          "reading_id": "RD89",
+          "constant": "无",
+          "divide_by": 10300,
+          "note": "同质模式（userMode>1）借款、提款后要求健康因子 ≥ homogeneousFloorOfHealthFactor（读数 1030000000000000000 = 1.03e18），b = homogeneousModeLTV ÷ 1.03；单位 bps，除以 10000×1.03 = 10300",
+          "group": "mode-4"
+        },
+        {
+          "name": "lambda",
+          "reading_id": "RD89",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "同质模式健康因子按 homogeneousModeLTV 折算，<1 可清算",
+          "group": "mode-4"
+        },
+        {
+          "name": "bonus",
+          "reading_id": "RD83",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "清算罚金不随模式变化，取抵押资产的 liquidationPenalty",
+          "group": "mode-4"
+        },
+        {
+          "name": "same_underlying",
+          "reading_id": "无",
+          "constant": "yes",
+          "divide_by": 1,
+          "note": "同质模式 4 的成员是 cbBTC 与 WBTC：两者都是 1:1 BTC 包装资产，预言机对两者绑定同一个 RedStone WBTC/USD 价格源，计价锚相同",
+          "group": "mode-4"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD89",
+        "RD83",
+        "RD43",
+        "RD88"
+      ],
+      "reason": "同质模式 4：用户只能存入和借出 lendingModeNum=4 的资产（lendingManager.sol:656、785）",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0x0555E30da8f98308EdB960aa94C0Db47230d2B9c",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'homogeneousFloorOfHealthFactor()(uint256)' ",
+        "contracts/lendingManager.sol:650-660"
+      ]
+    },
+    {
+      "id": "CK22",
+      "business_id": "BZ02",
+      "market_id": "MK05",
+      "check_id": "L-C2.2",
+      "inputs": [
+        {
+          "name": "r0",
+          "reading_id": "RD155",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "lendingCoreAlgorithm.lendingInterestRate(资产, 0, 储备因子) 的链上返回，年利率 bps（计息：LendingManagerLib.sol:134 按 ONE_YEAR×10000 折算）",
+          "group": "无"
+        },
+        {
+          "name": "u_kink",
+          "reading_id": "无",
+          "constant": "0.8",
+          "divide_by": 1,
+          "note": "模型没有单一拐点参数：按 bestLendingRatio+500 和 9400 分三段多项式（lendingCoreAlgorithm.sol:64-82）；按公式表「没有拐点填 0.8」",
+          "group": "无"
+        },
+        {
+          "name": "r_kink",
+          "reading_id": "RD156",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "借贷比 8000 bps 时的链上返回值，即 r(0.8)",
+          "group": "无"
+        },
+        {
+          "name": "r1",
+          "reading_id": "RD157",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "借贷比 10000 bps 时的链上返回值",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD155",
+        "RD156",
+        "RD157",
+        "RD84",
+        "RD85",
+        "RD87"
+      ],
+      "reason": "WBTC 的借款利率曲线，三个点都由部署的 lendingCoreAlgorithm 在快照上计算返回",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x0555e30da8f98308edb960aa94c0db47230d2b9c 0 1100",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x0555e30da8f98308edb960aa94c0db47230d2b9c 8000 1100",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x0555e30da8f98308edb960aa94c0db47230d2b9c 10000 1100",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0x0555E30da8f98308EdB960aa94C0Db47230d2B9c",
+        "contracts/lendingCoreAlgorithm.sol:64-82"
+      ]
+    },
+    {
+      "id": "CK23",
+      "business_id": "BZ02",
+      "market_id": "MK05",
+      "check_id": "L-C2.4",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "yes",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD82"
+      ],
+      "reason": "WBTC 不是主流资产：不是 0G 原生代币；0G 官方文档的代币地址页（docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/token-addresses，2026-12-15 更新，2026-12-18 查询）只列出 W0G 和 a0G，没有列出 USDC、WETH、WBTC、cbBTC 的规范桥接版本，链上版本也不是发行方原生发行。该资产 maximumLTV>0 可作抵押，而协议的资产参数（LicensedAsset）没有任何供应上限字段，存款不受上限约束 → 触发警戒",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0x0555E30da8f98308EdB960aa94C0Db47230d2B9c",
+        "contracts/LendingManagerTypes.sol:5-15",
+        "https://docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/token-addresses"
+      ]
+    },
+    {
+      "id": "CK24",
+      "business_id": "BZ02",
+      "market_id": "MK06",
+      "check_id": "L-C1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD92",
+        "RD133",
+        "RD134",
+        "RD101"
+      ],
+      "reason": "W0G 已登记（licensedAssets.assetAddr 与资产地址一致），精度读数用于 _rawToNormalized，价格源绑定为 0xefe76D1C11F267d8735D240f53317F238D8C77c9",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsSerialNumber(uint256)(address)' 4",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'tokenToFeed(address)(address)' 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsDepositAndLendAddrs(address)(address[2])' 0x1Cd0690fF9a693f5EF2dD976660a8dAFc81A109c",
+        "contracts/zerrowOracleRedstone.sol:107-139"
+      ]
+    },
+    {
+      "id": "CK25",
+      "business_id": "BZ02",
+      "market_id": "MK06",
+      "check_id": "L-C2.1",
+      "inputs": [
+        {
+          "name": "b",
+          "reading_id": "RD93",
+          "constant": "无",
+          "divide_by": 12000,
+          "note": "开仓上限：借款、提款后要求健康因子 ≥ normalFloorOfHealthFactor（读数 1200000000000000000 = 1.2e18），健康因子 = 抵押×LTV÷债务，所以 b = LTV ÷ 1.2；maximumLTV 单位 bps，故除以 10000×1.2 = 12000（LendingManagerLib.sol:74-106、210-221）",
+          "group": "无"
+        },
+        {
+          "name": "lambda",
+          "reading_id": "RD93",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "健康因子 < 1 即可清算（LendingManagerLib.sol:182），清算线 λ = maximumLTV，单位 bps",
+          "group": "无"
+        },
+        {
+          "name": "bonus",
+          "reading_id": "RD94",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "扣押抵押 = 偿还额 × (10000 + 抵押资产的 liquidationPenalty)／10000（LendingManagerLib.sol:206-209，罚金取抵押资产 depAsset，lendingManager.sol:765），单位 bps",
+          "group": "无"
+        },
+        {
+          "name": "same_underlying",
+          "reading_id": "无",
+          "constant": "no",
+          "divide_by": 1,
+          "note": "普通模式下该抵押可借任意已登记资产，按一般组合处理",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD93",
+        "RD94",
+        "RD42"
+      ],
+      "reason": "普通模式（模式 0／风险隔离模式 1 同样使用 maximumLTV 与 normalFloor）下以 W0G 作抵押的组合",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0x1Cd0690fF9a693f5EF2dD976660a8dAFc81A109c",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'normalFloorOfHealthFactor()(uint256)' ",
+        "contracts/lendingManager.sol:755-800"
+      ]
+    },
+    {
+      "id": "CK26",
+      "business_id": "BZ02",
+      "market_id": "MK06",
+      "check_id": "L-C2.3",
+      "inputs": [
+        {
+          "name": "b",
+          "reading_id": "RD100",
+          "constant": "无",
+          "divide_by": 10300,
+          "note": "同质模式（userMode>1）借款、提款后要求健康因子 ≥ homogeneousFloorOfHealthFactor（读数 1030000000000000000 = 1.03e18），b = homogeneousModeLTV ÷ 1.03；单位 bps，除以 10000×1.03 = 10300",
+          "group": "mode-3"
+        },
+        {
+          "name": "lambda",
+          "reading_id": "RD100",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "同质模式健康因子按 homogeneousModeLTV 折算，<1 可清算",
+          "group": "mode-3"
+        },
+        {
+          "name": "bonus",
+          "reading_id": "RD94",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "清算罚金不随模式变化，取抵押资产的 liquidationPenalty",
+          "group": "mode-3"
+        },
+        {
+          "name": "same_underlying",
+          "reading_id": "无",
+          "constant": "yes",
+          "divide_by": 1,
+          "note": "同质模式 3 的成员是 W0G 与 a0G：0G 官方文档（docs.0gfoundation.ai token-addresses，2026-12-15 更新）写明 a0G 是 Ascend 对 0G 的流动性质押凭证；a0G 价格源为「0G/USD × a0G_FUNDAMENTAL」，即 LST 与其底层资产",
+          "group": "mode-3"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD100",
+        "RD94",
+        "RD43",
+        "RD99"
+      ],
+      "reason": "同质模式 3：用户只能存入和借出 lendingModeNum=3 的资产（lendingManager.sol:656、785）",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0x1Cd0690fF9a693f5EF2dD976660a8dAFc81A109c",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'homogeneousFloorOfHealthFactor()(uint256)' ",
+        "contracts/lendingManager.sol:650-660"
+      ]
+    },
+    {
+      "id": "CK27",
+      "business_id": "BZ02",
+      "market_id": "MK06",
+      "check_id": "L-C2.2",
+      "inputs": [
+        {
+          "name": "r0",
+          "reading_id": "RD158",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "lendingCoreAlgorithm.lendingInterestRate(资产, 0, 储备因子) 的链上返回，年利率 bps（计息：LendingManagerLib.sol:134 按 ONE_YEAR×10000 折算）",
+          "group": "无"
+        },
+        {
+          "name": "u_kink",
+          "reading_id": "无",
+          "constant": "0.8",
+          "divide_by": 1,
+          "note": "模型没有单一拐点参数：按 bestLendingRatio+500 和 9400 分三段多项式（lendingCoreAlgorithm.sol:64-82）；按公式表「没有拐点填 0.8」",
+          "group": "无"
+        },
+        {
+          "name": "r_kink",
+          "reading_id": "RD159",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "借贷比 8000 bps 时的链上返回值，即 r(0.8)",
+          "group": "无"
+        },
+        {
+          "name": "r1",
+          "reading_id": "RD160",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "借贷比 10000 bps 时的链上返回值",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD158",
+        "RD159",
+        "RD160",
+        "RD95",
+        "RD96",
+        "RD98"
+      ],
+      "reason": "W0G 的借款利率曲线，三个点都由部署的 lendingCoreAlgorithm 在快照上计算返回",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c 0 1200",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c 8000 1200",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c 10000 1200",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0x1Cd0690fF9a693f5EF2dD976660a8dAFc81A109c",
+        "contracts/lendingCoreAlgorithm.sol:64-82"
+      ]
+    },
+    {
+      "id": "CK28",
+      "business_id": "BZ02",
+      "market_id": "MK06",
+      "check_id": "L-C2.4",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD93"
+      ],
+      "reason": "W0G 是 0G 原生代币的 ERC-20 形式（0G 官方文档 token-addresses 页：由 WrappedOGBase 预编译支撑），按通用标准 4.3 第 1 条视为原生代币，属于主流资产",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0x1Cd0690fF9a693f5EF2dD976660a8dAFc81A109c",
+        "contracts/LendingManagerTypes.sol:5-15",
+        "https://docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/token-addresses"
+      ]
+    },
+    {
+      "id": "CK29",
+      "business_id": "BZ02",
+      "market_id": "MK07",
+      "check_id": "L-C1.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD103",
+        "RD135",
+        "RD136",
+        "RD112"
+      ],
+      "reason": "a0G 已登记（licensedAssets.assetAddr 与资产地址一致），精度读数用于 _rawToNormalized，价格源绑定为 0xB2a6d9a5A88118B608aEbb78DccBB914aCd3a9a0",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsSerialNumber(uint256)(address)' 5",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'tokenToFeed(address)(address)' 0x4b3c2f55fa67679b382c979a082df1b32079b4cb",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x4b3c2f55fa67679b382c979a082df1b32079b4cb",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsDepositAndLendAddrs(address)(address[2])' 0x4B3c2f55fa67679b382c979A082Df1B32079B4cB",
+        "contracts/zerrowOracleRedstone.sol:107-139"
+      ]
+    },
+    {
+      "id": "CK30",
+      "business_id": "BZ02",
+      "market_id": "MK07",
+      "check_id": "L-C2.1",
+      "inputs": [
+        {
+          "name": "b",
+          "reading_id": "RD104",
+          "constant": "无",
+          "divide_by": 12000,
+          "note": "开仓上限：借款、提款后要求健康因子 ≥ normalFloorOfHealthFactor（读数 1200000000000000000 = 1.2e18），健康因子 = 抵押×LTV÷债务，所以 b = LTV ÷ 1.2；maximumLTV 单位 bps，故除以 10000×1.2 = 12000（LendingManagerLib.sol:74-106、210-221）",
+          "group": "无"
+        },
+        {
+          "name": "lambda",
+          "reading_id": "RD104",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "健康因子 < 1 即可清算（LendingManagerLib.sol:182），清算线 λ = maximumLTV，单位 bps",
+          "group": "无"
+        },
+        {
+          "name": "bonus",
+          "reading_id": "RD105",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "扣押抵押 = 偿还额 × (10000 + 抵押资产的 liquidationPenalty)／10000（LendingManagerLib.sol:206-209，罚金取抵押资产 depAsset，lendingManager.sol:765），单位 bps",
+          "group": "无"
+        },
+        {
+          "name": "same_underlying",
+          "reading_id": "无",
+          "constant": "no",
+          "divide_by": 1,
+          "note": "普通模式下该抵押可借任意已登记资产，按一般组合处理",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD104",
+        "RD105",
+        "RD42"
+      ],
+      "reason": "普通模式（模式 0／风险隔离模式 1 同样使用 maximumLTV 与 normalFloor）下以 a0G 作抵押的组合",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0x4B3c2f55fa67679b382c979A082Df1B32079B4cB",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'normalFloorOfHealthFactor()(uint256)' ",
+        "contracts/lendingManager.sol:755-800"
+      ]
+    },
+    {
+      "id": "CK31",
+      "business_id": "BZ02",
+      "market_id": "MK07",
+      "check_id": "L-C2.3",
+      "inputs": [
+        {
+          "name": "b",
+          "reading_id": "RD111",
+          "constant": "无",
+          "divide_by": 10300,
+          "note": "同质模式（userMode>1）借款、提款后要求健康因子 ≥ homogeneousFloorOfHealthFactor（读数 1030000000000000000 = 1.03e18），b = homogeneousModeLTV ÷ 1.03；单位 bps，除以 10000×1.03 = 10300",
+          "group": "mode-3"
+        },
+        {
+          "name": "lambda",
+          "reading_id": "RD111",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "同质模式健康因子按 homogeneousModeLTV 折算，<1 可清算",
+          "group": "mode-3"
+        },
+        {
+          "name": "bonus",
+          "reading_id": "RD105",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "清算罚金不随模式变化，取抵押资产的 liquidationPenalty",
+          "group": "mode-3"
+        },
+        {
+          "name": "same_underlying",
+          "reading_id": "无",
+          "constant": "yes",
+          "divide_by": 1,
+          "note": "同 MK06：a0G 为 0G 的流动性质押凭证，与 W0G 同底层",
+          "group": "mode-3"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD111",
+        "RD105",
+        "RD43",
+        "RD110"
+      ],
+      "reason": "同质模式 3：用户只能存入和借出 lendingModeNum=3 的资产（lendingManager.sol:656、785）",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0x4B3c2f55fa67679b382c979A082Df1B32079B4cB",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'homogeneousFloorOfHealthFactor()(uint256)' ",
+        "contracts/lendingManager.sol:650-660"
+      ]
+    },
+    {
+      "id": "CK32",
+      "business_id": "BZ02",
+      "market_id": "MK07",
+      "check_id": "L-C2.2",
+      "inputs": [
+        {
+          "name": "r0",
+          "reading_id": "RD161",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "lendingCoreAlgorithm.lendingInterestRate(资产, 0, 储备因子) 的链上返回，年利率 bps（计息：LendingManagerLib.sol:134 按 ONE_YEAR×10000 折算）",
+          "group": "无"
+        },
+        {
+          "name": "u_kink",
+          "reading_id": "无",
+          "constant": "0.8",
+          "divide_by": 1,
+          "note": "模型没有单一拐点参数：按 bestLendingRatio+500 和 9400 分三段多项式（lendingCoreAlgorithm.sol:64-82）；按公式表「没有拐点填 0.8」",
+          "group": "无"
+        },
+        {
+          "name": "r_kink",
+          "reading_id": "RD162",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "借贷比 8000 bps 时的链上返回值，即 r(0.8)",
+          "group": "无"
+        },
+        {
+          "name": "r1",
+          "reading_id": "RD163",
+          "constant": "无",
+          "divide_by": 10000,
+          "note": "借贷比 10000 bps 时的链上返回值",
+          "group": "无"
+        }
+      ],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "by_formula",
+      "q_warn": "by_formula",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD161",
+        "RD162",
+        "RD163",
+        "RD106",
+        "RD107",
+        "RD109"
+      ],
+      "reason": "a0G 的借款利率曲线，三个点都由部署的 lendingCoreAlgorithm 在快照上计算返回",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x4b3c2f55fa67679b382c979a082df1b32079b4cb 0 1000",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x4b3c2f55fa67679b382c979a082df1b32079b4cb 8000 1000",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x4b3c2f55fa67679b382c979a082df1b32079b4cb 10000 1000",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0x4B3c2f55fa67679b382c979A082Df1B32079B4cB",
+        "contracts/lendingCoreAlgorithm.sol:64-82"
+      ]
+    },
+    {
+      "id": "CK33",
+      "business_id": "BZ02",
+      "market_id": "MK07",
+      "check_id": "L-C2.4",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "yes",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD104"
+      ],
+      "reason": "a0G 不是主流资产：不是 0G 原生代币；0G 官方文档的代币地址页（docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/token-addresses，2026-12-15 更新，2026-12-18 查询）只列出 W0G 和 a0G，没有列出 USDC、WETH、WBTC、cbBTC 的规范桥接版本（a0G 是 Ascend 的流动性质押凭证，不是原生代币，也不在 CoinGecko 前 20 或稳定币前 5）。该资产 maximumLTV>0 可作抵押，而协议的资产参数（LicensedAsset）没有任何供应上限字段，存款不受上限约束 → 触发警戒",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0x4B3c2f55fa67679b382c979A082Df1B32079B4cB",
+        "contracts/LendingManagerTypes.sol:5-15",
+        "https://docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/token-addresses"
+      ]
+    },
+    {
+      "id": "CK34",
+      "business_id": "BZ02",
+      "market_id": "ALL",
+      "check_id": "L-C3.1",
+      "inputs": [],
+      "q_not_applicable": "no",
+      "q_aggregate_not_stored": "no",
+      "q_hard": "no",
+      "q_warn": "no",
+      "q_weakened": "no",
+      "refers_to": "无",
+      "reading_ids": [
+        "RD36",
+        "RD116"
+      ],
+      "reason": "全局只有两个开关：lendingManager.paused（还款、提款、清算均 whenNotPaused）和 lendingVaults.paused（阻断金库转出）。快照时两者均为 false，没有资产级冻结开关；必要操作均可用",
+      "evidence": [
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'paused()(bool)' ",
+        "cmd:cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4e98435a8aaf5208985a2cf996271ba08c58f24e 'paused()(bool)' ",
+        "contracts/lendingManager.sol:617-696"
+      ]
+    }
+  ]
+}

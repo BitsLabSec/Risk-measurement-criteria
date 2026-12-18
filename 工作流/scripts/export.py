@@ -17,7 +17,7 @@ import supply_sync
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCHEMA_PATH = os.path.join(HERE, "deliverable.schema.json")
-VERSIONS = {"skeleton": "1.2", "codeSecurity": "1.1", "onchain": "1.1", "workflow": "1.0",
+VERSIONS = {"skeleton": "1.2", "codeSecurity": "1.2", "onchain": "1.1", "workflow": "1.0",
             "businessSecurity": operation.OPERATION_VERSION, "intelligence": operation.INTEL_VERSION}
 # 骨架第 4 节：总分权重与评级表
 OVERALL_WEIGHTS = {"code_security": Fraction(3, 10), "business_security": Fraction(3, 10),
@@ -347,16 +347,37 @@ def build_code_tree(c6, data, code_lines, cov, ev):
                           data={"code": it["code"], "points": it["points"], "fact": it["fact"],
                                                            "reportIds": adj_reports.get(it["code"], [])},
                           evidence_ids=ev.ids([report_url[x] for x in adj_reports.get(it["code"], []) if x in report_url])))
-    pending_b1 = bool(c6["b1_observations"]) and status == "pending_review"
+    judged = bool(c6.get("overall_judged"))
+    review = c6.get("overall_review")
+    pending_b1 = bool(c6["b1_observations"]) and (status == "pending_review" or (judged and review == "pending"))
     for i, o in enumerate(c6["b1_observations"]):
         items.append(node("code/overall/B1-obs%d" % (i + 1), "observation", "B1 线索：%s" % o["signal"],
                           "pending_review" if pending_b1 else "info", text=o["description"],
                           en_text=en(label="B1 signal: %s" % o["signal"]),
                           data=o, evidence_ids=ev.ids(o["location"])))
-    overall = node("code/overall", "overall", "总体评价", "rated", score=c6["overall_score"], method="sum",
-                   text="5 + min(5, 加分合计) − 扣分合计，限制在 0–10", data={"max": 10}, children=items,
-                   term_key=term("code.overall", "总体评价"),
-                   en_text=en(rule="5 + min(5, total additions) − total deductions, clamped to 0–10"))
+    if judged:
+        # 代码安全 v1.2：总体评价是评估人建议分（人复核后可改），加减项算出的是参考分
+        ref = c6["overall_reference"]
+        tag = {"pending": ("评估人建议分，待复核", "assessor's suggested score, pending review"),
+               "confirmed": ("评估人建议分，已复核", "assessor's suggested score, reviewed"),
+               "adjusted": ("人工改分", "adjusted by a reviewer")}[review]
+        why = c6["overall_human_reason"] if review == "adjusted" else c6["overall_suggested_reason"]
+        odata = {"max": 10, "reference": ref, "suggested": c6["overall_suggested"], "review": review,
+                 "reason": c6["overall_suggested_reason"]}
+        if review == "adjusted":
+            odata.update({"humanScore": c6["overall_human_score"], "humanReason": c6["overall_human_reason"]})
+        if review in ("confirmed", "adjusted"):
+            odata["reviewer"] = c6["overall_reviewer"]
+        overall = node("code/overall", "overall", "总体评价", "rated", score=c6["overall_score"], method="sum",
+                       text="%s；参考分 %d = 5 + min(5, 加分合计) − 扣分合计，限制在 0–10" % (tag[0], ref),
+                       summary="%d 分（%s）：%s" % (c6["overall_score"], tag[0], why), data=odata, children=items,
+                       term_key=term("code.overall", "总体评价"),
+                       en_text=en(rule="%s; reference score %d = 5 + min(5, total additions) − total deductions, clamped to 0–10" % (tag[1], ref)))
+    else:
+        overall = node("code/overall", "overall", "总体评价", "rated", score=c6["overall_score"], method="sum",
+                       text="5 + min(5, 加分合计) − 扣分合计，限制在 0–10", data={"max": 10}, children=items,
+                       term_key=term("code.overall", "总体评价"),
+                       en_text=en(rule="5 + min(5, total additions) − total deductions, clamped to 0–10"))
     c4 = {(x["report_id"], x["finding_id"]): x for x in (data.get("C4-findings.json") or {}).get("findings", [])}
 
     def fev(f):
@@ -388,9 +409,13 @@ def build_code_tree(c6, data, code_lines, cov, ev):
         text = "min(覆盖 %.2f + 总体评价 %d, 封顶 %d)" % (c6["coverage_score"], c6["overall_score"], c6["cap"])
         summary = "%.2f 分：审计覆盖 %.2f / 90，总体评价 %d / 10，风险封顶 %d。" % (
             c6["final_score"], c6["coverage_score"], c6["overall_score"], c6["cap"])
+        if c6.get("overall_judged") and c6.get("overall_review") == "pending":
+            summary += "总体评价为评估人建议分，待复核。"
         text_en = "min(coverage %.2f + overall evaluation %d, cap %d)" % (c6["coverage_score"], c6["overall_score"], c6["cap"])
         summary_en = "%.2f: audit coverage %.2f / 90, overall evaluation %d / 10, risk cap %d." % (
             c6["final_score"], c6["coverage_score"], c6["overall_score"], c6["cap"])
+        if c6.get("overall_judged") and c6.get("overall_review") == "pending":
+            summary_en += " The overall evaluation is the assessor's suggested score, pending review."
     else:
         text = "min(覆盖分 + 总体评价, 封顶)"
         summary = "%s。%s" % (STATUS_CN[status], "；".join(c6["blockers"][:3]))
@@ -445,7 +470,8 @@ class OnchainTree:
     def reading(self, pid, rid, label=None, extra=None):
         r = self.readings[rid]
         t = self.targets.get(r["target_id"], {})
-        d = {"object": t.get("address", ""), "field": r["field"], "value": r["value"] if r["status"] == "read" else None,
+        # value 按交付格式原样输出字符串；读不到时 O3 填的是「无」，由节点状态 incomplete 和文字「读不到」标明
+        d = {"object": t.get("address", ""), "field": r["field"], "value": r["value"],
              "unit": r["unit"], "method": r["method"], "methodDetail": r["method_detail"],
              "atSnapshot": r["at_snapshot"], "chainId": r["chain_id"]}
         d.update(extra or {})

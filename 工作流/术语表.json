@@ -84,7 +84,7 @@
       "source": "code-security/code-security-rating-standard.md#第-5-步总体评价10-分"
     },
     "code.adjust.B1": {
-      "en": "Anomalous code logic (confirmed by a reviewer)",
+      "en": "Anomalous code logic (signals weighed in the suggested score)",
       "source": "code-security/code-security-rating-standard.md#第-5-步总体评价10-分"
     },
     "code.adjust.B2": {

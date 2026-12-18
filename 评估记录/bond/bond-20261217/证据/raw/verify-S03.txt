@@ -1,0 +1,26 @@
+S03 核验：链上已验证源码（chainscan getsourcecode，解出到 证据/src/<合约>/）与 https://github.com/Uniswap/swap-router-contracts@8fe4f086cee7c08f0bdb6ebe20c9ab615921c65f 逐文件 sha256 比对
+范围：verified 源码中落在 in_scope_globs 且不在 excluded_globs 的文件
+
+swaprouter02/contracts/SwapRouter02.sol -> contracts/SwapRouter02.sol: 一致 80c802656110ad9dd00a6b503e124ef231b00989d3d9af6d95b2f196ce5cfa3f
+swaprouter02/contracts/V2SwapRouter.sol -> contracts/V2SwapRouter.sol: 一致 05c1d7a46c14e686b08aaf9083d43280b414ee78cd0c003b5083f0ccff4a5f91
+swaprouter02/contracts/V3SwapRouter.sol -> contracts/V3SwapRouter.sol: 一致 aae643f487dde006e03d64acee391315822a245276586c5cbbf7bf3e759913a2
+swaprouter02/contracts/libraries/UniswapV2Library.sol -> contracts/libraries/UniswapV2Library.sol: 一致 e422f60c0a51190a23424a9402b23f4fa9feac909e0da3763620c79ad2dfab21
+swaprouter02/contracts/libraries/Constants.sol -> contracts/libraries/Constants.sol: 一致 ad6c525483d98318531f48d1652efdcc6d57e8fc466f584f3d61c02b592a5ba1
+swaprouter02/contracts/base/ApproveAndCall.sol -> contracts/base/ApproveAndCall.sol: 一致 81298ea043b15a6e1d468528cc4b3cbdc4c70d41602463088141930872288ba5
+swaprouter02/contracts/base/PeripheryValidationExtended.sol -> contracts/base/PeripheryValidationExtended.sol: 一致 d064b9cfd948ac6fbc987280d9546a78820e99ab6166d7ffbd59ddb2997593e5
+swaprouter02/contracts/base/ImmutableState.sol -> contracts/base/ImmutableState.sol: 一致 c6bfa945ff513fa64ac9aeb6340251a14b6268ae0df0485de685a6195cb31a55
+swaprouter02/contracts/base/PeripheryPaymentsWithFeeExtended.sol -> contracts/base/PeripheryPaymentsWithFeeExtended.sol: 一致 0060f610c4a072d8f63bcb96df688a24756497134f85402a1643f3480b1dbe2a
+swaprouter02/contracts/base/OracleSlippage.sol -> contracts/base/OracleSlippage.sol: 一致 c7529a19ba8931dcc30ca0514cd008dc8e2a14152e7ac88fe172111456cdd163
+swaprouter02/contracts/base/PeripheryPaymentsExtended.sol -> contracts/base/PeripheryPaymentsExtended.sol: 一致 bab5dd5d9fc56f12a61be1621e70e036d544393dcdd7fa9dc1a6c0cda85e3dc4
+swaprouter02/contracts/base/MulticallExtended.sol -> contracts/base/MulticallExtended.sol: 一致 0524197bbf4a7ae21f06241b9382c1a30835e102bd7024cf2732406aaa505f15
+swaprouter02/contracts/interfaces/IImmutableState.sol -> contracts/interfaces/IImmutableState.sol: 一致 18b7e8e5c30051fd75853563cd605e48f777a93786d9f39dc1cda91ce9c105fe
+swaprouter02/contracts/interfaces/IPeripheryPaymentsWithFeeExtended.sol -> contracts/interfaces/IPeripheryPaymentsWithFeeExtended.sol: 一致 478f1e3ef9824a0434b87258693f48f415d45a97011294507cdc6a774e94194d
+swaprouter02/contracts/interfaces/ISwapRouter02.sol -> contracts/interfaces/ISwapRouter02.sol: 一致 04be6d45846bbc322585e1e60c5dd67c7a52c411a91b0cb8f86db751a04484e3
+swaprouter02/contracts/interfaces/IApproveAndCall.sol -> contracts/interfaces/IApproveAndCall.sol: 一致 fe2c5e2e4d7df558e1e6388baba9ffaadd03da1c4fac94c737dc270d3d056528
+swaprouter02/contracts/interfaces/IMulticallExtended.sol -> contracts/interfaces/IMulticallExtended.sol: 一致 470bd1886c8953cb8132dc494ec3ef87699be5a8812900f6c169b9077de007c3
+swaprouter02/contracts/interfaces/IV2SwapRouter.sol -> contracts/interfaces/IV2SwapRouter.sol: 一致 c0a983653293110b31993dfaed159ca3d9e03814b8e8827cd9c3ca80c61b7363
+swaprouter02/contracts/interfaces/IV3SwapRouter.sol -> contracts/interfaces/IV3SwapRouter.sol: 一致 6923e377f3300769dcecba1cd57dbda6642c932feeb5455771ef3fbdf61fc171
+swaprouter02/contracts/interfaces/IPeripheryPaymentsExtended.sol -> contracts/interfaces/IPeripheryPaymentsExtended.sol: 一致 eebaeeabeae32a46af733bff305fde5fd3ad7482b7f0267a490d4c613272c462
+swaprouter02/contracts/interfaces/IOracleSlippage.sol -> contracts/interfaces/IOracleSlippage.sol: 一致 e701cc6b6adaa72852dca36129fba9507cbee8ead46a8daaa7243fb87ca3b54e
+
+比对 21 个文件，不一致或缺失 0 个

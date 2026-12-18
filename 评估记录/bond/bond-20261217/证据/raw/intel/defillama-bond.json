@@ -1,0 +1,46 @@
+{
+ "request": "https://api.llama.fi/protocols",
+ "fetched_utc": "2026-12-18",
+ "entry": {
+  "id": "7909",
+  "name": "Bond",
+  "address": null,
+  "symbol": "-",
+  "url": "https://bond.xyz/",
+  "description": "Bond is an all-in-one EVM superapp built for the next generation of on-chain finance",
+  "chain": "0G",
+  "logo": "https://icons.llamao.fi/icons/protocols/bond",
+  "audits": "0",
+  "gecko_id": null,
+  "cmcId": null,
+  "tags": [
+   "CLMM"
+  ],
+  "chains": [
+   "0G"
+  ],
+  "forkedFrom": [
+   "2198"
+  ],
+  "module": "bond/index.js",
+  "twitter": "BondSuperApp_",
+  "listedAt": 1779420889,
+  "dimensions": {
+   "dexs": "bond",
+   "fees": "bond"
+  },
+  "category": "Dexs",
+  "misrepresentedTokens": false,
+  "tvlCodePath": "https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/registries/uniswapV3.js",
+  "slug": "bond",
+  "tvl": 114136.06635798552,
+  "chainTvls": {
+   "0G": 114136.06635798552
+  },
+  "change_1h": 3.7202541770273427,
+  "change_1d": 6.712529791771146,
+  "change_7d": 59.59581849420849,
+  "tokenBreakdowns": {},
+  "mcap": null
+ }
+}

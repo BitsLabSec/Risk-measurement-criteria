@@ -1,0 +1,1373 @@
+{
+  "rule_version": "code-security-v1.2 / skeleton-v1.2 / workflow-v1.0",
+  "assessment_id": "bond-20261217",
+  "project": "Bond (bond.xyz)",
+  "baseline_id": "B01",
+  "status": "已评分",
+  "blockers": [],
+  "tiers": [
+    {
+      "tier": 5,
+      "name": "核心",
+      "status": "适用",
+      "lines": 4302,
+      "covered": 2100,
+      "covered_direct": 715,
+      "covered_carried": 1385,
+      "uncovered_by_reason": {
+        "dependency-changed": 201,
+        "changed": 193,
+        "no-diff": 223,
+        "no-report": 1585
+      },
+      "rate": 0.4881450488145049,
+      "full": 50.0,
+      "score": 24.407252440725244,
+      "score_exact": "17500/717"
+    },
+    {
+      "tier": 3,
+      "name": "重要",
+      "status": "适用",
+      "lines": 846,
+      "covered": 239,
+      "covered_direct": 14,
+      "covered_carried": 225,
+      "uncovered_by_reason": {
+        "changed": 142,
+        "dependency-changed": 24,
+        "no-report": 441
+      },
+      "rate": 0.28250591016548465,
+      "full": 30.0,
+      "score": 8.47517730496454,
+      "score_exact": "1195/141"
+    },
+    {
+      "tier": 1,
+      "name": "辅助",
+      "status": "适用",
+      "lines": 2284,
+      "covered": 811,
+      "covered_direct": 170,
+      "covered_carried": 641,
+      "uncovered_by_reason": {
+        "dependency-changed": 45,
+        "changed": 36,
+        "no-diff": 87,
+        "no-report": 1305
+      },
+      "rate": 0.3550788091068301,
+      "full": 10.0,
+      "score": 3.550788091068301,
+      "score_exact": "4055/1142"
+    }
+  ],
+  "coverage_score": 36.43321783675808,
+  "coverage_score_exact": "1402105355/38484258",
+  "overall_score": 4,
+  "overall_reference": 4,
+  "overall_judged": true,
+  "overall_suggested": 4,
+  "overall_suggested_reason": "参考分 4（基准 5，A2 +1，B3 −2）。三条 B1 线索都核对过，均不影响正常逻辑：自写权限实现完整且大部分有 Hashlock 沿用覆盖；99% 上限有报错名说明、单位正确；特殊值约定写法脆弱，但全部写入点都做了保护，未发现出错路径，且它所在的未审计库已在覆盖分和 B3 里体现。建议分等于参考分",
+  "overall_review": "pending",
+  "overall_human_score": null,
+  "overall_human_reason": null,
+  "overall_reviewer": "无",
+  "overall_items": [
+    {
+      "code": "A2",
+      "points": 1,
+      "fact": "Hashlock 修复复审（AR02，type=incremental_audit）复审了 fbea931→9ff6655 之间范围文件的修复改动；它复审的是审计修复，不是上线后的某次升级，生产版本在复审后又重构了 lendingManager（新增 6 个库），这部分没有复审"
+    },
+    {
+      "code": "B3",
+      "points": -2,
+      "fact": "借贷业务（BZ02）：核心档代码分布在 lendingManager.sol、LendingManagerLib.sol、LendingManagerAdminLib.sol、LendingManagerRIMLib.sol 等 6 个复审后新增的库、lendingVaults.sol、depositOrLoanCoin.sol、lendingInterface.sol；Hashlock（AR01/AR02）范围包含 lendingManager、lendingVaults、lendingInterface、coinFactory、depositOrLoanCoin、oracle、coreAlgorithm，但不含 6 个新增库，没有任何报告同时覆盖整条调用链。DEX 业务（BZ01）：核心档在 UniswapV3Pool/Factory 及库（ToB AR03、ABDK AR04 审）、NonfungiblePositionManager（ABDK AR05，受审版本无法确定）和 SwapRouter02（无任何报告），没有报告同时覆盖池、仓位管理和路由"
+    }
+  ],
+  "a4_failed_because": [
+    "核心档有未覆盖行的原因不是改动：['no-diff', 'no-report']",
+    "CH-d19aac4f67 contracts/lendingManager.sol 第 199-205 行：新增了受审版本中没有的函数或结构体",
+    "CH-5f9966ac89 contracts/lendingManager.sol 第 211-212 行：新增了受审版本中没有的函数或结构体",
+    "CH-a70435f530 contracts/lendingManager.sol 第 270-271 行：新增了受审版本中没有的函数或结构体",
+    "CH-cd53bd0b40 contracts/lendingManager.sol 第 280-316 行：单处改动超过 20 行",
+    "CH-cd53bd0b40 contracts/lendingManager.sol 第 280-316 行：新增了受审版本中没有的函数或结构体",
+    "CH-2761382350 contracts/lendingManager.sol 第 353-354 行：新增了受审版本中没有的函数或结构体",
+    "CH-e0cbbc32ee contracts/lendingManager.sol 第 409-538 行：单处改动超过 20 行",
+    "CH-e0cbbc32ee contracts/lendingManager.sol 第 409-538 行：新增了受审版本中没有的函数或结构体",
+    "CH-785a5abc76 contracts/lendingManager.sol 第 562-589 行：单处改动超过 20 行",
+    "CH-785a5abc76 contracts/lendingManager.sol 第 562-589 行：新增了受审版本中没有的函数或结构体",
+    "CH-132a80c611 contracts/lendingManager.sol 第 593-603 行：新增了受审版本中没有的函数或结构体",
+    "CH-fe47455960 contracts/lendingInterface.sol 第 459-473 行：新增了受审版本中没有的函数或结构体",
+    "CH-d2d2e7d49c contracts/lendingVaults.sol 第 54-57 行：新增了受审版本中没有的函数或结构体",
+    "CH-7a93fd2db9 contracts/lendingVaults.sol 第 89-91 行：新增了受审版本中没有的函数或结构体",
+    "CH-efd6328d87 contracts/template/depositOrLoanCoin.sol 第 104-106 行：新增了受审版本中没有的函数或结构体",
+    "CH-16c3b2c9fe contracts/zerrowOracleRedstone.sol 第 64-68 行：新增了受审版本中没有的函数或结构体",
+    "CH-f0774f895b contracts/lendingManager.sol 第 565-589 行：单处改动超过 20 行"
+  ],
+  "b1_observations": [
+    {
+      "signal": "custom_auth",
+      "location": "contracts/lendingManager.sol:150-213",
+      "description": "借贷合约自写权限：单一 setter 两步移交（transferSetter／acceptSetter，可撤回）、guardian 只能暂停；接口代用户操作要同时满足管理员白名单、用户授权、授权版本号等于接口当前版本。同合约的重入锁、暂停、UUPS 用了 OpenZeppelin，唯独权限没有用 Ownable2Step／AccessControl。逐项核对：两步移交、授权三项检查都在，借出资产只转给用户本人；该段 64 行中 57 行由 Hashlock（AR01/AR02）沿用覆盖。不影响正常逻辑"
+    },
+    {
+      "signal": "custom_math",
+      "location": "contracts/LendingManagerLib.sol:127-153",
+      "description": "凭证价值字段用特殊值区分状态：type(uint256).max 表示坏账已抹平（返回 0），0 表示未初始化（当作 1e18），由 FR-H-02、R2-H-01 审计修复引入；只有存款一侧有抹平判断。核心档，位于复审后新增、无报告覆盖的库。核对了全部写入点：_beforeUpdate 不覆盖抹平值，_assetsValueUpdate 对抹平市场提前返回、空闲重置在其后，坏账社会化把 0 和最大值都按 1e18 起算；未发现破坏约定的路径。写法脆弱，但当前不影响正常逻辑"
+    },
+    {
+      "signal": "unexplained_branch",
+      "location": "contracts/lendingManager.sol:665-665",
+      "description": "借款后检查借款总额不超过存款总额的 99%（totalSupply * 99 / 100），数字直接写在代码里，没有命名常量。报错名 BorrowExceeds99Pct 已说明意图；凭证 totalSupply() 按资产计（份额 × 每份价值），比较的确实是资金利用率。只在借款时检查、提款时不检查，属于设计取舍。由 Hashlock（AR02）沿用覆盖。不影响正常逻辑"
+    }
+  ],
+  "cap": 49,
+  "capping_findings": [
+    {
+      "report_id": "AR03",
+      "finding_id": "TOB-UNI-001",
+      "title": "Missing validation of _owner argument could indefinitely lock owner role",
+      "severity": "medium",
+      "fix_status": "not_fixed"
+    },
+    {
+      "report_id": "AR03",
+      "finding_id": "TOB-UNI-003",
+      "title": "Anyone could steal pool tokens' earned interest",
+      "severity": "low",
+      "fix_status": "not_fixed"
+    },
+    {
+      "report_id": "AR03",
+      "finding_id": "TOB-UNI-006",
+      "title": "Unbound loop enables denial of service",
+      "severity": "medium",
+      "fix_status": "not_fixed"
+    },
+    {
+      "report_id": "AR03",
+      "finding_id": "TOB-UNI-007",
+      "title": "Front-running pool's initialization can lead to draining of liquidity provider's initial deposits",
+      "severity": "medium",
+      "fix_status": "not_fixed"
+    },
+    {
+      "report_id": "AR03",
+      "finding_id": "TOB-UNI-008",
+      "title": "Swapping on zero liquidity allows for control of the pool's price",
+      "severity": "medium",
+      "fix_status": "not_fixed"
+    },
+    {
+      "report_id": "AR03",
+      "finding_id": "TOB-UNI-009",
+      "title": "Failed transfer may be overlooked due to lack of contract existence check",
+      "severity": "high",
+      "fix_status": "not_fixed"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-1",
+      "title": "Improper Solidity version",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-3",
+      "title": "Bad naming",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-4",
+      "title": "Magic number",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-5",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-6",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-7",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-8",
+      "title": "Redundant check",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-9",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-10",
+      "title": "Redundant code",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-11",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-13",
+      "title": "Named constant missing",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-14",
+      "title": "Improper Solidity version",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-16",
+      "title": "Unspecific types",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-17",
+      "title": "Unspecific types",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-18",
+      "title": "Improper Solidity version",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-19",
+      "title": "Redundant code",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-20",
+      "title": "Complicated code",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-21",
+      "title": "Complicated code",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-23",
+      "title": "Complicated code",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-24",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-25",
+      "title": "Precision degradation possibility",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-26",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-27",
+      "title": "Bad naming",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-28",
+      "title": "Overflow possibility",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-29",
+      "title": "Bad naming",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-30",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-31",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-32",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-33",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-34",
+      "title": "Complicated code",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-36",
+      "title": "Subeﬃcient check",
+      "severity": "medium",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-37",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-44",
+      "title": "Check missing",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-45",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-46",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-47",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-48",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-49",
+      "title": "Complicated code",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-50",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-51",
+      "title": "Check missing",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-52",
+      "title": "Complicated code",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-53",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-54",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-55",
+      "title": "Complicated code",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-56",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-58",
+      "title": "Redundant rounding",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-59",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-60",
+      "title": "Bad naming",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-61",
+      "title": "Redundant code",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-64",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-65",
+      "title": "Incorrect compiler version",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-67",
+      "title": "Bad naming",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-71",
+      "title": "Unclear function purpose",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-72",
+      "title": "Redundant function call",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-74",
+      "title": "Check missing",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-75",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-78",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-79",
+      "title": "Complicated code",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-80",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-82",
+      "title": "Improper Solidity version",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-83",
+      "title": "Redundant library",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-84",
+      "title": "Complicated code",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-85",
+      "title": "Complicated code",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-86",
+      "title": "Complicated code",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-87",
+      "title": "Improper Solidity version",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-88",
+      "title": "Complicated code",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-89",
+      "title": "Improper Solidity version",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-90",
+      "title": "Redundant library",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-91",
+      "title": "Complicated code",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-94",
+      "title": "Bad naming",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-95",
+      "title": "Redundant parameter",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-97",
+      "title": "Unspecific types",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-98",
+      "title": "Redundant indexing",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-100",
+      "title": "Bad naming",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-101",
+      "title": "Redundant indexing",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-103",
+      "title": "Unspecific types",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-104",
+      "title": "Bad naming",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-105",
+      "title": "Improper Solidity version",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-106",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-108",
+      "title": "Redundant code",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-112",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-113",
+      "title": "Redundant parameter",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-115",
+      "title": "Redundant parameters",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-116",
+      "title": "Redundant parameter",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-117",
+      "title": "Improper comment",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-118",
+      "title": "Bad naming",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-119",
+      "title": "Unclear description and improper function place-",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-120",
+      "title": "Bad naming",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-122",
+      "title": "Bad naming",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-123",
+      "title": "Bad naming",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-125",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-126",
+      "title": "Bad naming",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-129",
+      "title": "Bad naming",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-130",
+      "title": "Confusing name",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-131",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-132",
+      "title": "Bad naming",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-134",
+      "title": "Typo",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-135",
+      "title": "Bad naming",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-137",
+      "title": "Bad naming",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-138",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-139",
+      "title": "Redundant parameter",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-140",
+      "title": "Redundant indexing",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-141",
+      "title": "Bad naming",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-142",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-143",
+      "title": "Bad naming",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-145",
+      "title": "Redundant parameter",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-146",
+      "title": "Confusing name",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-147",
+      "title": "Redundant parameter",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-148",
+      "title": "Redundant parameter",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-149",
+      "title": "Inconsistent formatting",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-150",
+      "title": "Additional comment",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-151",
+      "title": "Unclear comment",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-152",
+      "title": "Bad naming",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-153",
+      "title": "Redundant code",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-155",
+      "title": "Bad naming",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-157",
+      "title": "Bad naming",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-159",
+      "title": "Improper datatype",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-160",
+      "title": "Improper approach",
+      "severity": "low",
+      "fix_status": "acknowledged"
+    },
+    {
+      "report_id": "AR05",
+      "finding_id": "CVF-10",
+      "title": "We didn’t review these files.",
+      "severity": "low",
+      "fix_status": "not_fixed"
+    },
+    {
+      "report_id": "AR05",
+      "finding_id": "CVF-12",
+      "title": "Underscore (’_’) prefix is commonly used for local variable to distinguish them from stora",
+      "severity": "low",
+      "fix_status": "not_fixed"
+    },
+    {
+      "report_id": "AR05",
+      "finding_id": "CVF-13",
+      "title": "Why the type is uint176? It should be uint256 to minimize gas costs.",
+      "severity": "low",
+      "fix_status": "not_fixed"
+    },
+    {
+      "report_id": "AR05",
+      "finding_id": "CVF-14",
+      "title": "The type of this storage variable should be \"INonfungibleTokenPosition-",
+      "severity": "low",
+      "fix_status": "not_fixed"
+    },
+    {
+      "report_id": "AR05",
+      "finding_id": "CVF-15",
+      "title": "The type of this argument should be \"IUniswapV3Factory\".",
+      "severity": "low",
+      "fix_status": "not_fixed"
+    },
+    {
+      "report_id": "AR05",
+      "finding_id": "CVF-16",
+      "title": "The type of this argument should be IWETH9.",
+      "severity": "low",
+      "fix_status": "not_fixed"
+    },
+    {
+      "report_id": "AR05",
+      "finding_id": "CVF-18",
+      "title": "The name is confusing, as one could think that this functions deals with multiple position",
+      "severity": "low",
+      "fix_status": "not_fixed"
+    },
+    {
+      "report_id": "AR05",
+      "finding_id": "CVF-23",
+      "title": "A function named \"mint\" emits an event named \"IncreaseLiquidity\". This is confusing and ma",
+      "severity": "low",
+      "fix_status": "not_fixed"
+    },
+    {
+      "report_id": "AR05",
+      "finding_id": "CVF-24",
+      "title": "There is no explicit check for whether the token with such Id does exist.",
+      "severity": "high",
+      "fix_status": "not_fixed"
+    },
+    {
+      "report_id": "AR05",
+      "finding_id": "CVF-25",
+      "title": "These calculations may be done much more eﬃciently as fullMull + shift, taking into accoun",
+      "severity": "low",
+      "fix_status": "not_fixed"
+    },
+    {
+      "report_id": "AR05",
+      "finding_id": "CVF-28",
+      "title": "The type cast is redundant, as uint96 could be implicitly converted to uint256.",
+      "severity": "low",
+      "fix_status": "not_fixed"
+    },
+    {
+      "report_id": "AR05",
+      "finding_id": "CVF-29",
+      "title": "This event is logged even if ‘to‘ was already approved.",
+      "severity": "low",
+      "fix_status": "not_fixed"
+    }
+  ],
+  "applicability_unknown_findings": [
+    {
+      "report_id": "AR01",
+      "finding_id": "M-07",
+      "title": "lendingManager#licensedAssetsRegister - Existing-coin registration can activate invalid position-token pairs",
+      "severity": "medium"
+    },
+    {
+      "report_id": "AR01",
+      "finding_id": "L-03",
+      "title": "lendingManager#getCoinValues - Idle markets can reuse stale interest over an empty-supply gap",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR01",
+      "finding_id": "Q-01",
+      "title": "DeployTimelock#_scheduleAndExecute - Timelock bootstrap script executes too early",
+      "severity": "informational"
+    },
+    {
+      "report_id": "AR03",
+      "finding_id": "TOB-UNI-004",
+      "title": "Whitepaper contains incorrect equation",
+      "severity": "informational"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-2",
+      "title": "Improper type",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-12",
+      "title": "Magic number",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-15",
+      "title": "Unspecific types",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-22",
+      "title": "Unclear meaning",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-35",
+      "title": "Confusing description",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-43",
+      "title": "Incorrect description",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-57",
+      "title": "Inconsistent comment",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-62",
+      "title": "Improper approach",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-63",
+      "title": "Improper approach",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-66",
+      "title": "Improper approach",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-68",
+      "title": "Overflow",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-69",
+      "title": "Check missing",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-70",
+      "title": "Improper approach",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-73",
+      "title": "Additional comment",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-76",
+      "title": "Comment missing",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-77",
+      "title": "Check missing",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-81",
+      "title": "Complicated code",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-92",
+      "title": "Additional comment",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-93",
+      "title": "Bad naming",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-96",
+      "title": "Bad naming",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-99",
+      "title": "Missed indexing",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-102",
+      "title": "Confusing comment",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-107",
+      "title": "Check missing",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-109",
+      "title": "Improper approach",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-111",
+      "title": "Additional comment",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-114",
+      "title": "Confusing comment",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-121",
+      "title": "Additional comment",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-124",
+      "title": "Additional comment",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-127",
+      "title": "Additional comment",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-128",
+      "title": "Additional comment",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-133",
+      "title": "Bad naming",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-136",
+      "title": "Bad naming",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-144",
+      "title": "Typo",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-154",
+      "title": "Additional comment",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-156",
+      "title": "Comment missing",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-158",
+      "title": "Improper datatype",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR04",
+      "finding_id": "CVF-161",
+      "title": "Improper approach",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR05",
+      "finding_id": "CVF-11",
+      "title": "Minor CVF-11",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR05",
+      "finding_id": "CVF-17",
+      "title": "The type of this argument should be \"INonfungibleTokenPositionDescrip- tor\".",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR05",
+      "finding_id": "CVF-19",
+      "title": "This utility function doesn’t do anything with the non-fungible positions.",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR05",
+      "finding_id": "CVF-20",
+      "title": "The type of the returned value should be \"IUniswapV3Pool\".",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR05",
+      "finding_id": "CVF-21",
+      "title": "This code duplication could be avoided by moving the pool initialization to the very end o",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR05",
+      "finding_id": "CVF-22",
+      "title": "Overflow is possible here in theory. Probably not an issue. 140 _poolIds [ pool ] = ( pool",
+      "severity": "low"
+    },
+    {
+      "report_id": "AR05",
+      "finding_id": "CVF-27",
+      "title": "This check is redundant. It saves gas on very unlikely case when someone would try to coll",
+      "severity": "low"
+    }
+  ],
+  "final_score": 40.43321783675808,
+  "final_score_exact": "1556042387/38484258"
+}

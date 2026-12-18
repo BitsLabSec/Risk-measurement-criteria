@@ -1,0 +1,90 @@
+{
+ "block": 53337994,
+ "method": "LendingManager.assetsSerialNumber(i)+assetsDepositAndLendAddrs(token)\uff08cast call\uff0c\u5feb\u7167\u533a\u5757\uff09\u679a\u4e3e 6 \u4e2a\u8d44\u4ea7\uff1beth_getStorageAt beacon \u69fd\uff1beth_getCode",
+ "coins": [
+  {
+   "asset": "USDC.e",
+   "role": "deposit",
+   "address": "0x0fe34f42911026a27646f5b52d7f95b3fb14334f",
+   "beacon_slot": "0x0000000000000000000000008c4cd3ea063e3755470ae9fd12d25f17e3dd16cb",
+   "code_len": 833
+  },
+  {
+   "asset": "USDC.e",
+   "role": "loan",
+   "address": "0x84438c6267c2c142813c7d715c6a38fe8d455c6f",
+   "beacon_slot": "0x0000000000000000000000008c4cd3ea063e3755470ae9fd12d25f17e3dd16cb",
+   "code_len": 833
+  },
+  {
+   "asset": "WETH",
+   "role": "deposit",
+   "address": "0x694a37fa5c094c9fe0ce41d9ae38837d7ea0dcbb",
+   "beacon_slot": "0x0000000000000000000000008c4cd3ea063e3755470ae9fd12d25f17e3dd16cb",
+   "code_len": 833
+  },
+  {
+   "asset": "WETH",
+   "role": "loan",
+   "address": "0xcb971cfc161728ce10741d9aa22cab8f95dc76d0",
+   "beacon_slot": "0x0000000000000000000000008c4cd3ea063e3755470ae9fd12d25f17e3dd16cb",
+   "code_len": 833
+  },
+  {
+   "asset": "cbBTC",
+   "role": "deposit",
+   "address": "0x54b3969b8ad67517082ebdcabedc64afdde92077",
+   "beacon_slot": "0x0000000000000000000000008c4cd3ea063e3755470ae9fd12d25f17e3dd16cb",
+   "code_len": 833
+  },
+  {
+   "asset": "cbBTC",
+   "role": "loan",
+   "address": "0xbd5d6e53457c7dfc7926edf0ffa1d65477dce3b3",
+   "beacon_slot": "0x0000000000000000000000008c4cd3ea063e3755470ae9fd12d25f17e3dd16cb",
+   "code_len": 833
+  },
+  {
+   "asset": "WBTC",
+   "role": "deposit",
+   "address": "0x2b2c5648c6a1ae166353f5e264ff6e6168aa170a",
+   "beacon_slot": "0x0000000000000000000000008c4cd3ea063e3755470ae9fd12d25f17e3dd16cb",
+   "code_len": 833
+  },
+  {
+   "asset": "WBTC",
+   "role": "loan",
+   "address": "0x23e04e9ccedc4116fa9b0018f08ef23e0509cb48",
+   "beacon_slot": "0x0000000000000000000000008c4cd3ea063e3755470ae9fd12d25f17e3dd16cb",
+   "code_len": 833
+  },
+  {
+   "asset": "W0G",
+   "role": "deposit",
+   "address": "0x4705d29ca9b21db7fd52871358b2d430472626d3",
+   "beacon_slot": "0x0000000000000000000000008c4cd3ea063e3755470ae9fd12d25f17e3dd16cb",
+   "code_len": 833
+  },
+  {
+   "asset": "W0G",
+   "role": "loan",
+   "address": "0x47404549af748c9ccb2f232fe6ace0a3a9727bf6",
+   "beacon_slot": "0x0000000000000000000000008c4cd3ea063e3755470ae9fd12d25f17e3dd16cb",
+   "code_len": 833
+  },
+  {
+   "asset": "a0G",
+   "role": "deposit",
+   "address": "0xe14ad319f0e9cdd8272f89571ddd59718d228f76",
+   "beacon_slot": "0x0000000000000000000000008c4cd3ea063e3755470ae9fd12d25f17e3dd16cb",
+   "code_len": 833
+  },
+  {
+   "asset": "a0G",
+   "role": "loan",
+   "address": "0xeb6f8f56596afecacab0eee95eecca97dcecefe7",
+   "beacon_slot": "0x0000000000000000000000008c4cd3ea063e3755470ae9fd12d25f17e3dd16cb",
+   "code_len": 833
+  }
+ ]
+}

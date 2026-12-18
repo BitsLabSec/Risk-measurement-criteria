@@ -345,7 +345,7 @@ FILES = {
     },
     "C5-overall.json": {
         "step": "C5",
-        "root": O("总体评价（基准 5 分；A4、B2 由脚本自动判，不在这里填）", {
+        "root": O("总体评价：agent 给 0–10 的建议分并写理由，人复核后可改；A1–A4、B2、B3 算出参考分（A4、B2 由脚本自动判，不在这里填）", {
             "a1_multi_firm": E("A1 找补：核心模块是否被 2 家及以上不同机构审计过", ["yes", "no"]),
             "a1_evidence": S("A1 依据说明：哪几家机构审了哪些核心文件；答 no 写 无"),
             "a1_report_ids": REFS("report", "A1 依据的报告 ID；答 no 留空 []"),
@@ -358,12 +358,18 @@ FILES = {
             "b1_observations": L("B1 线索：观察到的反常写法，每处一条；没有就留空 []", O("线索", {
                 "signal": E("线索类型", ["custom_math", "custom_auth", "bypass_framework", "unexplained_branch", "other"]),
                 "location": LOC,
-                "description": S("具体是什么、为什么觉得反常"),
+                "description": S("具体是什么、为什么觉得反常、会不会影响正常逻辑"),
             })),
-            "b1_human_decision": E("B1 由人确认：有线索时由人填 deduct（扣 2 分）或 no_deduct；agent 一律填 pending；没有线索填 not_applicable", ["pending", "deduct", "no_deduct", "not_applicable"]),
-            "b1_human_reviewer": S("确认人姓名；pending 或 not_applicable 时写 无"),
+            "b1_human_decision": E("旧规则（代码安全 v1.1）才用：B1 由人确认 deduct／no_deduct；v1.2 起不填", ["pending", "deduct", "no_deduct", "not_applicable"], optional=True),
+            "b1_human_reviewer": S("旧规则（代码安全 v1.1）才用：确认人姓名；v1.2 起不填", optional=True),
             "b3_unaudited_cross_module": E("B3 扣分：是否有核心业务的跨模块调用链没有被任何一份报告完整审过", ["yes", "no"]),
             "b3_evidence": S("B3 依据：哪个业务、哪几个模块、各报告分别审了哪些；答 no 写 无"),
+            "suggested_score": I("agent 给的总体评价建议分，0–10 的整数；从参考分出发，结合 B1 线索判断", optional=True, in_template=True),
+            "suggested_reason": S("建议分的理由：参考分是多少、B1 线索是否影响正常逻辑、为什么给这个分；偏离参考分必须说明", optional=True, in_template=True),
+            "human_review": E("人工复核：agent 一律填 pending；人确认填 confirmed，人改分填 adjusted", ["pending", "confirmed", "adjusted"], optional=True, in_template=True),
+            "human_score": I("人改后的总体评价分，0–10 的整数；只在 human_review 为 adjusted 时填", optional=True),
+            "human_reason": S("人改分的理由；只在 human_review 为 adjusted 时填", optional=True),
+            "human_reviewer": S("复核人姓名；pending 时写 无", optional=True, in_template=True),
         }),
     },
 }

@@ -1,0 +1,37 @@
+{
+  "assessment_id": "bond-20261217",
+  "previous_assessment_id": "无",
+  "reason": "first",
+  "project": "Bond (bond.xyz)",
+  "dimensions": ["code_security", "onchain", "intelligence"],
+  "chains": [{"chain_id": "evm:16661", "name": "0G Mainnet"}],
+  "scope_statement": "委托方口头（经主会话转达，2026-12-17）：停止 Comfy，改评 0G 上的 Bond（bond.xyz）；按现行标准和工作流从 T0 开始；没有渗透报告，业务攻防不列入、标「未评估」；盘外情报照常做；总分待定；永续合约目前只有 API 文档，范围要在 T0 写明。评估人据官方文档记录的口径：本轮评 0G 主网（16661）上 Bond 自行部署的 Swap（Uniswap V3 core 与 periphery：UniswapV3Factory、NonfungiblePositionManager、SwapRouter02、QuoterV2）和 Lending（Zerrow 分叉：LendingManager、LendingInterface、LendingVaults、Oracle、LendingCoreAlgorithm、DepositOrLoanCoinBeacon、CoinFactory、RewardContract）",
+  "known_entries": [
+    "0xBDDB3aCF0A90029a1e7ebC3F82C7D9391C429A75",
+    "0xcA8Dec339bD9fef9B3707F559b741a0a542A1D71",
+    "0xB8d13405F16E76638404c1d758A090271A88e4e2",
+    "0x5EeBF0959012274dA149AdC64Cf37a43f264c330",
+    "0x9579CD27C44E87924735E8345c6c091a72d0B21E",
+    "0xC7a0b95eA4B7Db08a6Ab7566D2E32D32655E0bb8",
+    "0x4E98435A8AAf5208985a2Cf996271Ba08C58F24e",
+    "0xd9CeC274c73E3207C4F5d1AC26c3C8C7AC50D3cB",
+    "0x48588b412AdD3e04bfF7FbA3be82f673a9D85B8F",
+    "0x8c4Cd3Ea063E3755470aE9Fd12D25F17e3Dd16cB",
+    "0x8B7939ba488Ff916257404461CF5bE535100f262",
+    "0x973Ea4496Ea7C127d2bbF0F378ca12510d3056F4",
+    "https://beta.bond.xyz/docs/contracts",
+    "https://beta.bond.xyz/docs/security/audits"
+  ],
+  "known_repos": ["https://github.com/zerrow-lending/zerrow"],
+  "out_of_scope": [
+    "PerpDEX 永续合约：官方文档写明只有 0G Galileo 测试网（16602）的 REST／WebSocket API，不提供主网 API，主网没有合约（https://beta.bond.xyz/docs/developers/perpetuals）",
+    "Bridge：页面写明 Powered by LI.FI，是第三方跨链组件（https://beta.bond.xyz/bridge）",
+    "Vaults：页面写明在以太坊上存取、Powered by Midas Finance，是第三方产品（https://beta.bond.xyz/vaults）",
+    "Galileo 测试网部署",
+    "Swap 资产代币本身（a0G、cbBTC、iAI、st0G、USDC.e、W0G、WBTC、WETH）：第三方发行，只作为依赖记录",
+    "业务攻防：没有渗透报告，本轮不评",
+    "前端与 PerpDEX 后端服务"
+  ],
+  "assessor": "claude-agent",
+  "date": "2026-12-17"
+}

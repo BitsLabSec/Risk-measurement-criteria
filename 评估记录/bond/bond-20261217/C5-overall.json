@@ -1,0 +1,36 @@
+{
+ "a1_multi_firm": "no",
+ "a1_evidence": "无",
+ "a1_report_ids": [],
+ "a2_incremental_review": "yes",
+ "a2_evidence": "Hashlock 修复复审（AR02，type=incremental_audit）复审了 fbea931→9ff6655 之间范围文件的修复改动；它复审的是审计修复，不是上线后的某次升级，生产版本在复审后又重构了 lendingManager（新增 6 个库），这部分没有复审",
+ "a2_report_ids": [
+  "AR02"
+ ],
+ "a3_formal_verification": "no",
+ "a3_evidence": "无",
+ "a3_report_ids": [],
+ "b1_observations": [
+  {
+   "signal": "custom_auth",
+   "location": "contracts/lendingManager.sol:150-213",
+   "description": "借贷合约自写权限：单一 setter 两步移交（transferSetter／acceptSetter，可撤回）、guardian 只能暂停；接口代用户操作要同时满足管理员白名单、用户授权、授权版本号等于接口当前版本。同合约的重入锁、暂停、UUPS 用了 OpenZeppelin，唯独权限没有用 Ownable2Step／AccessControl。逐项核对：两步移交、授权三项检查都在，借出资产只转给用户本人；该段 64 行中 57 行由 Hashlock（AR01/AR02）沿用覆盖。不影响正常逻辑"
+  },
+  {
+   "signal": "custom_math",
+   "location": "contracts/LendingManagerLib.sol:127-153",
+   "description": "凭证价值字段用特殊值区分状态：type(uint256).max 表示坏账已抹平（返回 0），0 表示未初始化（当作 1e18），由 FR-H-02、R2-H-01 审计修复引入；只有存款一侧有抹平判断。核心档，位于复审后新增、无报告覆盖的库。核对了全部写入点：_beforeUpdate 不覆盖抹平值，_assetsValueUpdate 对抹平市场提前返回、空闲重置在其后，坏账社会化把 0 和最大值都按 1e18 起算；未发现破坏约定的路径。写法脆弱，但当前不影响正常逻辑"
+  },
+  {
+   "signal": "unexplained_branch",
+   "location": "contracts/lendingManager.sol:665-665",
+   "description": "借款后检查借款总额不超过存款总额的 99%（totalSupply * 99 / 100），数字直接写在代码里，没有命名常量。报错名 BorrowExceeds99Pct 已说明意图；凭证 totalSupply() 按资产计（份额 × 每份价值），比较的确实是资金利用率。只在借款时检查、提款时不检查，属于设计取舍。由 Hashlock（AR02）沿用覆盖。不影响正常逻辑"
+  }
+ ],
+ "b3_unaudited_cross_module": "yes",
+ "b3_evidence": "借贷业务（BZ02）：核心档代码分布在 lendingManager.sol、LendingManagerLib.sol、LendingManagerAdminLib.sol、LendingManagerRIMLib.sol 等 6 个复审后新增的库、lendingVaults.sol、depositOrLoanCoin.sol、lendingInterface.sol；Hashlock（AR01/AR02）范围包含 lendingManager、lendingVaults、lendingInterface、coinFactory、depositOrLoanCoin、oracle、coreAlgorithm，但不含 6 个新增库，没有任何报告同时覆盖整条调用链。DEX 业务（BZ01）：核心档在 UniswapV3Pool/Factory 及库（ToB AR03、ABDK AR04 审）、NonfungiblePositionManager（ABDK AR05，受审版本无法确定）和 SwapRouter02（无任何报告），没有报告同时覆盖池、仓位管理和路由",
+ "suggested_score": 4,
+ "suggested_reason": "参考分 4（基准 5，A2 +1，B3 −2）。三条 B1 线索都核对过，均不影响正常逻辑：自写权限实现完整且大部分有 Hashlock 沿用覆盖；99% 上限有报错名说明、单位正确；特殊值约定写法脆弱，但全部写入点都做了保护，未发现出错路径，且它所在的未审计库已在覆盖分和 B3 里体现。建议分等于参考分",
+ "human_review": "pending",
+ "human_reviewer": "无"
+}

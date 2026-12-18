@@ -1,0 +1,223 @@
+{
+  "items": [
+    {
+      "item_id": "I1",
+      "status": "conform",
+      "reason": "官网 https://bond.xyz/ 可访问，文档站 beta.bond.xyz/docs 与 DefiLlama 协议条目（slug bond，url https://bond.xyz/）一致；文档的合约地址页列出的合约即本次评估的链上部署",
+      "evidence": [
+        "https://bond.xyz/",
+        "https://beta.bond.xyz/docs/contracts",
+        "file:证据/raw/intel/defillama-bond.json"
+      ]
+    },
+    {
+      "item_id": "I2",
+      "status": "conform",
+      "reason": "官网页脚链接 https://x.com/BondSuperApp_，DefiLlama 条目 twitter 字段同为 BondSuperApp_，两处交叉一致",
+      "evidence": [
+        "https://x.com/BondSuperApp_",
+        "file:证据/raw/intel/defillama-bond.json"
+      ]
+    },
+    {
+      "item_id": "I3",
+      "status": "conform",
+      "reason": "官网页脚给出官方 Discord（discord.com/invite/bondsuperapp）和 Telegram（t.me/BondSuperApp）",
+      "evidence": [
+        "https://discord.com/invite/bondsuperapp",
+        "https://t.me/BondSuperApp"
+      ]
+    },
+    {
+      "item_id": "S1",
+      "status": "conform",
+      "reason": "官方文档 Smart Contract Security 页列出 Hashlock《Bond Lending》（2026-05）并给出报告入口，另列上游 Uniswap V3 的 Trail of Bits 报告（2021-03，标明为上游）。Hashlock 报告距今约 7 个月，未超过 540 天。DefiLlama 条目 audits 为 0、无 audit_links，只作补充说明",
+      "evidence": [
+        "https://bond.xyz/docs/security/audits",
+        "file:证据/raw/intel/defillama-bond.json"
+      ]
+    },
+    {
+      "item_id": "S2",
+      "status": "nonconform",
+      "reason": "未发现 Bond（bond.xyz）的赏金或竞赛专页：Immunefi 上的「Bond Protocol」是另一个项目（bondprotocol.finance），HackenProof 上的 0G Labs 计划覆盖 0G 链本身而非 Bond；官网和文档没有赏金页，也没有「未设置赏金」的声明。检索方式为网页搜索加平台名，未逐一打开 Cantina、Sherlock、Code4rena 专页",
+      "evidence": [
+        "https://immunefi.com/bug-bounty/bondprotocol/",
+        "https://hackenproof.com/programs/0g-labs-smart-contracts"
+      ]
+    },
+    {
+      "item_id": "S3",
+      "status": "partial",
+      "reason": "已在 DefiLlama 黑客库全量 JSON 中按名称检索：没有 Bond（bond.xyz）条目；同名的「Bond Protocol」（2022-10，Ethereum）和「Bondly」（2021-07）是无关项目；0G 链上有一条「0G Labs」（2025-12-11）事件，属于 0G 基金会自身，不是 Bond。只检索了 DefiLlama 一个来源，按判定表记部分符合",
+      "evidence": [
+        "file:证据/raw/intel/defillama-hacks.json"
+      ]
+    },
+    {
+      "item_id": "S4",
+      "status": "partial",
+      "reason": "RootData 项目页列出联合创始人兼 CEO Taweh Beysolow（曾任 0G Labs COO）；官网和文档未列团队，只有聚合站单一来源",
+      "evidence": [
+        "https://www.rootdata.com/projects/detail/Bond?k=MjUzNzU%3D"
+      ]
+    },
+    {
+      "item_id": "S5",
+      "status": "partial",
+      "reason": "RootData 项目页称获 0G Labs 350 万美元直接投资及 1000 万美元激励计划；只有聚合站单一来源，未找到官方公告交叉核验",
+      "evidence": [
+        "https://www.rootdata.com/projects/detail/Bond?k=MjUzNzU%3D"
+      ]
+    },
+    {
+      "item_id": "M1",
+      "status": "conform",
+      "reason": "DefiLlama 协议条目 slug bond，url、twitter 与官方一致，类别 Dexs，链 0G，TVL 114,136 美元（2026-12-18 拉取）。注意 DefiLlama 只按 DEX 统计，借贷市场（链上约 87 美元）未单列",
+      "evidence": [
+        "file:证据/raw/intel/defillama-bond.json"
+      ]
+    },
+    {
+      "item_id": "M2",
+      "status": "not_applicable",
+      "reason": "Bond 目前没有发行同质化流通代币：DefiLlama 条目 gecko_id 为空，CoinGecko 搜索「bond superapp」无结果，官方文档只有积分计划（Bond Points Program），未提及代币",
+      "evidence": [
+        "file:证据/raw/intel/defillama-bond.json",
+        "https://api.coingecko.com/api/v3/search?query=bond%20superapp",
+        "https://bond.xyz/docs"
+      ]
+    },
+    {
+      "item_id": "M3",
+      "status": "conform",
+      "reason": "主要流动性池 a0G/W0G 0.3%（0x592ca1bf…）在链上快照核验：持有约 160 万 W0G 与 69 万 a0G，约 16.9 万美元",
+      "evidence": [
+        "file:证据/raw/onchain-reads.json",
+        "file:证据/raw/pools-getpool.json"
+      ]
+    },
+    {
+      "item_id": "G1",
+      "status": "not_applicable",
+      "reason": "按固定路径 Snapshot → Tally → none：Snapshot 查询 bond.xyz 等空间无结果，官网与文档未宣称 DAO 或代币治理，结论为 none",
+      "evidence": [
+        "cmd:curl -s https://hub.snapshot.org/graphql --data '{\"query\":\"{ spaces(where:{id_in:[\\\"bond.xyz\\\",\\\"bondsuperapp.eth\\\",\\\"bond-xyz.eth\\\"]}){id name} }\"}'"
+      ]
+    },
+    {
+      "item_id": "A1",
+      "status": "conform",
+      "reason": "crt.sh（2026-12-18 查询）对 %.bond.xyz 返回 62 张证书，子域：bond.xyz、www、beta、testnet、rewards、pay、www.pay、perpdex-dev、perpdex-services-staging、perpdex-testnet、perpdex-clean-v1，签发时间 2023-12-07 至 2026-10-05；未做被动 DNS",
+      "evidence": [
+        "https://crt.sh/?q=%25.bond.xyz&output=json"
+      ]
+    },
+    {
+      "item_id": "A2",
+      "status": "conform",
+      "reason": "GitHub 组织 Bond-xyz（5 个公开仓库：zerrow、vertex-contracts、bond-perpdex-mm-example、w0g-lending-step2、token-list）。其中 zerrow 在 P2 已与链上已验证源码逐文件核对一致，可交叉确认为官方仓库",
+      "evidence": [
+        "https://github.com/Bond-xyz",
+        "file:证据/raw/verify-S04.txt"
+      ]
+    }
+  ],
+  "supply": {
+    "scope": "快照区块 53349702 上借贷与 DEX 实际调用的外部价格源、上游合约库与资产代币",
+    "network": "evm:16661",
+    "as_of": "区块 53349702（2026-12-18T06:51:43Z）",
+    "dependencies": [
+      {
+        "id": "redstone-push-0g",
+        "name": "RedStone 推送价格源（USDC、ETH、WBTC、0G）",
+        "name_en": "RedStone push price feeds (USDC, ETH, WBTC, 0G)",
+        "role": "借贷估值与清算用价格",
+        "verdict": "safe",
+        "address": "0x6f57ff50…、0xec7c6adc…、0x98dc6e90…、0xefe76d1c…",
+        "url": "https://app.redstone.finance/push-feeds?networks=0g",
+        "note": "四个地址都在 RedStone 官方 0G 推送列表中（心跳 6h、偏离 0.5%）",
+        "evidence": [
+          "https://app.redstone.finance/push-feeds?networks=0g",
+          "file:证据/raw/onchain-reads.json"
+        ]
+      },
+      {
+        "id": "0xb2a6d9a5a88118b608aebb78dccbb914acd3a9a0",
+        "name": "a0G/USD 组合价格源（0G/USD × a0G 基本面）",
+        "role": "a0G 市场估值",
+        "verdict": "unknown",
+        "address": "0xb2a6d9a5a88118b608aebb78dccbb914acd3a9a0",
+        "note": "合约未验证源码，RedStone 官方列表未列出该地址",
+        "evidence": [
+          "file:证据/raw/onchain-reads.json",
+          "https://app.redstone.finance/push-feeds?networks=0g"
+        ]
+      },
+      {
+        "id": "uniswap-v3",
+        "name": "Uniswap V3 core／periphery／swap-router-contracts（分叉）",
+        "role": "DEX 核心与外围合约",
+        "verdict": "safe",
+        "version": "v3-core e3589b1、v3-periphery 24ccf014、swap-router-contracts 8fe4f086",
+        "note": "上游有 Trail of Bits、ABDK 审计；部署版本与上游的差异见代码安全维度",
+        "evidence": [
+          "https://github.com/Uniswap/v3-core/blob/main/audits/tob/audit.pdf"
+        ]
+      },
+      {
+        "id": "openzeppelin",
+        "name": "OpenZeppelin 合约库（UUPS、BeaconProxy、TimelockController 4.2 等）",
+        "role": "代理、升级、时间锁",
+        "verdict": "safe",
+        "note": "广泛审计的上游库",
+        "evidence": [
+          "file:证据/raw/verified-timelock.json"
+        ]
+      },
+      {
+        "id": "0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c",
+        "name": "W0G",
+        "role": "原生 0G 的 ERC-20 形式，DEX 与借贷资产",
+        "verdict": "safe",
+        "address": "0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c",
+        "note": "0G 官方文档列出，由 WrappedOGBase 预编译支撑",
+        "evidence": [
+          "https://docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/token-addresses"
+        ]
+      },
+      {
+        "id": "0x4b3c2f55fa67679b382c979a082df1b32079b4cb",
+        "name": "a0G（Ascend 流动性质押凭证）",
+        "role": "DEX 主池与借贷资产",
+        "verdict": "unknown",
+        "address": "0x4b3c2f55fa67679b382c979a082df1b32079b4cb",
+        "note": "0G 官方文档列出；未检索 Ascend 的审计",
+        "evidence": [
+          "https://docs.0gfoundation.ai/developer-hub/building-on-0g/contracts-on-0g/token-addresses"
+        ]
+      },
+      {
+        "id": "bridged-assets",
+        "name": "桥接资产 USDC.e、WETH、WBTC、cbBTC",
+        "role": "借贷资产",
+        "verdict": "unknown",
+        "address": "0x1f3aa822…、0x56477083…、0x0555e30d…、0xa5613ac7…",
+        "note": "不在 0G 官方代币页；USDC.e 名称为 Bridged USDC，桥接方与审计未核实",
+        "evidence": [
+          "file:证据/raw/onchain-reads.json"
+        ]
+      }
+    ]
+  },
+  "operator_flags": [
+    {
+      "code": "NO_BOUNTY",
+      "detail": "S2 未发现 Bond（bond.xyz）的赏金或竞赛专页"
+    },
+    {
+      "code": "ROOTDATA_UNAVAILABLE",
+      "detail": "S4、S5 只有 RootData 单一聚合来源，未找到官方交叉核验"
+    }
+  ]
+}

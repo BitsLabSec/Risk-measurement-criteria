@@ -1,0 +1,197 @@
+{
+  "sources": [
+    {
+      "id": "S01",
+      "deployment_ids": [
+        "I01",
+        "I05"
+      ],
+      "language": "solidity",
+      "repo_url": "https://github.com/Uniswap/v3-core",
+      "commit": "e3589b192d0be27e100cd0daaf6c97204fdb1899",
+      "local_path": "cache",
+      "in_scope_globs": [
+        "contracts/**/*.sol"
+      ],
+      "excluded_globs": [
+        "contracts/test/**"
+      ],
+      "verify_method": "explorer_verified",
+      "verify_result": "match",
+      "verify_evidence": [
+        "file:证据/raw/verified-uniswapv3factory.json",
+        "file:证据/raw/verify-S01.txt"
+      ]
+    },
+    {
+      "id": "S02",
+      "deployment_ids": [
+        "I02",
+        "I04"
+      ],
+      "language": "solidity",
+      "repo_url": "https://github.com/Uniswap/v3-periphery",
+      "commit": "24ccf014fe7f81d74a14c1689d6fdf123f280e45",
+      "local_path": "cache",
+      "in_scope_globs": [
+        "contracts/NonfungiblePositionManager.sol",
+        "contracts/base/BlockTimestamp.sol",
+        "contracts/base/ERC721Permit.sol",
+        "contracts/base/LiquidityManagement.sol",
+        "contracts/base/Multicall.sol",
+        "contracts/base/PeripheryImmutableState.sol",
+        "contracts/base/PeripheryPayments.sol",
+        "contracts/base/PeripheryValidation.sol",
+        "contracts/base/PoolInitializer.sol",
+        "contracts/base/SelfPermit.sol",
+        "contracts/interfaces/IERC721Permit.sol",
+        "contracts/interfaces/IMulticall.sol",
+        "contracts/interfaces/INonfungiblePositionManager.sol",
+        "contracts/interfaces/INonfungibleTokenPositionDescriptor.sol",
+        "contracts/interfaces/IPeripheryImmutableState.sol",
+        "contracts/interfaces/IPeripheryPayments.sol",
+        "contracts/interfaces/IPoolInitializer.sol",
+        "contracts/interfaces/IQuoterV2.sol",
+        "contracts/interfaces/ISelfPermit.sol",
+        "contracts/interfaces/external/IERC1271.sol",
+        "contracts/interfaces/external/IERC20PermitAllowed.sol",
+        "contracts/interfaces/external/IWETH9.sol",
+        "contracts/lens/QuoterV2.sol",
+        "contracts/libraries/BytesLib.sol",
+        "contracts/libraries/CallbackValidation.sol",
+        "contracts/libraries/ChainId.sol",
+        "contracts/libraries/LiquidityAmounts.sol",
+        "contracts/libraries/Path.sol",
+        "contracts/libraries/PoolAddress.sol",
+        "contracts/libraries/PoolTicksCounter.sol",
+        "contracts/libraries/PositionKey.sol",
+        "contracts/libraries/TransferHelper.sol"
+      ],
+      "excluded_globs": [
+        "node_modules/**",
+        "contracts/test/**"
+      ],
+      "verify_method": "explorer_verified",
+      "verify_result": "match",
+      "verify_evidence": [
+        "file:证据/raw/verified-nonfungiblepositionmanager.json",
+        "file:证据/raw/verified-quoterv2.json",
+        "file:证据/raw/verify-S02.txt"
+      ]
+    },
+    {
+      "id": "S03",
+      "deployment_ids": [
+        "I03"
+      ],
+      "language": "solidity",
+      "repo_url": "https://github.com/Uniswap/swap-router-contracts",
+      "commit": "8fe4f086cee7c08f0bdb6ebe20c9ab615921c65f",
+      "local_path": "cache",
+      "in_scope_globs": [
+        "contracts/SwapRouter02.sol",
+        "contracts/V2SwapRouter.sol",
+        "contracts/V3SwapRouter.sol",
+        "contracts/base/ApproveAndCall.sol",
+        "contracts/base/ImmutableState.sol",
+        "contracts/base/MulticallExtended.sol",
+        "contracts/base/OracleSlippage.sol",
+        "contracts/base/PeripheryPaymentsExtended.sol",
+        "contracts/base/PeripheryPaymentsWithFeeExtended.sol",
+        "contracts/base/PeripheryValidationExtended.sol",
+        "contracts/interfaces/IApproveAndCall.sol",
+        "contracts/interfaces/IImmutableState.sol",
+        "contracts/interfaces/IMulticallExtended.sol",
+        "contracts/interfaces/IOracleSlippage.sol",
+        "contracts/interfaces/IPeripheryPaymentsExtended.sol",
+        "contracts/interfaces/IPeripheryPaymentsWithFeeExtended.sol",
+        "contracts/interfaces/ISwapRouter02.sol",
+        "contracts/interfaces/IV2SwapRouter.sol",
+        "contracts/interfaces/IV3SwapRouter.sol",
+        "contracts/libraries/Constants.sol",
+        "contracts/libraries/UniswapV2Library.sol"
+      ],
+      "excluded_globs": [
+        "node_modules/**",
+        "contracts/test/**"
+      ],
+      "verify_method": "explorer_verified",
+      "verify_result": "match",
+      "verify_evidence": [
+        "file:证据/raw/verified-swaprouter02.json",
+        "file:证据/raw/verify-S03.txt"
+      ]
+    },
+    {
+      "id": "S04",
+      "deployment_ids": [
+        "I06",
+        "I07",
+        "I08",
+        "I09",
+        "I10",
+        "I11",
+        "I12",
+        "I13",
+        "I14"
+      ],
+      "language": "solidity",
+      "repo_url": "https://github.com/Bond-xyz/zerrow",
+      "commit": "eac0332f422b4c6f3e2f938a6cf7c79191ecdb76",
+      "local_path": "cache",
+      "in_scope_globs": [
+        "contracts/LendingInterfaceLib.sol",
+        "contracts/LendingManagerAdminLib.sol",
+        "contracts/LendingManagerAssetLib.sol",
+        "contracts/LendingManagerLib.sol",
+        "contracts/LendingManagerModeLib.sol",
+        "contracts/LendingManagerRIMLib.sol",
+        "contracts/LendingManagerSnapshotLib.sol",
+        "contracts/LendingManagerTypes.sol",
+        "contracts/coinFactory.sol",
+        "contracts/interfaces/iAggregatorV3.sol",
+        "contracts/interfaces/iCoinFactory.sol",
+        "contracts/interfaces/iDecimals.sol",
+        "contracts/interfaces/iDepositOrLoanCoin.sol",
+        "contracts/interfaces/iLendingCoreAlgorithm.sol",
+        "contracts/interfaces/iLendingManager.sol",
+        "contracts/interfaces/iLendingVaults.sol",
+        "contracts/interfaces/iLstGimo.sol",
+        "contracts/interfaces/iRewardMini.sol",
+        "contracts/interfaces/iUserFlashLoan.sol",
+        "contracts/interfaces/islcoracle.sol",
+        "contracts/interfaces/iw0G.sol",
+        "contracts/lendingCoreAlgorithm.sol",
+        "contracts/lendingInterface.sol",
+        "contracts/lendingManager.sol",
+        "contracts/lendingVaults.sol",
+        "contracts/rewardRecordMock.sol",
+        "contracts/template/ERC20NoTransferUpgradeable.sol",
+        "contracts/template/depositOrLoanCoin.sol",
+        "contracts/zerrowOracleRedstone.sol"
+      ],
+      "excluded_globs": [
+        "node_modules/**",
+        "contracts/test/**",
+        "contracts/mocks/**",
+        "contracts/w0G/**",
+        "contracts/slcoraclemock.sol",
+        "contracts/lstInterface.sol",
+        "contracts/TimelockCancelGuardian.sol"
+      ],
+      "verify_method": "explorer_verified",
+      "verify_result": "match",
+      "verify_evidence": [
+        "file:证据/raw/verified-lendingmanager-impl.json",
+        "file:证据/raw/verified-lendinginterface-impl.json",
+        "file:证据/raw/verified-lendingvaults-impl.json",
+        "file:证据/raw/verified-oracle-impl.json",
+        "file:证据/raw/verified-coinfactory-impl.json",
+        "file:证据/raw/verified-lendingcorealgorithm.json",
+        "file:证据/raw/verified-beacon-impl.json",
+        "file:证据/raw/verified-rewardcontract.json",
+        "file:证据/raw/verify-S04.txt"
+      ]
+    }
+  ]
+}

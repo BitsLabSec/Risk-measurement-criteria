@@ -1,0 +1,1762 @@
+{
+ "block": 53349702,
+ "rpc": "https://evmrpc.0g.ai",
+ "readings": [
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "licensedAssetAmount()(uint256)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssetAmount()(uint256)' ",
+   "result": "6"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "assetsSerialNumber(uint256)(address)",
+   "args": [
+    "0"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsSerialNumber(uint256)(address)' 0",
+   "result": "0x1f3AA82227281cA364bFb3d253B0f1af1Da6473E"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)",
+   "args": [
+    "0x1f3AA82227281cA364bFb3d253B0f1af1Da6473E"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0x1f3AA82227281cA364bFb3d253B0f1af1Da6473E",
+   "result": "0x1f3AA82227281cA364bFb3d253B0f1af1Da6473E\n9000\n1000\n8500\n400\n0\n1000\n2\n9500"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "assetsDepositAndLendAddrs(address)(address[2])",
+   "args": [
+    "0x1f3AA82227281cA364bFb3d253B0f1af1Da6473E"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsDepositAndLendAddrs(address)(address[2])' 0x1f3AA82227281cA364bFb3d253B0f1af1Da6473E",
+   "result": "[0x0fE34F42911026A27646F5b52d7F95b3fb14334f, 0x84438c6267c2C142813C7D715c6A38Fe8d455c6f]"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "assetsReserveFactor(address)(uint256)",
+   "args": [
+    "0x1f3AA82227281cA364bFb3d253B0f1af1Da6473E"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsReserveFactor(address)(uint256)' 0x1f3AA82227281cA364bFb3d253B0f1af1Da6473E",
+   "result": "1000"
+  },
+  {
+   "to": "0x1f3aa82227281ca364bfb3d253b0f1af1da6473e",
+   "sig": "symbol()(string)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x1f3aa82227281ca364bfb3d253b0f1af1da6473e 'symbol()(string)' ",
+   "result": "\"USDC.e\""
+  },
+  {
+   "to": "0x1f3aa82227281ca364bfb3d253b0f1af1da6473e",
+   "sig": "decimals()(uint8)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x1f3aa82227281ca364bfb3d253b0f1af1da6473e 'decimals()(uint8)' ",
+   "result": "6"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "assetsSerialNumber(uint256)(address)",
+   "args": [
+    "1"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsSerialNumber(uint256)(address)' 1",
+   "result": "0x564770837Ef8bbF077cFe54E5f6106538c815B22"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)",
+   "args": [
+    "0x564770837Ef8bbF077cFe54E5f6106538c815B22"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0x564770837Ef8bbF077cFe54E5f6106538c815B22",
+   "result": "0x564770837Ef8bbF077cFe54E5f6106538c815B22\n7000\n1200\n6500\n450\n0\n1200\n5\n9000"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "assetsDepositAndLendAddrs(address)(address[2])",
+   "args": [
+    "0x564770837Ef8bbF077cFe54E5f6106538c815B22"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsDepositAndLendAddrs(address)(address[2])' 0x564770837Ef8bbF077cFe54E5f6106538c815B22",
+   "result": "[0x694A37FA5c094C9Fe0cE41d9AE38837d7eA0Dcbb, 0xCb971Cfc161728ce10741D9Aa22CAB8F95dc76d0]"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "assetsReserveFactor(address)(uint256)",
+   "args": [
+    "0x564770837Ef8bbF077cFe54E5f6106538c815B22"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsReserveFactor(address)(uint256)' 0x564770837Ef8bbF077cFe54E5f6106538c815B22",
+   "result": "1200"
+  },
+  {
+   "to": "0x564770837ef8bbf077cfe54e5f6106538c815b22",
+   "sig": "symbol()(string)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x564770837ef8bbf077cfe54e5f6106538c815b22 'symbol()(string)' ",
+   "result": "\"WETH\""
+  },
+  {
+   "to": "0x564770837ef8bbf077cfe54e5f6106538c815b22",
+   "sig": "decimals()(uint8)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x564770837ef8bbf077cfe54e5f6106538c815b22 'decimals()(uint8)' ",
+   "result": "18"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "assetsSerialNumber(uint256)(address)",
+   "args": [
+    "2"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsSerialNumber(uint256)(address)' 2",
+   "result": "0xa5613ac7f1E83a68719b1398c8F6aAA25581db82"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)",
+   "args": [
+    "0xa5613ac7f1E83a68719b1398c8F6aAA25581db82"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0xa5613ac7f1E83a68719b1398c8F6aAA25581db82",
+   "result": "0xa5613ac7f1E83a68719b1398c8F6aAA25581db82\n7000\n1000\n6500\n500\n0\n1100\n4\n9000"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "assetsDepositAndLendAddrs(address)(address[2])",
+   "args": [
+    "0xa5613ac7f1E83a68719b1398c8F6aAA25581db82"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsDepositAndLendAddrs(address)(address[2])' 0xa5613ac7f1E83a68719b1398c8F6aAA25581db82",
+   "result": "[0x54B3969b8Ad67517082EbDCaBeDC64AfDdE92077, 0xBd5D6e53457c7DfC7926EDF0FfA1d65477dcE3B3]"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "assetsReserveFactor(address)(uint256)",
+   "args": [
+    "0xa5613ac7f1E83a68719b1398c8F6aAA25581db82"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsReserveFactor(address)(uint256)' 0xa5613ac7f1E83a68719b1398c8F6aAA25581db82",
+   "result": "1100"
+  },
+  {
+   "to": "0xa5613ac7f1e83a68719b1398c8f6aaa25581db82",
+   "sig": "symbol()(string)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xa5613ac7f1e83a68719b1398c8f6aaa25581db82 'symbol()(string)' ",
+   "result": "\"cbBTC\""
+  },
+  {
+   "to": "0xa5613ac7f1e83a68719b1398c8f6aaa25581db82",
+   "sig": "decimals()(uint8)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xa5613ac7f1e83a68719b1398c8f6aaa25581db82 'decimals()(uint8)' ",
+   "result": "8"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "assetsSerialNumber(uint256)(address)",
+   "args": [
+    "3"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsSerialNumber(uint256)(address)' 3",
+   "result": "0x0555E30da8f98308EdB960aa94C0Db47230d2B9c"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)",
+   "args": [
+    "0x0555E30da8f98308EdB960aa94C0Db47230d2B9c"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0x0555E30da8f98308EdB960aa94C0Db47230d2B9c",
+   "result": "0x0555E30da8f98308EdB960aa94C0Db47230d2B9c\n7000\n1000\n6500\n500\n0\n1100\n4\n9000"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "assetsDepositAndLendAddrs(address)(address[2])",
+   "args": [
+    "0x0555E30da8f98308EdB960aa94C0Db47230d2B9c"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsDepositAndLendAddrs(address)(address[2])' 0x0555E30da8f98308EdB960aa94C0Db47230d2B9c",
+   "result": "[0x2B2c5648C6a1Ae166353F5e264Ff6e6168AA170A, 0x23e04E9cCeDc4116fa9b0018f08ef23E0509CB48]"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "assetsReserveFactor(address)(uint256)",
+   "args": [
+    "0x0555E30da8f98308EdB960aa94C0Db47230d2B9c"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsReserveFactor(address)(uint256)' 0x0555E30da8f98308EdB960aa94C0Db47230d2B9c",
+   "result": "1100"
+  },
+  {
+   "to": "0x0555e30da8f98308edb960aa94c0db47230d2b9c",
+   "sig": "symbol()(string)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x0555e30da8f98308edb960aa94c0db47230d2b9c 'symbol()(string)' ",
+   "result": "\"WBTC\""
+  },
+  {
+   "to": "0x0555e30da8f98308edb960aa94c0db47230d2b9c",
+   "sig": "decimals()(uint8)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x0555e30da8f98308edb960aa94c0db47230d2b9c 'decimals()(uint8)' ",
+   "result": "8"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "assetsSerialNumber(uint256)(address)",
+   "args": [
+    "4"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsSerialNumber(uint256)(address)' 4",
+   "result": "0x1Cd0690fF9a693f5EF2dD976660a8dAFc81A109c"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)",
+   "args": [
+    "0x1Cd0690fF9a693f5EF2dD976660a8dAFc81A109c"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0x1Cd0690fF9a693f5EF2dD976660a8dAFc81A109c",
+   "result": "0x1Cd0690fF9a693f5EF2dD976660a8dAFc81A109c\n6000\n1200\n8000\n500\n0\n1200\n3\n8000"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "assetsDepositAndLendAddrs(address)(address[2])",
+   "args": [
+    "0x1Cd0690fF9a693f5EF2dD976660a8dAFc81A109c"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsDepositAndLendAddrs(address)(address[2])' 0x1Cd0690fF9a693f5EF2dD976660a8dAFc81A109c",
+   "result": "[0x4705D29Ca9B21dB7fD52871358B2D430472626d3, 0x47404549AF748c9cCb2F232Fe6ACe0a3a9727BF6]"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "assetsReserveFactor(address)(uint256)",
+   "args": [
+    "0x1Cd0690fF9a693f5EF2dD976660a8dAFc81A109c"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsReserveFactor(address)(uint256)' 0x1Cd0690fF9a693f5EF2dD976660a8dAFc81A109c",
+   "result": "1200"
+  },
+  {
+   "to": "0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c",
+   "sig": "symbol()(string)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c 'symbol()(string)' ",
+   "result": "\"W0G\""
+  },
+  {
+   "to": "0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c",
+   "sig": "decimals()(uint8)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c 'decimals()(uint8)' ",
+   "result": "18"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "assetsSerialNumber(uint256)(address)",
+   "args": [
+    "5"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsSerialNumber(uint256)(address)' 5",
+   "result": "0x4B3c2f55fa67679b382c979A082Df1B32079B4cB"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)",
+   "args": [
+    "0x4B3c2f55fa67679b382c979A082Df1B32079B4cB"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'licensedAssets(address)(address,uint256,uint256,uint256,uint256,uint256,uint256,uint8,uint256)' 0x4B3c2f55fa67679b382c979A082Df1B32079B4cB",
+   "result": "0x4B3c2f55fa67679b382c979A082Df1B32079B4cB\n7500\n500\n7500\n500\n0\n1000\n3\n8000"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "assetsDepositAndLendAddrs(address)(address[2])",
+   "args": [
+    "0x4B3c2f55fa67679b382c979A082Df1B32079B4cB"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsDepositAndLendAddrs(address)(address[2])' 0x4B3c2f55fa67679b382c979A082Df1B32079B4cB",
+   "result": "[0xE14ad319f0e9CdD8272F89571dDd59718d228f76, 0xEB6F8f56596aFECAcAb0Eee95eecca97DCeCefE7]"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "assetsReserveFactor(address)(uint256)",
+   "args": [
+    "0x4B3c2f55fa67679b382c979A082Df1B32079B4cB"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetsReserveFactor(address)(uint256)' 0x4B3c2f55fa67679b382c979A082Df1B32079B4cB",
+   "result": "1000"
+  },
+  {
+   "to": "0x4b3c2f55fa67679b382c979a082df1b32079b4cb",
+   "sig": "symbol()(string)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4b3c2f55fa67679b382c979a082df1b32079b4cb 'symbol()(string)' ",
+   "result": "\"a0G\""
+  },
+  {
+   "to": "0x4b3c2f55fa67679b382c979a082df1b32079b4cb",
+   "sig": "decimals()(uint8)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4b3c2f55fa67679b382c979a082df1b32079b4cb 'decimals()(uint8)' ",
+   "result": "18"
+  },
+  {
+   "to": "0x1f3aa82227281ca364bfb3d253b0f1af1da6473e",
+   "sig": "name()(string)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x1f3aa82227281ca364bfb3d253b0f1af1da6473e 'name()(string)' ",
+   "result": "\"Bridged USDC\""
+  },
+  {
+   "to": "0x0fe34f42911026a27646f5b52d7f95b3fb14334f",
+   "sig": "totalSupply()(uint256)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x0fe34f42911026a27646f5b52d7f95b3fb14334f 'totalSupply()(uint256)' ",
+   "result": "11065916242619336869 [1.106e19]"
+  },
+  {
+   "to": "0x84438c6267c2c142813c7d715c6a38fe8d455c6f",
+   "sig": "totalSupply()(uint256)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x84438c6267c2c142813c7d715c6a38fe8d455c6f 'totalSupply()(uint256)' ",
+   "result": "1321135986240993383 [1.321e18]"
+  },
+  {
+   "to": "0x1f3aa82227281ca364bfb3d253b0f1af1da6473e",
+   "sig": "balanceOf(address)(uint256)",
+   "args": [
+    "0x4e98435a8aaf5208985a2cf996271ba08c58f24e"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x1f3aa82227281ca364bfb3d253b0f1af1da6473e 'balanceOf(address)(uint256)' 0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+   "result": "9744923 [9.744e6]"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "VaultTokensAmount(address)(uint256)",
+   "args": [
+    "0x1f3aa82227281ca364bfb3d253b0f1af1da6473e"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'VaultTokensAmount(address)(uint256)' 0x1f3aa82227281ca364bfb3d253b0f1af1da6473e",
+   "result": "9744923000000000000 [9.744e18]"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "assetInfos(address)(uint256,uint256,uint256,uint256,uint256)",
+   "args": [
+    "0x1f3aa82227281ca364bfb3d253b0f1af1da6473e"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetInfos(address)(uint256,uint256,uint256,uint256,uint256)' 0x1f3aa82227281ca364bfb3d253b0f1af1da6473e",
+   "result": "1000032017709918791 [1e18]\n1000426297942034102 [1e18]\n7\n72\n1796726979 [1.796e9]"
+  },
+  {
+   "to": "0x48588b412add3e04bff7fba3be82f673a9d85b8f",
+   "sig": "lendingInterestRate(address,uint256,uint256)(uint256)",
+   "args": [
+    "0x1f3aa82227281ca364bfb3d253b0f1af1da6473e",
+    "0",
+    "1000"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x1f3aa82227281ca364bfb3d253b0f1af1da6473e 0 1000",
+   "result": "0"
+  },
+  {
+   "to": "0x48588b412add3e04bff7fba3be82f673a9d85b8f",
+   "sig": "lendingInterestRate(address,uint256,uint256)(uint256)",
+   "args": [
+    "0x1f3aa82227281ca364bfb3d253b0f1af1da6473e",
+    "8000",
+    "1000"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x1f3aa82227281ca364bfb3d253b0f1af1da6473e 8000 1000",
+   "result": "486"
+  },
+  {
+   "to": "0x48588b412add3e04bff7fba3be82f673a9d85b8f",
+   "sig": "lendingInterestRate(address,uint256,uint256)(uint256)",
+   "args": [
+    "0x1f3aa82227281ca364bfb3d253b0f1af1da6473e",
+    "10000",
+    "1000"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x1f3aa82227281ca364bfb3d253b0f1af1da6473e 10000 1000",
+   "result": "99274 [9.927e4]"
+  },
+  {
+   "to": "0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb",
+   "sig": "tokenToFeed(address)(address)",
+   "args": [
+    "0x1f3aa82227281ca364bfb3d253b0f1af1da6473e"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'tokenToFeed(address)(address)' 0x1f3aa82227281ca364bfb3d253b0f1af1da6473e",
+   "result": "0x6f57Ff507735BcD3d86af83aF77ABD10395b2904"
+  },
+  {
+   "to": "0x6f57ff507735bcd3d86af83af77abd10395b2904",
+   "sig": "latestRoundData()(uint80,int256,uint256,uint256,uint80)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x6f57ff507735bcd3d86af83af77abd10395b2904 'latestRoundData()(uint80,int256,uint256,uint256,uint80)' ",
+   "result": "1\n99978257 [9.997e7]\n1797563578 [1.797e9]\n1797563578 [1.797e9]\n1"
+  },
+  {
+   "to": "0x6f57ff507735bcd3d86af83af77abd10395b2904",
+   "sig": "decimals()(uint8)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x6f57ff507735bcd3d86af83af77abd10395b2904 'decimals()(uint8)' ",
+   "result": "8"
+  },
+  {
+   "to": "0x6f57ff507735bcd3d86af83af77abd10395b2904",
+   "sig": "description()(string)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x6f57ff507735bcd3d86af83af77abd10395b2904 'description()(string)' ",
+   "result": "\"RedStone Price Feed for USDC\""
+  },
+  {
+   "to": "0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb",
+   "sig": "getPrice(address)(uint256)",
+   "args": [
+    "0x1f3aa82227281ca364bfb3d253b0f1af1da6473e"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x1f3aa82227281ca364bfb3d253b0f1af1da6473e",
+   "result": "999782570000000000 [9.997e17]"
+  },
+  {
+   "to": "0x564770837ef8bbf077cfe54e5f6106538c815b22",
+   "sig": "name()(string)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x564770837ef8bbf077cfe54e5f6106538c815b22 'name()(string)' ",
+   "result": "\"WETH\""
+  },
+  {
+   "to": "0x694a37fa5c094c9fe0ce41d9ae38837d7ea0dcbb",
+   "sig": "totalSupply()(uint256)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x694a37fa5c094c9fe0ce41d9ae38837d7ea0dcbb 'totalSupply()(uint256)' ",
+   "result": "2613160638142687 [2.613e15]"
+  },
+  {
+   "to": "0xcb971cfc161728ce10741d9aa22cab8f95dc76d0",
+   "sig": "totalSupply()(uint256)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xcb971cfc161728ce10741d9aa22cab8f95dc76d0 'totalSupply()(uint256)' ",
+   "result": "0"
+  },
+  {
+   "to": "0x564770837ef8bbf077cfe54e5f6106538c815b22",
+   "sig": "balanceOf(address)(uint256)",
+   "args": [
+    "0x4e98435a8aaf5208985a2cf996271ba08c58f24e"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x564770837ef8bbf077cfe54e5f6106538c815b22 'balanceOf(address)(uint256)' 0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+   "result": "2613270637743559 [2.613e15]"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "VaultTokensAmount(address)(uint256)",
+   "args": [
+    "0x564770837ef8bbf077cfe54e5f6106538c815b22"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'VaultTokensAmount(address)(uint256)' 0x564770837ef8bbf077cfe54e5f6106538c815b22",
+   "result": "2613270637743559 [2.613e15]"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "assetInfos(address)(uint256,uint256,uint256,uint256,uint256)",
+   "args": [
+    "0x564770837ef8bbf077cfe54e5f6106538c815b22"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetInfos(address)(uint256,uint256,uint256,uint256,uint256)' 0x564770837ef8bbf077cfe54e5f6106538c815b22",
+   "result": "1000000244203450025 [1e18]\n1000039284760273948 [1e18]\n0\n0\n1796726969 [1.796e9]"
+  },
+  {
+   "to": "0x48588b412add3e04bff7fba3be82f673a9d85b8f",
+   "sig": "lendingInterestRate(address,uint256,uint256)(uint256)",
+   "args": [
+    "0x564770837ef8bbf077cfe54e5f6106538c815b22",
+    "0",
+    "1200"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x564770837ef8bbf077cfe54e5f6106538c815b22 0 1200",
+   "result": "0"
+  },
+  {
+   "to": "0x48588b412add3e04bff7fba3be82f673a9d85b8f",
+   "sig": "lendingInterestRate(address,uint256,uint256)(uint256)",
+   "args": [
+    "0x564770837ef8bbf077cfe54e5f6106538c815b22",
+    "8000",
+    "1200"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x564770837ef8bbf077cfe54e5f6106538c815b22 8000 1200",
+   "result": "3264"
+  },
+  {
+   "to": "0x48588b412add3e04bff7fba3be82f673a9d85b8f",
+   "sig": "lendingInterestRate(address,uint256,uint256)(uint256)",
+   "args": [
+    "0x564770837ef8bbf077cfe54e5f6106538c815b22",
+    "10000",
+    "1200"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x564770837ef8bbf077cfe54e5f6106538c815b22 10000 1200",
+   "result": "584080 [5.84e5]"
+  },
+  {
+   "to": "0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb",
+   "sig": "tokenToFeed(address)(address)",
+   "args": [
+    "0x564770837ef8bbf077cfe54e5f6106538c815b22"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'tokenToFeed(address)(address)' 0x564770837ef8bbf077cfe54e5f6106538c815b22",
+   "result": "0xeC7C6AdcC867E1C22713D14797339750E36538E4"
+  },
+  {
+   "to": "0xec7c6adcc867e1c22713d14797339750e36538e4",
+   "sig": "latestRoundData()(uint80,int256,uint256,uint256,uint80)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xec7c6adcc867e1c22713d14797339750e36538e4 'latestRoundData()(uint80,int256,uint256,uint256,uint80)' ",
+   "result": "1\n142529179400 [1.425e11]\n1797575749 [1.797e9]\n1797575749 [1.797e9]\n1"
+  },
+  {
+   "to": "0xec7c6adcc867e1c22713d14797339750e36538e4",
+   "sig": "decimals()(uint8)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xec7c6adcc867e1c22713d14797339750e36538e4 'decimals()(uint8)' ",
+   "result": "8"
+  },
+  {
+   "to": "0xec7c6adcc867e1c22713d14797339750e36538e4",
+   "sig": "description()(string)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xec7c6adcc867e1c22713d14797339750e36538e4 'description()(string)' ",
+   "result": "\"RedStone Price Feed for ETH\""
+  },
+  {
+   "to": "0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb",
+   "sig": "getPrice(address)(uint256)",
+   "args": [
+    "0x564770837ef8bbf077cfe54e5f6106538c815b22"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x564770837ef8bbf077cfe54e5f6106538c815b22",
+   "result": "1425291794000000000000 [1.425e21]"
+  },
+  {
+   "to": "0xa5613ac7f1e83a68719b1398c8f6aaa25581db82",
+   "sig": "name()(string)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xa5613ac7f1e83a68719b1398c8f6aaa25581db82 'name()(string)' ",
+   "result": "\"Coinbase Wrapped BTC\""
+  },
+  {
+   "to": "0x54b3969b8ad67517082ebdcabedc64afdde92077",
+   "sig": "totalSupply()(uint256)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x54b3969b8ad67517082ebdcabedc64afdde92077 'totalSupply()(uint256)' ",
+   "result": "1554910000000000 [1.554e15]"
+  },
+  {
+   "to": "0xbd5d6e53457c7dfc7926edf0ffa1d65477dce3b3",
+   "sig": "totalSupply()(uint256)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xbd5d6e53457c7dfc7926edf0ffa1d65477dce3b3 'totalSupply()(uint256)' ",
+   "result": "1930000000000 [1.93e12]"
+  },
+  {
+   "to": "0xa5613ac7f1e83a68719b1398c8f6aaa25581db82",
+   "sig": "balanceOf(address)(uint256)",
+   "args": [
+    "0x4e98435a8aaf5208985a2cf996271ba08c58f24e"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xa5613ac7f1e83a68719b1398c8f6aaa25581db82 'balanceOf(address)(uint256)' 0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+   "result": "155298 [1.552e5]"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "VaultTokensAmount(address)(uint256)",
+   "args": [
+    "0xa5613ac7f1e83a68719b1398c8f6aaa25581db82"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'VaultTokensAmount(address)(uint256)' 0xa5613ac7f1e83a68719b1398c8f6aaa25581db82",
+   "result": "1552980000000000 [1.552e15]"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "assetInfos(address)(uint256,uint256,uint256,uint256,uint256)",
+   "args": [
+    "0xa5613ac7f1e83a68719b1398c8f6aaa25581db82"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetInfos(address)(uint256,uint256,uint256,uint256,uint256)' 0xa5613ac7f1e83a68719b1398c8f6aaa25581db82",
+   "result": "1000000000000000000 [1e18]\n1000000000000000000 [1e18]\n0\n0\n1784076093 [1.784e9]"
+  },
+  {
+   "to": "0x48588b412add3e04bff7fba3be82f673a9d85b8f",
+   "sig": "lendingInterestRate(address,uint256,uint256)(uint256)",
+   "args": [
+    "0xa5613ac7f1e83a68719b1398c8f6aaa25581db82",
+    "0",
+    "1100"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0xa5613ac7f1e83a68719b1398c8f6aaa25581db82 0 1100",
+   "result": "0"
+  },
+  {
+   "to": "0x48588b412add3e04bff7fba3be82f673a9d85b8f",
+   "sig": "lendingInterestRate(address,uint256,uint256)(uint256)",
+   "args": [
+    "0xa5613ac7f1e83a68719b1398c8f6aaa25581db82",
+    "8000",
+    "1100"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0xa5613ac7f1e83a68719b1398c8f6aaa25581db82 8000 1100",
+   "result": "3600"
+  },
+  {
+   "to": "0x48588b412add3e04bff7fba3be82f673a9d85b8f",
+   "sig": "lendingInterestRate(address,uint256,uint256)(uint256)",
+   "args": [
+    "0xa5613ac7f1e83a68719b1398c8f6aaa25581db82",
+    "10000",
+    "1100"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0xa5613ac7f1e83a68719b1398c8f6aaa25581db82 10000 1100",
+   "result": "643370 [6.433e5]"
+  },
+  {
+   "to": "0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb",
+   "sig": "tokenToFeed(address)(address)",
+   "args": [
+    "0xa5613ac7f1e83a68719b1398c8f6aaa25581db82"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'tokenToFeed(address)(address)' 0xa5613ac7f1e83a68719b1398c8f6aaa25581db82",
+   "result": "0x98DC6E90D4c2f212ed9d124aD2aFBa4833268633"
+  },
+  {
+   "to": "0x98dc6e90d4c2f212ed9d124ad2afba4833268633",
+   "sig": "latestRoundData()(uint80,int256,uint256,uint256,uint80)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x98dc6e90d4c2f212ed9d124ad2afba4833268633 'latestRoundData()(uint80,int256,uint256,uint256,uint80)' ",
+   "result": "1\n4497570573600 [4.497e12]\n1797574704 [1.797e9]\n1797574704 [1.797e9]\n1"
+  },
+  {
+   "to": "0x98dc6e90d4c2f212ed9d124ad2afba4833268633",
+   "sig": "decimals()(uint8)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x98dc6e90d4c2f212ed9d124ad2afba4833268633 'decimals()(uint8)' ",
+   "result": "8"
+  },
+  {
+   "to": "0x98dc6e90d4c2f212ed9d124ad2afba4833268633",
+   "sig": "description()(string)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x98dc6e90d4c2f212ed9d124ad2afba4833268633 'description()(string)' ",
+   "result": "\"RedStone Price Feed for WBTC\""
+  },
+  {
+   "to": "0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb",
+   "sig": "getPrice(address)(uint256)",
+   "args": [
+    "0xa5613ac7f1e83a68719b1398c8f6aaa25581db82"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0xa5613ac7f1e83a68719b1398c8f6aaa25581db82",
+   "result": "44975705736000000000000 [4.497e22]"
+  },
+  {
+   "to": "0x0555e30da8f98308edb960aa94c0db47230d2b9c",
+   "sig": "name()(string)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x0555e30da8f98308edb960aa94c0db47230d2b9c 'name()(string)' ",
+   "result": "\"Wrapped BTC\""
+  },
+  {
+   "to": "0x2b2c5648c6a1ae166353f5e264ff6e6168aa170a",
+   "sig": "totalSupply()(uint256)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x2b2c5648c6a1ae166353f5e264ff6e6168aa170a 'totalSupply()(uint256)' ",
+   "result": "17820000000000 [1.782e13]"
+  },
+  {
+   "to": "0x23e04e9ccedc4116fa9b0018f08ef23e0509cb48",
+   "sig": "totalSupply()(uint256)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x23e04e9ccedc4116fa9b0018f08ef23e0509cb48 'totalSupply()(uint256)' ",
+   "result": "0"
+  },
+  {
+   "to": "0x0555e30da8f98308edb960aa94c0db47230d2b9c",
+   "sig": "balanceOf(address)(uint256)",
+   "args": [
+    "0x4e98435a8aaf5208985a2cf996271ba08c58f24e"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x0555e30da8f98308edb960aa94c0db47230d2b9c 'balanceOf(address)(uint256)' 0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+   "result": "1782"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "VaultTokensAmount(address)(uint256)",
+   "args": [
+    "0x0555e30da8f98308edb960aa94c0db47230d2b9c"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'VaultTokensAmount(address)(uint256)' 0x0555e30da8f98308edb960aa94c0db47230d2b9c",
+   "result": "17820000000000 [1.782e13]"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "assetInfos(address)(uint256,uint256,uint256,uint256,uint256)",
+   "args": [
+    "0x0555e30da8f98308edb960aa94c0db47230d2b9c"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetInfos(address)(uint256,uint256,uint256,uint256,uint256)' 0x0555e30da8f98308edb960aa94c0db47230d2b9c",
+   "result": "1000000000000000000 [1e18]\n1000000000000000000 [1e18]\n0\n0\n1796726966 [1.796e9]"
+  },
+  {
+   "to": "0x48588b412add3e04bff7fba3be82f673a9d85b8f",
+   "sig": "lendingInterestRate(address,uint256,uint256)(uint256)",
+   "args": [
+    "0x0555e30da8f98308edb960aa94c0db47230d2b9c",
+    "0",
+    "1100"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x0555e30da8f98308edb960aa94c0db47230d2b9c 0 1100",
+   "result": "0"
+  },
+  {
+   "to": "0x48588b412add3e04bff7fba3be82f673a9d85b8f",
+   "sig": "lendingInterestRate(address,uint256,uint256)(uint256)",
+   "args": [
+    "0x0555e30da8f98308edb960aa94c0db47230d2b9c",
+    "8000",
+    "1100"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x0555e30da8f98308edb960aa94c0db47230d2b9c 8000 1100",
+   "result": "3600"
+  },
+  {
+   "to": "0x48588b412add3e04bff7fba3be82f673a9d85b8f",
+   "sig": "lendingInterestRate(address,uint256,uint256)(uint256)",
+   "args": [
+    "0x0555e30da8f98308edb960aa94c0db47230d2b9c",
+    "10000",
+    "1100"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x0555e30da8f98308edb960aa94c0db47230d2b9c 10000 1100",
+   "result": "643370 [6.433e5]"
+  },
+  {
+   "to": "0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb",
+   "sig": "tokenToFeed(address)(address)",
+   "args": [
+    "0x0555e30da8f98308edb960aa94c0db47230d2b9c"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'tokenToFeed(address)(address)' 0x0555e30da8f98308edb960aa94c0db47230d2b9c",
+   "result": "0x98DC6E90D4c2f212ed9d124aD2aFBa4833268633"
+  },
+  {
+   "to": "0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb",
+   "sig": "getPrice(address)(uint256)",
+   "args": [
+    "0x0555e30da8f98308edb960aa94c0db47230d2b9c"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x0555e30da8f98308edb960aa94c0db47230d2b9c",
+   "result": "44975705736000000000000 [4.497e22]"
+  },
+  {
+   "to": "0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c",
+   "sig": "name()(string)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c 'name()(string)' ",
+   "result": "\"Wrapped 0G\""
+  },
+  {
+   "to": "0x4705d29ca9b21db7fd52871358b2d430472626d3",
+   "sig": "totalSupply()(uint256)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4705d29ca9b21db7fd52871358b2d430472626d3 'totalSupply()(uint256)' ",
+   "result": "4000000000000000000 [4e18]"
+  },
+  {
+   "to": "0x47404549af748c9ccb2f232fe6ace0a3a9727bf6",
+   "sig": "totalSupply()(uint256)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x47404549af748c9ccb2f232fe6ace0a3a9727bf6 'totalSupply()(uint256)' ",
+   "result": "0"
+  },
+  {
+   "to": "0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c",
+   "sig": "balanceOf(address)(uint256)",
+   "args": [
+    "0x4e98435a8aaf5208985a2cf996271ba08c58f24e"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c 'balanceOf(address)(uint256)' 0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+   "result": "4000000000000000000 [4e18]"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "VaultTokensAmount(address)(uint256)",
+   "args": [
+    "0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'VaultTokensAmount(address)(uint256)' 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c",
+   "result": "4000000000000000000 [4e18]"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "assetInfos(address)(uint256,uint256,uint256,uint256,uint256)",
+   "args": [
+    "0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetInfos(address)(uint256,uint256,uint256,uint256,uint256)' 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c",
+   "result": "1000000000000000000 [1e18]\n1000000000000000000 [1e18]\n0\n0\n1793608888 [1.793e9]"
+  },
+  {
+   "to": "0x48588b412add3e04bff7fba3be82f673a9d85b8f",
+   "sig": "lendingInterestRate(address,uint256,uint256)(uint256)",
+   "args": [
+    "0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c",
+    "0",
+    "1200"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c 0 1200",
+   "result": "0"
+  },
+  {
+   "to": "0x48588b412add3e04bff7fba3be82f673a9d85b8f",
+   "sig": "lendingInterestRate(address,uint256,uint256)(uint256)",
+   "args": [
+    "0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c",
+    "8000",
+    "1200"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c 8000 1200",
+   "result": "700"
+  },
+  {
+   "to": "0x48588b412add3e04bff7fba3be82f673a9d85b8f",
+   "sig": "lendingInterestRate(address,uint256,uint256)(uint256)",
+   "args": [
+    "0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c",
+    "10000",
+    "1200"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c 10000 1200",
+   "result": "201733 [2.017e5]"
+  },
+  {
+   "to": "0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb",
+   "sig": "tokenToFeed(address)(address)",
+   "args": [
+    "0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'tokenToFeed(address)(address)' 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c",
+   "result": "0xefe76D1C11F267d8735D240f53317F238D8C77c9"
+  },
+  {
+   "to": "0xefe76d1c11f267d8735d240f53317f238d8c77c9",
+   "sig": "latestRoundData()(uint80,int256,uint256,uint256,uint80)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xefe76d1c11f267d8735d240f53317f238d8c77c9 'latestRoundData()(uint80,int256,uint256,uint256,uint80)' ",
+   "result": "1\n7024459 [7.024e6]\n1797570625 [1.797e9]\n1797570625 [1.797e9]\n1"
+  },
+  {
+   "to": "0xefe76d1c11f267d8735d240f53317f238d8c77c9",
+   "sig": "decimals()(uint8)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xefe76d1c11f267d8735d240f53317f238d8c77c9 'decimals()(uint8)' ",
+   "result": "8"
+  },
+  {
+   "to": "0xefe76d1c11f267d8735d240f53317f238d8c77c9",
+   "sig": "description()(string)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xefe76d1c11f267d8735d240f53317f238d8c77c9 'description()(string)' ",
+   "result": "\"RedStone Price Feed for 0G\""
+  },
+  {
+   "to": "0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb",
+   "sig": "getPrice(address)(uint256)",
+   "args": [
+    "0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c",
+   "result": "70244590000000000 [7.024e16]"
+  },
+  {
+   "to": "0x4b3c2f55fa67679b382c979a082df1b32079b4cb",
+   "sig": "name()(string)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4b3c2f55fa67679b382c979a082df1b32079b4cb 'name()(string)' ",
+   "result": "\"Ascend Staked 0G\""
+  },
+  {
+   "to": "0xe14ad319f0e9cdd8272f89571ddd59718d228f76",
+   "sig": "totalSupply()(uint256)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xe14ad319f0e9cdd8272f89571ddd59718d228f76 'totalSupply()(uint256)' ",
+   "result": "33000612640723407041 [3.3e19]"
+  },
+  {
+   "to": "0xeb6f8f56596afecacab0eee95eecca97dcecefe7",
+   "sig": "totalSupply()(uint256)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xeb6f8f56596afecacab0eee95eecca97dcecefe7 'totalSupply()(uint256)' ",
+   "result": "1470986017966323841 [1.47e18]"
+  },
+  {
+   "to": "0x4b3c2f55fa67679b382c979a082df1b32079b4cb",
+   "sig": "balanceOf(address)(uint256)",
+   "args": [
+    "0x4e98435a8aaf5208985a2cf996271ba08c58f24e"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4b3c2f55fa67679b382c979a082df1b32079b4cb 'balanceOf(address)(uint256)' 0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+   "result": "31530000000000000000 [3.153e19]"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "VaultTokensAmount(address)(uint256)",
+   "args": [
+    "0x4b3c2f55fa67679b382c979a082df1b32079b4cb"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'VaultTokensAmount(address)(uint256)' 0x4b3c2f55fa67679b382c979a082df1b32079b4cb",
+   "result": "31530000000000000000 [3.153e19]"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "assetInfos(address)(uint256,uint256,uint256,uint256,uint256)",
+   "args": [
+    "0x4b3c2f55fa67679b382c979a082df1b32079b4cb"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'assetInfos(address)(uint256,uint256,uint256,uint256,uint256)' 0x4b3c2f55fa67679b382c979a082df1b32079b4cb",
+   "result": "1000069714764079056 [1e18]\n1000157187062404664 [1e18]\n1\n42\n1793720500 [1.793e9]"
+  },
+  {
+   "to": "0x48588b412add3e04bff7fba3be82f673a9d85b8f",
+   "sig": "lendingInterestRate(address,uint256,uint256)(uint256)",
+   "args": [
+    "0x4b3c2f55fa67679b382c979a082df1b32079b4cb",
+    "0",
+    "1000"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x4b3c2f55fa67679b382c979a082df1b32079b4cb 0 1000",
+   "result": "0"
+  },
+  {
+   "to": "0x48588b412add3e04bff7fba3be82f673a9d85b8f",
+   "sig": "lendingInterestRate(address,uint256,uint256)(uint256)",
+   "args": [
+    "0x4b3c2f55fa67679b382c979a082df1b32079b4cb",
+    "8000",
+    "1000"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x4b3c2f55fa67679b382c979a082df1b32079b4cb 8000 1000",
+   "result": "781"
+  },
+  {
+   "to": "0x48588b412add3e04bff7fba3be82f673a9d85b8f",
+   "sig": "lendingInterestRate(address,uint256,uint256)(uint256)",
+   "args": [
+    "0x4b3c2f55fa67679b382c979a082df1b32079b4cb",
+    "10000",
+    "1000"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x48588b412add3e04bff7fba3be82f673a9d85b8f 'lendingInterestRate(address,uint256,uint256)(uint256)' 0x4b3c2f55fa67679b382c979a082df1b32079b4cb 10000 1000",
+   "result": "298900 [2.989e5]"
+  },
+  {
+   "to": "0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb",
+   "sig": "tokenToFeed(address)(address)",
+   "args": [
+    "0x4b3c2f55fa67679b382c979a082df1b32079b4cb"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'tokenToFeed(address)(address)' 0x4b3c2f55fa67679b382c979a082df1b32079b4cb",
+   "result": "0xB2a6d9a5A88118B608aEbb78DccBB914aCd3a9a0"
+  },
+  {
+   "to": "0xb2a6d9a5a88118b608aebb78dccbb914acd3a9a0",
+   "sig": "latestRoundData()(uint80,int256,uint256,uint256,uint80)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xb2a6d9a5a88118b608aebb78dccbb914acd3a9a0 'latestRoundData()(uint80,int256,uint256,uint256,uint80)' ",
+   "result": "1\n8152813 [8.152e6]\n1797570625 [1.797e9]\n1797570625 [1.797e9]\n1"
+  },
+  {
+   "to": "0xb2a6d9a5a88118b608aebb78dccbb914acd3a9a0",
+   "sig": "decimals()(uint8)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xb2a6d9a5a88118b608aebb78dccbb914acd3a9a0 'decimals()(uint8)' ",
+   "result": "8"
+  },
+  {
+   "to": "0xb2a6d9a5a88118b608aebb78dccbb914acd3a9a0",
+   "sig": "description()(string)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xb2a6d9a5a88118b608aebb78dccbb914acd3a9a0 'description()(string)' ",
+   "result": "\"a0G / USD (RedStone 0G/USD x a0G_FUNDAMENTAL)\""
+  },
+  {
+   "to": "0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb",
+   "sig": "getPrice(address)(uint256)",
+   "args": [
+    "0x4b3c2f55fa67679b382c979a082df1b32079b4cb"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'getPrice(address)(uint256)' 0x4b3c2f55fa67679b382c979a082df1b32079b4cb",
+   "result": "81528130000000000 [8.152e16]"
+  },
+  {
+   "to": "0x005d73b1b62775ce76e86d00162f29ce8145a53d",
+   "sig": "hasRole(bytes32,address)(bool)",
+   "args": [
+    "0x5f58e3a2316349923ce3780f8d587db2d72378aed66a8261c916544fa6846ca5",
+    "0x6e8367114af04c6615e13142248c2cd3e26bfc6e"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0x5f58e3a2316349923ce3780f8d587db2d72378aed66a8261c916544fa6846ca5 0x6e8367114af04c6615e13142248c2cd3e26bfc6e",
+   "result": "true"
+  },
+  {
+   "to": "0x005d73b1b62775ce76e86d00162f29ce8145a53d",
+   "sig": "hasRole(bytes32,address)(bool)",
+   "args": [
+    "0x5f58e3a2316349923ce3780f8d587db2d72378aed66a8261c916544fa6846ca5",
+    "0x76cb4faf35708debadcb8eacffc4c050bf2c281e"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0x5f58e3a2316349923ce3780f8d587db2d72378aed66a8261c916544fa6846ca5 0x76cb4faf35708debadcb8eacffc4c050bf2c281e",
+   "result": "false"
+  },
+  {
+   "to": "0x005d73b1b62775ce76e86d00162f29ce8145a53d",
+   "sig": "hasRole(bytes32,address)(bool)",
+   "args": [
+    "0x5f58e3a2316349923ce3780f8d587db2d72378aed66a8261c916544fa6846ca5",
+    "0xe184dc36015eabe09ac741779829dd71200be260"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0x5f58e3a2316349923ce3780f8d587db2d72378aed66a8261c916544fa6846ca5 0xe184dc36015eabe09ac741779829dd71200be260",
+   "result": "false"
+  },
+  {
+   "to": "0x005d73b1b62775ce76e86d00162f29ce8145a53d",
+   "sig": "hasRole(bytes32,address)(bool)",
+   "args": [
+    "0x5f58e3a2316349923ce3780f8d587db2d72378aed66a8261c916544fa6846ca5",
+    "0x005d73b1b62775ce76e86d00162f29ce8145a53d"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0x5f58e3a2316349923ce3780f8d587db2d72378aed66a8261c916544fa6846ca5 0x005d73b1b62775ce76e86d00162f29ce8145a53d",
+   "result": "true"
+  },
+  {
+   "to": "0x005d73b1b62775ce76e86d00162f29ce8145a53d",
+   "sig": "hasRole(bytes32,address)(bool)",
+   "args": [
+    "0x5f58e3a2316349923ce3780f8d587db2d72378aed66a8261c916544fa6846ca5",
+    "0x0000000000000000000000000000000000000000"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0x5f58e3a2316349923ce3780f8d587db2d72378aed66a8261c916544fa6846ca5 0x0000000000000000000000000000000000000000",
+   "result": "false"
+  },
+  {
+   "to": "0x005d73b1b62775ce76e86d00162f29ce8145a53d",
+   "sig": "hasRole(bytes32,address)(bool)",
+   "args": [
+    "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1",
+    "0x6e8367114af04c6615e13142248c2cd3e26bfc6e"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1 0x6e8367114af04c6615e13142248c2cd3e26bfc6e",
+   "result": "false"
+  },
+  {
+   "to": "0x005d73b1b62775ce76e86d00162f29ce8145a53d",
+   "sig": "hasRole(bytes32,address)(bool)",
+   "args": [
+    "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1",
+    "0x76cb4faf35708debadcb8eacffc4c050bf2c281e"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1 0x76cb4faf35708debadcb8eacffc4c050bf2c281e",
+   "result": "true"
+  },
+  {
+   "to": "0x005d73b1b62775ce76e86d00162f29ce8145a53d",
+   "sig": "hasRole(bytes32,address)(bool)",
+   "args": [
+    "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1",
+    "0xe184dc36015eabe09ac741779829dd71200be260"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1 0xe184dc36015eabe09ac741779829dd71200be260",
+   "result": "true"
+  },
+  {
+   "to": "0x005d73b1b62775ce76e86d00162f29ce8145a53d",
+   "sig": "hasRole(bytes32,address)(bool)",
+   "args": [
+    "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1",
+    "0x005d73b1b62775ce76e86d00162f29ce8145a53d"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1 0x005d73b1b62775ce76e86d00162f29ce8145a53d",
+   "result": "false"
+  },
+  {
+   "to": "0x005d73b1b62775ce76e86d00162f29ce8145a53d",
+   "sig": "hasRole(bytes32,address)(bool)",
+   "args": [
+    "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1",
+    "0x0000000000000000000000000000000000000000"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1 0x0000000000000000000000000000000000000000",
+   "result": "false"
+  },
+  {
+   "to": "0x005d73b1b62775ce76e86d00162f29ce8145a53d",
+   "sig": "hasRole(bytes32,address)(bool)",
+   "args": [
+    "0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63",
+    "0x6e8367114af04c6615e13142248c2cd3e26bfc6e"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63 0x6e8367114af04c6615e13142248c2cd3e26bfc6e",
+   "result": "false"
+  },
+  {
+   "to": "0x005d73b1b62775ce76e86d00162f29ce8145a53d",
+   "sig": "hasRole(bytes32,address)(bool)",
+   "args": [
+    "0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63",
+    "0x76cb4faf35708debadcb8eacffc4c050bf2c281e"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63 0x76cb4faf35708debadcb8eacffc4c050bf2c281e",
+   "result": "true"
+  },
+  {
+   "to": "0x005d73b1b62775ce76e86d00162f29ce8145a53d",
+   "sig": "hasRole(bytes32,address)(bool)",
+   "args": [
+    "0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63",
+    "0xe184dc36015eabe09ac741779829dd71200be260"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63 0xe184dc36015eabe09ac741779829dd71200be260",
+   "result": "false"
+  },
+  {
+   "to": "0x005d73b1b62775ce76e86d00162f29ce8145a53d",
+   "sig": "hasRole(bytes32,address)(bool)",
+   "args": [
+    "0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63",
+    "0x005d73b1b62775ce76e86d00162f29ce8145a53d"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63 0x005d73b1b62775ce76e86d00162f29ce8145a53d",
+   "result": "false"
+  },
+  {
+   "to": "0x005d73b1b62775ce76e86d00162f29ce8145a53d",
+   "sig": "hasRole(bytes32,address)(bool)",
+   "args": [
+    "0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63",
+    "0x0000000000000000000000000000000000000000"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'hasRole(bytes32,address)(bool)' 0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63 0x0000000000000000000000000000000000000000",
+   "result": "false"
+  },
+  {
+   "to": "0xe184dc36015eabe09ac741779829dd71200be260",
+   "sig": "guardian()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xe184dc36015eabe09ac741779829dd71200be260 'guardian()(address)' ",
+   "result": "0x6E8367114af04c6615e13142248C2Cd3E26Bfc6E"
+  },
+  {
+   "to": "0xe184dc36015eabe09ac741779829dd71200be260",
+   "sig": "timelock()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xe184dc36015eabe09ac741779829dd71200be260 'timelock()(address)' ",
+   "result": "0x005d73B1B62775cE76E86d00162f29Ce8145a53d"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "setter()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'setter()(address)' ",
+   "result": "0x005d73B1B62775cE76E86d00162f29Ce8145a53d"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "guardian()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'guardian()(address)' ",
+   "result": "0x6E8367114af04c6615e13142248C2Cd3E26Bfc6E"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "paused()(bool)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'paused()(bool)' ",
+   "result": "false"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "oracleAddr()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'oracleAddr()(address)' ",
+   "result": "0xd9CeC274c73E3207C4F5d1AC26c3C8C7AC50D3cB"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "lendingVault()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'lendingVault()(address)' ",
+   "result": "0x4E98435A8AAf5208985a2Cf996271Ba08C58F24e"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "coreAlgorithm()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'coreAlgorithm()(address)' ",
+   "result": "0x48588b412AdD3e04bfF7FbA3be82f673a9D85B8F"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "coinFactory()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'coinFactory()(address)' ",
+   "result": "0x8B7939ba488Ff916257404461Cf5bE535100f262"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "flashLoanFeesAddress()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'flashLoanFeesAddress()(address)' ",
+   "result": "0x0000000000000000000000000000000000000000"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "normalFloorOfHealthFactor()(uint256)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'normalFloorOfHealthFactor()(uint256)' ",
+   "result": "1200000000000000000 [1.2e18]"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "homogeneousFloorOfHealthFactor()(uint256)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'homogeneousFloorOfHealthFactor()(uint256)' ",
+   "result": "1030000000000000000 [1.03e18]"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "riskIsolationModeAcceptAssets()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'riskIsolationModeAcceptAssets()(address)' ",
+   "result": "0x1Cd0690fF9a693f5EF2dD976660a8dAFc81A109c"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "xInterface(address)(bool)",
+   "args": [
+    "0xc7a0b95ea4b7db08a6ab7566d2e32d32655e0bb8"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 'xInterface(address)(bool)' 0xc7a0b95ea4b7db08a6ab7566d2e32d32655e0bb8",
+   "result": "true"
+  },
+  {
+   "to": "0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+   "sig": "setter()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4e98435a8aaf5208985a2cf996271ba08c58f24e 'setter()(address)' ",
+   "result": "0x005d73B1B62775cE76E86d00162f29Ce8145a53d"
+  },
+  {
+   "to": "0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+   "sig": "guardian()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4e98435a8aaf5208985a2cf996271ba08c58f24e 'guardian()(address)' ",
+   "result": "0x6E8367114af04c6615e13142248C2Cd3E26Bfc6E"
+  },
+  {
+   "to": "0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+   "sig": "paused()(bool)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4e98435a8aaf5208985a2cf996271ba08c58f24e 'paused()(bool)' ",
+   "result": "false"
+  },
+  {
+   "to": "0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+   "sig": "lendingManager()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4e98435a8aaf5208985a2cf996271ba08c58f24e 'lendingManager()(address)' ",
+   "result": "0x9579CD27C44E87924735E8345c6c091a72d0B21E"
+  },
+  {
+   "to": "0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+   "sig": "rebalancer()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4e98435a8aaf5208985a2cf996271ba08c58f24e 'rebalancer()(address)' ",
+   "result": "0x0000000000000000000000000000000000000000"
+  },
+  {
+   "to": "0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb",
+   "sig": "setter()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'setter()(address)' ",
+   "result": "0x005d73B1B62775cE76E86d00162f29Ce8145a53d"
+  },
+  {
+   "to": "0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb",
+   "sig": "maxStaleness()(uint256)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'maxStaleness()(uint256)' ",
+   "result": "25200 [2.52e4]"
+  },
+  {
+   "to": "0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb",
+   "sig": "st0gAdr()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'st0gAdr()(address)' ",
+   "result": "0x7bBC63D01CA42491c3E084C941c3E86e55951404"
+  },
+  {
+   "to": "0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb",
+   "sig": "st0gRateProvider()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 'st0gRateProvider()(address)' ",
+   "result": "0x0000000000000000000000000000000000000000"
+  },
+  {
+   "to": "0x8b7939ba488ff916257404461cf5be535100f262",
+   "sig": "setPermissionAddress()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x8b7939ba488ff916257404461cf5be535100f262 'setPermissionAddress()(address)' ",
+   "result": "0x005d73B1B62775cE76E86d00162f29Ce8145a53d"
+  },
+  {
+   "to": "0x8b7939ba488ff916257404461cf5be535100f262",
+   "sig": "lendingManager()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x8b7939ba488ff916257404461cf5be535100f262 'lendingManager()(address)' ",
+   "result": "0x9579CD27C44E87924735E8345c6c091a72d0B21E"
+  },
+  {
+   "to": "0x8b7939ba488ff916257404461cf5be535100f262",
+   "sig": "beacon()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x8b7939ba488ff916257404461cf5be535100f262 'beacon()(address)' ",
+   "result": "0x8c4Cd3Ea063E3755470aE9Fd12D25F17e3Dd16cB"
+  },
+  {
+   "to": "0xc7a0b95ea4b7db08a6ab7566d2e32d32655e0bb8",
+   "sig": "admin()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xc7a0b95ea4b7db08a6ab7566d2e32d32655e0bb8 'admin()(address)' ",
+   "result": "0x005d73B1B62775cE76E86d00162f29Ce8145a53d"
+  },
+  {
+   "to": "0xc7a0b95ea4b7db08a6ab7566d2e32d32655e0bb8",
+   "sig": "pendingAdmin()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xc7a0b95ea4b7db08a6ab7566d2e32d32655e0bb8 'pendingAdmin()(address)' ",
+   "result": "0x0000000000000000000000000000000000000000"
+  },
+  {
+   "to": "0xc7a0b95ea4b7db08a6ab7566d2e32d32655e0bb8",
+   "sig": "lendingManager()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xc7a0b95ea4b7db08a6ab7566d2e32d32655e0bb8 'lendingManager()(address)' ",
+   "result": "0x9579CD27C44E87924735E8345c6c091a72d0B21E"
+  },
+  {
+   "to": "0x8c4cd3ea063e3755470ae9fd12d25f17e3dd16cb",
+   "sig": "owner()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x8c4cd3ea063e3755470ae9fd12d25f17e3dd16cb 'owner()(address)' ",
+   "result": "0x005d73B1B62775cE76E86d00162f29Ce8145a53d"
+  },
+  {
+   "to": "0x8c4cd3ea063e3755470ae9fd12d25f17e3dd16cb",
+   "sig": "implementation()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x8c4cd3ea063e3755470ae9fd12d25f17e3dd16cb 'implementation()(address)' ",
+   "result": "0x81149c511F260Ae9bC8EA3ffB8bEa2E3deEE500a"
+  },
+  {
+   "to": "0x973ea4496ea7c127d2bbf0f378ca12510d3056f4",
+   "sig": "setPermissionAddress()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x973ea4496ea7c127d2bbf0f378ca12510d3056f4 'setPermissionAddress()(address)' ",
+   "result": "0x0000000000000000000000000000000000000000"
+  },
+  {
+   "to": "0xbddb3acf0a90029a1e7ebc3f82c7d9391c429a75",
+   "sig": "owner()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xbddb3acf0a90029a1e7ebc3f82c7d9391c429a75 'owner()(address)' ",
+   "result": "0xCBB3f4F47D3530318A09e86b80E032d865ecE82c"
+  },
+  {
+   "to": "0xbddb3acf0a90029a1e7ebc3f82c7d9391c429a75",
+   "sig": "feeAmountTickSpacing(uint24)(int24)",
+   "args": [
+    "3000"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xbddb3acf0a90029a1e7ebc3f82c7d9391c429a75 'feeAmountTickSpacing(uint24)(int24)' 3000",
+   "result": "60"
+  },
+  {
+   "to": "0x592ca1bff009e6c350a2e05cd55f219f808b8551",
+   "sig": "token0()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x592ca1bff009e6c350a2e05cd55f219f808b8551 'token0()(address)' ",
+   "result": "0x1Cd0690fF9a693f5EF2dD976660a8dAFc81A109c"
+  },
+  {
+   "to": "0x592ca1bff009e6c350a2e05cd55f219f808b8551",
+   "sig": "token1()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x592ca1bff009e6c350a2e05cd55f219f808b8551 'token1()(address)' ",
+   "result": "0x4B3c2f55fa67679b382c979A082Df1B32079B4cB"
+  },
+  {
+   "to": "0x592ca1bff009e6c350a2e05cd55f219f808b8551",
+   "sig": "fee()(uint24)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x592ca1bff009e6c350a2e05cd55f219f808b8551 'fee()(uint24)' ",
+   "result": "3000"
+  },
+  {
+   "to": "0x592ca1bff009e6c350a2e05cd55f219f808b8551",
+   "sig": "tickSpacing()(int24)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x592ca1bff009e6c350a2e05cd55f219f808b8551 'tickSpacing()(int24)' ",
+   "result": "60"
+  },
+  {
+   "to": "0x592ca1bff009e6c350a2e05cd55f219f808b8551",
+   "sig": "liquidity()(uint128)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x592ca1bff009e6c350a2e05cd55f219f808b8551 'liquidity()(uint128)' ",
+   "result": "68341992692951695203922040 [6.834e25]"
+  },
+  {
+   "to": "0x592ca1bff009e6c350a2e05cd55f219f808b8551",
+   "sig": "slot0()(uint160,int24,uint16,uint16,uint16,uint8,bool)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x592ca1bff009e6c350a2e05cd55f219f808b8551 'slot0()(uint160,int24,uint16,uint16,uint16,uint8,bool)' ",
+   "result": "74524392727896242886840639640 [7.452e28]\n-1225\n0\n1\n1\n0\ntrue"
+  },
+  {
+   "to": "0x592ca1bff009e6c350a2e05cd55f219f808b8551",
+   "sig": "protocolFees()(uint128,uint128)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x592ca1bff009e6c350a2e05cd55f219f808b8551 'protocolFees()(uint128,uint128)' ",
+   "result": "0\n0"
+  },
+  {
+   "to": "0x592ca1bff009e6c350a2e05cd55f219f808b8551",
+   "sig": "factory()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x592ca1bff009e6c350a2e05cd55f219f808b8551 'factory()(address)' ",
+   "result": "0xBDDB3aCF0A90029a1e7ebC3F82C7D9391C429A75"
+  },
+  {
+   "to": "0x592ca1bff009e6c350a2e05cd55f219f808b8551",
+   "sig": "maxLiquidityPerTick()(uint128)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x592ca1bff009e6c350a2e05cd55f219f808b8551 'maxLiquidityPerTick()(uint128)' ",
+   "result": "11505743598341114571880798222544994 [1.15e34]"
+  },
+  {
+   "to": "0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c",
+   "sig": "balanceOf(address)(uint256)",
+   "args": [
+    "0x592ca1bff009e6c350a2e05cd55f219f808b8551"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x1cd0690ff9a693f5ef2dd976660a8dafc81a109c 'balanceOf(address)(uint256)' 0x592ca1bff009e6c350a2e05cd55f219f808b8551",
+   "result": "1603163295350612743520534 [1.603e24]"
+  },
+  {
+   "to": "0x4b3c2f55fa67679b382c979a082df1b32079b4cb",
+   "sig": "balanceOf(address)(uint256)",
+   "args": [
+    "0x592ca1bff009e6c350a2e05cd55f219f808b8551"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4b3c2f55fa67679b382c979a082df1b32079b4cb 'balanceOf(address)(uint256)' 0x592ca1bff009e6c350a2e05cd55f219f808b8551",
+   "result": "692386888935049088568955 [6.923e23]"
+  },
+  {
+   "to": "0xca8dec339bd9fef9b3707f559b741a0a542a1d71",
+   "sig": "factory()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xca8dec339bd9fef9b3707f559b741a0a542a1d71 'factory()(address)' ",
+   "result": "0xBDDB3aCF0A90029a1e7ebC3F82C7D9391C429A75"
+  },
+  {
+   "to": "0xb8d13405f16e76638404c1d758a090271a88e4e2",
+   "sig": "factory()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xb8d13405f16e76638404c1d758a090271a88e4e2 'factory()(address)' ",
+   "result": "0xBDDB3aCF0A90029a1e7ebC3F82C7D9391C429A75"
+  },
+  {
+   "to": "0xb8d13405f16e76638404c1d758a090271a88e4e2",
+   "sig": "factoryV2()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xb8d13405f16e76638404c1d758a090271a88e4e2 'factoryV2()(address)' ",
+   "result": "0x0000000000000000000000000000000000000000"
+  },
+  {
+   "to": "0xb8d13405f16e76638404c1d758a090271a88e4e2",
+   "sig": "positionManager()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xb8d13405f16e76638404c1d758a090271a88e4e2 'positionManager()(address)' ",
+   "result": "0xcA8Dec339bD9fef9B3707F559b741a0a542A1D71"
+  },
+  {
+   "to": "0xbddb3acf0a90029a1e7ebc3f82c7d9391c429a75",
+   "sig": "getPool(address,address,uint24)(address)",
+   "args": [
+    "0x1Cd0690fF9a693f5EF2dD976660a8dAFc81A109c",
+    "0x4B3c2f55fa67679b382c979A082Df1B32079B4cB",
+    "3000"
+   ],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xbddb3acf0a90029a1e7ebc3f82c7d9391c429a75 'getPool(address,address,uint24)(address)' 0x1Cd0690fF9a693f5EF2dD976660a8dAFc81A109c 0x4B3c2f55fa67679b382c979A082Df1B32079B4cB 3000",
+   "result": "0x592ca1bff009E6c350a2e05cd55F219f808B8551"
+  },
+  {
+   "to": "0x6e8367114af04c6615e13142248c2cd3e26bfc6e",
+   "sig": "eth_getCode",
+   "args": [],
+   "cmd": "cast code --rpc-url https://evmrpc.0g.ai --block 53349702 0x6e8367114af04c6615e13142248c2cd3e26bfc6e",
+   "result": "0x"
+  },
+  {
+   "to": "0x76cb4faf35708debadcb8eacffc4c050bf2c281e",
+   "sig": "eth_getCode",
+   "args": [],
+   "cmd": "cast code --rpc-url https://evmrpc.0g.ai --block 53349702 0x76cb4faf35708debadcb8eacffc4c050bf2c281e",
+   "result": "0x"
+  },
+  {
+   "to": "0xcbb3f4f47d3530318a09e86b80e032d865ece82c",
+   "sig": "eth_getCode",
+   "args": [],
+   "cmd": "cast code --rpc-url https://evmrpc.0g.ai --block 53349702 0xcbb3f4f47d3530318a09e86b80e032d865ece82c",
+   "result": "0x"
+  },
+  {
+   "to": "0x9579cd27c44e87924735e8345c6c091a72d0b21e",
+   "sig": "storage:0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+   "args": [],
+   "cmd": "cast storage --rpc-url https://evmrpc.0g.ai --block 53349702 0x9579cd27c44e87924735e8345c6c091a72d0b21e 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+   "result": "0x000000000000000000000000565d26092f94340c8d502dd3b8bbad47bfd0035c"
+  },
+  {
+   "to": "0xc7a0b95ea4b7db08a6ab7566d2e32d32655e0bb8",
+   "sig": "storage:0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+   "args": [],
+   "cmd": "cast storage --rpc-url https://evmrpc.0g.ai --block 53349702 0xc7a0b95ea4b7db08a6ab7566d2e32d32655e0bb8 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+   "result": "0x000000000000000000000000b678fee6ebb79f862ddb0e648249a2b1d23a146f"
+  },
+  {
+   "to": "0x4e98435a8aaf5208985a2cf996271ba08c58f24e",
+   "sig": "storage:0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+   "args": [],
+   "cmd": "cast storage --rpc-url https://evmrpc.0g.ai --block 53349702 0x4e98435a8aaf5208985a2cf996271ba08c58f24e 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+   "result": "0x0000000000000000000000002080e2ea3843d28b6ef66e813aa0e58ef4663507"
+  },
+  {
+   "to": "0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb",
+   "sig": "storage:0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+   "args": [],
+   "cmd": "cast storage --rpc-url https://evmrpc.0g.ai --block 53349702 0xd9cec274c73e3207c4f5d1ac26c3c8c7ac50d3cb 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+   "result": "0x00000000000000000000000069ae971825f4aa8575b649368dede881088df5a2"
+  },
+  {
+   "to": "0x8b7939ba488ff916257404461cf5be535100f262",
+   "sig": "storage:0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+   "args": [],
+   "cmd": "cast storage --rpc-url https://evmrpc.0g.ai --block 53349702 0x8b7939ba488ff916257404461cf5be535100f262 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+   "result": "0x0000000000000000000000006a2274884c6a6432714baf93acdf06ccc644db94"
+  },
+  {
+   "to": "0x592ca1bff009e6c350a2e05cd55f219f808b8551",
+   "sig": "feeGrowthGlobal0X128()(uint256)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x592ca1bff009e6c350a2e05cd55f219f808b8551 'feeGrowthGlobal0X128()(uint256)' ",
+   "result": "216135470699796046371378064684725538 [2.161e35]"
+  },
+  {
+   "to": "0x005d73b1b62775ce76e86d00162f29ce8145a53d",
+   "sig": "getMinDelay()(uint256)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x005d73b1b62775ce76e86d00162f29ce8145a53d 'getMinDelay()(uint256)' ",
+   "result": "14400 [1.44e4]"
+  },
+  {
+   "to": "0x0fe34f42911026a27646f5b52d7f95b3fb14334f",
+   "sig": "setter()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x0fe34f42911026a27646f5b52d7f95b3fb14334f 'setter()(address)' ",
+   "result": "0x9579CD27C44E87924735E8345c6c091a72d0B21E"
+  },
+  {
+   "to": "0x0fe34f42911026a27646f5b52d7f95b3fb14334f",
+   "sig": "manager()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x0fe34f42911026a27646f5b52d7f95b3fb14334f 'manager()(address)' ",
+   "result": "0x9579CD27C44E87924735E8345c6c091a72d0B21E"
+  },
+  {
+   "to": "0x84438c6267c2c142813c7d715c6a38fe8d455c6f",
+   "sig": "setter()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x84438c6267c2c142813c7d715c6a38fe8d455c6f 'setter()(address)' ",
+   "result": "0x9579CD27C44E87924735E8345c6c091a72d0B21E"
+  },
+  {
+   "to": "0x84438c6267c2c142813c7d715c6a38fe8d455c6f",
+   "sig": "manager()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x84438c6267c2c142813c7d715c6a38fe8d455c6f 'manager()(address)' ",
+   "result": "0x9579CD27C44E87924735E8345c6c091a72d0B21E"
+  },
+  {
+   "to": "0x694a37fa5c094c9fe0ce41d9ae38837d7ea0dcbb",
+   "sig": "setter()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x694a37fa5c094c9fe0ce41d9ae38837d7ea0dcbb 'setter()(address)' ",
+   "result": "0x9579CD27C44E87924735E8345c6c091a72d0B21E"
+  },
+  {
+   "to": "0x694a37fa5c094c9fe0ce41d9ae38837d7ea0dcbb",
+   "sig": "manager()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x694a37fa5c094c9fe0ce41d9ae38837d7ea0dcbb 'manager()(address)' ",
+   "result": "0x9579CD27C44E87924735E8345c6c091a72d0B21E"
+  },
+  {
+   "to": "0xcb971cfc161728ce10741d9aa22cab8f95dc76d0",
+   "sig": "setter()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xcb971cfc161728ce10741d9aa22cab8f95dc76d0 'setter()(address)' ",
+   "result": "0x9579CD27C44E87924735E8345c6c091a72d0B21E"
+  },
+  {
+   "to": "0xcb971cfc161728ce10741d9aa22cab8f95dc76d0",
+   "sig": "manager()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xcb971cfc161728ce10741d9aa22cab8f95dc76d0 'manager()(address)' ",
+   "result": "0x9579CD27C44E87924735E8345c6c091a72d0B21E"
+  },
+  {
+   "to": "0x54b3969b8ad67517082ebdcabedc64afdde92077",
+   "sig": "setter()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x54b3969b8ad67517082ebdcabedc64afdde92077 'setter()(address)' ",
+   "result": "0x9579CD27C44E87924735E8345c6c091a72d0B21E"
+  },
+  {
+   "to": "0x54b3969b8ad67517082ebdcabedc64afdde92077",
+   "sig": "manager()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x54b3969b8ad67517082ebdcabedc64afdde92077 'manager()(address)' ",
+   "result": "0x9579CD27C44E87924735E8345c6c091a72d0B21E"
+  },
+  {
+   "to": "0xbd5d6e53457c7dfc7926edf0ffa1d65477dce3b3",
+   "sig": "setter()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xbd5d6e53457c7dfc7926edf0ffa1d65477dce3b3 'setter()(address)' ",
+   "result": "0x9579CD27C44E87924735E8345c6c091a72d0B21E"
+  },
+  {
+   "to": "0xbd5d6e53457c7dfc7926edf0ffa1d65477dce3b3",
+   "sig": "manager()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xbd5d6e53457c7dfc7926edf0ffa1d65477dce3b3 'manager()(address)' ",
+   "result": "0x9579CD27C44E87924735E8345c6c091a72d0B21E"
+  },
+  {
+   "to": "0x2b2c5648c6a1ae166353f5e264ff6e6168aa170a",
+   "sig": "setter()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x2b2c5648c6a1ae166353f5e264ff6e6168aa170a 'setter()(address)' ",
+   "result": "0x9579CD27C44E87924735E8345c6c091a72d0B21E"
+  },
+  {
+   "to": "0x2b2c5648c6a1ae166353f5e264ff6e6168aa170a",
+   "sig": "manager()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x2b2c5648c6a1ae166353f5e264ff6e6168aa170a 'manager()(address)' ",
+   "result": "0x9579CD27C44E87924735E8345c6c091a72d0B21E"
+  },
+  {
+   "to": "0x23e04e9ccedc4116fa9b0018f08ef23e0509cb48",
+   "sig": "setter()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x23e04e9ccedc4116fa9b0018f08ef23e0509cb48 'setter()(address)' ",
+   "result": "0x9579CD27C44E87924735E8345c6c091a72d0B21E"
+  },
+  {
+   "to": "0x23e04e9ccedc4116fa9b0018f08ef23e0509cb48",
+   "sig": "manager()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x23e04e9ccedc4116fa9b0018f08ef23e0509cb48 'manager()(address)' ",
+   "result": "0x9579CD27C44E87924735E8345c6c091a72d0B21E"
+  },
+  {
+   "to": "0x4705d29ca9b21db7fd52871358b2d430472626d3",
+   "sig": "setter()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4705d29ca9b21db7fd52871358b2d430472626d3 'setter()(address)' ",
+   "result": "0x9579CD27C44E87924735E8345c6c091a72d0B21E"
+  },
+  {
+   "to": "0x4705d29ca9b21db7fd52871358b2d430472626d3",
+   "sig": "manager()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x4705d29ca9b21db7fd52871358b2d430472626d3 'manager()(address)' ",
+   "result": "0x9579CD27C44E87924735E8345c6c091a72d0B21E"
+  },
+  {
+   "to": "0x47404549af748c9ccb2f232fe6ace0a3a9727bf6",
+   "sig": "setter()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x47404549af748c9ccb2f232fe6ace0a3a9727bf6 'setter()(address)' ",
+   "result": "0x9579CD27C44E87924735E8345c6c091a72d0B21E"
+  },
+  {
+   "to": "0x47404549af748c9ccb2f232fe6ace0a3a9727bf6",
+   "sig": "manager()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0x47404549af748c9ccb2f232fe6ace0a3a9727bf6 'manager()(address)' ",
+   "result": "0x9579CD27C44E87924735E8345c6c091a72d0B21E"
+  },
+  {
+   "to": "0xe14ad319f0e9cdd8272f89571ddd59718d228f76",
+   "sig": "setter()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xe14ad319f0e9cdd8272f89571ddd59718d228f76 'setter()(address)' ",
+   "result": "0x9579CD27C44E87924735E8345c6c091a72d0B21E"
+  },
+  {
+   "to": "0xe14ad319f0e9cdd8272f89571ddd59718d228f76",
+   "sig": "manager()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xe14ad319f0e9cdd8272f89571ddd59718d228f76 'manager()(address)' ",
+   "result": "0x9579CD27C44E87924735E8345c6c091a72d0B21E"
+  },
+  {
+   "to": "0xeb6f8f56596afecacab0eee95eecca97dcecefe7",
+   "sig": "setter()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xeb6f8f56596afecacab0eee95eecca97dcecefe7 'setter()(address)' ",
+   "result": "0x9579CD27C44E87924735E8345c6c091a72d0B21E"
+  },
+  {
+   "to": "0xeb6f8f56596afecacab0eee95eecca97dcecefe7",
+   "sig": "manager()(address)",
+   "args": [],
+   "cmd": "cast call --rpc-url https://evmrpc.0g.ai --block 53349702 0xeb6f8f56596afecacab0eee95eecca97dcecefe7 'manager()(address)' ",
+   "result": "0x9579CD27C44E87924735E8345c6c091a72d0B21E"
+  }
+ ]
+}

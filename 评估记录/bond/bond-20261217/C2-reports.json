@@ -1,0 +1,1139 @@
+{
+  "reports": [
+    {
+      "id": "AR01",
+      "firm": "Hashlock",
+      "type": "audit",
+      "date": "2026-05-01",
+      "url": "https://beta.bond.xyz/audits/Bond-Smart-Contract-Audit-Report-Final-v3.pdf",
+      "audited_source": {
+        "kind": "git",
+        "repo_path": "工作流/.src-cache/zerrow-audit",
+        "commit": "fbea93101c30d6c6553eb208b8b2ea22d2de50b4",
+        "dir_path": "无"
+      },
+      "scope_evidence": "报告第 7 页 Audit Scope：Contract 1–8 文件表与 Audited GitHub Commit fbea931…（Bond-xyz/zerrow 公开 fork 中可取到）。报告只写 Audit Date May, 2026，日期按当月 1 日登记。Contract 3 contracts/lstInterface.sol 不在生产部署中，未登记",
+      "scope": [
+        {
+          "audited_path": "contracts/lendingManager.sol",
+          "production_source_id": "S04",
+          "production_path": "contracts/lendingManager.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/lendingInterface.sol",
+          "production_source_id": "S04",
+          "production_path": "contracts/lendingInterface.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/lendingVaults.sol",
+          "production_source_id": "S04",
+          "production_path": "contracts/lendingVaults.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/lendingCoreAlgorithm.sol",
+          "production_source_id": "S04",
+          "production_path": "contracts/lendingCoreAlgorithm.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/coinFactory.sol",
+          "production_source_id": "S04",
+          "production_path": "contracts/coinFactory.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/template/depositOrLoanCoin.sol",
+          "production_source_id": "S04",
+          "production_path": "contracts/template/depositOrLoanCoin.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/zerrowOracleRedstone.sol",
+          "production_source_id": "S04",
+          "production_path": "contracts/zerrowOracleRedstone.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        }
+      ]
+    },
+    {
+      "id": "AR02",
+      "firm": "Hashlock",
+      "type": "incremental_audit",
+      "date": "2026-06-01",
+      "url": "https://beta.bond.xyz/audits/Bond-Smart-Contract-Audit-Report-Final-v3.pdf",
+      "audited_source": {
+        "kind": "git",
+        "repo_path": "工作流/.src-cache/zerrow-audit",
+        "commit": "9ff66552be7a9173f40449b78a3e6512205f81b4",
+        "dir_path": "无"
+      },
+      "scope_evidence": "同一份报告第 7 页 Fix Review GitHub Commit Hash 9ff6655…；修复复审只计范围文件在 fbea931→9ff6655 之间改动的行（git diff -U0，受审版本 9ff6655 的行号）。lendingCoreAlgorithm.sol 两版之间无改动，不登记。报告封面写 June 2026，日期按当月 1 日登记",
+      "scope": [
+        {
+          "audited_path": "contracts/lendingManager.sol",
+          "production_source_id": "S04",
+          "production_path": "contracts/lendingManager.sol",
+          "only_line_ranges": [
+            [
+              19,
+              19
+            ],
+            [
+              89,
+              138
+            ],
+            [
+              164,
+              165
+            ],
+            [
+              168,
+              179
+            ],
+            [
+              195,
+              195
+            ],
+            [
+              199,
+              200
+            ],
+            [
+              205,
+              206
+            ],
+            [
+              210,
+              211
+            ],
+            [
+              215,
+              222
+            ],
+            [
+              226,
+              226
+            ],
+            [
+              233,
+              239
+            ],
+            [
+              244,
+              247
+            ],
+            [
+              252,
+              263
+            ],
+            [
+              267,
+              268
+            ],
+            [
+              272,
+              273
+            ],
+            [
+              292,
+              292
+            ],
+            [
+              297,
+              303
+            ],
+            [
+              309,
+              353
+            ],
+            [
+              363,
+              367
+            ],
+            [
+              369,
+              369
+            ],
+            [
+              374,
+              379
+            ],
+            [
+              391,
+              396
+            ],
+            [
+              400,
+              419
+            ],
+            [
+              422,
+              422
+            ],
+            [
+              424,
+              424
+            ],
+            [
+              432,
+              457
+            ],
+            [
+              466,
+              468
+            ],
+            [
+              478,
+              479
+            ],
+            [
+              503,
+              504
+            ],
+            [
+              508,
+              509
+            ],
+            [
+              513,
+              517
+            ],
+            [
+              521,
+              522
+            ],
+            [
+              528,
+              536
+            ],
+            [
+              540,
+              577
+            ],
+            [
+              579,
+              580
+            ],
+            [
+              584,
+              592
+            ],
+            [
+              595,
+              596
+            ],
+            [
+              598,
+              606
+            ],
+            [
+              608,
+              612
+            ],
+            [
+              614,
+              614
+            ],
+            [
+              616,
+              649
+            ],
+            [
+              653,
+              661
+            ],
+            [
+              663,
+              701
+            ],
+            [
+              705,
+              705
+            ],
+            [
+              707,
+              707
+            ],
+            [
+              709,
+              709
+            ],
+            [
+              711,
+              711
+            ],
+            [
+              713,
+              721
+            ],
+            [
+              724,
+              724
+            ],
+            [
+              726,
+              728
+            ],
+            [
+              735,
+              737
+            ],
+            [
+              740,
+              748
+            ],
+            [
+              757,
+              757
+            ],
+            [
+              762,
+              764
+            ],
+            [
+              766,
+              768
+            ],
+            [
+              771,
+              771
+            ],
+            [
+              774,
+              774
+            ],
+            [
+              782,
+              783
+            ],
+            [
+              788,
+              789
+            ],
+            [
+              792,
+              801
+            ],
+            [
+              803,
+              803
+            ],
+            [
+              808,
+              808
+            ],
+            [
+              821,
+              837
+            ],
+            [
+              847,
+              847
+            ],
+            [
+              856,
+              856
+            ],
+            [
+              860,
+              871
+            ],
+            [
+              876,
+              887
+            ],
+            [
+              891,
+              891
+            ],
+            [
+              896,
+              907
+            ],
+            [
+              910,
+              910
+            ],
+            [
+              919,
+              925
+            ],
+            [
+              927,
+              936
+            ]
+          ],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/lendingInterface.sol",
+          "production_source_id": "S04",
+          "production_path": "contracts/lendingInterface.sol",
+          "only_line_ranges": [
+            [
+              15,
+              15
+            ],
+            [
+              30,
+              36
+            ],
+            [
+              79,
+              87
+            ],
+            [
+              285,
+              285
+            ],
+            [
+              299,
+              301
+            ],
+            [
+              367,
+              368
+            ],
+            [
+              373,
+              380
+            ],
+            [
+              384,
+              388
+            ],
+            [
+              402,
+              402
+            ],
+            [
+              408,
+              408
+            ],
+            [
+              424,
+              424
+            ],
+            [
+              461,
+              475
+            ],
+            [
+              561,
+              578
+            ],
+            [
+              586,
+              603
+            ],
+            [
+              607,
+              624
+            ],
+            [
+              658,
+              658
+            ],
+            [
+              661,
+              665
+            ],
+            [
+              686,
+              691
+            ]
+          ],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/lendingVaults.sol",
+          "production_source_id": "S04",
+          "production_path": "contracts/lendingVaults.sol",
+          "only_line_ranges": [
+            [
+              22,
+              22
+            ],
+            [
+              27,
+              27
+            ],
+            [
+              46,
+              47
+            ],
+            [
+              56,
+              59
+            ],
+            [
+              88,
+              91
+            ],
+            [
+              101,
+              108
+            ],
+            [
+              112,
+              119
+            ],
+            [
+              121,
+              121
+            ],
+            [
+              124,
+              131
+            ],
+            [
+              134,
+              142
+            ],
+            [
+              144,
+              145
+            ]
+          ],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/coinFactory.sol",
+          "production_source_id": "S04",
+          "production_path": "contracts/coinFactory.sol",
+          "only_line_ranges": [
+            [
+              144,
+              148
+            ]
+          ],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/template/depositOrLoanCoin.sol",
+          "production_source_id": "S04",
+          "production_path": "contracts/template/depositOrLoanCoin.sol",
+          "only_line_ranges": [
+            [
+              103,
+              106
+            ],
+            [
+              121,
+              121
+            ],
+            [
+              145,
+              145
+            ]
+          ],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/zerrowOracleRedstone.sol",
+          "production_source_id": "S04",
+          "production_path": "contracts/zerrowOracleRedstone.sol",
+          "only_line_ranges": [
+            [
+              21,
+              23
+            ],
+            [
+              25,
+              27
+            ],
+            [
+              64,
+              69
+            ],
+            [
+              95,
+              102
+            ],
+            [
+              132,
+              133
+            ]
+          ],
+          "excluded_line_ranges": []
+        }
+      ]
+    },
+    {
+      "id": "AR03",
+      "firm": "Trail of Bits",
+      "type": "audit",
+      "date": "2021-03-12",
+      "url": "https://github.com/Uniswap/v3-core/blob/main/audits/tob/audit.pdf",
+      "audited_source": {
+        "kind": "git",
+        "repo_path": "工作流/.src-cache/v3-core-audit",
+        "commit": "99223f33fd69a9e024f00bd8eea17b029d3f8f2d",
+        "dir_path": "无"
+      },
+      "scope_evidence": "报告第 3 页 Executive Summary「working from 99223f3 from the uniswap-v3-core repository」，第 4 页 Project Dashboard Version 99223f3；没有文件表，范围是整个 v3-core 仓库，按卡片规则登记全部范围内文件。上游 Uniswap 委托的审计，不是 Bond 委托；按代码安全 v1.1 第 3 步只按受审版本与生产版本的 diff 机械判定",
+      "scope": [
+        {
+          "audited_path": "contracts/NoDelegateCall.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/NoDelegateCall.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/UniswapV3Factory.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/UniswapV3Factory.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/UniswapV3Pool.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/UniswapV3Pool.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/UniswapV3PoolDeployer.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/UniswapV3PoolDeployer.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/interfaces/IERC20Minimal.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/interfaces/IERC20Minimal.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/interfaces/IUniswapV3Factory.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/interfaces/IUniswapV3Factory.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/interfaces/IUniswapV3Pool.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/interfaces/IUniswapV3Pool.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/interfaces/IUniswapV3PoolDeployer.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/interfaces/IUniswapV3PoolDeployer.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/interfaces/callback/IUniswapV3FlashCallback.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/interfaces/callback/IUniswapV3FlashCallback.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/interfaces/callback/IUniswapV3MintCallback.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/interfaces/callback/IUniswapV3MintCallback.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/interfaces/callback/IUniswapV3SwapCallback.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/interfaces/callback/IUniswapV3SwapCallback.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/interfaces/pool/IUniswapV3PoolActions.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/interfaces/pool/IUniswapV3PoolActions.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/interfaces/pool/IUniswapV3PoolDerivedState.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/interfaces/pool/IUniswapV3PoolDerivedState.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/interfaces/pool/IUniswapV3PoolEvents.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/interfaces/pool/IUniswapV3PoolEvents.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/interfaces/pool/IUniswapV3PoolImmutables.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/interfaces/pool/IUniswapV3PoolImmutables.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/interfaces/pool/IUniswapV3PoolOwnerActions.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/interfaces/pool/IUniswapV3PoolOwnerActions.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/interfaces/pool/IUniswapV3PoolState.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/interfaces/pool/IUniswapV3PoolState.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/BitMath.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/BitMath.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/FixedPoint128.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/FixedPoint128.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/FixedPoint96.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/FixedPoint96.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/FullMath.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/FullMath.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/LiquidityMath.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/LiquidityMath.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/LowGasSafeMath.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/LowGasSafeMath.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/Oracle.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/Oracle.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/Position.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/Position.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/SafeCast.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/SafeCast.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/SqrtPriceMath.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/SqrtPriceMath.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/SwapMath.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/SwapMath.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/Tick.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/Tick.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/TickBitmap.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/TickBitmap.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/TickMath.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/TickMath.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/TransferHelper.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/TransferHelper.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/UnsafeMath.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/UnsafeMath.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        }
+      ]
+    },
+    {
+      "id": "AR04",
+      "firm": "ABDK Consulting",
+      "type": "audit",
+      "date": "2021-03-23",
+      "url": "https://github.com/Uniswap/v3-core/blob/main/audits/abdk/audit.pdf",
+      "audited_source": {
+        "kind": "git",
+        "repo_path": "工作流/.src-cache/v3-core-audit",
+        "commit": "e8de69a550d579c475f52d59a6fb2f7ef9e7f364",
+        "dir_path": "无"
+      },
+      "scope_evidence": "报告第 14–15 页 Introduction：tag v1.0.0-beta.3 的文件列表（共 34 个，libraries/SecondsOutside.sol 不在生产版本中，未登记）；tag v1.0.0-beta.3 解析为 commit e8de69a…",
+      "scope": [
+        {
+          "audited_path": "contracts/interfaces/callback/IUniswapV3FlashCallback.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/interfaces/callback/IUniswapV3FlashCallback.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/interfaces/callback/IUniswapV3MintCallback.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/interfaces/callback/IUniswapV3MintCallback.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/interfaces/callback/IUniswapV3SwapCallback.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/interfaces/callback/IUniswapV3SwapCallback.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/interfaces/pool/IUniswapV3PoolActions.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/interfaces/pool/IUniswapV3PoolActions.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/interfaces/pool/IUniswapV3PoolDerivedState.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/interfaces/pool/IUniswapV3PoolDerivedState.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/interfaces/pool/IUniswapV3PoolEvents.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/interfaces/pool/IUniswapV3PoolEvents.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/interfaces/pool/IUniswapV3PoolImmutables.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/interfaces/pool/IUniswapV3PoolImmutables.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/interfaces/pool/IUniswapV3PoolOwnerActions.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/interfaces/pool/IUniswapV3PoolOwnerActions.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/interfaces/pool/IUniswapV3PoolState.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/interfaces/pool/IUniswapV3PoolState.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/interfaces/IERC20Minimal.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/interfaces/IERC20Minimal.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/interfaces/IUniswapV3Factory.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/interfaces/IUniswapV3Factory.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/interfaces/IUniswapV3Pool.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/interfaces/IUniswapV3Pool.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/interfaces/IUniswapV3PoolDeployer.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/interfaces/IUniswapV3PoolDeployer.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/BitMath.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/BitMath.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/FixedPoint128.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/FixedPoint128.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/FixedPoint96.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/FixedPoint96.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/FullMath.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/FullMath.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/LiquidityMath.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/LiquidityMath.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/LowGasSafeMath.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/LowGasSafeMath.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/Oracle.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/Oracle.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/Position.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/Position.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/SafeCast.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/SafeCast.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/SqrtPriceMath.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/SqrtPriceMath.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/SwapMath.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/SwapMath.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/Tick.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/Tick.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/TickBitmap.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/TickBitmap.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/TickMath.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/TickMath.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/TransferHelper.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/TransferHelper.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/libraries/UnsafeMath.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/libraries/UnsafeMath.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/NoDelegateCall.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/NoDelegateCall.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/UniswapV3Factory.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/UniswapV3Factory.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/UniswapV3Pool.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/UniswapV3Pool.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        },
+        {
+          "audited_path": "contracts/UniswapV3PoolDeployer.sol",
+          "production_source_id": "S01",
+          "production_path": "contracts/UniswapV3PoolDeployer.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        }
+      ]
+    },
+    {
+      "id": "AR05",
+      "firm": "ABDK Consulting",
+      "type": "audit",
+      "date": "2021-04-26",
+      "url": "https://github.com/Uniswap/v3-periphery/blob/main/audits/abdk/audit.pdf",
+      "audited_source": {
+        "kind": "unavailable",
+        "repo_path": "无",
+        "commit": "无",
+        "dir_path": "无"
+      },
+      "scope_evidence": "报告第 7 页 Introduction：「Uniswap Github repository with tag v1.0.0-beta.3」，链接指向 uniswap-v3-core 仓库（报告 PDF 内嵌链接 github.com/Uniswap/uniswap-v3-core/tree/v1.0.0-beta.3），该仓库不含 NonfungiblePositionManager.sol；受审文件 NonfungiblePositionManager.sol、SwapRouter.sol。v3-periphery 仓库同名 tag v1.0.0-beta.3（6d8cef7）与报告各 Listing 的代码和行号对不上；报告 Listing 的行号与 v3-periphery tag v1.0.0-beta.18（8ad273f）逐行一致，但这不属于 C2 卡允许的定版依据（报告原文 commit、文件哈希、包版本），按 unavailable 登记，见 gaps G02。SwapRouter.sol 不是生产合约（生产路由为 swap-router-contracts 的 SwapRouter02），未登记；报告 v1.1 修复提交 2353765、9878425 由 PDF 内嵌链接给出",
+      "scope": [
+        {
+          "audited_path": "contracts/NonfungiblePositionManager.sol",
+          "production_source_id": "S02",
+          "production_path": "contracts/NonfungiblePositionManager.sol",
+          "only_line_ranges": [],
+          "excluded_line_ranges": []
+        }
+      ]
+    }
+  ],
+  "search_log": [
+    {
+      "target": "借贷合约（S04：Bond-xyz/zerrow，Zerrow 分叉）",
+      "channels": [
+        "https://beta.bond.xyz/docs/security/audits",
+        "https://beta.bond.xyz/audits/Bond-Smart-Contract-Audit-Report-Final-v3.pdf",
+        "https://github.com/Bond-xyz/zerrow（仓库根目录 AUDIT_REPORT.md 为 Claude Code 自动生成的自查报告，不是独立审计，不登记）",
+        "https://github.com/zerrow-lending/zerrow",
+        "https://api.llama.fi/protocols（DefiLlama Bond：audits 0，无 audit_links）"
+      ],
+      "date": "2026-12-17",
+      "found_report_ids": [
+        "AR01",
+        "AR02"
+      ]
+    },
+    {
+      "target": "Uniswap V3 core（S01：UniswapV3Factory、UniswapV3Pool 及库）",
+      "channels": [
+        "https://github.com/Uniswap/v3-core/tree/main/audits",
+        "https://beta.bond.xyz/docs/security/audits（引用上游 Trail of Bits 审计）"
+      ],
+      "date": "2026-12-17",
+      "found_report_ids": [
+        "AR03",
+        "AR04"
+      ]
+    },
+    {
+      "target": "Uniswap V3 periphery（S02：NonfungiblePositionManager、QuoterV2 及库）",
+      "channels": [
+        "https://github.com/Uniswap/v3-periphery/tree/main/audits",
+        "https://beta.bond.xyz/docs/security/audits"
+      ],
+      "date": "2026-12-17",
+      "found_report_ids": [
+        "AR05"
+      ]
+    },
+    {
+      "target": "SwapRouter02（S03：Uniswap swap-router-contracts v1.1.0）",
+      "channels": [
+        "https://github.com/Uniswap/swap-router-contracts（仓库无 audits 目录，README 未列审计）",
+        "https://beta.bond.xyz/docs/security/audits"
+      ],
+      "date": "2026-12-17",
+      "found_report_ids": []
+    }
+  ]
+}

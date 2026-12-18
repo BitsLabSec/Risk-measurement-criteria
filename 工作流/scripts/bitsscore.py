@@ -44,7 +44,7 @@ import onchain  # noqa: E402
 import operation  # noqa: E402
 import supply_sync  # noqa: E402
 
-RULE_VERSION = "code-security-v1.1 / skeleton-v1.2 / workflow-v1.0"
+RULE_VERSION = "code-security-v1.2 / skeleton-v1.2 / workflow-v1.0"
 TIER_WEIGHT = {5: 5, 3: 3, 1: 1}
 TIER_NAME = {5: "核心", 3: "重要", 1: "辅助"}
 CAP = {"critical": 0, "high": 49, "medium": 79, "low": 94}
@@ -123,7 +123,7 @@ def template(spec):
     if t == "obj":
         out = {}
         for k, v in spec["fields"].items():
-            if v.get("optional"):
+            if v.get("optional") and not v.get("in_template"):
                 if v["type"] == "list":
                     out[k] = []
                 elif k == "report_kind":
@@ -522,9 +522,35 @@ def validate(d, upto=None, quiet=False, skip=()):
                 ctx.err("C5-overall.json", "$." + ev, "答了 yes 就要写依据")
         obs = c5.get("b1_observations") or []
         dec = c5.get("b1_human_decision")
-        if not obs and dec not in ("not_applicable", None) and not is_blank(dec or ""):
+        if "suggested_score" in c5:
+            # 代码安全 v1.2：agent 给建议分，人复核后可改
+            for k in ("suggested_reason", "human_review", "human_reviewer"):
+                if k not in c5:
+                    ctx.err("C5-overall.json", "$." + k, "缺少字段")
+            if dec is not None or "b1_human_reviewer" in c5:
+                ctx.err("C5-overall.json", "$.b1_human_decision", "v1.2 起不用 b1_human_decision／b1_human_reviewer，删掉这两个字段")
+            for k in ("suggested_score", "human_score"):
+                v = c5.get(k)
+                if isinstance(v, int) and not isinstance(v, bool) and not 0 <= v <= 10:
+                    ctx.err("C5-overall.json", "$." + k, "要在 0–10 之间")
+            hr = c5.get("human_review")
+            reviewer = str(c5.get("human_reviewer", "")).strip()
+            if hr == "pending" and reviewer not in ("无", ""):
+                ctx.err("C5-overall.json", "$.human_reviewer", "还没复核时写 无")
+            if hr in ("confirmed", "adjusted") and reviewer in ("无", ""):
+                ctx.err("C5-overall.json", "$.human_reviewer", "复核后要写复核人")
+            if hr == "adjusted":
+                if "human_score" not in c5:
+                    ctx.err("C5-overall.json", "$.human_score", "人改分时要填改后的分数")
+                if str(c5.get("human_reason", "")).strip() in ("无", ""):
+                    ctx.err("C5-overall.json", "$.human_reason", "人改分时要写理由")
+            elif "human_score" in c5 or "human_reason" in c5:
+                ctx.err("C5-overall.json", "$.human_score", "只有 human_review 为 adjusted 时才填 human_score／human_reason")
+        elif dec is None:
+            ctx.err("C5-overall.json", "$.suggested_score", "缺少字段：按代码安全 v1.2 填建议分（suggested_score 等）")
+        elif not obs and dec != "not_applicable" and not is_blank(dec or ""):
             ctx.err("C5-overall.json", "$.b1_human_decision", "没有 B1 线索时填 not_applicable")
-        if obs and dec == "not_applicable":
+        if dec is not None and obs and dec == "not_applicable":
             ctx.err("C5-overall.json", "$.b1_human_decision", "有 B1 线索时，agent 填 pending，等人确认")
         if dec in ("deduct", "no_deduct") and str(c5.get("b1_human_reviewer", "")).strip() in ("无", ""):
             ctx.err("C5-overall.json", "$.b1_human_reviewer", "人确认后要写确认人")
@@ -982,7 +1008,7 @@ def overall_score(c5, cov, long_funcs):
         items.append(("A3", 1, c5["a3_evidence"]))
     if cov["a4_small_changes_only"]:
         items.append(("A4", 2, "核心档未覆盖的行全部来自审计后的小改动（脚本判定）"))
-    if c5["b1_human_decision"] == "deduct":
+    if c5.get("b1_human_decision") == "deduct":   # 只在旧规则（v1.1）的 C5 里出现
         items.append(("B1", -2, "人工确认代码逻辑反常（%s）" % c5["b1_human_reviewer"]))
     if long_funcs:
         items.append(("B2", -1, "核心函数过长：" + "；".join(long_funcs[:5])))
@@ -1004,7 +1030,8 @@ def cmd_score(d):
         if s["verify_result"] != "match":
             blockers.append("源码 %s 未核验为与链上一致（%s）" % (s["id"], s["verify_result"]))
     for g in data.get("gaps.json", {}).get("gaps", []):
-        if g.get("blocks_denominator") is True:
+        # 只有前期准备和代码安全步骤的缺口会让代码分母建不出来；链上（O）、业务（B）、情报（I）的缺口由各自维度处理
+        if g.get("blocks_denominator") is True and str(g.get("step", "")).startswith(("T", "P", "C")):
             blockers.append("缺口 %s：%s" % (g["id"], g["missing"]))
     if cov["unassigned_lines"]:
         blockers.append("有 %d 行有效代码没有归入任何职责" % cov["unassigned_lines"])
@@ -1031,8 +1058,18 @@ def cmd_score(d):
     lines, _, _ = compute_lines(d, data)
     long_funcs = long_core_functions(data, lines)
     c5 = data["C5-overall.json"]
-    overall, overall_items = overall_score(c5, cov, long_funcs)
-    pending_human = c5["b1_human_decision"] == "pending"
+    reference, overall_items = overall_score(c5, cov, long_funcs)
+    judged = "suggested_score" in c5     # v1.2：agent 建议分，人可改；否则按 v1.1 旧规则
+    if judged:
+        review = c5["human_review"]
+        overall = c5["human_score"] if review == "adjusted" else c5["suggested_score"]
+        pending_human = False
+        rule_version = RULE_VERSION
+    else:
+        review = None
+        overall = reference
+        pending_human = c5["b1_human_decision"] == "pending"
+        rule_version = RULE_VERSION.replace("code-security-v1.2", "code-security-v1.1")
     capping, unknown = [], []
     cap = 100
     for f in data["C4-findings.json"]["findings"]:
@@ -1057,7 +1094,7 @@ def cmd_score(d):
     else:
         status, final = "已评分", min(coverage_score + overall, cap)
     res = {
-        "rule_version": RULE_VERSION,
+        "rule_version": rule_version,
         "assessment_id": data["T0-task.json"]["assessment_id"],
         "project": data["T0-task.json"]["project"],
         "baseline_id": data["P1-baseline.json"]["baseline_id"],
@@ -1067,6 +1104,14 @@ def cmd_score(d):
         "coverage_score": coverage_score,
         "coverage_score_exact": ex(coverage_score),
         "overall_score": overall,
+        "overall_reference": reference,
+        "overall_judged": judged,
+        "overall_suggested": c5.get("suggested_score"),
+        "overall_suggested_reason": c5.get("suggested_reason"),
+        "overall_review": review,
+        "overall_human_score": c5.get("human_score"),
+        "overall_human_reason": c5.get("human_reason"),
+        "overall_reviewer": c5.get("human_reviewer"),
         "overall_items": [{"code": c, "points": p, "fact": f} for c, p, f in overall_items],
         "a4_failed_because": cov["a4_failed_because"],
         "b1_observations": c5["b1_observations"],
@@ -1080,7 +1125,7 @@ def cmd_score(d):
     }
     jsave(fp(d, "C6-score.json"), res)
     md = ["# 代码安全评分结果：%s" % res["project"], "",
-          "- 评估 ID：%s；部署基线：%s；规则：%s" % (res["assessment_id"], res["baseline_id"], RULE_VERSION),
+          "- 评估 ID：%s；部署基线：%s；规则：%s" % (res["assessment_id"], res["baseline_id"], rule_version),
           "- **结果：%s%s**" % (status, "" if final is None else "，%.2f 分" % final), ""]
     if blockers:
         md += ["## 无法评分的原因", ""] + ["- " + b for b in blockers] + [""]
@@ -1092,8 +1137,19 @@ def cmd_score(d):
             md.append("| %s | %d | %d | %d | %d | %.2f%% | %.2f | %.2f | %s |" % (
                 t["name"], t["lines"], t["covered"], t["covered_direct"], t["covered_carried"], t["rate"] * 100,
                 t["full"], t["score"], ", ".join("%s %d" % kv for kv in t["uncovered_by_reason"].items()) or "—"))
-    md += ["", "- 覆盖分：%.2f / 90" % coverage_score, "- 总体评价：%d / 10（基准 5）" % overall]
-    md += ["  - %s %+d：%s" % (c, p, f) for c, p, f in overall_items]
+    md += ["", "- 覆盖分：%.2f / 90" % coverage_score]
+    if judged:
+        tag = {"pending": "评估人建议分，待复核", "confirmed": "评估人建议分，已复核（%s）" % c5["human_reviewer"],
+               "adjusted": "人工改分（%s）" % c5["human_reviewer"]}[review]
+        md += ["- 总体评价：%d / 10（%s）" % (overall, tag)]
+        md += ["  - 建议分 %d：%s" % (c5["suggested_score"], c5["suggested_reason"])]
+        if review == "adjusted":
+            md += ["  - 人工改为 %d：%s" % (c5["human_score"], c5["human_reason"])]
+        md += ["  - 参考分 %d（基准 5）" % reference]
+        md += ["    - %s %+d：%s" % (c, p, f) for c, p, f in overall_items]
+    else:
+        md += ["- 总体评价：%d / 10（基准 5）" % overall]
+        md += ["  - %s %+d：%s" % (c, p, f) for c, p, f in overall_items]
     if pending_human:
         md += ["  - B1 待人工确认：agent 记录了 %d 条反常写法线索，确认前不出最终分" % len(c5["b1_observations"])]
     md += ["- 风险封顶：%d" % cap, ""]
