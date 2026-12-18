@@ -998,7 +998,7 @@ def cmd_score(d):
     data = need_valid(d, "C5")
     blockers = []
     for x in data["P1-baseline.json"]["deployments"]:
-        if x["status"] != "confirmed":
+        if x["status"] not in ("confirmed", "confirmed_offchain"):
             blockers.append("部署实例 %s 的入口与实际代码对应关系未确认" % x["id"])
     for s in data["P2-sources.json"]["sources"]:
         if s["verify_result"] != "match":

@@ -160,7 +160,7 @@ FILES = {
                 "version": S("实现版本：Sui 写包 version；EVM 写实现合约地址的部署交易哈希"),
                 "how_found": S("你是怎么确认实际执行代码的（读了哪个槽位、哪笔交易、哪个接口）"),
                 "evidence": L("证据", EV, min_items=1),
-                "status": E("入口到实际代码的对应关系", ["confirmed", "unconfirmed"]),
+                "status": E("入口到实际代码的对应关系：confirmed 有真实交易；confirmed_offchain 链上无交易、已证明生产前端经 eth_call 调用（自有代码归辅助档）；unconfirmed 未确认", ["confirmed", "confirmed_offchain", "unconfirmed"]),
             }), min_items=1),
         }),
     },
